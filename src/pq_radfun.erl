@@ -17,7 +17,7 @@
 %% x - 1), else a positive leading coefficient. A radical of a negative constant is refused. Division is by elements with one key (radical monomials); dividing by a sum of different radicals throws
 %% {radfun, division_by_radical_sum}. Polynomials are pq_sym_gcd's #{Exps => Coef} over a fixed list of variables.
 -module(pq_radfun).
--export([from_ast/2, set_point/2, to_ast/2, zero/1, one/1, const/2, add/2, sub/2, neg/1, mul/2, inv/1, divide/2, pow/2,
+-export([from_ast/2, set_point/1, set_point/2, clear_point/0, to_ast/2, zero/1, one/1, const/2, add/2, sub/2, neg/1, mul/2, inv/1, divide/2, pow/2,
          deriv/2, is_zero/1, is_rational/1, equal/2]).
 
 -type ratfun() :: {pq_sym_gcd:poly(), pq_sym_gcd:poly()}.
@@ -29,7 +29,10 @@
 %% the element of a canonical expression over the symbols Vars: numbers, symbols, sums, products, integer and
 %% rational powers; throws {symbolic_unsupported, radical} for anything else
 -spec from_ast(term(), [atom()]) -> radfun().
-from_ast(Ast, Vars) -> rd(Ast, Vars).
+from_ast(Ast, Vars) ->
+    % the variables of this element, for the reference point's lookup by name (orient/1)
+    put({?MODULE, vars}, Vars),
+    rd(Ast, Vars).
 
 rd(K, Vars) when is_integer(K) -> const(K, length(Vars));
 rd({rat, A, B}, Vars) -> const({A, B}, length(Vars));
@@ -41,16 +44,29 @@ rd({pow, B, {rat, N, D}}, Vars) -> pow(rd(B, Vars), {N, D});
 rd(_, _) -> throw({symbolic_unsupported, radical}).
 
 %% the point at which every radicand is positive: #{Var => integer() | {integer(), pos_integer()}}, for this process
+%% (by variable name, for whatever variables the expressions read later have; set_point/2 also fixes the variables)
+-spec set_point(#{atom() => integer() | {integer(), pos_integer()}}) -> ok.
+set_point(Point) ->
+    put({?MODULE, point}, maps:map(fun(_, X) -> qq(X) end, Point)),
+    ok.
+
 -spec set_point(#{atom() => integer() | {integer(), pos_integer()}}, [atom()]) -> ok.
 set_point(Point, Vars) ->
-    put({?MODULE, point}, [case maps:find(V, Point) of {ok, X} -> qq(X); error -> undefined end || V <- Vars]),
-    ok.
+    put({?MODULE, vars}, Vars),
+    set_point(Point).
+
+clear_point() -> erase({?MODULE, point}), ok.
 
 %% an irreducible factor with the sign that is positive at the point: {Sign, P'} with P = Sign * P'
 orient(P) ->
     Z = lists:duplicate(length(hd(maps:keys(P))), 0),
     S = case get({?MODULE, point}) of
-            Pt when is_list(Pt) ->
+            PtMap when is_map(PtMap), map_size(PtMap) > 0 ->
+                Vs = case get({?MODULE, vars}) of undefined -> []; V0 -> V0 end,
+                Pt = case length(Vs) =:= length(Z) of
+                         true -> [maps:get(V, PtMap, undefined) || V <- Vs];
+                         false -> lists:duplicate(length(Z), undefined)
+                     end,
                 case peval(P, Pt) of
                     undefined -> heuristic(P, Z);
                     {0, _} -> heuristic(P, Z);
