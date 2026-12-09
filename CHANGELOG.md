@@ -16,6 +16,18 @@ the public API is additive.
 
 ### Added
 
+- **Supersymmetry of eleven-dimensional backgrounds, exactly** (plan "brane theory and M-theory", BR2 part 1;
+  `docs/decisions/BR2-spinors-and-supersymmetry.md`):
+  - **`pq_clifford`:** Clifford algebras in any dimension and signature, symbolically: sums of antisymmetrised gamma
+    products with exact coefficients, the product of blades exact; in eleven dimensions the top blade identified
+    with 1; traces and projector ranks. Every product of two blades in five dimensions equals the product of
+    explicit gamma matrices.
+  - **`pq_spinors`:** frames and the spin connection of diagonal metrics ([nabla, nabla] = (1/4) R Γ holds exactly on
+    S^4 and the M5-brane); the supercovariant derivative of eleven-dimensional supergravity; `killing/5` (spinors
+    f P eta, the number of supersymmetries as the projector's rank) and `integrability/4`.
+  - **Results:** AdS4 x S7 and AdS7 x S4 have a flat supercovariant connection (32 supersymmetries); the M2-brane
+    (eps = H^(-1/6) eta) and the M5-brane (H^(-1/12)) preserve 16, with the projector of the right sign; the wrong
+    sign, power of H or flux fails.
 - **Supergravity backgrounds checked exactly** (plan "brane theory and M-theory", BR1; `docs/decisions/BR1-supergravity-geometry.md`):
   - **`pq_radfun`:** rational functions with radicals, Q(x)(p_1^(1/q_1), ...), in a canonical normal form: a sum of
     rational functions times products of irreducible polynomials to exponents in (0, 1). Equal elements have equal
