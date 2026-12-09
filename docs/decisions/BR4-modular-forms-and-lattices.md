@@ -1,4 +1,4 @@
-# BR4: modular forms and lattice theta series (part 1)
+# BR4: modular forms, lattice theta series and multiple zeta values
 
 Part BR4 of the plan for brane theory and M-theory: the special functions and numbers of string partition functions
 and amplitudes. Part 1 is the exact, integer side: modular forms and the theta series of lattices.
@@ -27,8 +27,23 @@ q-series as exact coefficient lists modulo q^N:
 
 All integers, so each is a candidate for a Lean certificate (`pq_lean`).
 
-## Next (part 2)
+## Multiple zeta values (part 2, `pq_mzv`)
 
-Polylogarithms and multiple zeta values at arbitrary precision (with PSLQ, already in `pq_mp`, for their relations), the
-α' expansion of the Virasoro-Shapiro amplitude, the Airy function (the ABJM partition function), and elliptic
-genera.
+ζ(s₁, .., s_k) = Σ_(n₁ > .. > n_k ≥ 1) n₁^(−s₁) .. n_k^(−s_k) at arbitrary precision, by the Hölder convolution of
+Borwein, Bradley, Broadhurst and Lisoněk ([math/9910045](https://arxiv.org/abs/math/9910045)): the iterated integral
+of the MZV's word, split at t = 1/2 (t = 1 − u in the upper part swaps dt/t and dt/(1 − t) and reverses the word),
+is a sum of products of multiple polylogarithms at 1/2, whose nested sums converge like 2⁻ⁿ. About 100 digits of a
+weight-8 value take a few tens of milliseconds.
+
+| check | result (about 100 digits) |
+| --- | --- |
+| ζ(2) = π²/6; ζ(3), ζ(5), ζ(7) against Borwein's algorithm (`pq_mp:zeta/2`) | agree |
+| ζ(2,1) = ζ(3) (Euler), ζ(3,1) = π⁴/360, ζ(2,1,1) = ζ(4) (duality), ζ(2,2,2) = π⁶/7!, ζ(3,1) + ζ(2,2) = ζ(4) (sum theorem) | agree |
+| PSLQ on ζ(4,2), ζ(3)², π⁶ | ζ(4,2) = ζ(3)² − 4π⁶/2835, confirmed at 200 digits |
+| PSLQ on ζ(6,2), ζ(5,3), ζ(3)ζ(5), π⁸ | ζ(6,2) = 2ζ(3)ζ(5) − (2/5)ζ(5,3) − 7π⁸/27000, confirmed at 200 digits |
+| PSLQ on ζ(5,3), ζ(3)ζ(5), π⁸ | no relation with coefficients below 10⁹: ζ(5,3), the first depth-two MZV not reducible to single zeta values (Broadhurst and Kreimer, [hep-th/9609128](https://arxiv.org/abs/hep-th/9609128); the MZV data mine, [0907.2557](https://arxiv.org/abs/0907.2557)) |
+
+## Next
+
+The Airy function at arbitrary precision (the ABJM partition function), elliptic genera, multiple polylogarithms at
+general arguments, and the alpha' expansion of string amplitudes beyond four points (where ζ(5,3) first appears).

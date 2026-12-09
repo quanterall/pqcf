@@ -21,6 +21,9 @@ the public API is additive.
   numbers, Delta and Ramanujan's tau, the j-invariant, Jacobi's theta functions, and the theta series of any even
   lattice from its Gram matrix (Fincke-Pohst). The E8 lattice's theta series is E4. E8 + E8 and D16+, the heterotic
   strings' lattices, have the same theta series, E4^2.
+- **Multiple zeta values at arbitrary precision** (BR4 part 2, `pq_mzv`): by the Hölder convolution at 1/2. Known
+  evaluations agree to about 100 digits; PSLQ finds zeta(4,2) = zeta(3)^2 - 4 pi^6/2835 and zeta(6,2) in terms of
+  zeta(5,3), both confirmed at 200 digits, and no relation reducing zeta(5,3) with coefficients below 10^9.
 - **Lie algebras by Cartan matrix and the Green-Schwarz anomaly cancellation** (plan "brane theory and M-theory", BR3;
   `docs/decisions/BR3-lie-algebras-and-anomalies.md`):
   - **`pq_liealg`:** every simple type including E6, E7, E8, F4, G2: roots, root lengths, Weyl's dimension formula,
