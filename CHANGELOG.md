@@ -16,6 +16,22 @@ the public API is additive.
 
 ### Added
 
+- **Modular forms and lattice theta series, exactly** (plan "brane theory and M-theory", BR4 part 1;
+  `docs/decisions/BR4-modular-forms-and-lattices.md`): `pq_modular` computes Eisenstein series with exact Bernoulli
+  numbers, Delta and Ramanujan's tau, the j-invariant, Jacobi's theta functions, and the theta series of any even
+  lattice from its Gram matrix (Fincke-Pohst). The E8 lattice's theta series is E4. E8 + E8 and D16+, the heterotic
+  strings' lattices, have the same theta series, E4^2.
+- **Lie algebras by Cartan matrix and the Green-Schwarz anomaly cancellation** (plan "brane theory and M-theory", BR3;
+  `docs/decisions/BR3-lie-algebras-and-anomalies.md`):
+  - **`pq_liealg`:** every simple type including E6, E7, E8, F4, G2: roots, root lengths, Weyl's dimension formula,
+    minuscule representations as Weyl orbits, and power sums over weights (traces on the Cartan subalgebra). The
+    published dimensions of the fundamental representations of E6, E7, E8, F4, G2, so(10), sp(6) and so(7). The
+    trace identities of E8 (Tr F^4 = (Tr F^2)^2/100, Tr F^6 = (Tr F^2)^3/7200) and SO(32) (Tr F^6 = 15 tr F^2 tr F^4)
+    hold exactly.
+  - **`pq_anomaly`:** the anomaly polynomial of ten-dimensional N = 1 supergravity with super-Yang-Mills from
+    characteristic classes. Its pure gravitational part vanishes exactly for dim G = 496; for SO(32) and E8 x E8 it
+    factorises over the rationals as (tr R^2 - (1/30) Tr F^2) X_8, and for a generic group of dimension 496, or E8 x E8
+    with a wrong sextic relation, it is irreducible.
 - **Supersymmetry of eleven-dimensional backgrounds, exactly** (plan "brane theory and M-theory", BR2 part 1;
   `docs/decisions/BR2-spinors-and-supersymmetry.md`):
   - **`pq_clifford`:** Clifford algebras in any dimension and signature, symbolically: sums of antisymmetrised gamma
@@ -28,6 +44,11 @@ the public API is additive.
   - **Results:** AdS4 x S7 and AdS7 x S4 have a flat supercovariant connection (32 supersymmetries); the M2-brane
     (eps = H^(-1/6) eta) and the M5-brane (H^(-1/12)) preserve 16, with the projector of the right sign; the wrong
     sign, power of H or flux fails.
+  - **Type IIB** (complex Weyl spinors): AdS5 x S5 is maximally supersymmetric exactly for negative chirality and
+    the coefficient 1/(16 5!) of the five-form term (1/960 and 1/480 fail); with it, the D3-brane
+    (eps = H^(-1/8) eta, a complex projector) preserves 16.
+  - **Intersecting branes:** an M2-brane inside an M5-brane over a string (two independent harmonic functions)
+    solves the equations and preserves 8 (1/4), for one choice of the projectors' signs per sign of the flux.
 - **Supergravity backgrounds checked exactly** (plan "brane theory and M-theory", BR1; `docs/decisions/BR1-supergravity-geometry.md`):
   - **`pq_radfun`:** rational functions with radicals, Q(x)(p_1^(1/q_1), ...), in a canonical normal form: a sum of
     rational functions times products of irreducible polynomials to exponents in (0, 1). Equal elements have equal
