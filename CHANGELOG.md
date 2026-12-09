@@ -16,6 +16,23 @@ the public API is additive.
 
 ### Added
 
+- **The worldsheet and matrix models** (plan "brane theory and M-theory", BR7, first items;
+  `docs/decisions/BR7-worldsheet-and-matrix-models.md`): `pq_worldsheet` computes central charges exactly from the
+  mode algebra (boson 1, bc ghosts -26, beta gamma ghosts 11, ...), and from them the critical dimensions 26 and 10.
+  It also gives the Gaussian matrix model's genus expansion by the Harer-Zagier recursion, equal to a direct count of
+  ribbon graphs for k = 1 .. 6.
+- **Mirror symmetry for the quintic, exactly** (plan "brane theory and M-theory", BR6;
+  `docs/decisions/BR6-mirror-symmetry.md`): `pq_mirror` computes the periods by Frobenius's method, checks the
+  Picard-Fuchs operator on them, and gives the mirror map, its inverse, the Yukawa coupling and the instanton numbers
+  2875, 609250, 317206375, 242467530000, 229305888887625, ..., all in rational arithmetic (integers out).
+- **Brane actions and probes** (plan "brane theory and M-theory", BR5; `docs/decisions/BR5-brane-actions.md`):
+  `pq_branes` computes the pullback of a background to a worldvolume, the Nambu-Goto / DBI density, and for profiles
+  the Euler-Lagrange equation, the first integral and the fluctuations' quadratic Lagrangian. Results:
+  - **The Maldacena-Rey Wilson loop**, E L / sqrt(lambda) = -4 pi^2 / Gamma(1/4)^4, to 60 digits.
+  - **The D7-brane in AdS5 x S5:** the flat embedding solves its equation for every mass, and its fluctuations give
+    the meson spectrum M^2 = 4 m^2 (n+1)(n+2) / L^4 to 30 digits.
+
+  `pq_radfun:set_point/1` gives the reference point by variable name, for expressions read later in any variables.
 - **Modular forms and lattice theta series, exactly** (plan "brane theory and M-theory", BR4 part 1;
   `docs/decisions/BR4-modular-forms-and-lattices.md`): `pq_modular` computes Eisenstein series with exact Bernoulli
   numbers, Delta and Ramanujan's tau, the j-invariant, Jacobi's theta functions, and the theta series of any even
