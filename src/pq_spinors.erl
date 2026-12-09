@@ -16,10 +16,12 @@
 %% X_mu P = 0 in the algebra; the number of supersymmetries is then the rank of P, its trace. integrability/4: the
 %% curvature [D_mu, D_nu] of the supercovariant connection; zero means 32 Killing spinors (locally).
 -module(pq_spinors).
--export([killing/5, integrability/4, nabla_curvature/3]).
+-export([killing/5, integrability/4, integrability/5, nabla_curvature/3]).
 
 %% background data: the tensors, the algebra, the frame factors, the connection X_mu = D_mu - d_mu per coordinate
-setup(Metric, Coords, Fluxes, Opts) ->
+setup(Metric, Coords, Fluxes, Opts) -> setup(eleven, Metric, Coords, Fluxes, Opts).
+
+setup(Theory, Metric, Coords, Fluxes, Opts) ->
     T = pq_geometry:tensors(Metric, Coords, Opts),
     #{g := G, n := N, vars := Vars, christoffel := Gam, pos := Pos} = T,
     NV = length(Vars),
@@ -49,16 +51,20 @@ setup(Metric, Coords, Fluxes, Opts) ->
                                        pq_clifford:add(Acc, pq_clifford:scale(C, pq_clifford:gamma(Alg, [A, B])))
                                end, #{}, [{A, B} || A <- Ix, B <- Ix, A < B])
            end,
-    % G with frame indices down: G_(abcd) = G_(mu nu rho sigma) E_a^mu .. (diagonal frames)
+    % a form with frame indices down: F_(ab..) = F_(mu nu ..) E_a^mu .. (diagonal frames), sorted
     Idx = maps:from_list(lists:zip(Coords, Ix)),
-    G4 = maps:fold(fun(K, Ex, Acc) ->
+    FrameForm = fun(Comps) -> maps:fold(fun(K, Ex, Acc) ->
                            {ok, C} = pq_symbolic:canonicalise(Ex),
                            V = pq_radfun:from_ast(C, Vars),
                            Is = [maps:get(Cc, Idx) || Cc <- K],
                            Fr = lists:foldl(fun(I, P) -> pq_radfun:mul(P, maps:get(I, Einv)) end, V, Is),
                            {S, Sorted} = sort_sign(Is),
                            Acc#{Sorted => pq_radfun:add(maps:get(Sorted, Acc, #{}), case S of 1 -> Fr; -1 -> pq_radfun:neg(Fr) end)}
-                   end, #{}, maps:get(g4, Fluxes, #{})),
+                   end, #{}, Comps) end,
+    G4 = FrameForm(maps:get(g4, Fluxes, #{})),
+    % Γ_mu = e_mu^a Γ_a = e^a_a η_aa Γ^a, a = mu
+    GammaLow = fun(Mu) -> pq_clifford:scale(pq_radfun:mul(pq_radfun:const(lists:nth(Mu, Sig), NV), maps:get(Mu, E)),
+                                            pq_clifford:gamma(Alg, [Mu])) end,
     % Ĝ = G_(abcd) Γ^abcd over all orderings: 24 times the sorted sum
     Ghat = maps:fold(fun(K, C, Acc) -> pq_clifford:add(Acc, pq_clifford:scale(pq_radfun:mul(pq_radfun:const(24, NV), C), pq_clifford:gamma(Alg, K))) end,
                      #{}, G4),
@@ -76,15 +82,24 @@ setup(Metric, Coords, Fluxes, Opts) ->
                             end, #{}, G4)
           end,
     Flux = fun(Mu) ->
-                   % Γ_mu = e_mu^a Γ_a = e^a_a η_aa Γ^a, a = mu
-                   GammaMu = pq_clifford:scale(pq_radfun:mul(pq_radfun:const(lists:nth(Mu, Sig), NV), maps:get(Mu, E)),
-                                               pq_clifford:gamma(Alg, [Mu])),
+                   GammaMu = GammaLow(Mu),
                    Five = pq_clifford:part(pq_clifford:mul(Alg, GammaMu, Ghat), 5),
                    % 8 Γ^(rho sigma tau) G_(mu rho sigma tau), G_(mu ...) with a coordinate index: e^a_a G_(a ...)
                    Three = pq_clifford:scale(pq_radfun:mul(pq_radfun:const(8, NV), maps:get(Mu, E)), Gmu(Mu)),
                    pq_clifford:scale(pq_radfun:const({1, 288}, NV), pq_clifford:sub(Five, Three))
            end,
-    X = maps:from_list([{Mu, pq_clifford:add(Spin(Mu), Flux(Mu))} || Mu <- Ix]),
+    % the connection X_mu = D_mu - d_mu as a complex pair {Re, Im} of Clifford elements
+    X = case Theory of
+            eleven -> maps:from_list([{Mu, {pq_clifford:add(Spin(Mu), Flux(Mu)), #{}}} || Mu <- Ix]);
+            iib_f5 ->
+                % D_mu = nabla_mu + c i F̸ Γ_mu, F̸ = F_(abcde) Γ^abcde over all orderings (120 times the sorted
+                % sum); c = Opts f5_coefficient (default 1/1920 = 1/(16 5!), fixed by AdS5 x S5, see the tests)
+                F5 = FrameForm(maps:get(f5, Fluxes, #{})),
+                Fslash = maps:fold(fun(K, C, Acc) -> pq_clifford:add(Acc, pq_clifford:scale(pq_radfun:mul(pq_radfun:const(120, NV), C), pq_clifford:gamma(Alg, K))) end,
+                                   #{}, F5),
+                Cf = pq_radfun:const(maps:get(f5_coefficient, Opts, {1, 1920}), NV),
+                maps:from_list([{Mu, {Spin(Mu), pq_clifford:scale(Cf, pq_clifford:mul(Alg, Fslash, GammaLow(Mu)))}} || Mu <- Ix])
+        end,
     #{t => T, alg => Alg, x => X, spin => maps:from_list([{Mu, Spin(Mu)} || Mu <- Ix]), dx => Dx, n => N, nv => NV,
       coords => Coords, vars => Vars, idx => Idx}.
 
@@ -94,14 +109,27 @@ setup(Metric, Coords, Fluxes, Opts) ->
 %% coordinates is not constant; the frames must be aligned, as for a brane and its flat limit), plus pq_geometry's
 %% options. {ok, #{residual => [{Coord, Blades}],
 %% supersymmetries => N}}: N is the rank of P when every residual is empty.
-killing(eleven, Metric, Coords, Fluxes, Opts) ->
+killing(Theory, Metric, Coords, Fluxes, Opts) ->
     run(fun() ->
-                S = setup(Metric, Coords, Fluxes, Opts),
+                S = setup(Theory, Metric, Coords, Fluxes, Opts),
                 #{alg := Alg, x := X, dx := Dx, n := N, nv := NV, vars := Vars, idx := Idx} = S,
                 {ok, Fc} = pq_symbolic:canonicalise(maps:get(f, Opts, 1)),
                 F = pq_radfun:from_ast(Fc, Vars),
-                P = lists:foldl(fun({Sg, Cs}, Acc) -> pq_clifford:mul(Alg, Acc, pq_clifford:projector(Alg, {Sg, [maps:get(C, Idx) || C <- Cs]})) end,
-                                pq_clifford:one(Alg), maps:get(projectors, Opts, [])),
+                Half = pq_radfun:const({1, 2}, NV),
+                Proj = fun({i, Sg, Cs}) ->
+                               % (1 + s i Γ^I) / 2, (Γ^I)^2 = -1
+                               G = pq_clifford:gamma(Alg, [maps:get(C, Idx) || C <- Cs]),
+                               pq_clifford:equal(pq_clifford:mul(Alg, G, G), pq_clifford:neg(pq_clifford:one(Alg)))
+                                   orelse throw({spinors, {not_a_complex_involution, Cs}}),
+                               {pq_clifford:scale(Half, pq_clifford:one(Alg)), pq_clifford:scale(pq_radfun:const({Sg, 2}, NV), G)};
+                          ({Sg, Cs}) -> {pq_clifford:projector(Alg, {Sg, [maps:get(C, Idx) || C <- Cs]}), #{}}
+                       end,
+                Chiral = case maps:find(chirality, Opts) of
+                             {ok, Ch} -> [{pq_clifford:projector(Alg, {Ch, lists:seq(1, N)}), #{}}];
+                             error -> []
+                         end,
+                P = lists:foldl(fun(Q, Acc) -> cmul(Alg, Acc, Q) end, {pq_clifford:one(Alg), #{}},
+                                Chiral ++ [Proj(Q) || Q <- maps:get(projectors, Opts, [])]),
                 % eps0 constant, or parallel for a reference metric in the same coordinates (parallel_in): then
                 % d_mu eta = -Omega_ref_mu eta, and the reference's spin connection is subtracted
                 Ref = case maps:find(parallel_in, Opts) of
@@ -113,20 +141,38 @@ killing(eleven, Metric, Coords, Fluxes, Opts) ->
                           error -> #{}
                       end,
                 Res = [{lists:nth(Mu, Coords),
-                        pq_clifford:mul(Alg, pq_clifford:sub(pq_clifford:add(pq_clifford:scalar(Alg, pq_radfun:divide(Dx(F, Mu), F)), maps:get(Mu, X)),
-                                                             maps:get(Mu, Ref, #{})), P)}
+                        cmul(Alg, csub(cadd({pq_clifford:scalar(Alg, pq_radfun:divide(Dx(F, Mu), F)), #{}}, maps:get(Mu, X)),
+                                       {maps:get(Mu, Ref, #{}), #{}}), P)}
                        || Mu <- lists:seq(1, N)],
-                Bad = [{C, blades(R, Vars)} || {C, R} <- Res, not pq_clifford:is_zero(R)],
-                Rank = pq_clifford:trace(Alg, P),
-                {ok, #{residual => Bad, supersymmetries => count(Rank, NV)}}
+                Bad = [{C, {blades(Re, Vars), blades(Im, Vars)}} || {C, {Re, Im}} <- Res, not cis_zero({Re, Im})],
+                % the complex rank of P: its trace (the imaginary part is zero for a projector)
+                {PRe, _} = P,
+                Rank = count(pq_clifford:trace(Alg, PRe), NV),
+                % eleven: Majorana spinors, the rank is the number of real supersymmetries; IIB: complex Weyl
+                % spinors, twice it
+                Susy = case Theory of eleven -> Rank; iib_f5 -> 2 * Rank end,
+                {ok, #{residual => Bad, supersymmetries => Susy}}
         end).
 
 %% the components [D_mu, D_nu] = d_mu X_nu - d_nu X_mu + [X_mu, X_nu] that are not zero
-integrability(eleven, Metric, Coords, Fluxes) ->
+integrability(Theory, Metric, Coords, Fluxes) -> integrability(Theory, Metric, Coords, Fluxes, #{}).
+
+%% Opts: chirality => 1 | -1 (the curvature acting on spinors of that chirality: [D_mu, D_nu] P_chiral), and the
+%% options of setup (f5_coefficient)
+integrability(Theory, Metric, Coords, Fluxes, Opts) ->
     run(fun() ->
-                S = setup(Metric, Coords, Fluxes, #{}),
-                #{x := X} = S,
-                {ok, curvature_of(S, X)}
+                S = setup(Theory, Metric, Coords, Fluxes, Opts),
+                #{x := X, alg := Alg, n := N} = S,
+                Curv = full_curvature(S, X),
+                Curv2 = case maps:find(chirality, Opts) of
+                            {ok, Ch} ->
+                                P = {pq_clifford:projector(Alg, {Ch, lists:seq(1, N)}), #{}},
+                                [{K, cmul(Alg, C, P)} || {K, C} <- Curv];
+                            error -> Curv
+                        end,
+                Vars = maps:get(vars, S),
+                {ok, [{{lists:nth(Mu, Coords), lists:nth(Nu, Coords)}, {blades(Re, Vars), blades(Im, Vars)}}
+                      || {{Mu, Nu}, {Re, Im}} <- Curv2, not cis_zero({Re, Im})]}
         end).
 
 %% the same for the Levi-Civita spin connection alone, with (1/4) R_(mu nu ab) Γ^ab subtracted: zero for any metric
@@ -150,21 +196,27 @@ nabla_curvature(Metric, Coords, Opts) ->
                                                    pq_clifford:add(Acc, pq_clifford:scale(C, pq_clifford:gamma(Alg, [A, B])))
                                            end, #{}, [{A, B} || A <- Ix, B <- Ix, A < B])
                        end,
-                {ok, [K || {{Mu, Nu} = K, C} <- full_curvature(S, Spin), not pq_clifford:is_zero(pq_clifford:sub(C, Want(Mu, Nu)))]}
+                Pairs = maps:map(fun(_, V) -> {V, #{}} end, Spin),
+                {ok, [K || {{Mu, Nu} = K, {C, _}} <- full_curvature(S, Pairs), not pq_clifford:is_zero(pq_clifford:sub(C, Want(Mu, Nu)))]}
         end).
 
-curvature_of(S, X) ->
-    [{{lists:nth(Mu, maps:get(coords, S)), lists:nth(Nu, maps:get(coords, S))}, blades(C, maps:get(vars, S))}
-     || {{Mu, Nu}, C} <- full_curvature(S, X), not pq_clifford:is_zero(C)].
-
+%% [D_mu, D_nu] = d_mu X_nu - d_nu X_mu + [X_mu, X_nu], X complex pairs
 full_curvature(S, X) ->
     #{alg := Alg, dx := Dx, n := N} = S,
     % the derivative coefficient by coefficient, zeros dropped (an element never stores a zero coefficient)
-    D = fun(A, Mu) -> maps:filter(fun(_, C) -> not pq_radfun:is_zero(C) end, maps:map(fun(_, C) -> Dx(C, Mu) end, A)) end,
-    [{{Mu, Nu}, pq_clifford:add(pq_clifford:sub(D(maps:get(Nu, X), Mu), D(maps:get(Mu, X), Nu)),
-                                pq_clifford:sub(pq_clifford:mul(Alg, maps:get(Mu, X), maps:get(Nu, X)),
-                                                pq_clifford:mul(Alg, maps:get(Nu, X), maps:get(Mu, X))))}
+    D1 = fun(A, Mu) -> maps:filter(fun(_, C) -> not pq_radfun:is_zero(C) end, maps:map(fun(_, C) -> Dx(C, Mu) end, A)) end,
+    D = fun({Re, Im}, Mu) -> {D1(Re, Mu), D1(Im, Mu)} end,
+    [{{Mu, Nu}, cadd(csub(D(maps:get(Nu, X), Mu), D(maps:get(Mu, X), Nu)),
+                     csub(cmul(Alg, maps:get(Mu, X), maps:get(Nu, X)), cmul(Alg, maps:get(Nu, X), maps:get(Mu, X))))}
      || Mu <- lists:seq(1, N), Nu <- lists:seq(1, N), Mu < Nu].
+
+%% complex Clifford elements {Re, Im}
+cadd({A, B}, {C, D}) -> {pq_clifford:add(A, C), pq_clifford:add(B, D)}.
+csub({A, B}, {C, D}) -> {pq_clifford:sub(A, C), pq_clifford:sub(B, D)}.
+cmul(Alg, {A, B}, {C, D}) ->
+    {pq_clifford:sub(pq_clifford:mul(Alg, A, C), pq_clifford:mul(Alg, B, D)),
+     pq_clifford:add(pq_clifford:mul(Alg, A, D), pq_clifford:mul(Alg, B, C))}.
+cis_zero({A, B}) -> pq_clifford:is_zero(A) andalso pq_clifford:is_zero(B).
 
 rie(Riem, A, B, C, D) when C < D -> maps:get({A, B, C, D}, Riem);
 rie(Riem, A, B, C, D) when C > D -> pq_radfun:neg(maps:get({A, B, D, C}, Riem));

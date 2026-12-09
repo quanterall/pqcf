@@ -1,4 +1,4 @@
-# BR2: spinors and supersymmetry, exactly (part 1)
+# BR2: spinors and supersymmetry, exactly
 
 Part BR2 of the plan for brane theory and M-theory: which supersymmetries a background preserves, decided exactly.
 
@@ -47,8 +47,34 @@ normalisation 1/288 is fixed by the Einstein equations of `pq_sugra`, and the ma
 confirms that the two agree. (References: Stelle, [hep-th/9803116](https://arxiv.org/abs/hep-th/9803116); Freund
 and Rubin (1980); Duff and Stelle (1991); Güven (1992).)
 
-## Next (BR2, part 2)
+## Type IIB (part 2)
 
-Type IIB (complex Weyl spinors, the five-form: AdS₅ × S⁵ with 32, the D3-brane with 16) and IIA/dilatonic
-backgrounds; intersecting branes (M2 ⊂ M5 and M2 ⊥ M2, 1/4 and 1/4), whose projectors already commute and give rank 8
-in the algebra; Fierz identities; the Lie superalgebras.
+Type IIB spinors are complex Weyl, so the connection is a complex pair of Clifford elements {Re, Im} (`pq_spinors`
+multiplies them as complex numbers; i commutes with everything). The gravitino variation with the five-form is
+D_μ = ∇_μ + c i F̸ Γ_μ, F̸ = F_(abcde) Γ^abcde. Its coefficient depends on the normalisation of F₅, so it is fixed by a
+calibration and then tested independently:
+
+- **Calibration.** AdS₅ × S⁵ (F₅ = (4/L)(vol(AdS₅) − vol(S⁵)) in pq_sugra's normalisation R_MN = (1/96) F F) has a
+  flat supercovariant connection on spinors of negative chirality exactly for |c| = 1/1920 = 1/(16·5!), the standard
+  value; c = ±1/960 and ±1/480 fail, and so does positive chirality. The sign of c is a complex conjugation.
+- **Test.** The D3-brane, with that c: ε = H^(−1/8) η, (1 + i s Γ^(t x₁ x₂ x₃)) η projected with one sign s, is
+  Killing: 16 supersymmetries (twice the complex rank of the projector: complex Weyl spinors). The other sign fails
+  everywhere; H^(−1/4) fails in r.
+
+## Intersecting branes (part 2)
+
+An M2-brane inside an M5-brane, sharing a string: M2 along t, x₁, x₂; M5 along t, x₁, x₃..x₆; harmonic functions
+H₂ = 1 + k₂/r², H₅ = 1 + k₅/r² in the four overall transverse directions; the metric by the harmonic function rule
+(Papadopoulos and Townsend, [hep-th/9603087](https://arxiv.org/abs/hep-th/9603087); Tseytlin,
+[hep-th/9604035](https://arxiv.org/abs/hep-th/9604035)), G₄ = d(H₂⁻¹) ∧ dt ∧ dx₁ ∧ dx₂ + dx₂ ∧ *₄dH₅.
+
+- It solves the eleven-dimensional equations exactly, with k₂ and k₅ independent.
+- With both projectors and ε = H₂^(−1/6) H₅^(−1/12) η, it preserves 8 supersymmetries (1/4), for exactly one choice
+  of the projectors' signs for each sign of the M5 flux; flipping the flux flips the M5 projector.
+
+## Next
+
+Fierz identities (the cubic identity behind the brane scan, in three, four, six and ten dimensions, needs spinor
+indices, so explicit representations with charge conjugation), Lie superalgebras (the M-theory algebra with central
+charges), frames for non-diagonal metrics (the Kaluza-Klein monopole, rotating branes), and IIA's spinors. These come
+after BR3 and BR4, which do not depend on them.
