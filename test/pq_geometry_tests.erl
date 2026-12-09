@@ -57,3 +57,50 @@ schwarzschild_test_() ->
         ?assert(lists:all(fun(E) -> eq(E, 0) end, lists:append(Ric))),
         ?assert(eq(K, {mul, [48, {pow, M, 2}, {pow, R, -6}]}))
     end}.
+
+%%% Metrics with radicals (plan "brane theory and M-theory", BR1) against SymPy 1.14 (test/oracle/gt_radical_geometry.py,
+%%% test/fixtures/gt_radical_geometry.json): every Ricci component and the scalar at the fixture's point, 30 digits
+
+radical_fixture() ->
+    Dir = filename:dirname(code:which(?MODULE)),
+    Paths = [filename:join([Dir, "..", "test", "fixtures", "gt_radical_geometry.json"]),
+             filename:join([Dir, "..", "..", "..", "..", "test", "fixtures", "gt_radical_geometry.json"]),
+             "test/fixtures/gt_radical_geometry.json"],
+    [P | _] = [P || P <- Paths, filelib:is_regular(P)],
+    {ok, B} = file:read_file(P),
+    json:decode(B).
+
+radical_metric(<<"brane4">>) ->
+    H = {add, [1, {mul, [{sym, k}, {pow, {sym, r}, -2}]}]},
+    Hp = {pow, H, {rat, 1, 2}}, S = {add, [1, {mul, [-1, {pow, {sym, x}, 2}]}]},
+    {diag([{mul, [-1, {pow, H, {rat, -1, 2}}]}, Hp, {mul, [Hp, {pow, {sym, r}, 2}, {pow, S, -1}]}, {mul, [Hp, {pow, {sym, r}, 2}, S]}]),
+     [t, r, x, ph]};
+radical_metric(<<"cube_roots">>) ->
+    H = {add, [1, {mul, [{sym, k}, {pow, {sym, r}, -6}]}]},
+    A = {pow, H, {rat, -2, 3}}, B = {pow, H, {rat, 1, 3}},
+    {diag([{mul, [-1, A]}, A, B, {mul, [B, {pow, {sym, r}, 2}]}]), [t, y, r, ph]};
+radical_metric(<<"sqrt_sphere">>) ->
+    S = {add, [1, {mul, [-1, {pow, {sym, x}, 2}]}]},
+    {diag([1, {mul, [{pow, {sym, r}, 2}, {pow, S, {rat, 1, 2}}]}, {mul, [{pow, {sym, r}, 2}, {pow, S, {rat, 3, 2}}]}]), [r, x, ph]};
+radical_metric(<<"off_diagonal">>) ->
+    H = {add, [1, {mul, [{sym, k}, {pow, {sym, r}, -2}]}]},
+    B = {pow, H, {rat, 1, 3}},
+    W = {mul, [{sym, a}, {sym, r}, B]},
+    {[[{mul, [-1, B]}, 0, W], [0, {pow, H, {rat, -2, 3}}, 0], [W, 0, {mul, [{pow, {sym, r}, 2}, B]}]], [t, r, ph]}.
+
+radical_sympy_test_() ->
+    #{<<"point">> := Pt, <<"cases">> := Cases} = radical_fixture(),
+    Bind = maps:from_list([{binary_to_atom(K), {P, Q}} || K := [P, Q] <- Pt]),
+    [{binary_to_list(Name), {timeout, 300, fun() ->
+         {G, Coords} = radical_metric(Name),
+         {ok, #{ricci := Ric, scalar := S}} = pq_geometry:curvature(G, Coords, #{what => [ricci, scalar]}),
+         N = length(Coords),
+         [close(lists:nth(J, lists:nth(I, Ric)), lists:nth(J, lists:nth(I, Want)), Bind) || I <- lists:seq(1, N), J <- lists:seq(1, N)],
+         close(S, Scal, Bind)
+     end}} || #{<<"name">> := Name, <<"ricci">> := Want, <<"scalar">> := Scal} <- Cases].
+
+close(E, WantBin, Bind) ->
+    {ok, Got} = pq_mp:evaluate(E, Bind, 30),
+    P = 120,
+    D = pq_mp:to_float(pq_mp:sub(pq_mp:from_string(Got, P), pq_mp:from_string(binary_to_list(WantBin), P), P)),
+    ?assert(abs(D) < 1.0e-25).

@@ -16,6 +16,27 @@ the public API is additive.
 
 ### Added
 
+- **Supergravity backgrounds checked exactly** (plan "brane theory and M-theory", BR1; `docs/decisions/BR1-supergravity-geometry.md`):
+  - **`pq_radfun`:** rational functions with radicals, Q(x)(p_1^(1/q_1), ...), in a canonical normal form: a sum of
+    rational functions times products of irreducible polynomials to exponents in (0, 1). Equal elements have equal
+    terms, so H^(-2/3), H^(1/3) and sqrt(1 - x^2) cancel exactly. Each radicand is taken positive at a reference
+    point (or with a positive constant term).
+  - **`pq_geometry` over `pq_radfun`:** metrics with rational powers, the curvature as before (`curvature/3`: a
+    reference point, and only the results asked for; `tensors/3` for other modules). Against SymPy 1.14: every Ricci
+    component and the scalar of four metrics with radicals, one of them not diagonal, to 30 digits
+    (`test/oracle/gt_radical_geometry.py`).
+  - **`pq_forms`:** p-forms in components: wedge, d, raised components, the Hodge star, the contractions
+    F_MPQR F_N^PQR and F^2.
+  - **`pq_sugra`:** the field equations of eleven-dimensional supergravity (Einstein, d*G + 1/2 G ^ G, dG) and of
+    type IIB with the five-form (Einstein, self-duality, dF), as exact residuals; the round S^n in rational
+    coordinates (x = cos theta). The M2- and M5-branes, AdS4 x S7, AdS7 x S4, AdS5 x S5 and the D3-brane solve
+    them exactly (0.1-0.8 s each); a wrong exponent, flux or orientation does not.
+  - **Ten dimensions with the dilaton** (`check(dilatonic, ...)`): gravity, a dilaton and field strengths with
+    couplings e^(a phi) in any dimension (Stelle's single-charge system). The D0- to D6-branes, the fundamental
+    string and the NS5-brane solve it exactly.
+  - **From M-theory** (`kk_reduce/4`): eleven-dimensional backgrounds reduced on a circle to the IIA Einstein frame.
+    The wrapped M2-brane gives the fundamental string and the smeared one the D2-brane, which solve the
+    ten-dimensional equations.
 - **Published results certified by Lean 4, part 1:** the polynomial gcds (T7, 10) and factorisations (T8, 5) of
   the published comparison with FORM, all 15 accepted by Lean's kernel from the standard axioms (27-99 s each;
   `examples/lean/certify_published.erl`, `examples/lean/results/part1-2026-11-25.txt`, `examples/lean/REPRODUCE.md`).
