@@ -16,6 +16,19 @@ the public API is additive.
 
 ### Added
 
+- **The astrodynamics of satellite-swarm-eagents' math inventory** (phases M1-M4,
+  `docs/decisions/M1-M4-astrodynamics.md`):
+  - **M1:** `pq_vec3`, `pq_kepler` (universal variables, elements, Stumpff, float and pq_mp), `pq_zonal` (any degree,
+    any axis), `pq_timescales` (UTC/TAI/TT/UT1 with the IERS leap seconds), `pq_integrators` (RK4, Dormand-Prince
+    5(4), kick-drift-kick and Yoshida).
+  - **M2:** `pq_relative` (RTN, curvilinear, HCW, Schweighart-Sedwick), `pq_approach` (segments, closest approach,
+    radial band), `pq_roots` (search, bisection, Brent, golden section), `pq_rocket` (Tsiolkovsky, burns, vis-viva,
+    Gauss's equations).
+  - **M3:** `pq_linalg` (QR least squares, exact least squares, Gauss-Newton, Levenberg-Marquardt), `pq_pc` (collision
+    probability), `pq_sun` (Sun, Moon, shadows), `pq_metrics`.
+  - **M4:** `pq_atmosphere` (the exponential bands, drag in the rotating atmosphere).
+
+  Lean certificates for their exact claims are written.
 - **Lean 4 certificates for every module** (`examples/lean/certificates/`, `docs/lean-certificates.md`): the brane
   and M-theory instruments (worldsheet central charges and critical dimensions, the quintic's period recurrence for all
   n and its instanton numbers, modular forms and lattice theta series, the D7 meson eigenfunctions, the Green-Schwarz

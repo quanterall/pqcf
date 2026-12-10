@@ -1,0 +1,66 @@
+# M1-M4: the astrodynamics of satellite-swarm-eagents' math inventory
+
+Requested 10 December 2026 (REQUEST-2026-12-10-PQCF-math-inventory.md): every piece of math the satellite project and
+its engine implement themselves, 166 functions in 13 areas, to be implemented once in PQCF with float and
+arbitrary-precision paths and Lean certificates. Areas 3 and 4 were done in G1-G3.
+
+## Modules
+
+| phase | module | their functions (area) | what PQCF adds |
+| --- | --- | --- | --- |
+| M1 | `pq_vec3` | swarm_orbit vectors, swarm_geopotential matrices (1) | pq_mp versions; an accurate angle (atan2) |
+| M1 | `pq_kepler` | swarm_orbit two-body (2) | μ as an argument; a pq_mp propagation; elements → state (`from_keplerian/2`) |
+| M1 | `pq_zonal` | swarm_perturb zonal, J2, u_rate (3b) | any degree, exact at the poles (no 1 − u² division), pq_mp |
+| M1 | `pq_timescales` | swarm_runs epoch (4b) | UTC, TAI, TT, UT1 with the IERS leap-second table; J2000 in TT (their epoch is 64 s off) |
+| M1 | `pq_integrators` | swarm_perturb splitting, swarm_physics RK4 (6) | generic KDK and Yoshida with user drift and kick; RK4 in floats and pq_mp; adaptive Dormand-Prince 5(4); exact tableaux |
+| M2 | `pq_relative` | swarm_relative, swarm_formation targets (8) | Schweighart-Sedwick J2 equations; the 6×6 matrix exponential; drift rate |
+| M2 | `pq_approach` | swarm_conjunction, swarm_screen (11) | generic in the distance function; the radial band for unbound orbits too |
+| M2 | `pq_roots` | swarm_avoid search, golden sections (8, 11, 12) | Brent's method |
+| M2 | `pq_rocket` | swarm_avoid, sat_rules, sat_entity (12) | the exact burn duration; vis-viva exactly and to first order; Gauss's variational equations |
+| M3 | `pq_linalg` | swarm_navfilter (9) | exact rational least squares (for certificates); Levenberg-Marquardt; covariance propagation; their normal streams |
+| M3 | `pq_pc` | swarm_pc (10) | the Gaussian integral over the disc by quadrature (their formula is its small-body limit) |
+| M3 | `pq_sun` | swarm_power (7) | the Sun and Moon from the Astronomical Almanac's formulas (theirs: a circle in the equator); the conical shadow with penumbra; solar flux |
+| M3 | `pq_metrics` | ese_metrics, rms (13) | the bucket's bounds; Welford |
+| M4 | `pq_atmosphere` | swarm_perturb drag, density (5) | the full table from sea level; drag in the rotating atmosphere; the band edges' jumps |
+
+## Checks
+
+- Their own formulas reproduce where they are kept: the circular orbit, the density bands, the drag kick, the Pc
+  approximation, the RK4 and Yoshida steps, the helix targets.
+- **Two-body propagation:** Curtis's Example 3.7; an ellipse and a hyperbola against pq_jet's 30-digit Taylor
+  integration (1e-10 float, 1e-14 pq_mp); round trips of the elements.
+- **Zonal terms:** J2's closed form; degrees 2..8 about a tilted axis against the numerical gradient of the potential.
+- **Time:** TAI − UTC values; round trips through the leap second at the end of 2016; J2000 = 2000-01-01T11:58:55.816 UTC.
+- **Integrators:** the measured orders (RK4: 16; Yoshida: 16 on halving the step); Dormand-Prince over ten periods of
+  an oscillator to 1e-9.
+- **Relative motion:**
+  - HCW against two-body relative motion and against its own matrix exponential;
+  - Schweighart-Sedwick without J2 is HCW;
+  - the drift per orbit is −3π x_c.
+- **Approach:** the closed-form segment minimum against brute force; closest approach of two orbits against a fine scan;
+  the radial band against an orbit's radii.
+- **Burns:** the burn duration against an RK4 integration of the mass flow; Gauss's da/dt against 2a² v·F / μ.
+- **Least squares:**
+  - the float QR against the exact solution, and singular systems detected;
+  - Gauss-Newton and Levenberg-Marquardt on an exponential fit.
+- **Collision probability:** the exact value 1 − exp(−R²/2σ²) for an isotropic covariance at zero miss (to 1e-12); the
+  approximation's agreement for a small body; the required miss's threshold.
+- **Sun:** the direction at the 2026 March equinox and June solstice (to 0.05°); the distance within [0.983, 1.017] au;
+  the shadow fraction 1, 0 and continuous across the penumbra.
+
+## Lean
+
+In `examples/lean/certificates/`:
+- `vec3.lean`, `kepler.lean`, `zonal.lean` (generated) and `integrators.lean`;
+- `astro.lean`: the RTN frame, the segment minimum, the radial band, golden section and bisection, Tsiolkovsky, HCW,
+  drag's sign, the cylinder distance, and the normal equations of an exact least-squares solution.
+
+The manifest lists them, and what is numerical. The lean-check runs are pending: the host's free memory has been below
+what a Lean worker needs.
+
+## Not done
+
+- NRLMSISE-00 and JB2008 (a later phase, if needed).
+- Gim-Alfriend's state transition matrix.
+- The cross-track forcing term of Schweighart-Sedwick.
+- A high-precision Sun and Moon (JPL ephemerides).
