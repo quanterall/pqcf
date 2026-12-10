@@ -12,7 +12,8 @@
 
 %% integrate(Rhs, X, Ys, X0, Y0, X1, Opts) -- Rhs: [expression] (one per y_i); X: the independent symbol; Ys: the state
 %% symbols; X0, X1: start and end (X1 may be below X0); Y0: the start values (numbers or mp). Opts: digits => D
-%% (default 30), order => K (default from the precision). {ok, [mp]}, the state at X1.
+%% (default 30), order => K (default from the precision), lets => [{Symbol, Expression}] (named intermediate values,
+%% a straight-line program; see compile/4). {ok, [mp]}, the state at X1.
 -spec integrate([term()], atom(), [atom()], term(), [term()], term()) -> {ok, [pq_mp:mp()]} | {error, term()}.
 integrate(Rhs, X, Ys, X0, Y0, X1) -> integrate(Rhs, X, Ys, X0, Y0, X1, #{}).
 
@@ -24,7 +25,7 @@ integrate(Rhs, X, Ys, X0, Y0, X1, Opts) ->
     W = P + 32,
     K = maps:get(order, Opts, max(20, ceil(Digits * 0.9))),
     try
-        Prog = compile(Rhs, X, Ys),
+        Prog = compile(Rhs, X, Ys, maps:get(lets, Opts, [])),
         Xa = num(X0, W), Xb = num(X1, W),
         Dir = case pq_mp:cmp(Xb, Xa) of -1 -> -1; _ -> 1 end,
         Ys1 = run(Prog, Xa, Xb, [num(V, W) || V <- Y0], Dir, K, W, P, 0),
@@ -40,9 +41,16 @@ num(V, W) -> pq_mp:from(V, W).
 
 %%% The expressions as a program: a list of nodes in evaluation order, shared subexpressions once
 
-compile(Rhs, X, Ys) ->
+%% Lets: [{Symbol, Expression}] in order, a straight-line program: each expression may use the symbols defined before
+%% it, and {sym, Symbol} anywhere later refers to its node (computed once), so a recursion such as the gravity field's
+%% is linear in size however often its intermediate values are used
+compile(Rhs, X, Ys, Lets) ->
     Index = maps:from_list([{Y, I} || {I, Y} <- lists:enumerate(Ys)]),
-    {Outs, St} = lists:mapfoldl(fun(E, S) -> node(E, X, Index, S) end, #{nodes => [], memo => #{}}, Rhs),
+    St0 = lists:foldl(fun({S, E}, St) ->
+                              {Id, St1} = node(E, X, Index, St),
+                              St1#{memo => (maps:get(memo, St1))#{{sym, S} => Id}}
+                      end, #{nodes => [], memo => #{}}, Lets),
+    {Outs, St} = lists:mapfoldl(fun(E, S) -> node(E, X, Index, S) end, St0, Rhs),
     #{nodes => lists:reverse(maps:get(nodes, St)), outs => Outs, n => length(Ys)}.
 
 %% a node: {Id, Op}; ops: {x}, {y, I}, {const, Value}, {add, [Ids]}, {mul, A, B}, {div, A, B}, {pow, A, Real},
@@ -69,7 +77,8 @@ op({const, pi}, _, _, St) -> {{const, pi}, St};
 op({add, L}, X, Index, St) ->
     {Ids, St2} = lists:mapfoldl(fun(T, S) -> node(T, X, Index, S) end, St, L),
     {{add, Ids}, St2};
-op({mul, [A]}, X, Index, St) -> op(A, X, Index, St);
+%% a single factor, or A^1: the node of A itself (through node/4, so that a named intermediate value is found)
+op({mul, [A]}, X, Index, St) -> {Ia, St1} = node(A, X, Index, St), {{add, [Ia]}, St1};
 op({mul, [A | Rest]}, X, Index, St) ->
     {Ia, St1} = node(A, X, Index, St),
     {Ib, St2} = node({mul, Rest}, X, Index, St1),
@@ -78,7 +87,7 @@ op({pow, A, K}, X, Index, St) when is_integer(K), K < 0 ->
     {Ia, St1} = node({pow, A, -K}, X, Index, St),
     {I1, St2} = node(1, X, Index, St1),
     {{'div', I1, Ia}, St2};
-op({pow, A, 1}, X, Index, St) -> op(A, X, Index, St);
+op({pow, A, 1}, X, Index, St) -> {Ia, St1} = node(A, X, Index, St), {{add, [Ia]}, St1};
 op({pow, A, 2}, X, Index, St) ->
     {Ia, St1} = node(A, X, Index, St),
     {{mul, Ia, Ia}, St1};
