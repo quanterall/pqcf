@@ -13,28 +13,28 @@ is one), **infrastructure** (no mathematical claim).
 
 | module | status | certificates | what / why |
 | --- | --- | --- | --- |
-| pq_geopotential | partial | geopotential.lean | Rodrigues = the recurrence, h/g = Legendre in Cartesian form, every gradient term = Cunningham's combination (n, m ≤ 8), the normalised recurrence (n ≤ 70); written, lean-check run pending; the float and pq_mp values are numerical |
-| pq_frames | partial | frames.lean | rotations orthogonal with determinant 1, the pole of date, the GMST and ERA constants against the IERS file; written, lean-check run pending; the nutation series is IERS data, checked against SOFA |
+| pq_geopotential | partial | geopotential.lean | Rodrigues = the recurrence, h/g = Legendre in Cartesian form, every gradient term = Cunningham's combination (n, m ≤ 8), the normalised recurrence (n ≤ 70); valid (lean-check, 10 Dec 2026); the float and pq_mp values are numerical |
+| pq_frames | partial | frames.lean | rotations orthogonal with determinant 1, the pole of date, the GMST and ERA constants against the IERS file; valid (10 Dec 2026); the nutation series is IERS data, checked against SOFA |
 | pq_icgem | infrastructure | | the ICGEM file reader (data, no mathematical claim) |
-| pq_vec3 | partial | vec3.lean | a × b ⟂ a, b; Lagrange's identity; unit vectors have norm 1; mod2pi in [0, 2π); written, lean-check run pending |
-| pq_kepler | partial | kepler.lean | the Stumpff series' float truncation and the identity (1 − zS)² = C(2 − zC); written, run pending; the propagation itself is numerical (checked against pq_jet) |
-| pq_zonal | partial | zonal.lean | the acceleration is the gradient of the potential, degrees 2 .. 8, any axis (formal derivatives); written, run pending |
+| pq_vec3 | partial | vec3.lean | a × b ⟂ a, b; Lagrange's identity; unit vectors have norm 1; mod2pi in [0, 2π); valid (10 Dec 2026) |
+| pq_kepler | partial | kepler.lean | the Stumpff series' float truncation and the identity (1 − zS)² = C(2 − zC); valid (10 Dec 2026); the propagation itself is numerical (checked against pq_jet) |
+| pq_zonal | partial | zonal.lean | the acceleration is the gradient of the potential for every degree n and any axis (formal derivatives, proved term by term and summed by induction), with instances n = 2 .. 8 carrying P_n's coefficients; valid (10 Dec 2026) |
 | pq_timescales | infrastructure | | time-scale conversions over the IERS leap-second table (data); round trips tested |
-| pq_integrators | partial | integrators.lean | RK4 to order 4, Dormand-Prince 5(4)'s order conditions, Yoshida's weights from c³ = 2; written, run pending |
-| pq_relative | partial | astro.lean | the RTN triad orthonormal, inertial → RTN → inertial the identity, HCW's closed form satisfies its equations; written, run pending |
-| pq_approach | partial | astro.lean | the segment minimum's optimality, the radial band contains the conic; written, run pending |
-| pq_roots | partial | astro.lean | the bisection step's invariant, golden section keeps the minimiser; written, run pending |
-| pq_rocket | partial | astro.lean | Tsiolkovsky from the mass-flow equation, the rocket equation's inverse; written, run pending |
-| pq_linalg | partial | astro.lean | the exact least-squares solution satisfies the normal equations (per result); written, run pending; the float QR is numerical |
-| pq_pc | partial | astro.lean | the encounter-plane basis and the cylinder geometry (shared lemmas); the probability itself is a numerical integral |
-| pq_sun | partial | astro.lean | the cylinder shadow's distance identity; the ephemerides are numerical (low-precision formulas) |
-| pq_atmosphere | partial | astro.lean | drag opposes the relative velocity; the band model's discontinuities are listed by band_jumps/0, not claimed away |
+| pq_integrators | partial | integrators.lean | RK4 to order 4, Dormand-Prince 5(4)'s order conditions, Yoshida's weights from c³ = 2; valid (10 Dec 2026) |
+| pq_relative | partial | astro.lean | the RTN triad orthonormal, inertial → RTN → inertial the identity, HCW's closed form satisfies its equations; valid (10 Dec 2026) |
+| pq_approach | partial | astro.lean | the segment minimum's optimality, the radial band contains the conic; valid (10 Dec 2026) |
+| pq_roots | partial | astro.lean | the bisection step's invariant, golden section keeps the minimiser; valid (10 Dec 2026) |
+| pq_rocket | partial | astro.lean | Tsiolkovsky from the mass-flow equation, the rocket equation's inverse; valid (10 Dec 2026) |
+| pq_linalg | partial | astro.lean | the exact least-squares solution satisfies the normal equations (per result); valid (10 Dec 2026); the float QR is numerical |
+| pq_pc | partial | astro.lean | the encounter-plane basis and the cylinder geometry (shared lemmas, valid 10 Dec 2026); the probability itself is a numerical integral |
+| pq_sun | partial | astro.lean | the cylinder shadow's distance identity (valid 10 Dec 2026); the ephemerides are numerical (low-precision formulas) |
+| pq_atmosphere | partial | astro.lean | drag opposes the relative velocity (valid 10 Dec 2026); the band model's discontinuities are listed by band_jumps/0, not claimed away |
 | pq_metrics | numerical | | means, percentiles, histogram quantiles (the bucket's bracket is tested) |
 | pq_worldsheet | certified | worldsheet.lean | central charges, critical dimensions 26 and 10, Harer-Zagier = ribbon counts |
 | pq_mirror | certified | mirror.lean | the period recurrence for all n (a theorem); the instanton numbers n_1 .. n_5 |
 | pq_modular | certified | modular.lean | E4² = E8, E4E6 = E10, Δ, τ(1..10), the E8 and D16+ theta series |
 | pq_anomaly | certified | anomaly.lean | n = 496; I12 = Y4 X8 for SO(32) and E8 × E8 (the derivation of I12 from Â and the irreducibility for a generic group: not certified) |
-| pq_liealg | partial | so32_traces.lean e8_traces.lean | the SO(32) and E8 trace identities; the Weyl dimensions of the fundamental representations planned [finite computation] |
+| pq_liealg | partial | so32_traces.lean e8_traces.lean | the SO(32) trace identities (valid); E8's (e8_traces.lean) are written but exceed the kernel's recursion depth (each (α·x)⁶ has 1716 monomials), to be restructured by sign sums; the Weyl dimensions of the fundamental representations planned [finite computation] |
 | pq_branes | partial | d7_mesons.lean | the D7 meson eigenfunctions solve the derived equation at M² = 4(n+1)(n+2); the Wilson loop's value is numerical (its closed form through Beta functions planned) |
 | pq_lean | infrastructure | | the certifier itself (writes the Lean sources; part 1's factorisations, gcds and linear systems) |
 | pq_symbolic | partial | ../certify_published.erl | factorisations, gcds (part 1, 15 of 15 published results); the engine's other operations are checked through their results |

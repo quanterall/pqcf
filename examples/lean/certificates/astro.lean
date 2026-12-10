@@ -53,7 +53,7 @@ theorem drag_opposes (v : ℝ × ℝ × ℝ) (rho b : ℝ) (hrho : 0 ≤ rho) (h
     let k := -(1/2) * rho * b * Real.sqrt (dot v v)
     dot (k * v.1, k * v.2.1, k * v.2.2) v ≤ 0 := by
   intro k
-  have hv : 0 ≤ dot v v := by simp only [dot]; positivity
+  have hv : 0 ≤ dot v v := by simp only [dot]; nlinarith [mul_self_nonneg v.1, mul_self_nonneg v.2.1, mul_self_nonneg v.2.2]
   have : dot (k * v.1, k * v.2.1, k * v.2.2) v = k * dot v v := by simp only [dot]; ring
   rw [this]
   have : k ≤ 0 := by simp only [k]; have := Real.sqrt_nonneg (dot v v); nlinarith [mul_nonneg hrho hb]
@@ -67,12 +67,12 @@ theorem segment_min (a b c t : ℝ) (ha : 0 < a) (ht0 : 0 ≤ t) (ht1 : t ≤ 1)
     a * s ^ 2 + 2 * b * s + c ≤ a * t ^ 2 + 2 * b * t + c := by
   intro s
   have key : ∀ u : ℝ, a * t ^ 2 + 2 * b * t - (a * u ^ 2 + 2 * b * u) = (t - u) * (a * (t + u) + 2 * b) := by intro u; ring
-  rcases le_or_lt (-b / a) 0 with h0 | h0
+  rcases le_or_gt (-b / a) 0 with h0 | h0
   · -- s = 0: b ≥ 0
     have hs : s = 0 := by simp only [s]; rw [min_eq_right (by linarith)]; exact max_eq_left h0
     have hb : 0 ≤ b := by rw [div_le_iff₀ ha] at h0; linarith
     rw [hs]; nlinarith [key 0]
-  · rcases le_or_lt (-b / a) 1 with h1 | h1
+  · rcases le_or_gt (-b / a) 1 with h1 | h1
     · -- s = −b/a: f(t) − f(s) = a (t − s)²
       have hs : s = -b / a := by simp only [s]; rw [min_eq_right h1, max_eq_right h0.le]
       rw [hs]
@@ -82,16 +82,20 @@ theorem segment_min (a b c t : ℝ) (ha : 0 < a) (ht0 : 0 ≤ t) (ht1 : t ≤ 1)
     · -- s = 1: b < −a
       have hs : s = 1 := by simp only [s]; rw [min_eq_left h1.le, max_eq_right (by norm_num)]
       have hb : b < -a := by rw [lt_div_iff₀ ha] at h1; linarith
-      rw [hs]; nlinarith [key 1]
+      have hn : (0 : ℝ) ≤ -(a * (t + 1) + 2 * b) := by nlinarith [mul_le_mul_of_nonneg_left ht1 ha.le]
+      rw [hs]; nlinarith [key 1, mul_nonneg (sub_nonneg.2 ht1) hn]
 
 /-! ## The radial band contains the orbit (pq_approach:radial_band/3) -/
 
 theorem radial_band (a e c : ℝ) (ha : 0 < a) (he0 : 0 ≤ e) (he1 : e < 1) (hc0 : -1 ≤ c) (hc1 : c ≤ 1) :
     a * (1 - e) ≤ a * (1 - e ^ 2) / (1 + e * c) ∧ a * (1 - e ^ 2) / (1 + e * c) ≤ a * (1 + e) := by
   have hd : 0 < 1 + e * c := by nlinarith
+  -- a (1 − e²) − a (1 − e)(1 + e c) = a (1 − e) e (1 − c) and a (1 + e)(1 + e c) − a (1 − e²) = a (1 + e) e (1 + c)
   constructor
-  · rw [le_div_iff₀ hd]; nlinarith [mul_nonneg ha.le he0]
-  · rw [div_le_iff₀ hd]; nlinarith [mul_nonneg ha.le he0]
+  · rw [le_div_iff₀ hd]
+    nlinarith [mul_nonneg (mul_nonneg ha.le (sub_nonneg.2 he1.le)) (mul_nonneg he0 (sub_nonneg.2 hc1))]
+  · rw [div_le_iff₀ hd]
+    nlinarith [mul_nonneg (mul_nonneg ha.le (by linarith : (0 : ℝ) ≤ 1 + e)) (mul_nonneg he0 (by linarith : (0 : ℝ) ≤ 1 + c))]
 
 /-! ## Search -/
 
@@ -121,12 +125,12 @@ theorem tsiolkovsky (c q m0 t : ℝ) (hm : 0 < m0 - q * t) (hm0 : 0 < m0) :
     HasDerivAt (fun s => c * Real.log (m0 / (m0 - q * s))) (q * c / (m0 - q * t)) t := by
   have h1 : HasDerivAt (fun s => m0 - q * s) (-q) t := by
     simpa using (hasDerivAt_id t).const_mul q |>.const_sub m0
-  have h2 : HasDerivAt (fun s => m0 / (m0 - q * s)) (-(m0 * -q) / (m0 - q * t) ^ 2) t := by
-    simpa using (h1.inv hm.ne').const_mul m0
+  have h2 : HasDerivAt (fun s => m0 / (m0 - q * s)) ((0 * (m0 - q * t) - m0 * -q) / (m0 - q * t) ^ 2) t :=
+    (hasDerivAt_const t m0).div h1 hm.ne'
   have h3 := (h2.log (div_pos hm0 hm).ne').const_mul c
   convert h3 using 1
   field_simp
-  ring
+  try ring
 
 /-- the propellant for dv and the dv of a propellant are inverse: m0 (1 − exp(−dv/c)) and c ln(m0/(m0 − p)) -/
 theorem rocket_inverse (m0 c dv : ℝ) (hc : 0 < c) (hm : 0 < m0) :
@@ -153,10 +157,10 @@ theorem hcw_equations (n x0 y0 z0 xd0 yd0 zd0 s c t : ℝ) (hn : n ≠ 0) :
     (Xdd - 2 * n * Yd - 3 * n ^ 2 * X = 0) ∧ (Ydd + 2 * n * Xd = 0) ∧ (Zdd + n ^ 2 * Z = 0) := by
   intro X Xd Xdd Yd Ydd Z Zdd
   refine ⟨?_, ?_, ?_, ?_⟩
-  · simp only [Xd]; field_simp; ring
-  · simp only [Xdd, Yd, X]; field_simp; ring
+  · simp only [Xd]; field_simp; try ring
+  · simp only [Xdd, Yd, X]; field_simp; try ring
   · simp only [Ydd, Xd]; ring
-  · simp only [Zdd, Z]; field_simp; ring
+  · simp only [Zdd, Z]; field_simp; try ring
 
 /-! ## Estimation: the exact least-squares solution satisfies the normal equations (pq_linalg:lsq_exact/1, the
 problem of pq_astro_m3_tests) -/

@@ -20,7 +20,7 @@ theorem unit_norm (a : ℝ × ℝ × ℝ) (h : dot a a ≠ 0) :
     let k := 1 / Real.sqrt (dot a a)
     dot (k * a.1, k * a.2.1, k * a.2.2) (k * a.1, k * a.2.1, k * a.2.2) = 1 := by
   intro k
-  have hp : 0 < dot a a := lt_of_le_of_ne (by simp only [dot]; positivity) (Ne.symm h)
+  have hp : 0 < dot a a := lt_of_le_of_ne (by simp only [dot]; nlinarith [mul_self_nonneg a.1, mul_self_nonneg a.2.1, mul_self_nonneg a.2.2]) (Ne.symm h)
   have hs : Real.sqrt (dot a a) ^ 2 = dot a a := Real.sq_sqrt hp.le
   have hk : k ^ 2 * dot a a = 1 := by
     simp only [k]; rw [div_pow, one_pow, hs]; field_simp

@@ -68,6 +68,6 @@ theorem yoshida (c : ℝ) (hc : c ^ 3 = 2) (h2 : (2 : ℝ) - c ≠ 0) :
     w0 + 2 * w1 = 1 ∧ w0 ^ 3 + 2 * w1 ^ 3 = 0 := by
   constructor
   · field_simp; ring
-  · field_simp; rw [show (-c) ^ 3 = -(c ^ 3) by ring, hc]; ring
+  · field_simp; linear_combination -hc
 
 end PqcfIntegrators

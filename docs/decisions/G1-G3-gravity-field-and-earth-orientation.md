@@ -65,6 +65,9 @@ The engine's load (100,000 satellites, 6 calls each per 30 s step, degree 8) is 
 
 The nutation series is data (the IERS tables, stored unchanged); the SOFA comparison is its check.
 
+Both are valid with lean-check (10 December 2026): `geopotential.lean` in 173 s and `frames.lean` in 4 s. The first
+run of `frames.lean` left goals open in the rotations' proof script; the claims are unchanged.
+
 ## Not done
 
 - The CIO-based transformation (X, Y, s), which the request does not need.

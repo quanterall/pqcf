@@ -28,7 +28,7 @@ the public API is additive.
     probability), `pq_sun` (Sun, Moon, shadows), `pq_metrics`.
   - **M4:** `pq_atmosphere` (the exponential bands, drag in the rotating atmosphere).
 
-  Lean certificates for their exact claims are written.
+  Lean certificates for their exact claims are written and checked valid; the zonal one covers every degree.
 - **Lean 4 certificates for every module** (`examples/lean/certificates/`, `docs/lean-certificates.md`): the brane
   and M-theory instruments (worldsheet central charges and critical dimensions, the quintic's period recurrence for all
   n and its instanton numbers, modular forms and lattice theta series, the D7 meson eigenfunctions, the Green-Schwarz

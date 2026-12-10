@@ -14,21 +14,24 @@ def R3 (c s : ℚ) : Matrix (Fin 3) (Fin 3) ℚ := !![c, s, 0; -s, c, 0; 0, 0, 1
 
 theorem R1_orthogonal (c s : ℚ) (h : c ^ 2 + s ^ 2 = 1) : R1 c s * (R1 c s)ᵀ = 1 := by
   ext i j; fin_cases i <;> fin_cases j <;>
-    simp [R1, Matrix.mul_apply, Fin.sum_univ_three, Matrix.one_apply] <;> linear_combination h
+    simp [R1, Matrix.mul_apply, Fin.sum_univ_three, Matrix.one_apply] <;>
+    first | linear_combination h | ring1
 
 theorem R1_det (c s : ℚ) (h : c ^ 2 + s ^ 2 = 1) : (R1 c s).det = 1 := by
   simp [R1, Matrix.det_fin_three]; linear_combination h
 
 theorem R2_orthogonal (c s : ℚ) (h : c ^ 2 + s ^ 2 = 1) : R2 c s * (R2 c s)ᵀ = 1 := by
   ext i j; fin_cases i <;> fin_cases j <;>
-    simp [R2, Matrix.mul_apply, Fin.sum_univ_three, Matrix.one_apply] <;> linear_combination h
+    simp [R2, Matrix.mul_apply, Fin.sum_univ_three, Matrix.one_apply] <;>
+    first | linear_combination h | ring1
 
 theorem R2_det (c s : ℚ) (h : c ^ 2 + s ^ 2 = 1) : (R2 c s).det = 1 := by
   simp [R2, Matrix.det_fin_three]; linear_combination h
 
 theorem R3_orthogonal (c s : ℚ) (h : c ^ 2 + s ^ 2 = 1) : R3 c s * (R3 c s)ᵀ = 1 := by
   ext i j; fin_cases i <;> fin_cases j <;>
-    simp [R3, Matrix.mul_apply, Fin.sum_univ_three, Matrix.one_apply] <;> linear_combination h
+    simp [R3, Matrix.mul_apply, Fin.sum_univ_three, Matrix.one_apply] <;>
+    first | linear_combination h | ring1
 
 theorem R3_det (c s : ℚ) (h : c ^ 2 + s ^ 2 = 1) : (R3 c s).det = 1 := by
   simp [R3, Matrix.det_fin_three]; linear_combination h

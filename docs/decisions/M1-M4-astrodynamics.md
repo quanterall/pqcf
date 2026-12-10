@@ -50,13 +50,19 @@ arbitrary-precision paths and Lean certificates. Areas 3 and 4 were done in G1-G
 
 ## Lean
 
-In `examples/lean/certificates/`:
-- `vec3.lean`, `kepler.lean`, `zonal.lean` (generated) and `integrators.lean`;
+In `examples/lean/certificates/`, all checked valid with lean-check on 10 December 2026:
+- `vec3.lean`, `kepler.lean` and `integrators.lean`;
+- `zonal.lean` (generated): the acceleration is the gradient of the potential for **every degree n** and any axis K.
+  - The identity is linear in H_n = rⁿ P_n(u), and holds term by term for each (K·x)^k (r²)^j with k + 2j = n: the
+    x_i terms cancel because 2j + k − n = 0.
+  - Lean proves the term once and sums it by induction, with the formal partial derivative.
+  - The instances n = 2..8 carry pq_zonal's Legendre coefficients.
+  - The first version expanded each degree into monomials; at degrees 7 and 8 that exceeded the kernel's recursion
+    depth.
 - `astro.lean`: the RTN frame, the segment minimum, the radial band, golden section and bisection, Tsiolkovsky, HCW,
   drag's sign, the cylinder distance, and the normal equations of an exact least-squares solution.
 
-The manifest lists them, and what is numerical. The lean-check runs are pending: the host's free memory has been below
-what a Lean worker needs.
+The manifest lists them, and what is numerical.
 
 ## Not done
 
