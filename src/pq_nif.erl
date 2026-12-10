@@ -29,7 +29,15 @@ load() ->
               {error, bad_name} -> filename:join(filename:dirname(filename:dirname(code:which(?MODULE))), "priv");
               D -> D
           end,
-    erlang:load_nif(filename:join(Dir, "pq_nif"), 0).
+    Path = filename:join(Dir, "pq_nif"),
+    % built without cargo (native/build.sh skips the NIF): the module loads, its functions raise nif_not_loaded, and
+    % the pure-Erlang modules are unaffected; any other failure (a broken or mismatched library) is still an error
+    case filelib:is_regular(Path ++ ".so") of
+        false ->
+            logger:warning("pq: ~s.so not found: the Rust NIF is not available", [Path]),
+            ok;
+        true -> erlang:load_nif(Path, 0)
+    end.
 
 -spec check_version() -> ok | {error, {nif_version_mismatch, map()}}.
 check_version() ->
