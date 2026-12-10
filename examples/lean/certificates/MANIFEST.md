@@ -12,8 +12,8 @@ with the reason it has none: numerical, data, or not yet written),
 arbitrary-precision results: Lean proves exact statements, so only an exact core can be certified, named where there
 is one), **infrastructure** (no mathematical claim).
 
-Every certificate named in the table has been checked **valid** with lean-check, unless its row says otherwise. Today
-the only exception is `e8_traces.lean`. The latest verdicts are in [`../results/`](../results/), one file per day
+Every certificate named in the table has been checked **valid** with lean-check, unless its row says otherwise. The
+latest verdicts are in [`../results/`](../results/), one file per day
 (certificates-YYYY-MM-DD.txt). So a module marked partial can be relied on for what its certificates state; the rest
 of its row says which results are numerical, and how they are checked instead.
 
@@ -41,7 +41,7 @@ of its row says which results are numerical, and how they are checked instead.
 | pq_mirror | certified | mirror.lean | the period recurrence for all n (a theorem); the instanton numbers n_1 .. n_5 |
 | pq_modular | certified | modular.lean | E4² = E8, E4E6 = E10, Δ, τ(1..10), the E8 and D16+ theta series |
 | pq_anomaly | certified | anomaly.lean | n = 496; I12 = Y4 X8 for SO(32) and E8 × E8 (the derivation of I12 from Â and the irreducibility for a generic group: not certified) |
-| pq_liealg | partial | so32_traces.lean e8_traces.lean | the SO(32) trace identities (valid); E8's (e8_traces.lean) are written but exceed the kernel's recursion depth (each (α·x)⁶ has 1716 monomials), to be restructured by sign sums; the Weyl dimensions of the fundamental representations planned [finite computation] |
+| pq_liealg | partial | so32_traces.lean e8_traces.lean | the SO(32) and E8 trace identities (valid; E8's 128 dense roots summed in factored form by the binomial theorem, proved once); the Weyl dimensions of the fundamental representations planned [finite computation] |
 | pq_branes | partial | d7_mesons.lean | the D7 meson eigenfunctions solve the derived equation at M² = 4(n+1)(n+2); the Wilson loop's value is numerical (its closed form through Beta functions planned) |
 | pq_lean | infrastructure | | the certifier itself (writes the Lean sources; part 1's factorisations, gcds and linear systems) |
 | pq_symbolic | partial | ../certify_published.erl | factorisations, gcds (part 1, 15 of 15 published results); the engine's other operations are checked through their results |

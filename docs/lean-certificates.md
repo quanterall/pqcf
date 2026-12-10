@@ -128,12 +128,20 @@ from it or a certificate it names is missing. `examples/lean/certify_all.sh` che
 | `modular.lean` | E4² = E8, E4E6 = E10, Δ = (E4³ − E6²)/1728 = q ∏(1−qⁿ)²⁴, τ(1..10), the E8 lattice's theta series = E4, D16+'s = E4² | integer q-series in the kernel |
 | `d7_mesons.lean` | the D7-brane's meson eigenfunctions ₂F₁(−n−1, −n; 2; −ρ²)/(1+ρ²)^(n+1) solve the fluctuation equation at M² = 4(n+1)(n+2), n ≤ 3; M² = 9 does not | polynomial identities with Mathlib's `Polynomial.derivative` |
 | `anomaly.lean` | the gravitational anomaly cancels exactly at n = 496; I12 = (tr R² − Tr F²/30) X8 for SO(32) and E8 × E8 | `ring` on pq_anomaly's polynomial and pq_sym_factor's factors |
-| `so32_traces.lean`, `e8_traces.lean` | the trace identities of SO(32) (Tr F⁶ = 15 tr F² tr F⁴) and E8 (Tr F⁴ = (Tr F²)²/100, Tr F⁶ = (Tr F²)³/7200) over the root systems | reflective, `PqcfCert.cert2` |
+| `so32_traces.lean`, `e8_traces.lean` | the trace identities of SO(32) (Tr F⁶ = 15 tr F² tr F⁴) and E8 (Tr F⁴ = (Tr F²)²/100, Tr F⁶ = (Tr F²)³/7200) over the root systems | reflective, `PqcfCert.cert2`; for E8 with the 128 dense roots' sum factored by the binomial theorem (below) |
 
 `PqcfCert.cert2` (lean-check 0.4.0) normalises as it goes: sums by merging sorted term lists, products as sums of
 shifted copies, powers step by step, each with its soundness proved once. With the first normaliser, which expands
 everything and sorts at the end, (x_i ± x_j)⁶ over the 480 roots of SO(32) exceeded the kernel's recursion; with
-`cert2` the three SO(32) identities take 33 s.
+`cert2` the three SO(32) identities take 26 s (lean-check 0.4.1).
+
+E8's 128 roots Σ ±x_i are dense: one (s·x)⁶ has 1716 monomials, and the normaliser keeps the cancelled ones as zeros
+until the end. Expanded root by root, the identities exceeded the kernel's memory. `e8_traces.lean` therefore splits
+each root into its first and last four coordinates. An even number of minus signs means (even, even) or (odd, odd)
+halves, and the sum over the roots becomes Σ_m C(k, m) (E_m E′_(k−m) + O_m O′_(k−m)), where each factor is a sum over
+8 vectors in four variables. Lean proves this factoring once, for any lists (`key`). The factors are normalised
+before they are multiplied, and the root set is checked by computation (`roots_ok`). The file takes about 60 s
+within 8 GB.
 
 ## Reading a verdict
 
