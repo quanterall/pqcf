@@ -5,7 +5,8 @@
 %% (J. L. Foster, H. S. Estes, NASA JSC-25898 (1992); S. Alfano, Adv. Astronaut. Sci. 120 (2005); F. K. Chan,
 %% Spacecraft Collision Probability, Aerospace Press 2008.)
 -module(pq_pc).
--export([plane/3, pc/4, pc_approx/4, required_miss/3, cov_rtn/2, combined/2]).
+-export([plane/3, pc/4, pc/5, pc_approx/4, pc_plane/2, pc_plane/3, pc_approx_plane/2, required_miss/3, cov_rtn/2,
+         combined/2]).
 
 %% the encounter plane at the closest approach: {{M1, M2}, {{C11, C12}, {C21, C22}}}, the miss (B relative to A) and the
 %% combined covariance (3x3, list of rows) projected on the plane perpendicular to the relative velocity
@@ -25,31 +26,49 @@ plane({Ra, Va}, {Rb, Vb}, Cov) ->
 %% Gauss-Legendre quadrature in polar coordinates (Opts: n => points per dimension, default 48)
 pc(A, B, Cov, Hbr) -> pc(A, B, Cov, Hbr, #{}).
 pc(A, B, Cov, Hbr, Opts) ->
-    {{M1, M2}, {{A11, A12}, {_, A22}}} = plane(A, B, Cov),
+    {Miss, C2} = plane(A, B, Cov),
+    pc_plane({Miss, C2}, Hbr, Opts).
+
+%% the same from the encounter plane's {miss, covariance} (plane/3's result, or a plane you compute)
+pc_plane(Plane, Hbr) -> pc_plane(Plane, Hbr, #{}).
+pc_plane({{M1, M2}, {{A11, A12}, {_, A22}}}, Hbr, Opts) ->
     Det = A11 * A22 - A12 * A12,
     case Det =< 1.0e-24 of
         true -> case math:sqrt(M1 * M1 + M2 * M2) < Hbr of true -> 1.0; false -> 0.0 end;
         false ->
             N = maps:get(n, Opts, 48),
             {Xs, Ws} = gauss_legendre(N),
-            Dens = fun(X, Y) ->
-                           Dx = X - M1, Dy = Y - M2,
-                           Qf = (A22 * Dx * Dx - 2 * A12 * Dx * Dy + A11 * Dy * Dy) / Det,
-                           math:exp(-Qf / 2) / (2 * math:pi() * math:sqrt(Det))
-                   end,
-            % r in [0, Hbr], theta in [0, 2 pi]: the Jacobian r
-            S = lists:sum([Wr * Wt * R * Dens(R * math:cos(Th), R * math:sin(Th))
-                           || {Xr, Wr} <- lists:zip(Xs, Ws), {Xt, Wt} <- lists:zip(Xs, Ws),
-                              R <- [Hbr * (Xr + 1) / 2], Th <- [math:pi() * (Xt + 1)]]),
+            % r in [0, Hbr], theta in [0, 2 pi] (the Jacobian r); the angles' cos and sin once, the quadratic form's
+            % coefficients scaled once: exp(-Q/2) = exp(-(a dx^2 + b dx dy + c dy^2))
+            Ca = A22 / (2 * Det), Cb = -A12 / Det, Cc = A11 / (2 * Det),
+            Angles = [{Wt, math:cos(Th), math:sin(Th)} || {Xt, Wt} <- lists:zip(Xs, Ws), Th <- [math:pi() * (Xt + 1)]],
+            S0 = lists:foldl(fun({Xr, Wr}, Acc) ->
+                                     R = Hbr * (Xr + 1) / 2,
+                                     Ring = lists:foldl(fun({Wt, C, Sn}, A) ->
+                                                                Dx = R * C - M1, Dy = R * Sn - M2,
+                                                                A + Wt * math:exp(-(Ca * Dx * Dx + Cb * Dx * Dy + Cc * Dy * Dy))
+                                                        end, 0.0, Angles),
+                                     Acc + Wr * R * Ring
+                             end, 0.0, lists:zip(Xs, Ws)),
+            S = S0 / (2 * math:pi() * math:sqrt(Det)),
             min(1.0, S * (Hbr / 2) * math:pi())
     end.
 
 %% swarm_pc:pc/5's approximation: Hbr^2 / (2 sqrt det) exp(-Q/2), the density at the miss times pi Hbr^2
 pc_approx(A, B, Cov, Hbr) ->
-    {{M1, M2}, {{A11, A12}, {_, A22}}} = plane(A, B, Cov),
+    case plane(A, B, Cov) of
+        {_, {{A11, A12}, {_, A22}}} when A11 * A22 - A12 * A12 =< 1.0e-12 ->
+            % a degenerate plane: the full 3-D miss decides
+            case pq_vec3:norm(pq_vec3:sub(element(1, B), element(1, A))) < Hbr of true -> 1.0; false -> 0.0 end;
+        Plane -> pc_approx_plane(Plane, Hbr, #{})
+    end.
+
+%% the approximation from the encounter plane's {miss, covariance} (a degenerate plane: 1 when the miss is inside Hbr)
+pc_approx_plane(Plane, Hbr) -> pc_approx_plane(Plane, Hbr, #{}).
+pc_approx_plane({{M1, M2}, {{A11, A12}, {_, A22}}}, Hbr, _Opts) ->
     Det = A11 * A22 - A12 * A12,
     case Det =< 1.0e-12 of
-        true -> case pq_vec3:norm(pq_vec3:sub(element(1, B), element(1, A))) < Hbr of true -> 1.0; false -> 0.0 end;
+        true -> case math:sqrt(M1 * M1 + M2 * M2) < Hbr of true -> 1.0; false -> 0.0 end;
         false ->
             Q = (A22 * M1 * M1 - 2 * A12 * M1 * M2 + A11 * M2 * M2) / Det,
             min(1.0, Hbr * Hbr / (2 * math:sqrt(Det)) * math:exp(-Q / 2))
@@ -79,8 +98,15 @@ combined(A, B) -> [[X + Y || {X, Y} <- lists:zip(Ra, Rb)] || {Ra, Rb} <- lists:z
 outer(K, {A, B, C}) -> [[K * A * A, K * A * B, K * A * C], [K * B * A, K * B * B, K * B * C], [K * C * A, K * C * B, K * C * C]].
 mul(M, {X, Y, Z}) -> list_to_tuple([A * X + B * Y + C * Z || [A, B, C] <- M]).
 
-%% Gauss-Legendre nodes and weights on [-1, 1] (Newton on P_n)
+%% Gauss-Legendre nodes and weights on [-1, 1] (Newton on P_n), computed once per N and kept in persistent_term
 gauss_legendre(N) ->
+    Key = {?MODULE, gauss_legendre, N},
+    case persistent_term:get(Key, undefined) of
+        undefined -> Nw = gauss_legendre_nodes(N), persistent_term:put(Key, Nw), Nw;
+        Nw -> Nw
+    end.
+
+gauss_legendre_nodes(N) ->
     Nodes = [begin
                  X0 = math:cos(math:pi() * (I - 0.25) / (N + 0.5)),
                  X = newton_legendre(N, X0, 0),

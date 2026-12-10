@@ -96,6 +96,20 @@ agree to 1e-15 except two:
 Their formation bookkeeping stays in their code: errors, interpolation, re-referencing, separations and the Safety
 Validator's rules. PQCF supplies the pieces.
 
+## M3 reference points
+
+`pq_m3_reference_tests` covers satellite-swarm-eagents' M3 values:
+- `lsq`, `upper_solve`, `rtr_inv`, `householder`, `mat_mul`, the RTN covariances, the plane approximation of Pc, the
+  required miss, the cylinder shadow, their seeded normal draws, RMS and eSE's buckets: all bit for bit.
+- Gauss–Newton with their forward differences and per-parameter stopping: bit for bit.
+- Their CW fit, rebuilt from `hcw` and `lsq`: to 1e-14.
+- Their two-body fit with covariance: the state to 1e-9, the covariance to 3e-6 of its scale. The difference is the
+  truncation error of forward differences with 1 m steps.
+
+The exact Pc integral and their approximation agree for a 10 m body. At 150 m the approximation is high when the
+encounter is centred (1.0 against 0.675), and low in the skewed case (0.105 against 0.166). Their circular Sun and
+their power and thermal model stay theirs until they switch to `pq_sun`.
+
 ## Not done
 
 - NRLMSISE-00 and JB2008 (a later phase, if needed).

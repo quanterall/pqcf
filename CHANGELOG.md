@@ -25,6 +25,11 @@ the public API is additive.
   - `pq_zonal:prepare/4` and `accel/2`. J2 alone uses the closed form about any axis: 0.06 µs a call, against 0.55
     before. Other sets of J terms use a flat recursion: 0.25 µs for J2–J4, against 1.15 before.
 - Tests from satellite-swarm-eagents' M2 reference points (`pq_m2_reference_tests`).
+- Tests from their M3 reference points (`pq_m3_reference_tests`): least squares, Gauss-Newton, their CW fit and
+  two-body fit with covariance (rebuilt from PQCF's functions), collision probability, shadow, normal draws, metrics.
+- `pq_linalg:gauss_newton/3` options `difference => forward` and `stop => [S_i]` (per-parameter step limits), as their
+  estimator uses.
+- `pq_pc:pc_plane/2,3` and `pc_approx_plane/2`: the probability from an encounter plane's miss and covariance.
 - `pq_relative:to_curv/4` (the difference step), with a default of 0.5 s as in their engine.
 - **The astrodynamics of satellite-swarm-eagents' math inventory** (phases M1-M4,
   `docs/decisions/M1-M4-astrodynamics.md`):

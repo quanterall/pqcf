@@ -93,7 +93,9 @@ swap(M, K, P) ->
     Mk = lists:nth(K, M), Mp = lists:nth(P, M),
     [case I of K -> Mp; P -> Mk; _ -> R end || {I, R} <- lists:enumerate(M)].
 
-%% Gauss-Newton: minimise |Resid(X)|^2 from X0, the Jacobian by central differences (Opts h => [steps] or a scalar),
+%% Gauss-Newton: minimise |Resid(X)|^2 from X0, the Jacobian by differences (Opts h => [steps] or a scalar relative
+%% step; difference => central (default) | forward, as swarm_navfilter:gauss_newton/3 with fixed steps), stopping when
+%% the step is small (default: |dx| =< tol max(1, |x|); Opts stop => [S_i]: every |dx_i| < S_i),
 %% {ok, X, Rms} | singular. Opts: iter (default 20), tol (default 1e-12 relative step)
 gauss_newton(Resid, X0, Opts) -> lm(Resid, X0, Opts#{lambda => 0.0}).
 
@@ -108,8 +110,11 @@ lm_loop(Resid, X, _, _, 0, _) -> {ok, X, rms(Resid(X))};
 lm_loop(Resid, X, Lam, Opts, K, Tol) ->
     R0 = Resid(X),
     H = case maps:get(h, Opts, 1.0e-6) of L when is_list(L) -> L; S -> [S * max(1.0, abs(Xi)) || Xi <- X] end,
-    Jt = [[(Rp - Rm) / (2 * Hi) || {Rp, Rm} <- lists:zip(Resid(bump(X, I, Hi)), Resid(bump(X, I, -Hi)))]
-          || {I, Hi} <- lists:enumerate(H)],
+    Jt = case maps:get(difference, Opts, central) of
+             central -> [[(Rp - Rm) / (2 * Hi) || {Rp, Rm} <- lists:zip(Resid(bump(X, I, Hi)), Resid(bump(X, I, -Hi)))]
+                         || {I, Hi} <- lists:enumerate(H)];
+             forward -> [[(Rp - Ri) / Hi || {Rp, Ri} <- lists:zip(Resid(bump(X, I, Hi)), R0)] || {I, Hi} <- lists:enumerate(H)]
+         end,
     J = transpose(Jt),
     % (J'J + lam diag(J'J)) dx = -J'r, by least squares on the stacked system [J; sqrt(lam) D] dx = [-r; 0]
     Diag = [math:sqrt(Lam * dot(C, C)) || C <- Jt],
@@ -125,7 +130,10 @@ lm_loop(Resid, X, Lam, Opts, K, Tol) ->
                              {false, true} -> {X, Lam * 10};
                              {_, false} -> {X1, 0.0}
                          end,
-            Small = norm(Dx) =< Tol * max(1.0, norm(X)),
+            Small = case maps:get(stop, Opts, none) of
+                        Ss when is_list(Ss) -> lists:all(fun({D, Si}) -> abs(D) < Si end, lists:zip(Dx, Ss));
+                        none -> norm(Dx) =< Tol * max(1.0, norm(X))
+                    end,
             case Small andalso (Better orelse Lam == 0) of
                 true -> {ok, Xn, rms(Resid(Xn))};
                 false -> lm_loop(Resid, Xn, Lam1, Opts, K - 1, Tol)
