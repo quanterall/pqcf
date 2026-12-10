@@ -6,10 +6,16 @@ existing one, comes with its certificate in this directory, or with a stated rea
 `pq_lean_manifest_tests` fails when a module in `src/` is missing from this table or a certificate named here is
 missing from the directory. How to run the certificates: [REPRODUCE.md](../REPRODUCE.md).
 
-Statuses: **certified** (the module's exact results have certificates), **partial** (some do; the rest is named),
+Statuses: **certified** (the module's exact results have certificates), **partial** (some do, and the rest is named
+with the reason it has none: numerical, data, or not yet written),
 **planned** (exact results, certificate not written yet; the method in brackets), **numerical** (floating-point or
 arbitrary-precision results: Lean proves exact statements, so only an exact core can be certified, named where there
 is one), **infrastructure** (no mathematical claim).
+
+Every certificate named in the table has been checked **valid** with lean-check, unless its row says otherwise. Today
+the only exception is `e8_traces.lean`. The latest verdicts are in [`../results/`](../results/), one file per day
+(certificates-YYYY-MM-DD.txt). So a module marked partial can be relied on for what its certificates state; the rest
+of its row says which results are numerical, and how they are checked instead.
 
 | module | status | certificates | what / why |
 | --- | --- | --- | --- |
