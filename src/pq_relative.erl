@@ -12,7 +12,7 @@
 %%   x'' - 2 (n c) y' - (5c^2 - 2) n^2 x = 0,  y'' + 2 (n c) x' = 0,  z'' + q^2 z = 0 with q = n c
 %% (the cross-track equation without its forcing term: the model's z frequency to first order).
 -module(pq_relative).
--export([frame/2, rate/2, mean_motion/2, to_rtn/2, from_rtn/3, curv_pos/2, to_curv/3, from_curv/4, hcw/3, pco/5,
+-export([frame/2, rate/2, mean_motion/2, to_rtn/2, from_rtn/3, curv_pos/2, to_curv/3, to_curv/4, from_curv/4, hcw/3, pco/5,
          centres/2, target/3, drift/2, ss_coefficients/5, ss_matrix/2, propagate_linear/3, expm/2]).
 
 frame(Rc, Vc) ->
@@ -49,7 +49,8 @@ curv_pos({Rc, Vc}, {Rd, _}) ->
     {Rdn - Rcn, Rcn * Phi, Rcn * Beta}.
 
 %% {position, velocity} in curvilinear coordinates, the velocity by a central difference of two-body motion over H s
-to_curv(Mu, Chief, Dep) -> to_curv(Mu, Chief, Dep, 1.0).
+%% (default 0.5 s, as swarm_relative:to_curv/2)
+to_curv(Mu, Chief, Dep) -> to_curv(Mu, Chief, Dep, 0.5).
 to_curv(Mu, Chief, Dep, H) ->
     P = fun(S, T) -> {ok, R, V, _} = pq_kepler:propagate(Mu, element(1, S), element(2, S), T), {R, V} end,
     P0 = curv_pos(Chief, Dep),

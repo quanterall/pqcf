@@ -120,3 +120,42 @@ turning_frame_test_() ->
         Sf = lists:foldl(fun(_, S0) -> Step(S0, 0.25) end, list_to_tuple(Y0), lists:seq(1, Tend * 4)),
         [?assert(abs(element(I, Sf) - pq_mp:to_float(lists:nth(I, Yj))) < 1.0e-6) || I <- [1, 2, 3]]
     end}.
+
+%% the straight-line code (pq_geopotential_unrolled) equals the general path for every unrolled degree, with and
+%% without the central term, at points in every octant and over both poles
+unrolled_test() ->
+    Coef = fun(N, M) -> 1.0e-6 * math:sin(7.3 * N + 1.9 * M + 0.4) / (N * N) end,
+    Pts = [{6.9e6, 0.0, 0.0}, {3.0e6, -4.0e6, 4.5e6}, {-2.0e6, 1.0e6, -6.5e6}, {0.0, 0.0, 7.1e6}, {0.0, 0.0, -6.8e6},
+           {1.0, -2.0, 7.0e6}, {-5.1e6, -4.2e6, 1.3e6}],
+    [begin
+         C = maps:from_list([{{0, 0}, 1.0} | [{{N, M}, Coef(N, M)} || N <- lists:seq(2, Nmax), M <- lists:seq(0, N)]]),
+         S = maps:from_list([{{N, M}, Coef(M, N)} || N <- lists:seq(2, Nmax), M <- lists:seq(1, N)]),
+         Model = #{gm => 3.986004415e14, r => 6378136.46, n => Nmax, c => C, s => S},
+         [begin
+              Fast = pq_geopotential:prepare(Model, #{central => Central}),
+              Gen = pq_geopotential:prepare(Model, #{central => Central, unrolled => false}),
+              ?assertEqual(geo_unrolled, element(1, Fast)),
+              ?assertEqual(geo, element(1, Gen)),
+              [begin
+                   {A, B, Cc} = pq_geopotential:accel(Fast, X), {Ea, Eb, Ec} = pq_geopotential:accel(Gen, X),
+                   Scale = math:sqrt(Ea * Ea + Eb * Eb + Ec * Ec),
+                   ?assert(lists:max([abs(A - Ea), abs(B - Eb), abs(Cc - Ec)]) =< 1.0e-14 * Scale)
+               end || X <- Pts],
+              ?assertEqual([pq_geopotential:accel(Fast, X) || X <- Pts], pq_geopotential:accel_many(Fast, Pts))
+          end || Central <- [true, false]]
+     end || Nmax <- lists:seq(2, pq_geopotential_unrolled:max_degree())],
+    % beyond the unrolled degrees, prepare/2 takes the general path
+    M11 = #{gm => 1.0, r => 1.0, n => 11, c => #{{2, 0} => -1.0e-3}, s => #{}},
+    ?assertEqual(geo, element(1, pq_geopotential:prepare(M11, #{}))).
+
+%% src/pq_geopotential_unrolled.erl is what tools/gen_geopotential_unrolled.erl writes
+unrolled_generated_test() ->
+    Root = filename:join([code:lib_dir(pq), "..", "..", "..", ".."]),
+    Tmp = filename:join(Root, "_build/gen_unrolled_check"),
+    ok = filelib:ensure_path(Tmp),
+    {ok, gen_geopotential_unrolled, Bin} = compile:file(filename:join(Root, "tools/gen_geopotential_unrolled.erl"), [binary]),
+    {module, _} = code:load_binary(gen_geopotential_unrolled, "gen_geopotential_unrolled.erl", Bin),
+    ok = gen_geopotential_unrolled:write(Tmp),
+    {ok, New} = file:read_file(filename:join(Tmp, "pq_geopotential_unrolled.erl")),
+    {ok, Old} = file:read_file(filename:join(Root, "src/pq_geopotential_unrolled.erl")),
+    ?assert(New =:= Old).

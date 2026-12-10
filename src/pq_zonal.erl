@@ -6,8 +6,12 @@
 %% the Legendre polynomials by (k+1) P_(k+1) = (2k+1) u P_k - k P_(k-1), their derivatives by
 %% P'_(k+1) = P'_(k-1) + (2k+1) P_k (no division by 1 - u^2: exact at the poles).
 %% Js: #{N => J_N}. The same formulas as swarm_perturb:zonal_accel/3 and zonal_potential/2, any degree.
+%%
+%% The fast path: prepare(Mu, Re, Js, K) once, then accel(Prepared, R). J2 alone has the closed form
+%%   a = -(3/2) mu J2 Re^2 / r^5 ((1 - 5 s^2 / r^2) r + 2 s K),  s = K . r
+%% (swarm_perturb's j2_accel about Z, here about any axis); other Js a flat recursion over the degrees.
 -module(pq_zonal).
--export([legendre/2, accel/5, potential/5, accel_mp/6, u_rate/5]).
+-export([legendre/2, accel/5, potential/5, accel_mp/6, u_rate/5, prepare/4, accel/2]).
 
 %% {[P_0 .. P_N], [P'_0 .. P'_N]} at u
 legendre(N, U) ->
@@ -42,6 +46,48 @@ accel(Mu, Re, Js, K, R) ->
                                          pq_vec3:scale(lists:nth(N + 1, D), pq_vec3:sub(K, pq_vec3:scale(U, Rh)))),
                       pq_vec3:add(Acc, pq_vec3:scale(C, Term))
               end, {0.0, 0.0, 0.0}, Js).
+
+%% a prepared model for accel/2
+prepare(Mu, Re, Js, {Kx, Ky, Kz}) ->
+    case maps:to_list(maps:filter(fun(_, J) -> J /= 0 end, Js)) of
+        [{2, J2}] -> {zonal_j2, float(1.5 * Mu * J2 * Re * Re), float(Kx), float(Ky), float(Kz)};
+        _ ->
+            Nmax = lists:max([1 | maps:keys(Js)]),
+            Jt = list_to_tuple([float(maps:get(N, Js, 0.0)) || N <- lists:seq(1, Nmax)]),
+            {zonal, float(Mu), float(Re), Nmax, Jt, float(Kx), float(Ky), float(Kz)}
+    end.
+
+%% the acceleration at R = {X, Y, Z} for a prepared model
+accel({zonal_j2, K, Kx, Ky, Kz}, {X, Y, Z}) when is_float(K), is_float(Kx), is_float(Ky), is_float(Kz),
+                                                  is_float(X), is_float(Y), is_float(Z) ->
+    R2 = X * X + Y * Y + Z * Z,
+    R = math:sqrt(R2),
+    S = Kx * X + Ky * Y + Kz * Z,
+    F = K / (R2 * R2 * R),
+    G = F * (5.0 * S * S / R2 - 1.0),
+    H = -2.0 * F * S,
+    {G * X + H * Kx, G * Y + H * Ky, G * Z + H * Kz};
+accel({zonal_j2, _, _, _, _} = P, {X, Y, Z}) -> accel(P, {float(X), float(Y), float(Z)});
+accel({zonal, Mu, Re, Nmax, Jt, Kx, Ky, Kz}, {X, Y, Z}) ->
+    R2 = X * X + Y * Y + Z * Z,
+    R = math:sqrt(R2),
+    U = (Kx * X + Ky * Y + Kz * Z) / R,
+    % S1 = sum J_n Re^n r^-(n+2) (n+1) P_n, S2 = sum J_n Re^n r^-(n+2) P_n' (n >= 1: P_1 = u, P_1' = 1)
+    Q1 = Re / (R2 * R),
+    {S1, S2} = zonal_sums(2, Nmax, Jt, U, Re / R, Q1, U, 1.0, 1.0, 0.0, element(1, Jt) * Q1 * 2.0 * U, element(1, Jt) * Q1),
+    % a = -mu sum J_n q_n (-(n+1) P_n r^ + P_n' (K - u r^)), r^ = R / r
+    A = Mu * (S1 + S2 * U) / R,
+    B = -Mu * S2,
+    {A * X + B * Kx, A * Y + B * Ky, A * Z + B * Kz}.
+
+%% degree N from N-1 (P, P' of N-1 and N-2; Q the factor Re^(N-1) r^-(N+1))
+zonal_sums(N, Nmax, _, _, _, _, _, _, _, _, S1, S2) when N > Nmax -> {S1, S2};
+zonal_sums(N, Nmax, Jt, U, Rr, Q1, P1, P0, D1, D0, S1, S2) ->
+    P = ((2 * N - 1) * U * P1 - (N - 1) * P0) / N,
+    D = D0 + (2 * N - 1) * P1,
+    Q = Q1 * Rr,
+    J = element(N, Jt),
+    zonal_sums(N + 1, Nmax, Jt, U, Rr, Q, P, P1, D, D1, S1 + J * Q * (N + 1) * P, S2 + J * Q * D).
 
 %% the zonal potential sum U_n at R (a = grad U; the energy is v^2/2 - mu/r - U)
 potential(Mu, Re, Js, K, R) ->

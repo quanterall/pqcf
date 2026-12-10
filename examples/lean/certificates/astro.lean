@@ -59,6 +59,16 @@ theorem drag_opposes (v : ℝ × ℝ × ℝ) (rho b : ℝ) (hrho : 0 ≤ rho) (h
   have : k ≤ 0 := by simp only [k]; have := Real.sqrt_nonneg (dot v v); nlinarith [mul_nonneg hrho hb]
   exact mul_nonpos_of_nonpos_of_nonneg this hv
 
+/-- pq_zonal's prepared J2 path: the closed form −(3/2) μ J₂ Re² / r⁵ ((1 − 5 s²/r²) x + 2 s K), s = K·x, equals the
+degree-2 term of the general formula −μ J₂ Re² r⁻⁴ (−3 P₂(u) x/r + P₂'(u) (K − u x/r)), u = s/r, P₂ = (3u² − 1)/2,
+P₂' = 3u, componentwise (x one component of the position, k the same component of the axis) -/
+theorem zonal_j2_closed_form (mu j2 re r s x k : ℝ) (hr : r ≠ 0) :
+    (-(mu * j2 * re ^ 2) / r ^ 4) *
+        (-3 * ((3 * (s / r) ^ 2 - 1) / 2) * (x / r) + 3 * (s / r) * (k - (s / r) * (x / r)))
+      = (-(3 / 2) * mu * j2 * re ^ 2 / r ^ 5) * ((1 - 5 * s ^ 2 / r ^ 2) * x + 2 * s * k) := by
+  field_simp
+  ring
+
 /-! ## The closest approach of two linear motions (pq_approach:segments_min/4) -/
 
 /-- f(t) = a t² + 2 b t + c (a = W·W ≥ 0, b = D0·W, c = D0·D0) is least on [0, 1] at clamp(−b/a, 0, 1) -/

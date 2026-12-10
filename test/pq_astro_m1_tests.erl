@@ -154,3 +154,19 @@ integrators_test_() ->
         {W0, W1} = pq_integrators:yoshida_weights(),
         ?assert(abs(W0 + 2 * W1 - 1) < 1.0e-15), ?assert(abs(math:pow(W0, 3) + 2 * math:pow(W1, 3)) < 1.0e-14)
     end}.
+
+%% the prepared zonal path (the J2 closed form, and the flat recursion) equals accel/5
+zonal_prepared_test() ->
+    Mu = 3.986004418e14, Re = 6378137.0,
+    Axes = [{0.0, 0.0, 1.0}, {0.002472042844974808, -7.032171205638982e-6, 0.9999969444726925}, pq_vec3:unit({0.3, -0.5, 0.8})],
+    Pts = [{6928137.0, 0.0, 0.0}, {3.0e6, 4.0e6, 4.5e6}, {-2.0e6, 1.0e6, -6.5e6}, {0.0, 0.0, 7.0e6}, {1.0, 2.0, -6.9e6}],
+    Sets = [#{2 => 1.08262668e-3}, #{2 => 1.08262668e-3, 3 => -2.53265649e-6, 4 => -1.61962159e-6},
+            maps:from_list([{N, 1.0e-6 / N} || N <- lists:seq(2, 9)]), #{3 => -2.53265649e-6}],
+    [begin
+         P = pq_zonal:prepare(Mu, Re, Js, K),
+         {A, B, C} = pq_zonal:accel(P, X), {Ea, Eb, Ec} = pq_zonal:accel(Mu, Re, Js, K, X),
+         Scale = math:sqrt(Ea * Ea + Eb * Eb + Ec * Ec),
+         ?assert(lists:max([abs(A - Ea), abs(B - Eb), abs(C - Ec)]) =< 1.0e-14 * Scale)
+     end || Js <- Sets, K <- Axes, X <- Pts],
+    ?assertEqual(zonal_j2, element(1, pq_zonal:prepare(Mu, Re, #{2 => 1.0e-3}, {0.0, 0.0, 1.0}))),
+    ?assertEqual(zonal, element(1, pq_zonal:prepare(Mu, Re, #{2 => 1.0e-3, 3 => 1.0e-6}, {0.0, 0.0, 1.0}))).
