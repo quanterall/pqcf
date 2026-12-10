@@ -7,6 +7,12 @@ the public API is additive.
 
 ### Fixed
 
+- **`pq_pc:pc_plane` and `pc/4,5` were badly wrong when the covariance is narrow against the hard-body radius.**
+  Examples: 1.5e-15 for a true 5.8e-3, and 6.4e-5 for a true 0.256. The cause was a 48×48 quadrature over the disc,
+  whose points were too sparse for a narrow Gaussian.
+  - Now: the 1-D reduction (the minor axis in closed form with erfc), with x = R sin φ and adaptive Gauss–Kronrod.
+  - Accuracy: 1e-7 to 1e-14 against a 200,000-step reference; unchanged under rotation of the plane.
+  - Cost: 0.03 to 0.6 ms.
 - **`pq_ode`: Frobenius series with gaps were cut short.** The series stopped once two coefficients in a row were
   negligible; a series in z^k (k > 2) has k - 1 zeros between its terms. The hard wall's chiral-limit f_pi
   (`comparison/holographic/HARDWALL.md`) was 1e-6 low: 90.903245 and 82.254526 MeV, now 90.903337 and 82.254552,
@@ -16,6 +22,9 @@ the public API is additive.
 
 ### Added
 
+- `pq_pc:required_miss_exact/3,4`: the least miss beyond which the exact Pc is at most the threshold in every
+  direction. It takes the major axis, checks 8 more directions, and searches if one fails (1.5 ms on average). Lean
+  certifies that `required_miss/3` is exact for the approximation it inverts.
 - **E8's trace identities are certified** (`e8_traces.lean`): the 128 dense roots' sum is factored by the binomial
   theorem, which Lean proves once, so the check fits in 8 GB (about 60 s). All 14 certificates are valid.
 - **Fast float paths for the gravity field and the zonal terms** (for satellite-swarm-eagents' engine, pure Erlang):

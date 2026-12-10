@@ -122,3 +122,46 @@ atmosphere_test() ->
     Js = pq_atmosphere:band_jumps(),
     ?assertEqual(27, length(Js)),
     ?assert(lists:max([abs(J) || {_, J} <- Js]) < 1.0).
+
+%% pc_plane where the covariance is narrow against the hard-body radius (a 2-D quadrature over the disc fails there):
+%% against a 200,000-step Simpson integral of the same reduction, and unchanged when the plane is rotated
+pc_narrow_test() ->
+    Diag = fun(S1, S2) -> {{S1 * S1, 0.0}, {0.0, S2 * S2}} end,
+    Ref = [{{0.0, 100.5}, Diag(1.0, 0.2), 100.0, 5.80916e-3}, {{30.0, 40.5}, Diag(1.0, 0.2), 50.0, 2.55965e-1},
+           {{0.0, 110.0}, Diag(10.0, 2.0), 100.0, 1.50085e-7}, {{500.0, 0.0}, Diag(300.0, 60.0), 100.0, 5.30080e-2}],
+    [?assert(abs(pq_pc:pc_plane({M, C}, R) / E - 1) < 1.0e-5) || {M, C, R, E} <- Ref],
+    Rot = fun({{M1, M2}, {{A, B}, {_, D}}}, T) ->
+                  Co = math:cos(T), Si = math:sin(T),
+                  {{Co * M1 - Si * M2, Si * M1 + Co * M2},
+                   {{Co * Co * A - 2 * Co * Si * B + Si * Si * D, Co * Si * (A - D) + (Co * Co - Si * Si) * B},
+                    {Co * Si * (A - D) + (Co * Co - Si * Si) * B, Si * Si * A + 2 * Co * Si * B + Co * Co * D}}}
+          end,
+    [?assert(abs(pq_pc:pc_plane(Rot({M, C}, 0.7), R) / pq_pc:pc_plane({M, C}, R) - 1) < 1.0e-10) || {M, C, R, _} <- Ref],
+    % a narrow Gaussian centred on the disc's edge: just under half inside, as the edge curves in by y^2 / 2R (on average
+    % 1/200 m against sigma_x = 0.2: Phi(-0.025) = 0.490)
+    Edge = pq_pc:pc_plane({{100.0, 0.0}, Diag(0.2, 1.0)}, 100.0),
+    ?assert(Edge > 0.485 andalso Edge < 0.495).
+
+%% the exact required miss: at it Pc =< Thr in every direction, just inside it some direction exceeds Thr; the checked
+%% default equals the full search; the edge cases
+required_miss_exact_test_() -> {timeout, 120, fun required_miss_exact/0}.
+required_miss_exact() ->
+    Cases = [{{{0.04, 0.0}, {0.0, 1.0}}, 100.0, 1.0e-8}, {{{100.0, 0.0}, {0.0, 2500.0}}, 10.0, 1.0e-4},
+             {{{4.0e4, 1.5e4}, {1.5e4, 9.0e3}}, 20.0, 1.0e-6}, {{{3.6e5, 0.0}, {0.0, 9.0e6}}, 100.0, 1.0e-4}],
+    [begin
+         D = pq_pc:required_miss_exact(C2, R, Thr),
+         % 32 directions and the covariance's major axis (oblique when it is correlated)
+         {{A11, A12}, {_, A22}} = C2,
+         Major = 0.5 * math:atan2(2 * A12, A11 - A22),
+         Worst = fun(Dd) -> lists:max([pq_pc:pc_plane({{Dd * math:cos(Th), Dd * math:sin(Th)}, C2}, R)
+                                       || Th <- [Major | [2 * math:pi() * I / 32 || I <- lists:seq(0, 31)]]]) end,
+         ?assert(Worst(D) =< Thr),
+         ?assert(Worst(D * (1 - 1.0e-6)) > Thr),
+         ?assert(abs(pq_pc:required_miss_exact(C2, R, Thr, #{directions => search}) - D) =< 1.0e-9 * D)
+     end || {C2, R, Thr} <- Cases],
+    % small body: the approximation's closed form is close to the exact answer
+    C = {{2500.0, 0.0}, {0.0, 2500.0}},
+    ?assert(abs(pq_pc:required_miss_exact(C, 1.0, 1.0e-6) / pq_pc:required_miss(C, 1.0, 1.0e-6) - 1) < 1.0e-3),
+    ?assertEqual(0.0, pq_pc:required_miss_exact(C, 1.0, 1.0e-2)),
+    ?assertEqual(infinity, pq_pc:required_miss_exact(C, 1.0, 0.0)),
+    ?assertEqual(10.0, pq_pc:required_miss_exact({{0.0, 0.0}, {0.0, 0.0}}, 10.0, 1.0e-4)).

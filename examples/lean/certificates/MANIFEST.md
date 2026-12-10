@@ -33,7 +33,7 @@ of its row says which results are numerical, and how they are checked instead.
 | pq_roots | partial | astro.lean | the bisection step's invariant, golden section keeps the minimiser; valid (10 Dec 2026) |
 | pq_rocket | partial | astro.lean | Tsiolkovsky from the mass-flow equation, the rocket equation's inverse; valid (10 Dec 2026) |
 | pq_linalg | partial | astro.lean | the exact least-squares solution satisfies the normal equations (per result); valid (10 Dec 2026); the float QR is numerical |
-| pq_pc | partial | astro.lean | the encounter-plane basis and the cylinder geometry (shared lemmas, valid 10 Dec 2026); the probability itself is a numerical integral |
+| pq_pc | partial | astro.lean | the encounter-plane basis and the cylinder geometry (shared lemmas); `required_miss/3` is exact for the approximation it inverts (`required_miss_approx`). The probability itself is a numerical integral (the 1-D reduction, adaptive Gauss-Kronrod, tested against a 200,000-step integral to 1e-7 .. 1e-14). `required_miss_exact` relies on Pc decreasing along every ray from the origin, which follows from Prékopa's theorem (a convolution of log-concave functions is log-concave; Mathlib does not have it): stated, and tested in 135 cases |
 | pq_sun | partial | astro.lean | the cylinder shadow's distance identity (valid 10 Dec 2026); the ephemerides are numerical (low-precision formulas) |
 | pq_atmosphere | partial | astro.lean | drag opposes the relative velocity (valid 10 Dec 2026); the band model's discontinuities are listed by band_jumps/0, not claimed away |
 | pq_metrics | numerical | | means, percentiles, histogram quantiles (the bucket's bracket is tested) |

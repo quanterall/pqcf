@@ -110,6 +110,28 @@ The exact Pc integral and their approximation agree for a 10 m body. At 150 m th
 encounter is centred (1.0 against 0.675), and low in the skewed case (0.105 against 0.166). Their circular Sun and
 their power and thermal model stay theirs until they switch to `pq_sun`.
 
+## The exact probability and required miss (11 December 2026)
+
+**The bug.** satellite-swarm-eagents asked for the exact required miss. Checking `pc_plane` in their ranges first
+showed that its 2-D Gauss–Legendre quadrature over the disc fails when the covariance is narrow against the
+hard-body radius: σ_radial = 0.2 m against R = 100 m puts about 2 m between nodes. It gave 1.5e-15 for a true 5.8e-3.
+
+**The new integral.** `pc_plane` integrates analytically across the minor axis of the covariance's eigenframe:
+Φ((s − w)/σ₂) − Φ((−s − w)/σ₂), with s = √(R² − x²), computed with erfc and no cancellation. That leaves a 1-D
+integral along the major axis.
+- **Substitution:** x = R sin φ removes the square root's singularity at the edge.
+- **Rule:** adaptive Gauss–Kronrod (7, 15) on pieces half a σ₁/R wide, over u ± 10σ₁.
+- **Tolerance:** relative 1e-12, with an absolute floor of 1e-35. Integrands of probabilities around 1e-100 live in
+  erfc's denormal range, where a relative test never settles.
+
+**`required_miss_exact`.**
+- **Why bisection is valid:** Pc decreases along every ray. The Gaussian convolved with the disc is log-concave
+  (Prékopa) and symmetric.
+- **Per direction:** doubling, then Brent's method on log Pc, then a step to the safe side.
+- **Directions:** the major axis is the worst direction in every one of 135 cases: σ 1–5,000 m, axis ratios 0.2,
+  0.6 and 0.95, radii 1–100 m, thresholds 1e-8 to 1e-2. The default therefore takes the major axis, checks 8 more
+  directions, and searches only when one fails.
+
 ## Not done
 
 - NRLMSISE-00 and JB2008 (a later phase, if needed).

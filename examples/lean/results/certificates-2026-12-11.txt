@@ -1,14 +1,15 @@
-anomaly.lean: valid in 1629 ms
+anomaly.lean: valid in 1773 ms
   PqcfAnomaly.gravitational valid
   PqcfAnomaly.cancels_at_496 valid
   PqcfAnomaly.so32 valid
   PqcfAnomaly.e8_e8 valid
-astro.lean: valid in 7372 ms
+astro.lean: valid in 7434 ms
   PqcfAstro.rtn_orthonormal valid
   PqcfAstro.rtn_roundtrip valid
   PqcfAstro.cylinder_distance valid
   PqcfAstro.drag_opposes valid
   PqcfAstro.zonal_j2_closed_form valid
+  PqcfAstro.required_miss_approx valid
   PqcfAstro.segment_min valid
   PqcfAstro.radial_band valid
   PqcfAstro.golden_keeps valid
@@ -17,13 +18,13 @@ astro.lean: valid in 7372 ms
   PqcfAstro.rocket_inverse valid
   PqcfAstro.hcw_equations valid
   PqcfAstro.normal_equations valid
-d7_mesons.lean: valid in 4239 ms
+d7_mesons.lean: valid in 3699 ms
   PqcfD7.n0 valid
   PqcfD7.n1 valid
   PqcfD7.n2 valid
   PqcfD7.n3 valid
   PqcfD7.not_9 valid
-e8_traces.lean: valid in 57670 ms
+e8_traces.lean: valid in 54808 ms
   PqcfE8.roots_ok valid
   PqcfE8.eval_sumE valid
   PqcfE8.eval_sumT valid
@@ -38,7 +39,7 @@ e8_traces.lean: valid in 57670 ms
   PqcfE8.PB_eq valid
   PqcfE8.trace4 valid
   PqcfE8.trace6 valid
-frames.lean: valid in 4302 ms
+frames.lean: valid in 4181 ms
   PqcfFrames.R1_orthogonal valid
   PqcfFrames.R1_det valid
   PqcfFrames.R2_orthogonal valid
@@ -48,7 +49,7 @@ frames.lean: valid in 4302 ms
   PqcfFrames.precession_pole valid
   PqcfFrames.gmst06_coefficients valid
   PqcfFrames.era_coefficients valid
-geopotential.lean: valid in 160725 ms
+geopotential.lean: valid in 168421 ms
   PqcfGeo.rodrigues_eq_recurrence valid
   PqcfGeo.normalised_recurrence valid
   PqcfGeo.normalised_sectorial valid
@@ -367,36 +368,36 @@ geopotential.lean: valid in 160725 ms
   PqcfGeo.gradient_8_8_S_x valid
   PqcfGeo.gradient_8_8_S_y valid
   PqcfGeo.gradient_8_8_S_z valid
-integrators.lean: valid in 2552 ms
+integrators.lean: valid in 2637 ms
   PqcfIntegrators.rk4_order4 valid
   PqcfIntegrators.dopri_order5 valid
   PqcfIntegrators.dopri_embedded_order4 valid
   PqcfIntegrators.dopri_embedded_not5 valid
   PqcfIntegrators.yoshida valid
-kepler.lean: valid in 983 ms
+kepler.lean: valid in 1030 ms
   PqcfKepler.float_series_terms valid
   PqcfKepler.stumpff_identity valid
-mirror.lean: valid in 1487 ms
+mirror.lean: valid in 1640 ms
   PqcfMirror.period_recurrence valid
   PqcfMirror.instanton_numbers valid
-modular.lean: valid in 10887 ms
+modular.lean: valid in 11434 ms
   PqcfModular.e4_squared valid
   PqcfModular.e4_e6 valid
   PqcfModular.discriminant valid
   PqcfModular.ramanujan_tau valid
   PqcfModular.e8_lattice valid
   PqcfModular.heterotic_lattices valid
-so32_traces.lean: valid in 25406 ms
+so32_traces.lean: valid in 25015 ms
   PqcfSO32.trace2 valid
   PqcfSO32.trace4 valid
   PqcfSO32.trace6 valid
-vec3.lean: valid in 2336 ms
+vec3.lean: valid in 2910 ms
   PqcfVec3.cross_perp_left valid
   PqcfVec3.cross_perp_right valid
   PqcfVec3.lagrange valid
   PqcfVec3.unit_norm valid
   PqcfVec3.mod2pi_range valid
-worldsheet.lean: valid in 8161 ms
+worldsheet.lean: valid in 8881 ms
   PqcfWorldsheet.boson valid
   PqcfWorldsheet.bc_ghosts valid
   PqcfWorldsheet.betagamma_ghosts valid
@@ -406,7 +407,7 @@ worldsheet.lean: valid in 8161 ms
   PqcfWorldsheet.superstring valid
   PqcfWorldsheet.harer_zagier_equals_ribbons valid
   PqcfWorldsheet.planar_catalan valid
-zonal.lean: valid in 4844 ms
+zonal.lean: valid in 5125 ms
   PqcfZonal.dE_Kx valid
   PqcfZonal.dE_R2 valid
   PqcfZonal.term valid

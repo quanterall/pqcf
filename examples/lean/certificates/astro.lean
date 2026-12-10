@@ -69,6 +69,27 @@ theorem zonal_j2_closed_form (mu j2 re r s x k : ℝ) (hr : r ≠ 0) :
   field_simp
   ring
 
+/-- pq_pc:required_miss/3 is exact for the approximation K exp(−d²/(2σ₁²)), K = R²/(2σ₁σ₂) (the density at the miss
+along the major axis, where it decays slowest, times the disc's area): every miss d with d² ≥ 2σ₁² ln(K/Thr) gives at
+most Thr -/
+theorem required_miss_approx (r s1 s2 thr d : ℝ) (hs1 : 0 < s1) (hs2 : 0 < s2) (ht : 0 < thr)
+    (hk : thr < r ^ 2 / (2 * s1 * s2)) (hd : 2 * s1 ^ 2 * Real.log (r ^ 2 / (2 * s1 * s2) / thr) ≤ d ^ 2) :
+    r ^ 2 / (2 * s1 * s2) * Real.exp (-(d ^ 2) / (2 * s1 ^ 2)) ≤ thr := by
+  set K := r ^ 2 / (2 * s1 * s2) with hK
+  have hK0 : 0 < K := lt_trans ht hk
+  have hs : 0 < 2 * s1 ^ 2 := by positivity
+  have h1 : Real.log (K / thr) ≤ d ^ 2 / (2 * s1 ^ 2) := by
+    rw [le_div_iff₀ hs]; linarith
+  have h2 : Real.exp (-(d ^ 2) / (2 * s1 ^ 2)) ≤ thr / K := by
+    have he : thr / K = Real.exp (-Real.log (K / thr)) := by
+      rw [Real.exp_neg, Real.exp_log (div_pos hK0 ht)]; field_simp
+    rw [he]
+    apply Real.exp_le_exp.mpr
+    rw [neg_div]
+    linarith
+  calc K * Real.exp (-(d ^ 2) / (2 * s1 ^ 2)) ≤ K * (thr / K) := mul_le_mul_of_nonneg_left h2 hK0.le
+    _ = thr := by field_simp
+
 /-! ## The closest approach of two linear motions (pq_approach:segments_min/4) -/
 
 /-- f(t) = a t² + 2 b t + c (a = W·W ≥ 0, b = D0·W, c = D0·D0) is least on [0, 1] at clamp(−b/a, 0, 1) -/
