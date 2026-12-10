@@ -56,6 +56,19 @@ constant) is the input polynomial. The axioms listed are Lean's standard ones (`
 The problems are the published ones (fixed seeds); every line must say `valid`, and the summary `15 of 15 valid`.
 The times depend on your machine.
 
+## All certificates (part 2 and on)
+
+The certificates of [`certificates/`](certificates/) (the brane and M-theory instruments, and every module's from now
+on), with the same two clones and images:
+
+```sh
+LEAN_CHECK_SRC=../erlang-lean4 sh examples/lean/certify_all.sh
+```
+
+One line per certificate and per theorem, then `summary: N of N certificates valid`, written to
+`examples/lean/results/certificates-DATE.txt`. Which module each certificate belongs to, and which modules have none
+and why: [`certificates/MANIFEST.md`](certificates/MANIFEST.md).
+
 ## Tested
 
 From fresh clones of both public repositories on 25 Nov 2026 (PQCF dd472fc, erlang-lean4 137489b), on an aarch64

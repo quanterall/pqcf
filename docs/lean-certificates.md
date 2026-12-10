@@ -110,6 +110,31 @@ is `PqcfCert.eval ρ A = PqcfCert.eval ρ (G * A')` for every assignment ρ of t
 with one soundness theorem proved in Lean once; the kernel computes the two normal forms and compares them. No new
 axioms and no compiled code are trusted. Expressions with fractional coefficients still use `ring` (or `norm_num`).
 
+## Every module: the rule and the manifest
+
+From December 2026 Lean is part of development: every new functionality ships with its certificate in
+[`examples/lean/certificates/`](../examples/lean/certificates/), or with a stated reason why its results cannot be
+certified (floating-point results, for which Lean has no exact statement). The manifest
+[`MANIFEST.md`](../examples/lean/certificates/MANIFEST.md) lists every module with its status (certified, partial,
+planned, numerical, infrastructure), and the test `pq_lean_manifest_tests` fails when a module in `src/` is missing
+from it or a certificate it names is missing. `examples/lean/certify_all.sh` checks every certificate with lean-check.
+
+## Part 2: the brane and M-theory instruments (BR3-BR7)
+
+| certificate | what Lean checks | how |
+| --- | --- | --- |
+| `worldsheet.lean` | the central charges 1, −26, 11, 1 and the commutator's cubic form; the critical dimensions 26 and 10; Harer-Zagier = the ribbon-graph count for k ≤ 4; the planar Catalan numbers | the mode sums and the pairings recomputed in the kernel (`decide +kernel`) |
+| `mirror.lean` | the quintic's period recurrence n⁴ a_n = 5(5n−4)(5n−3)(5n−2)(5n−1) a_(n−1), for every n; the instanton numbers 2875 .. 229305888887625 | a Mathlib proof (factorials); the series computation over ℚ in the kernel |
+| `modular.lean` | E4² = E8, E4E6 = E10, Δ = (E4³ − E6²)/1728 = q ∏(1−qⁿ)²⁴, τ(1..10), the E8 lattice's theta series = E4, D16+'s = E4² | integer q-series in the kernel |
+| `d7_mesons.lean` | the D7-brane's meson eigenfunctions ₂F₁(−n−1, −n; 2; −ρ²)/(1+ρ²)^(n+1) solve the fluctuation equation at M² = 4(n+1)(n+2), n ≤ 3; M² = 9 does not | polynomial identities with Mathlib's `Polynomial.derivative` |
+| `anomaly.lean` | the gravitational anomaly cancels exactly at n = 496; I12 = (tr R² − Tr F²/30) X8 for SO(32) and E8 × E8 | `ring` on pq_anomaly's polynomial and pq_sym_factor's factors |
+| `so32_traces.lean`, `e8_traces.lean` | the trace identities of SO(32) (Tr F⁶ = 15 tr F² tr F⁴) and E8 (Tr F⁴ = (Tr F²)²/100, Tr F⁶ = (Tr F²)³/7200) over the root systems | reflective, `PqcfCert.cert2` |
+
+`PqcfCert.cert2` (lean-check 0.4.0) normalises as it goes: sums by merging sorted term lists, products as sums of
+shifted copies, powers step by step, each with its soundness proved once. With the first normaliser, which expands
+everything and sorts at the end, (x_i ± x_j)⁶ over the 480 roots of SO(32) exceeded the kernel's recursion; with
+`cert2` the three SO(32) identities take 33 s.
+
 ## Reading a verdict
 
 `valid` means Lean accepted the proof of the statement shown, from the axioms listed. It does not mean the

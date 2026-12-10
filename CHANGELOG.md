@@ -16,6 +16,22 @@ the public API is additive.
 
 ### Added
 
+- **Lean 4 certificates for every module** (`examples/lean/certificates/`, `docs/lean-certificates.md`): the brane
+  and M-theory instruments (worldsheet central charges and critical dimensions, the quintic's period recurrence for all
+  n and its instanton numbers, modular forms and lattice theta series, the D7 meson eigenfunctions, the Green-Schwarz
+  factorisations, the SO(32) and E8 trace identities) and the gravity field. A manifest lists every module with its
+  certificate or the reason it has none; `pq_lean_manifest_tests` fails when a module is missing from it.
+  `examples/lean/certify_all.sh` checks them all with lean-check (>= 0.4.0, for `PqcfCert.cert2`).
+- **The Earth's gravity field and orientation** (phases G1-G3, `docs/decisions/G1-G3-gravity-field-and-earth-orientation.md`):
+  - **`pq_geopotential`:** normalised Legendre functions, the potential and its gradient by Cunningham's
+    recursions, float (6.3 µs per degree-8 acceleration), `pq_mp`, and as a Taylor system in the turning Earth-fixed
+    frame with its Jacobi integral.
+  - **`pq_frames`:** rotations, ERA, GMST, GST, IAU 1976 and 2006 precession, IAU 2000A_R06 nutation from the IERS
+    tables, polar motion, GCRS to ITRS, and the IERS EOP reader. Checked against SOFA's test values.
+  - **`pq_icgem`:** the ICGEM `.gfc` reader with time-variable terms.
+  - **`pq_jet`:** named intermediate values (straight-line programs).
+  - **Lean certificates** for Legendre functions, the harmonic polynomials, every gradient term to degree 8, the
+    normalised recurrence to degree 70, the rotations and the sidereal-time constants.
 - **The worldsheet and matrix models** (plan "brane theory and M-theory", BR7, first items;
   `docs/decisions/BR7-worldsheet-and-matrix-models.md`): `pq_worldsheet` computes central charges exactly from the
   mode algebra (boson 1, bc ghosts -26, beta gamma ghosts 11, ...), and from them the critical dimensions 26 and 10.
