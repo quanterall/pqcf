@@ -28,6 +28,13 @@ the public API is additive.
 
 ### Added
 
+- **`pq_sde`: stochastic differential equations, one step at a time** (request from radiation-monitor's
+  Lagrangian particle transport). dY = a(t, Y) dt + b(t, Y) dW with diagonal noise: `euler_maruyama/6` (strong
+  order 1/2, weak order 1), `split_step/6` (the drift by `pq_integrators:rk4/4`, then the noise: strong order 1
+  for additive noise) and `path/7`. The normals come from `stream/1` and `normals/2`, a seeded pure-Erlang stream
+  (rand's exsss), so the module needs no NIF and a Monte Carlo run split into `pq_task` tasks with their own seeds
+  gives the same answer however it is spread. Checked on fixed seeds: Brownian motion, the Ornstein-Uhlenbeck
+  process's mean and variance, geometric Brownian motion's mean, and no noise equal to RK4.
 - **`pq_qubit`: exact qubit circuits** (decision record [Q3](docs/decisions/Q3-exact-qubit-circuits.md)). The state
   vector of a small circuit in exact arithmetic over ℚ(i)[√2], where every entry of the demos' gate set lives: X, Y,
   Z, H, S, T, a phase of 2π/2^k, CNOT, CZ, SWAP, CCX and `control` around any of them. Probabilities come out as the
