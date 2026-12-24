@@ -161,9 +161,9 @@ LEAN_CHECK_SRC=../erlang-lean4 DEMO=qubit_demos sh examples/lean/run.sh
 == teleportation of a T phase, outcome 00: P = 1/4
    Lean source 364 bytes -> valid (744 ms)
 == Grover on three qubits, two iterations: the run, 43 gates
-   Lean source 41696 bytes -> valid (447 s)
+   Lean source 41696 bytes -> valid (839611 ms)
 == Grover on three qubits, two iterations: P(|101>) = 121/128
-   Lean source 251 bytes -> valid (610 ms)
+   Lean source 281 bytes -> valid (2157 ms)
 == Shor 15: counting register 000 (k = 0), P = 1/4
 == Shor 15: counting register 010 (k = 2), P = 1/4
 == Shor 15: counting register 001 (k = 4), P = 1/4
@@ -174,8 +174,9 @@ LEAN_CHECK_SRC=../erlang-lean4 DEMO=qubit_demos sh examples/lean/run.sh
 
 The verdict lines above are from the runs of 24 December 2026 on this machine. **The two-qubit Grover and the
 Shor-15 probabilities have no verdict line yet**: their statements are written and their values are in
-`pq_qubit_tests`, but the lean-check run that would check them has not been made here. Everything else was checked,
-the 43-gate run of Grover on three qubits in a run of its own.
+`pq_qubit_tests`, but the lean-check run that would check them has not been made here. Everything else was checked.
+The 43-gate run of Grover is the one certificate whose cost is felt: 14 minutes here, and 7.5 minutes in a run of
+its own on the same machine, the difference being what else the machine was doing.
 
 The run certificates say that each amplitude after a gate is the sum over that gate's matrix entries of the
 amplitudes before it; the probability certificates say that the published number is the sum of the squared moduli of
