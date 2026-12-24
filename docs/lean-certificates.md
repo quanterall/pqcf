@@ -39,6 +39,8 @@ in a container without network access.
 | `pq_lean:repetition_failure(D, Opts)` | `pq_qec`'s enumeration over the 2^d error patterns equals its binomial closed form, as polynomials in p, so for every p ([Q2](decisions/Q2-exact-tests-and-code-capacity.md)) | kernel (reflection) |
 | `pq_lean:binomial_test(K, N, Opts)` | `pq_mc:binomial_test_half/2`'s p-value: twice the smaller tail of Binomial(N, 1/2) is the rational PQCF reports, as a sum of the exact point probabilities (up to `max_terms`) | `norm_num` |
 | `pq_lean:identity(L, R, Opts)` | any identity between two canonical expressions; `name` and `tactic` in `Opts` | kernel or `ring` |
+| `pq_lean:qubit_run(N, Gates, Opts)` | `pq_qubit`'s run of a qubit circuit, gate by gate: every amplitude after a gate is the sum over the gate's matrix entries of the amplitudes before it, with s² = 2 and j² = −1 carried as cofactors ([Q3](decisions/Q3-exact-qubit-circuits.md)) | `ring` |
+| `pq_lean:qubit_probability(N, Gates, Pattern, Opts)` | the same run's outcome probability as the sum of the squared moduli of the matching amplitudes | `ring` |
 
 `detector_rate` and `detector_total` take `claim => Rational` as well: the value to certify instead of PQCF's own,
 which is how a wrong result is shown to be rejected.

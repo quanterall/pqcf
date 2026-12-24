@@ -136,12 +136,64 @@ form at 22 values of p (worst difference 8e-22). The p-value certificate lists e
 written while the smaller tail has at most 256 of them; the p-value itself stays exact at any N, and 4812 of 10,000
 is 0.000176546783633..., which agrees with SciPy's float to 4e-13 relative.
 
+## The demos' probabilities, exactly (Q3)
+
+The outcome probabilities quanterall.com publishes for its demo circuits, computed in exact arithmetic and certified
+([Q3](../../docs/decisions/Q3-exact-qubit-circuits.md)):
+
+```sh
+LEAN_CHECK_SRC=../erlang-lean4 DEMO=qubit_demos sh examples/lean/run.sh
+```
+
+```
+== Bell pair (published): the run, 2 gates
+   Lean source 903 bytes -> valid (1091 ms)
+== Bell pair (published): P = 1/2
+   Lean source 269 bytes -> valid (496 ms)
+== GHZ state: the run, 3 gates
+   Lean source 2143 bytes -> valid (1865 ms)
+== GHZ state: P = 1/2
+   Lean source 269 bytes -> valid (577 ms)
+== Grover on two qubits (published): the run, 10 gates
+== Grover on two qubits (published): P = 1
+== teleportation of a T phase, outcome 00: the run, 6 gates
+   Lean source 5806 bytes -> valid (6592 ms)
+== teleportation of a T phase, outcome 00: P = 1/4
+   Lean source 364 bytes -> valid (744 ms)
+== Grover on three qubits, two iterations: the run, 43 gates
+   Lean source 41696 bytes -> valid (447 s)
+== Grover on three qubits, two iterations: P(|101>) = 121/128
+   Lean source 251 bytes -> valid (610 ms)
+== Shor 15: counting register 000 (k = 0), P = 1/4
+== Shor 15: counting register 010 (k = 2), P = 1/4
+== Shor 15: counting register 001 (k = 4), P = 1/4
+== Shor 15: counting register 011 (k = 6), P = 1/4
+== Shor 15: counting register 100 (k = 1), P = 0
+== a wrong probability -> invalid
+```
+
+The verdict lines above are from the runs of 24 December 2026 on this machine. **The two-qubit Grover and the
+Shor-15 probabilities have no verdict line yet**: their statements are written and their values are in
+`pq_qubit_tests`, but the lean-check run that would check them has not been made here. Everything else was checked,
+the 43-gate run of Grover on three qubits in a run of its own.
+
+The run certificates say that each amplitude after a gate is the sum over that gate's matrix entries of the
+amplitudes before it; the probability certificates say that the published number is the sum of the squared moduli of
+the matching amplitudes. Both are polynomials in s for the square root of two and j for the imaginary unit, with
+s² = 2 and j² = −1 carried as cofactors, so Lean checks the ring as well as the arithmetic. What they do not check
+is that the gate matrices are the right ones, which `pq_qubit_tests` does against a dense reference written
+independently of the module.
+
 ## Tested
 
 From fresh clones of both public repositories on 25 Nov 2026 (PQCF dd472fc, erlang-lean4 137489b), on an aarch64
 machine (Cortex-X925 and Cortex-A725, 20 cores): both images built from the clones (with Docker's layer cache: the
 Mathlib download was not repeated), then the script: 15 of 15 valid, the same Lean sources byte for byte as our run,
 28-104 s per certificate, 16.5 minutes in all.
+
+The demos' probabilities (Q3) added on 24 December 2026, aarch64: every certificate with a verdict line above
+valid, in seconds but for the 43-gate run of Grover at 447 s, and a wrong probability invalid. The two-qubit
+Grover's and Shor-15's statements were written but not checked here.
 
 The exact tests and the code-capacity identity (Q2) added on 24 December 2026, aarch64: nine of nine as printed
 above, the large p-value certificate refused and the wrong enumeration invalid, in the same single container as Q1's

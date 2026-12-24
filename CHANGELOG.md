@@ -7,10 +7,12 @@ the public API is additive.
 
 ### Fixed
 
-- **Reflective certificates did not raise `maxRecDepth`.** Lean's default of 512 stops the kernel a few hundred
-  terms into `PqcfCert.eval`, and the certificate comes back `invalid` although the identity holds: found on the
-  256-term enumeration of the repetition code at d = 9, which failed while d = 7 passed. `pq_lean` now sets
-  `maxRecDepth` with the size of the statement (lean-check allows this option and `maxHeartbeats`, nothing else).
+- **No certificate raised `maxRecDepth`.** Lean's default of 512 is a few hundred terms deep, and past it a true
+  identity comes back `invalid`: the kernel stops inside `PqcfCert.eval` on the reflective path (found on the
+  256-pattern enumeration of the repetition code at d = 9, which failed while d = 7 passed), and the elaborator
+  stops inside the conjunction on the tactic path (found on Grover's 43-gate run, 344 equations). Both writers now
+  set `maxRecDepth` with the size of the statement, so every certificate carries the option line (lean-check allows
+  it and `maxHeartbeats`, nothing else).
 - **`pq_pc:pc_plane` and `pc/4,5` were badly wrong when the covariance is narrow against the hard-body radius.**
   Examples: 1.5e-15 for a true 5.8e-3, and 6.4e-5 for a true 0.256. The cause was a 48×48 quadrature over the disc,
   whose points were too sparse for a narrow Gaussian.
@@ -25,6 +27,23 @@ the public API is additive.
   quick check were rerun.
 
 ### Added
+
+- **`pq_qubit`: exact qubit circuits** (decision record [Q3](docs/decisions/Q3-exact-qubit-circuits.md)). The state
+  vector of a small circuit in exact arithmetic over ℚ(i)[√2], where every entry of the demos' gate set lives: X, Y,
+  Z, H, S, T, a phase of 2π/2^k, CNOT, CZ, SWAP, CCX and `control` around any of them. Probabilities come out as the
+  numbers they are — 121/128 for Grover on three qubits after two iterations, (2 ± √2)/4 for H T H — and
+  `rational/1` says which are rational. Checked against a dense reference built from the textbook matrices
+  independently of the module, on circuits of up to four qubits.
+- **`pq_lean:qubit_run/3` and `qubit_probability/4`** certify the run gate by gate and the probability that follows
+  from the final amplitudes, as polynomials in s for √2 and j for i with the relations s² = 2 and j² = −1 carried as
+  cofactors Lean checks (the M3 method). Valid for a Bell pair's run (903 bytes, 1.1 s), a GHZ state's (2.1 kB),
+  teleportation's (5.8 kB, 6.9 s) and Grover's 43-gate run on three qubits (41.7 kB, 344 equations, 447 s), with a
+  wrong probability invalid; a probability is one identity of about 250 bytes however long the circuit.
+- **The published demo circuits, exactly**: the Bell pair at a half, the published two-qubit Grover at certainty on
+  |11>, Grover on three qubits at 121/128 after two iterations, and Shor for N = 15, a = 7, whose counting register
+  reads one of four values at exactly a quarter each and nothing else - the period 4, and so the factors 3 and 5.
+  The demos' `cp(-pi/2)` and `cp(-pi/4)` are the ring's inverse phases. The teleportation demo's random angles do
+  not close in the ring and stay outside this record.
 
 - **`pq_mc`: the exact part of sampling** (decision record
   [Q2](docs/decisions/Q2-exact-tests-and-code-capacity.md)). `binomial_pmf/3`, `binomial_cdf/3` and `binomial_sf/3`
