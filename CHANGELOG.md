@@ -22,6 +22,21 @@ the public API is additive.
 
 ### Added
 
+- **`pq_qec`: the detector statistics of an error model, exactly** (decision record
+  [Q1](docs/decisions/Q1-detector-error-models.md)). `from_dem/1` reads a detector error model in Stim's flattened
+  text form, as the decimals it is written with; `detector_rates/1`, `pair_rate/3`, `total/1` and `round_sums/1`
+  give every detector's firing probability (1 − Π(1 − 2p_e))/2, the pairs' joint probabilities, the expected
+  detection events per shot and their per-round sums, in exact rationals. `decimal_string/2` prints a rounded
+  decimal in integer arithmetic, which the exact values need: 35 decimals per mechanism and up to 80 mechanisms on
+  one detector put their denominators beyond any float. The formulas are tested against a brute-force enumeration
+  of the mechanisms' outcomes.
+- **The rates are certified by Lean**: `pq_lean:detector_rate/1,2` and `detector_total/1,2` (`norm_num`), with
+  `claim => Rational` to show a wrong value being rejected. On the public distance-5 memory at p = 0.6 %
+  (`examples/lean/data/surface_d5_p006.dem`, 120 detectors, 1677 mechanisms): the rates, the total and the round
+  sums in 3.3 s, and Lean checks the detector with 3 mechanisms (647 bytes of source, 1.2 s), the one with 80
+  (14 kB, 1.7 s) and the total of all 120 rates (367 kB, 3.5 s) as valid, while a rate wrong by 1e-9 is invalid
+  (`examples/lean/detector_rates.erl`, `DEMO=detector_rates sh examples/lean/run.sh`).
+
 - `pq_pc:required_miss_exact/3,4`: the least miss beyond which the exact Pc is at most the threshold in every
   direction. It takes the major axis, checks 8 more directions, and searches if one fails (1.5 ms on average). Lean
   certifies that `required_miss/3` is exact for the approximation it inverts.

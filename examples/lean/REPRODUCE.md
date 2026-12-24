@@ -69,9 +69,44 @@ One line per certificate and per theorem, then `summary: N of N certificates val
 `examples/lean/results/certificates-DATE.txt`. Which module each certificate belongs to, and which modules have none
 and why: [`certificates/MANIFEST.md`](certificates/MANIFEST.md).
 
+## The exact detector rates of an error model (Q1)
+
+The detector statistics of a stabilizer circuit's error model, computed exactly and certified
+([Q1](../../docs/decisions/Q1-detector-error-models.md)). The model is
+[`data/surface_d5_p006.dem`](data/surface_d5_p006.dem), the distance-5 rotated memory at p = 0.6 % of
+`quantum_computing_simulations` (`tools/dem_export.py` there writes it; Stim 1.16.0, flattened, not decomposed):
+120 detectors, 1677 error mechanisms.
+
+```sh
+LEAN_CHECK_SRC=../erlang-lean4 DEMO=detector_rates sh examples/lean/run.sh
+```
+
+PQCF reads the model, computes every detector's firing probability, the expected detection events per shot and the
+per-round sums in exact rationals, writes them to `/tmp/detector-rates.json`, and has Lean check three of them:
+
+```
+surface_d5_p006.dem: 120 detectors, 1677 mechanisms; exact rates, total and round sums in 3320 ms
+== detector 0 (3 mechanisms), rate 0.0371457108
+   Lean source 647 bytes -> valid (1159 ms), axioms [[propext, Classical.choice, Quot.sound]]
+== detector 74 (80 mechanisms), rate 0.0994107472
+   Lean source 14070 bytes -> valid (1726 ms)
+== the total, 9.817251 detection events per shot
+   Lean source 367104 bytes -> valid (3475 ms)
+== a rate wrong by 1e-9 -> invalid
+```
+
+The rates are what the model implies, with no sampling in them: against 400,000 Stim shots of the same circuit the
+largest standardised difference over the 120 detectors is 3.06 (the expected maximum of 120 normals is about 2.9),
+and the exact total of 9.817251 events per shot sits within half a standard deviation of the sampled 9.814777.
+
 ## Tested
 
 From fresh clones of both public repositories on 25 Nov 2026 (PQCF dd472fc, erlang-lean4 137489b), on an aarch64
 machine (Cortex-X925 and Cortex-A725, 20 cores): both images built from the clones (with Docker's layer cache: the
 Mathlib download was not repeated), then the script: 15 of 15 valid, the same Lean sources byte for byte as our run,
 28-104 s per certificate, 16.5 minutes in all.
+
+The detector-rate certificates (Q1) added on 24 December 2026, aarch64, with the images above: three of three valid
+and the wrong rate invalid, as printed above. That run used one container and a local checker
+(`detector_rates:main(local, ..)`, lean_check started in the PQCF node), because the machine had no free Docker
+subnet left for the two-node network; the two paths differ only in how `pq_lean` reaches lean-check.
