@@ -5,8 +5,17 @@
 %% that follows from the amplitudes.
 %%
 %%   LEAN_CHECK_SRC=../erlang-lean4 DEMO=qubit_demos sh examples/lean/run.sh
+%% With a second argument the exact probabilities of the published circuits are also written out, for the quantum
+%% repository to publish and compare with its samplers:
+%%
+%%   ARGS=', "/tmp/demo-exact-probabilities.json"' DEMO=qubit_demos sh examples/lean/run.sh
 -module(qubit_demos).
--export([main/1]).
+-export([main/1, main/2]).
+
+main(Node, Out) ->
+    ok = file:write_file(Out, probabilities_json()),
+    io:format("~s written~n~n", [Out]),
+    main(Node).
 
 main(Node) ->
     ok = io:setopts([{encoding, unicode}]),
@@ -72,3 +81,63 @@ show(Title, {ok, #{source := Src, verdict := V}}) ->
     [io:format("   ~ts~n", [M]) || #{message := M} <- lists:sublist(maps:get(errors, V, []), 1)];
 show(Title, {ok, #{source := Src}}) ->
     io:format("== ~s~n   Lean source ~p bytes, not checked~n", [Title, byte_size(Src)]).
+
+%%% The exact probabilities of the published circuits, for the quantum repository
+
+%% the circuits as quanterall.com publishes them (qsim/qsim/demos.py), their outcomes and the exact probability of
+%% each: the whole distribution where the demo reads every qubit, the counting register's where Shor's does not
+published() ->
+    Grover2 = [{h, 0}, {h, 1}, {cz, 0, 1}, {h, 0}, {h, 1}, {z, 0}, {z, 1}, {cz, 0, 1}, {h, 0}, {h, 1}],
+    Shor = [{h, 0}, {h, 1}, {h, 2}, {x, 3},
+            {control, 0, {swap, 3, 4}}, {control, 0, {swap, 4, 5}}, {control, 0, {swap, 5, 6}},
+            {cnot, 0, 3}, {cnot, 0, 4}, {cnot, 0, 5}, {cnot, 0, 6},
+            {control, 1, {swap, 4, 6}}, {control, 1, {swap, 3, 5}},
+            {swap, 0, 2}, {h, 0}, {control, 0, {phase, 1, -2}}, {h, 1},
+            {control, 0, {phase, 2, -3}}, {control, 1, {phase, 2, -2}}, {h, 2}],
+    [{<<"bell">>, 2, [{h, 0}, {cnot, 0, 1}], [0, 1]},
+     {<<"grover">>, 2, Grover2, [0, 1]},
+     {<<"shor15">>, 7, Shor, [0, 1, 2]}].
+
+probabilities_json() ->
+    Rows = [row(Name, N, Gates, Read) || {Name, N, Gates, Read} <- published()],
+    [<<"{\n \"what\": \"the exact outcome probabilities of the demo circuits of quanterall.com (qsim/qsim/demos.py), "
+       "computed by PQCF (pq_qubit) in exact arithmetic over Q(i)[sqrt 2] and certified by Lean 4 "
+       "(pq_lean:qubit_probability/4)\",\n \"demos\": [\n">>,
+     lists:join(<<",\n">>, Rows), <<"\n ]\n}\n">>].
+
+row(Name, N, Gates, Read) ->
+    S = pq_qubit:run(pq_qubit:state(N), Gates),
+    Outcomes = [{bits(Pattern, Read), pq_qubit:probability(S, Pattern)}
+                || Pattern <- patterns(Read)],
+    [<<"  {\"demo\": \"">>, Name, <<"\", \"qubits\": ">>, integer_to_binary(N),
+     <<", \"measured\": \"">>, [[$q, integer_to_binary(Q)] || Q <- Read], <<"\",\n   \"probability\": {">>,
+     lists:join(<<", ">>, [[$", Bits, <<"\": ">>, value(P)] || {Bits, P} <- Outcomes]), <<"}}">>].
+
+patterns(Read) ->
+    lists:foldl(fun(Q, Acc) -> [maps:put(Q, B, M) || M <- Acc, B <- [0, 1]] end, [#{}], Read).
+
+bits(Pattern, Read) -> [integer_to_binary(maps:get(Q, Pattern)) || Q <- Read].
+
+%% an exact probability: a fraction, or the two parts of r0 + r1 sqrt(2) where it is irrational
+value(P) ->
+    case pq_qubit:rational(P) of
+        {error, irrational} ->
+            {R0, R1} = P,
+            % r0 + r1 sqrt(2) has no decimal form; the exact value is the pair, and the decimal is pq_mp's
+            % arbitrary-precision evaluation of it, not a rational standing in for the root
+            [<<"{\"decimal\": ">>, decimal(R0, R1), <<", \"exact\": \"">>, fraction(R0), <<" + ">>,
+             fraction(R1), <<" sqrt(2)\"}">>];
+        {N, D} -> [<<"{\"decimal\": ">>, pq_qec:decimal_string({N, D}, 12), <<", \"exact\": \"">>,
+                   fraction({N, D}), <<"\"}">>]
+    end.
+
+fraction({N, 1}) -> integer_to_binary(N);
+fraction({N, D}) -> [integer_to_binary(N), $/, integer_to_binary(D)].
+
+%% r0 + r1 sqrt(2) to 12 digits, in pq_mp's arbitrary precision
+decimal({N0, D0}, {N1, D1}) ->
+    P = 128,
+    Q0 = pq_mp:divide(pq_mp:from(N0, P), pq_mp:from(D0, P), P),
+    Q1 = pq_mp:divide(pq_mp:from(N1, P), pq_mp:from(D1, P), P),
+    V = pq_mp:add(Q0, pq_mp:mul(Q1, pq_mp:sqrt(pq_mp:from(2, P), P), P), P),
+    pq_mp:to_string(V, 12).
