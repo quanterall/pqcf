@@ -34,6 +34,11 @@ in a container without network access.
 | `pq_lean:factor(E, Opts)` | `pq_symbolic:factor/1`'s result: E equals the product of the factors | `ring` |
 | `pq_lean:gcd(A, B, Opts)` | `pq_symbolic:gcd/2`'s result G: A = G A' and B = G B' with the cofactors | `ring` |
 | `pq_lean:linear(Rows, X, Opts)` | X solves the system, Rows = `[{[a_i1, .., a_in], b_i}]` | `norm_num` |
+| `pq_lean:detector_rate(Ps, Opts)` | `pq_qec:rate/1`'s firing probability of one detector of an error model: (1 − Π(1 − 2p_e))/2 = r, over the mechanisms that flip it ([Q1](decisions/Q1-detector-error-models.md)) | `norm_num` |
+| `pq_lean:detector_total(Rs, Opts)` | `pq_qec:total/1`'s expected detection events per shot: Σ r_i = T | `norm_num` |
+
+`detector_rate` and `detector_total` take `claim => Rational` as well: the value to certify instead of PQCF's own,
+which is how a wrong result is shown to be rejected.
 
 `Opts`: `checker => local | {node, Node} | none` (default: local when lean-check is loaded in the node, else none),
 `timeout => Ms`. The result is `{ok, #{source => LeanSource, verdict => Verdict}}` (no verdict with `none`).

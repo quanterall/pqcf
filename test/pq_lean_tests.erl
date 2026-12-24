@@ -40,3 +40,21 @@ linear_test() ->
     % 2 x + y = 3, x - y = 0: x = y = 1
     S = src(pq_lean:linear([{[2, 1], 3}, {[1, -1], 0}], [1, 1], #{checker => none})),
     ?assertEqual(<<"set_option maxHeartbeats 0 in\ntheorem pqcf_linear :\n    (((2 * 1) + (1 * 1)) : ℚ) = 3 ∧ (((1 * 1) + ((-1) * 1)) : ℚ) = 0 := by\n  norm_num\n"/utf8>>, S).
+
+%% the detector statistics of an error model (pq_qec, decision record Q1)
+detector_rate_test() ->
+    S = src(pq_lean:detector_rate([{1, 100}, {1, 50}], #{checker => none})),
+    ?assertEqual(<<"set_option maxHeartbeats 0 in\ntheorem pqcf_detector_rate :\n    "
+                   "((((1 : \x{211a}) / 2) * (1 + ((-1) * ((1 + ((-2) * ((1 : \x{211a}) / 100))) * "
+                   "(1 + ((-2) * ((1 : \x{211a}) / 50))))))) : \x{211a}) = ((37 : \x{211a}) / 1250) := by\n  norm_num\n"/utf8>>, S),
+    % the value is pq_qec's, so a wrong statement cannot be written by hand here: both come from the same model
+    {ok, M} = pq_qec:from_dem(<<"error(0.01) D0\nerror(0.02) D0\n">>),
+    ?assertEqual({37, 1250}, maps:get(0, pq_qec:detector_rates(M))).
+
+detector_total_test() ->
+    S = src(pq_lean:detector_total([{1, 100}, {37, 1250}], #{checker => none})),
+    ?assertMatch({_, _}, binary:match(S, <<"theorem pqcf_detector_total :"/utf8>>)),
+    ?assertMatch({_, _}, binary:match(S, <<"= ((99 : \x{211a}) / 2500) := by\n  norm_num"/utf8>>)),
+    % integers stay integers
+    T = src(pq_lean:detector_total([{1, 2}, {1, 2}], #{checker => none})),
+    ?assertMatch({_, _}, binary:match(T, <<"= 1 := by"/utf8>>)).

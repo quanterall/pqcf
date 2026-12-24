@@ -1,0 +1,78 @@
+%% pq_qec: the detector statistics of an error model, exactly (decision record Q1). The formulas are checked against
+%% a brute-force enumeration of the mechanisms' 2^m outcomes, in exact rationals.
+-module(pq_qec_tests).
+-include_lib("eunit/include/eunit.hrl").
+
+-define(DEM, <<"# a two-detector model\n"
+               "error(0.01) D0 D1\n"
+               "error(0.02) D1 L0\n"
+               "detector(1, 2, 0) D0\n"
+               "detector(1, 4, 1) D1\n">>).
+
+from_dem_test() ->
+    {ok, M} = pq_qec:from_dem(?DEM),
+    ?assertEqual(2, maps:get(detectors, M)),
+    ?assertEqual([{{1, 100}, [0, 1]}, {{1, 50}, [1]}], maps:get(mechanisms, M)),
+    ?assertEqual([{1, 1}, {4, 1}, {1, 1}], maps:get(1, maps:get(coords, M))),
+    % decomposed errors ('^' between the parts) flip the union; a line without coordinates is allowed
+    {ok, N} = pq_qec:from_dem(<<"error(0.5) D0 ^ D1\ndetector D0\n">>),
+    ?assertEqual([{{1, 2}, [0, 1]}], maps:get(mechanisms, N)),
+    % a model that is not flattened would need the repeat block expanded: an error, not a silent wrong rate
+    ?assertMatch({error, {not_a_flattened_dem, _}}, pq_qec:from_dem(<<"repeat 5 {\nerror(0.01) D0\n}\n">>)).
+
+decimals_test() ->
+    Of = fun(P) -> {ok, #{mechanisms := [{Q, _}]}} = pq_qec:from_dem(<<"error(", P/binary, ") D0\n">>), Q end,
+    ?assertEqual({1, 1000}, Of(<<"0.001">>)),
+    ?assertEqual({1, 100000}, Of(<<"1e-05">>)),
+    ?assertEqual({3, 2000}, Of(<<"0.0015">>)),
+    ?assertEqual({1, 2}, Of(<<"0.5">>)),
+    ?assertEqual({0, 1}, Of(<<"0">>)),
+    % the decimal as written, not the nearest float: 0.006 is 3/500 exactly
+    ?assertEqual({3, 500}, Of(<<"0.006">>)).
+
+%% every statistic against the enumeration of the mechanisms' outcomes
+brute_force_test() ->
+    Ms = [{{1, 10}, [0, 1]}, {{1, 5}, [1, 2]}, {{3, 100}, [0]}, {{1, 50}, [0, 1, 2]}, {{7, 100}, [2]}],
+    M = #{detectors => 3, mechanisms => Ms, coords => #{0 => [{1, 1}, {1, 1}, {0, 1}],
+                                                       1 => [{1, 1}, {3, 1}, {0, 1}],
+                                                       2 => [{1, 1}, {5, 1}, {1, 1}]}},
+    Rates = pq_qec:detector_rates(M),
+    [?assertEqual(brute(Ms, [D], 3), maps:get(D, Rates)) || D <- [0, 1, 2]],
+    [?assertEqual(brute(Ms, [I, J], 3), pq_qec:pair_rate(M, I, J)) || {I, J} <- [{0, 1}, {0, 2}, {1, 2}]],
+    Sum = lists:foldl(fun(D, A) -> pq_sym_exact:radd(A, maps:get(D, Rates)) end, {0, 1}, [0, 1, 2]),
+    ?assertEqual(Sum, pq_qec:total(M)),
+    ?assertEqual([{0, 1}, {1, 1}], pq_qec:rounds(M)),
+    Sums = pq_qec:round_sums(M),
+    ?assertEqual(pq_sym_exact:radd(maps:get(0, Rates), maps:get(1, Rates)), maps:get({0, 1}, Sums)),
+    ?assertEqual(maps:get(2, Rates), maps:get({1, 1}, Sums)).
+
+%% P(every detector of S fires), summed over the 2^m outcomes of the mechanisms
+brute(Ms, S, _N) ->
+    lists:foldl(fun(Bits, Acc) ->
+                        {W, Fired} = outcome(Ms, Bits),
+                        case lists:all(fun(D) -> lists:member(D, Fired) end, S) of
+                            true -> pq_sym_exact:radd(Acc, W);
+                            false -> Acc
+                        end
+                end, {0, 1}, [[(B bsr I) band 1 || I <- lists:seq(0, length(Ms) - 1)]
+                              || B <- lists:seq(0, (1 bsl length(Ms)) - 1)]).
+
+outcome(Ms, Bits) ->
+    lists:foldl(fun({{P, Ds}, 1}, {W, F}) -> {pq_sym_exact:rmul(W, P), flip(Ds, F)};
+                   ({{P, _}, 0}, {W, F}) -> {pq_sym_exact:rmul(W, pq_sym_exact:rsub({1, 1}, P)), F}
+                end, {{1, 1}, []}, lists:zip(Ms, Bits)).
+
+flip(Ds, F) -> lists:foldl(fun(D, A) -> case lists:member(D, A) of true -> A -- [D]; false -> [D | A] end end, F, Ds).
+
+%% a mechanism of probability 1/2 makes every detector it flips fair, whatever else touches it
+half_test() ->
+    {ok, M} = pq_qec:from_dem(<<"error(0.5) D0\nerror(0.1) D0\n">>),
+    ?assertEqual({1, 2}, maps:get(0, pq_qec:detector_rates(M))),
+    % and independent of a detector it does not touch
+    {ok, N} = pq_qec:from_dem(<<"error(0.5) D0\nerror(0.1) D1\n">>),
+    ?assertEqual(pq_sym_exact:rmul({1, 2}, {1, 10}), pq_qec:pair_rate(N, 0, 1)).
+
+empty_test() ->
+    {ok, M} = pq_qec:from_dem(<<"error(0) D0\ndetector(0, 0, 0) D0\n">>),
+    ?assertEqual({0, 1}, pq_qec:total(M)),
+    ?assertEqual({0, 1}, pq_qec:rate([])).

@@ -7,12 +7,16 @@
 %%                        (G a common divisor with these cofactors; that it is the greatest is not certified)
 %%   linear(Rows, X)      an exact solution of a linear system, Rows = [{[a_i1, .., a_in], b_i}]:
 %%                        a_i1 x_1 + .. + a_in x_n = b_i for every row, in exact rationals                    (norm_num)
+%%   detector_rate(Ps)    pq_qec:rate/1's firing probability of one detector of an error model, from the
+%%                        probabilities of the mechanisms that flip it: (1 - Π(1 - 2p_e))/2 = r               (norm_num)
+%%   detector_total(Rs)   pq_qec:total/1's expected detection events per shot: Σ r_i = T                      (norm_num)
 %%
 %% Each returns {ok, #{source => LeanSource, verdict => Verdict}} with lean-check's verdict, or {ok, #{source => ..}}
 %% when no checker is asked for (Opts: checker => local | {node, Node} | none, default local when lean_check is
 %% loaded, else none), or {error, Why}. PQCF does not depend on lean-check at build time.
 -module(pq_lean).
--export([factor/1, factor/2, gcd/2, gcd/3, linear/2, linear/3, to_lean/1, check/2, cert_term/2]).
+-export([factor/1, factor/2, gcd/2, gcd/3, linear/2, linear/3, detector_rate/1, detector_rate/2,
+         detector_total/1, detector_total/2, to_lean/1, check/2, cert_term/2]).
 
 %%% Certificates
 
@@ -50,6 +54,31 @@ linear(Rows, X, Opts) ->
     Src = theorem(<<"pqcf_linear">>, [], Eqs, <<"norm_num">>),
     check(Src, Opts).
 
+%% FR-Q01 certified: the detector's firing probability from the mechanisms that flip it. Ps are exact rationals,
+%% as pq_qec:from_dem/1 reads them from the model; the statement repeats them, so a reader checks the mechanism list
+%% and Lean checks the arithmetic.
+%% Opts may carry claim => Rational: the value to certify instead of PQCF's own, which is how a wrong result is
+%% shown to be rejected.
+detector_rate(Ps) -> detector_rate(Ps, #{}).
+detector_rate(Ps, Opts) ->
+    Qs = [num(P) || P <- Ps],
+    R = maps:get(claim, Opts, pq_qec:rate([rat_of(Q) || Q <- Qs])),
+    Lhs = {mul, [{rat, 1, 2}, {add, [1, {mul, [-1, {mul, [{add, [1, {mul, [-2, Q]}]} || Q <- Qs]}]}]}]},
+    check(theorem(<<"pqcf_detector_rate">>, [], [eq(Lhs, num(R))], <<"norm_num">>), Opts).
+
+%% FR-Q03 certified: the expected number of detection events per shot is the sum of the rates (the detectors are
+%% correlated; the expectation is not)
+detector_total(Rs) -> detector_total(Rs, #{}).
+detector_total(Rs, Opts) ->
+    Qs = [num(R) || R <- Rs],
+    T = maps:get(claim, Opts, lists:foldl(fun(Q, A) -> pq_sym_exact:radd(A, rat_of(Q)) end,
+                                          pq_sym_exact:rat(0, 1), Qs)),
+    check(theorem(<<"pqcf_detector_total">>, [], [eq({add, Qs}, num(T))], <<"norm_num">>), Opts).
+
+rat_of({rat, N, D}) -> pq_sym_exact:rat(N, D);
+rat_of(N) when is_integer(N) -> pq_sym_exact:rat(N, 1).
+
+num({N, 1}) -> N;
 num(N) when is_integer(N) -> N;
 num({N, D}) -> {rat, N, D};
 num({rat, _, _} = Q) -> Q.
