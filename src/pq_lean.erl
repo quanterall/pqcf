@@ -23,6 +23,10 @@
 %%                        Lean checks along with the arithmetic (the M3 method)                      (kernel / ring)
 %%   qubit_probability(N, Gates, Pattern)  the same run's outcome probability as the sum of |amplitude|^2 over the
 %%                        matching basis states                                                     (kernel / ring)
+%%   radical_identity(L, R, Tower, Names)  an identity between numbers built from radicals (pq_radical): over ℝ,
+%%                        given the tower's relations as hypotheses (s^4 = 2, t^2 = 3/2 s^2 - 2, ..), L = R, by a
+%%                        linear combination of those relations whose coefficients PQCF computes (method M3)
+%%                                                                                       (linear_combination)
 %%
 %% Each returns {ok, #{source => LeanSource, verdict => Verdict}} with lean-check's verdict, or {ok, #{source => ..}}
 %% when no checker is asked for (Opts: checker => local | {node, Node} | none, default local when lean_check is
@@ -31,7 +35,8 @@
 -export([factor/1, factor/2, gcd/2, gcd/3, linear/2, linear/3, detector_rate/1, detector_rate/2,
          detector_total/1, detector_total/2, identity/2, identity/3, repetition_failure/1,
          repetition_failure/2, binomial_test/2, binomial_test/3, qubit_run/2, qubit_run/3,
-         qubit_probability/3, qubit_probability/4, to_lean/1, check/2, cert_term/2]).
+         qubit_probability/3, qubit_probability/4, radical_identity/4, radical_identity/5, to_lean/1,
+         check/2, cert_term/2]).
 
 %%% Certificates
 
@@ -124,6 +129,55 @@ binomial_test(K, N, Opts) when K >= 0, K =< N ->
             identity({mul, [2, {add, Terms}]}, num(Doubled),
                      Opts#{name => <<"pqcf_binomial_test">>, tactic => <<"norm_num">>})
     end.
+
+%%% Identities over a tower of radicals (FR-R01, decision record Q4, method M3)
+
+%% L and R are pq_radical polynomials over the tower, whose variables are named Names in order. The theorem is stated
+%% over ℝ with each relation as a hypothesis, so it says what is meant - wherever the variables satisfy the
+%% relations, L = R - and `linear_combination` proves it from PQCF's cofactors: L - R = Σ C_k (x_k^d_k - R_k), which
+%% Lean confirms by ring. Opts: name => Binary; lhs => Expression, the left side as the reader should see it (a
+%% permanent of matrix entries, say) rather than expanded - Lean's ring makes the two agree, or the proof fails; and
+%% the usual checker options.
+radical_identity(L, R, Tower, Names) -> radical_identity(L, R, Tower, Names, #{}).
+radical_identity(L, R, Tower, Names, Opts) ->
+    case pq_radical:reduce(pq_radical:sub(L, R), Tower) of
+        {Rem, Cs} when map_size(Rem) =:= 0 ->
+            Name = maps:get(name, Opts, <<"pqcf_radical_identity">>),
+            N = length(Names),
+            Hyps = [[" (h", integer_to_list(K), " : ", ident(V), " ^ ", integer_to_list(D), " = ",
+                     to_real(pq_radical:to_expr(Rk, Names)), ")"]
+                    || {K, V, {D, Rk}} <- lists:zip3(lists:seq(1, N), Names, Tower)],   % free variables: none
+            Combination = lists:join(" + ", [["(", to_real(pq_radical:to_expr(C, Names)), ") * h", integer_to_list(K)]
+                                             || {K, C} <- lists:zip(lists:seq(1, N), Cs), map_size(C) > 0]),
+            Proof = case Combination of [] -> "linear_combination"; _ -> ["linear_combination ", Combination] end,
+            Body = unicode:characters_to_binary(
+                     ["theorem ", Name, " (", lists:join(" ", [ident(V) || V <- Names]), " : ℝ)", Hyps, " :
+    ",
+                      to_real(maps:get(lhs, Opts, pq_radical:to_expr(L, Names))), " = ",
+                      to_real(pq_radical:to_expr(R, Names)),
+                      " := by
+  ", Proof, "
+"]),
+            Depth = max(512, 2 * byte_size(Body)),
+            Src = <<"set_option maxHeartbeats 0 in
+set_option maxRecDepth ", (integer_to_binary(Depth))/binary,
+                    " in
+", Body/binary>>,
+            check(Src, Opts);
+        {Rem, _} ->
+            {error, {pq_lean, {not_an_identity, Rem}}}
+    end.
+
+%% an expression as Lean source over ℝ: the rationals cast to ℝ, which to_lean/1 casts to ℚ
+to_real(N) when is_integer(N), N >= 0 -> integer_to_list(N);
+to_real(N) when is_integer(N) -> ["(", integer_to_list(N), ")"];
+to_real({rat, N, D}) -> ["((", integer_to_list(N), " : ℝ) / ", integer_to_list(D), ")"];
+to_real({sym, X}) -> ident(X);
+to_real({add, []}) -> "0";
+to_real({mul, []}) -> "1";
+to_real({add, L}) -> ["(", lists:join(" + ", [to_real(T) || T <- L]), ")"];
+to_real({mul, L}) -> ["(", lists:join(" * ", [to_real(T) || T <- L]), ")"];
+to_real({pow, X, K}) when is_integer(K), K >= 0 -> ["(", to_real(X), " ^ ", integer_to_list(K), ")"].
 
 %%% Qubit circuits (FR-U01, decision record Q3)
 
