@@ -12,6 +12,10 @@ with the reason it has none: numerical, data, or not yet written),
 arbitrary-precision results: Lean proves exact statements, so only an exact core can be certified, named where there
 is one), **infrastructure** (no mathematical claim).
 
+A **partial** row with no file named is a module whose certificates `pq_lean` writes on demand rather than from a
+stored file: the row names the example that generates and checks them, and its verdicts are in
+[REPRODUCE.md](../REPRODUCE.md). Moving them into stored files here, so `certify_all.sh` covers them, is planned.
+
 Every certificate named in the table has been checked **valid** with lean-check, unless its row says otherwise. The
 latest verdicts are in [`../results/`](../results/), one file per day
 (certificates-YYYY-MM-DD.txt). So a module marked partial can be relied on for what its certificates state; the rest
@@ -28,6 +32,7 @@ of its row says which results are numerical, and how they are checked instead.
 | pq_zonal | partial | zonal.lean astro.lean | the acceleration is the gradient of the potential for every degree n and any axis (formal derivatives, proved term by term and summed by induction), with instances n = 2 .. 8 carrying P_n's coefficients; valid (10 Dec 2026); the prepared J2 closed form equals the degree-2 term (astro.lean) |
 | pq_timescales | infrastructure | | time-scale conversions over the IERS leap-second table (data); round trips tested |
 | pq_integrators | partial | integrators.lean | RK4 to order 4, Dormand-Prince 5(4)'s order conditions, Yoshida's weights from c³ = 2; valid (10 Dec 2026) |
+| pq_sde | numerical | | stochastic differential equations on floats with a seeded random stream: nothing exact to certify. Its exact core is that with no noise `split_step/6` is `pq_integrators:rk4/4`, whose order conditions integrators.lean certifies, and `pq_sde_tests` checks that reduction |
 | pq_relative | partial | astro.lean | the RTN triad orthonormal, inertial → RTN → inertial the identity, HCW's closed form satisfies its equations; valid (10 Dec 2026) |
 | pq_approach | partial | astro.lean | the segment minimum's optimality, the radial band contains the conic; valid (10 Dec 2026) |
 | pq_roots | partial | astro.lean | the bisection step's invariant, golden section keeps the minimiser; valid (10 Dec 2026) |
@@ -95,6 +100,8 @@ of its row says which results are numerical, and how they are checked instead.
 | pq_noise | numerical | | noise channels |
 | pq_sampling | numerical | | boson sampling |
 | pq_stats | numerical | | statistics |
+| pq_mc | partial | | the exact part of sampling (decision record Q2): `binomial_test_half/2`'s p-value is certified by `pq_lean:binomial_test/3` (norm_num), generated on demand by examples/lean/exact_tests.erl and valid there (24 Dec 2026) up to 256 terms of the tail; above that the p-value stays exact and uncertified, the decision p < alpha being the planned statement |
+| pq_qec | partial | | detector statistics of an error model (decision records Q1, Q2): `pq_lean:detector_rate/2` and `detector_total/2` certify a rate and the total, `pq_lean:repetition_failure/2` the repetition code's enumeration against its closed form for every p; generated on demand by examples/lean/detector_rates.erl and exact_tests.erl and valid there (24 Dec 2026), d = 9's in 14 minutes. Not yet certified: `pair_rate/3`, `total_variance/1` |
 | pq_cumulant | planned | | cumulant formulas [polynomial identities] |
 | pq_dicke | planned | | exact Dicke-state results [finite computation] |
 | pq_slh | planned | | SLH network algebra [matrix identities] |
@@ -105,6 +112,7 @@ of its row says which results are numerical, and how they are checked instead.
 | pq_gradient_chain | numerical | | chain-rule gradients |
 | pq_gradient_shift | numerical | | parameter-shift gradients |
 | pq_circuit | infrastructure | | circuit description |
+| pq_qubit | partial | | exact qubit circuits over Q(i)[sqrt 2] (decision record Q3): `pq_lean:qubit_run/3` and `qubit_probability/4` certify a run gate by gate and its outcome probabilities, generated on demand by examples/lean/qubit_demos.erl and valid there (24 Dec 2026) for the Bell, GHZ and teleportation runs and Grover's 43-gate run; the published two-qubit Grover's and Shor-15's statements are written and not yet checked. The gate matrices themselves are tested against a dense reference, not certified |
 | pq_custom_instruction | infrastructure | | instruction registry |
 | pq_api | infrastructure | | public API |
 | pq_app | infrastructure | | application |
