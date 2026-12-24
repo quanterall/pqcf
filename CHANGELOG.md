@@ -33,6 +33,17 @@ the public API is additive.
 
 ### Added
 
+- **`pq_qec`: the exact variance of any sum of detectors** (decision record Q1). `linear_variance/2` gives
+  Var(Σ c_i D_i) — the total detection events, one round's sum, the first round minus the final round — in exact
+  rationals, with `moments/1` computing the rates and the covariances once for many sums, and `total_variance/1`
+  and `covariances/1` beside them. Two detectors that share no error mechanism are exactly uncorrelated, so only the
+  pairs inside some mechanism's detector set contribute: 782 at d = 5, 6,238 of 258,840 at d = 9, the six published
+  memories taking 26 s to 4.5 minutes each. Checked against the enumeration of the mechanisms' outcomes for the total,
+  a contrast and arbitrary rational weights, and against 200,000 Stim shots: the per-shot standard deviation of the
+  total at d = 5, p = 0.6 % is 4.430 exactly and 4.427 sampled. `examples/lean/detector_moments.erl` writes the
+  moments the quantum repository's deployment tests take their thresholds from. Not certified yet: a statement
+  would list every covariance term.
+
 - **`pq_sde`: stochastic differential equations, one step at a time** (request from radiation-monitor's
   Lagrangian particle transport). dY = a(t, Y) dt + b(t, Y) dW with diagonal noise: `euler_maruyama/6` (strong
   order 1/2, weak order 1), `split_step/6` (the drift by `pq_integrators:rk4/4`, then the noise: strong order 1
