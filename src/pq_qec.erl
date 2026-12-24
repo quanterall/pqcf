@@ -9,7 +9,12 @@
 %%   number of the detectors of S (FR-Q02);
 %% - `total/1`: the expected number of detection events per shot, the sum of the rates, exact by linearity even
 %%   though the detectors are correlated (FR-Q03);
-%% - `round_sums/1`: the same per round, from the detectors' third coordinate (FR-Q04).
+%% - `round_sums/1`: the same per round, from the detectors' third coordinate (FR-Q04);
+%% - `total_variance/1`: the variance of that total, exactly (FR-Q07). Two detectors that share no error mechanism
+%%   are exactly uncorrelated, so only the pairs inside some mechanism's detector set contribute, and the sum is
+%%   over those rather than over all pairs: 6,238 of the 258,840 at d = 9, and exact either way;
+%% - `linear_variance/2`: the same for any weighted sum of the detectors, Σ c_i D_i - a round's sum, or the first
+%%   round minus the final round (FR-Q08).
 %%
 %% Code capacity, where the whole failure probability is a polynomial (decision record Q2):
 %%
@@ -22,12 +27,15 @@
 %% All of it in exact rationals, so a result can be certified: `pq_lean:detector_rate/2` and
 %% `pq_lean:detector_total/2` write the Lean statements.
 -module(pq_qec).
--export([from_dem/1, rate/1, parity/2, detector_rates/1, pair_rate/3, total/1, round_sums/1, rounds/1,
-         decimal_string/2, decimal_rational/1, repetition_failure/1, repetition_failure_binomial/1]).
--export_type([model/0]).
+-export([from_dem/1, rate/1, parity/2, detector_rates/1, pair_rate/3, total/1, total_variance/1,
+         covariances/1, moments/1, linear_variance/2, round_sums/1, rounds/1, decimal_string/2, decimal_rational/1, repetition_failure/1,
+         repetition_failure_binomial/1]).
+-export_type([model/0, moments/0]).
 
 -type rational() :: pq_sym_exact:rational().
 -type mechanism() :: {rational(), [non_neg_integer()]}.
+-type moments() :: #{rates := #{non_neg_integer() => rational()},
+                     covariances := #{{non_neg_integer(), non_neg_integer()} => rational()}}.
 -type model() :: #{detectors := non_neg_integer(), mechanisms := [mechanism()],
                    coords := #{non_neg_integer() => [rational()]}}.
 
@@ -164,6 +172,64 @@ pair_rate(M, I, J) ->
 -spec total(model()) -> rational().
 total(M) ->
     maps:fold(fun(_, Q, Acc) -> pq_sym_exact:radd(Acc, Q) end, pq_sym_exact:rat(0, 1), detector_rates(M)).
+
+%% FR-Q07: the variance of the number of detection events in a shot, exactly.
+%%
+%% With A_i = Π(1 - 2p_e) over the mechanisms that flip detector i, the covariance of two detectors is
+%% (A_ij - A_i A_j)/4, and A_ij = A_i A_j / B_ij^2 where B_ij is the product over the mechanisms that flip both. So
+%% a pair inside no common mechanism has covariance exactly zero, and
+%%
+%%     Var = Σ (1 - A_i^2)/4 + (1/2) Σ_{i < j, sharing} A_i A_j (1/B_ij^2 - 1).
+-spec total_variance(model()) -> rational().
+total_variance(#{detectors := N} = M) ->
+    linear_variance(M, maps:from_list([{D, pq_sym_exact:rat(1, 1)} || D <- lists:seq(0, N - 1)])).
+
+%% FR-Q08: Var(Σ c_i D_i) = Σ c_i^2 p_i (1 - p_i) + 2 Σ_{i < j} c_i c_j Cov(D_i, D_j), the second sum over the
+%% pairs that share a mechanism. Coeffs maps a detector to its rational weight; the others weigh zero. M is a model,
+%% or its moments/1, which computes the rates and the covariances once for many sums.
+-spec linear_variance(model() | moments(), #{non_neg_integer() => rational()}) -> rational().
+linear_variance(#{mechanisms := _} = M, Coeffs) -> linear_variance(moments(M), Coeffs);
+linear_variance(#{rates := Rates, covariances := Covs}, Coeffs) ->
+    C = fun(D) -> maps:get(D, Coeffs, pq_sym_exact:rat(0, 1)) end,
+    Diagonal = maps:fold(fun(D, W, Acc) ->
+                                 P = maps:get(D, Rates),
+                                 Pq = pq_sym_exact:rmul(P, pq_sym_exact:rsub(pq_sym_exact:rat(1, 1), P)),
+                                 pq_sym_exact:radd(Acc, pq_sym_exact:rmul(pq_sym_exact:rmul(W, W), Pq))
+                         end, pq_sym_exact:rat(0, 1), Coeffs),
+    Off = maps:fold(fun({I, J}, Cov, Acc) ->
+                            case pq_sym_exact:rmul(C(I), C(J)) of
+                                {0, _} -> Acc;
+                                W -> pq_sym_exact:radd(Acc, pq_sym_exact:rmul(W, Cov))
+                            end
+                    end, pq_sym_exact:rat(0, 1), Covs),
+    pq_sym_exact:radd(Diagonal, pq_sym_exact:rmul(pq_sym_exact:rat(2, 1), Off)).
+
+%% the rates and the covariances of a model, computed once
+-spec moments(model()) -> moments().
+moments(M) -> #{rates => detector_rates(M), covariances => covariances(M)}.
+
+%% every pair of detectors that share a mechanism, with its covariance (the others' is exactly zero)
+-spec covariances(model()) -> #{{non_neg_integer(), non_neg_integer()} => rational()}.
+covariances(#{detectors := N} = M) ->
+    As = maps:from_list([{D, parity(M, [D])} || D <- lists:seq(0, N - 1)]),
+    maps:map(fun({I, J}, B) ->
+                     Factor = pq_sym_exact:rsub(pq_sym_exact:rinv(pq_sym_exact:rmul(B, B)), pq_sym_exact:rat(1, 1)),
+                     pq_sym_exact:rmul(pq_sym_exact:rmul(maps:get(I, As), maps:get(J, As)),
+                                       pq_sym_exact:rmul(Factor, pq_sym_exact:rat(1, 4)))
+             end, shared(M)).
+
+%% {I, J} => the product of (1 - 2p_e) over the mechanisms that flip both, for the pairs where that is not empty
+shared(#{mechanisms := Ms}) ->
+    lists:foldl(fun({P, Ds}, Acc) ->
+                        Factor = pq_sym_exact:rsub(pq_sym_exact:rat(1, 1),
+                                                   pq_sym_exact:rmul(pq_sym_exact:rat(2, 1), P)),
+                        lists:foldl(fun(Key, Inner) ->
+                                            maps:update_with(Key, fun(X) -> pq_sym_exact:rmul(X, Factor) end,
+                                                             Factor, Inner)
+                                    end, Acc, pairs_of(Ds))
+                end, #{}, Ms).
+
+pairs_of(Ds) -> [{I, J} || I <- Ds, J <- Ds, I < J].
 
 %% the expected detection events per round, by the detectors' third coordinate (Stim's convention for a memory)
 -spec round_sums(model()) -> #{rational() => rational()}.

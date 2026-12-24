@@ -77,6 +77,66 @@ empty_test() ->
     ?assertEqual({0, 1}, pq_qec:total(M)),
     ?assertEqual({0, 1}, pq_qec:rate([])).
 
+%%% The variance of the total (FR-Q07)
+
+%% against the enumeration of the mechanisms' outcomes, on a model whose mechanisms overlap
+variance_test() ->
+    Ms = [{{1, 100}, [0, 1]}, {{1, 50}, [1]}, {{3, 100}, [0, 1, 2]}],
+    M = #{detectors => 3, mechanisms => Ms, coords => #{}},
+    {E, E2} = moments(Ms, 3),
+    ?assertEqual(E, pq_qec:total(M)),
+    ?assertEqual(pq_sym_exact:rsub(E2, pq_sym_exact:rmul(E, E)), pq_qec:total_variance(M)),
+    % every pair here shares a mechanism, so all three covariances are listed
+    ?assertEqual(3, maps:size(pq_qec:covariances(M))).
+
+%% a weighted sum against the enumeration: all weights one is the total; D0 - D2 is a contrast
+linear_variance_test() ->
+    Ms = [{{1, 100}, [0, 1]}, {{1, 50}, [1]}, {{3, 100}, [0, 1, 2]}, {{1, 20}, [2]}],
+    M = #{detectors => 3, mechanisms => Ms, coords => #{}},
+    All = #{0 => {1, 1}, 1 => {1, 1}, 2 => {1, 1}},
+    ?assertEqual(pq_qec:total_variance(M), pq_qec:linear_variance(M, All)),
+    Contrast = #{0 => {1, 1}, 2 => {-1, 1}},
+    ?assertEqual(weighted_variance(Ms, Contrast), pq_qec:linear_variance(M, Contrast)),
+    Odd = #{0 => {1, 2}, 1 => {-3, 1}, 2 => {2, 3}},
+    ?assertEqual(weighted_variance(Ms, Odd), pq_qec:linear_variance(M, Odd)).
+
+%% Var(Σ c_i D_i) over the 2^m outcomes of the mechanisms
+weighted_variance(Ms, Coeffs) ->
+    {E, E2} = lists:foldl(fun(B, {Sa, Sb}) ->
+                                  Bits = [(B bsr I) band 1 || I <- lists:seq(0, length(Ms) - 1)],
+                                  {W, Fired} = outcome(Ms, Bits),
+                                  X = lists:foldl(fun(D, Acc) -> pq_sym_exact:radd(Acc, maps:get(D, Coeffs, {0, 1})) end,
+                                                  {0, 1}, Fired),
+                                  {pq_sym_exact:radd(Sa, pq_sym_exact:rmul(W, X)),
+                                   pq_sym_exact:radd(Sb, pq_sym_exact:rmul(W, pq_sym_exact:rmul(X, X)))}
+                          end, {{0, 1}, {0, 1}}, lists:seq(0, (1 bsl length(Ms)) - 1)),
+    pq_sym_exact:rsub(E2, pq_sym_exact:rmul(E, E)).
+
+%% detectors that share no mechanism are exactly uncorrelated, and then the variance is the diagonal alone
+independent_test() ->
+    {ok, M} = pq_qec:from_dem(<<"error(0.1) D0\nerror(0.2) D1\nerror(0.3) D2\n">>),
+    ?assertEqual(#{}, pq_qec:covariances(M)),
+    Rates = pq_qec:detector_rates(M),
+    Diagonal = lists:foldl(fun(D, Acc) ->
+                                  P = maps:get(D, Rates),
+                                  pq_sym_exact:radd(Acc, pq_sym_exact:rmul(P, pq_sym_exact:rsub({1, 1}, P)))
+                          end, {0, 1}, [0, 1, 2]),
+    ?assertEqual(Diagonal, pq_qec:total_variance(M)),
+    % and a shared mechanism makes the covariance positive
+    {ok, N} = pq_qec:from_dem(<<"error(0.1) D0 D1\n">>),
+    [{_, Cov}] = maps:to_list(pq_qec:covariances(N)),
+    ?assert(pq_sym_exact:rcmp(Cov, {0, 1}) > 0).
+
+%% {E[T], E[T^2]} over the 2^m outcomes of the mechanisms
+moments(Ms, _N) ->
+    lists:foldl(fun(B, {Sa, Sb}) ->
+                        Bits = [(B bsr I) band 1 || I <- lists:seq(0, length(Ms) - 1)],
+                        {W, Fired} = outcome(Ms, Bits),
+                        T = pq_sym_exact:rat(length(Fired), 1),
+                        {pq_sym_exact:radd(Sa, pq_sym_exact:rmul(W, T)),
+                         pq_sym_exact:radd(Sb, pq_sym_exact:rmul(W, pq_sym_exact:rmul(T, T)))}
+                end, {{0, 1}, {0, 1}}, lists:seq(0, (1 bsl length(Ms)) - 1)) .
+
 %%% Code capacity (FR-Q05, FR-Q06)
 
 %% the enumeration has one term per failing pattern, and the two polynomials agree term by term after expansion
