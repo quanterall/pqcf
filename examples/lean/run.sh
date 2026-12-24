@@ -7,6 +7,9 @@
 #   LEAN_CHECK_SRC=../erlang-lean4 sh examples/lean/run.sh                         # the three examples
 #   LEAN_CHECK_SRC=../erlang-lean4 DEMO=certify_published sh examples/lean/run.sh  # published results (T7, T8)
 #   LEAN_CHECK_SRC=../erlang-lean4 DEMO=detector_rates sh examples/lean/run.sh     # exact detector rates (Q1)
+#   LEAN_CHECK_SRC=../erlang-lean4 DEMO=exact_tests sh examples/lean/run.sh       # repetition code, binomial tests (Q2)
+#   LEAN_CHECK_SRC=../erlang-lean4 DEMO=repetition_values sh examples/lean/run.sh # the sweep's exact values (Q2)
+#   LEAN_CHECK_SRC=../erlang-lean4 DEMO=qubit_demos sh examples/lean/run.sh      # the demos' probabilities (Q3)
 # The containers are capped at LEAN_CHECK_MEMORY (8g) and PQCF_MEMORY (4g).
 set -e
 cd "$(dirname "$0")/../.."
@@ -25,7 +28,9 @@ docker run -d --rm --name "lc-$$" --hostname lc --network "$NET" --memory="${LEA
 docker run --rm --hostname pq --network "$NET" --memory="${PQCF_MEMORY:-4g}" -v "$PWD":/src:ro pqcf-dev sh -c "
   mkdir /w && cd /src && tar --exclude=./_build -cf - . | (cd /w && tar xf -) && cd /w && rebar3 compile >/dev/null &&
   erlc -o /tmp examples/lean/pq_lean_demo.erl examples/lean/certify_published.erl \
-    examples/lean/detector_rates.erl comparison/form/compare.erl &&
+    examples/lean/detector_rates.erl examples/lean/exact_tests.erl examples/lean/repetition_values.erl \
+    examples/lean/qubit_demos.erl \
+    comparison/form/compare.erl &&
   erl -sname pqcf -setcookie $COOKIE -noshell -pa _build/default/lib/*/ebin -pa /tmp -eval '
     Node = lean_check@lc,
     Wait = fun W(0) -> error(lean_check_not_ready);

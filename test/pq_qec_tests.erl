@@ -76,3 +76,31 @@ empty_test() ->
     {ok, M} = pq_qec:from_dem(<<"error(0) D0\ndetector(0, 0, 0) D0\n">>),
     ?assertEqual({0, 1}, pq_qec:total(M)),
     ?assertEqual({0, 1}, pq_qec:rate([])).
+
+%%% Code capacity (FR-Q05, FR-Q06)
+
+%% the enumeration has one term per failing pattern, and the two polynomials agree term by term after expansion
+repetition_test() ->
+    [begin
+         {add, Terms} = pq_qec:repetition_failure(D),
+         % for odd d exactly half of the 2^d patterns have more than half of their bits flipped
+         ?assertEqual(1 bsl (D - 1), length(Terms)),
+         {add, Closed} = pq_qec:repetition_failure_binomial(D),
+         ?assertEqual((D + 1) div 2, length(Closed))
+     end || D <- [3, 5, 7, 9]],
+    % and the same value at a point: d = 3 gives 3p^2(1 - p) + p^3, which is 28/1000 at p = 1/10
+    ?assertEqual({7, 250}, at(pq_qec:repetition_failure(3), {1, 10})),
+    ?assertEqual({7, 250}, at(pq_qec:repetition_failure_binomial(3), {1, 10})),
+    % d = 5 at p = 1/2 is a half: a majority of five fair bits is as likely to be wrong as right
+    ?assertEqual({1, 2}, at(pq_qec:repetition_failure(5), {1, 2})),
+    ?assertEqual({1, 2}, at(pq_qec:repetition_failure_binomial(5), {1, 2})),
+    % no error at p = 0, certain failure at p = 1
+    [?assertEqual({0, 1}, at(pq_qec:repetition_failure(D), {0, 1})) || D <- [3, 5, 7]],
+    [?assertEqual({1, 1}, at(pq_qec:repetition_failure(D), {1, 1})) || D <- [3, 5, 7]].
+
+%% the expression at p = Q, in exact rationals
+at({add, Ts}, Q) -> lists:foldl(fun(T, A) -> pq_sym_exact:radd(A, at(T, Q)) end, {0, 1}, Ts);
+at({mul, Ts}, Q) -> lists:foldl(fun(T, A) -> pq_sym_exact:rmul(A, at(T, Q)) end, {1, 1}, Ts);
+at({pow, E, K}, Q) -> lists:foldl(fun(_, A) -> pq_sym_exact:rmul(A, at(E, Q)) end, {1, 1}, lists:seq(1, K));
+at({sym, p}, Q) -> Q;
+at(N, _) when is_integer(N) -> pq_sym_exact:rat(N, 1).

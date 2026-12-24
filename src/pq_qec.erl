@@ -11,11 +11,19 @@
 %%   though the detectors are correlated (FR-Q03);
 %% - `round_sums/1`: the same per round, from the detectors' third coordinate (FR-Q04).
 %%
+%% Code capacity, where the whole failure probability is a polynomial (decision record Q2):
+%%
+%% - `repetition_failure/1`: the logical failure probability of a distance-d repetition code under majority
+%%   decoding, as the sum over the 2^d error patterns that fail (FR-Q05);
+%% - `repetition_failure_binomial/1`: the same as the binomial tail, the closed form the published sweep uses
+%%   (FR-Q06). The two are the same polynomial in p, which `pq_lean:repetition_failure/2` has Lean prove for every
+%%   p, instead of comparing them at a few values.
+%%
 %% All of it in exact rationals, so a result can be certified: `pq_lean:detector_rate/2` and
 %% `pq_lean:detector_total/2` write the Lean statements.
 -module(pq_qec).
 -export([from_dem/1, rate/1, parity/2, detector_rates/1, pair_rate/3, total/1, round_sums/1, rounds/1,
-         decimal_string/2]).
+         decimal_string/2, decimal_rational/1, repetition_failure/1, repetition_failure_binomial/1]).
 -export_type([model/0]).
 
 -type rational() :: pq_sym_exact:rational().
@@ -89,6 +97,9 @@ target(<<"L", N/binary>>) -> {l, binary_to_integer(N)};
 target(Other) -> throw({target, Other}).
 
 %% a decimal as an exact rational: "0.0012", "1e-05", "3" (the number as written, not a float)
+-spec decimal_rational(binary() | string()) -> rational().
+decimal_rational(Bin) -> decimal(Bin).
+
 -spec decimal(binary() | string()) -> rational().
 decimal(Bin) ->
     B = string:trim(iolist_to_binary([Bin])),
@@ -173,6 +184,39 @@ round_of(D, C) ->
         [_, _, T | _] -> T;
         _ -> undefined
     end.
+
+%%% Code capacity
+
+%% FR-Q05: the logical failure probability of a distance-d repetition code (d physical bits, perfect syndrome
+%% extraction, majority decoding), as the sum over the error patterns that fail: one term p^k (1 - p)^(d - k) per
+%% failing pattern, so the certificate checks the enumeration itself and not a regrouping of it. The decoder takes
+%% the majority value, and a tie (even d) is broken towards no flip, so a pattern fails exactly when 2k > d.
+-spec repetition_failure(pos_integer()) -> pq_symbolic:sym_expr().
+repetition_failure(D) when D >= 1, D =< 20 ->
+    {add, [term(weight(Pattern), D) || Pattern <- patterns(D), fails(Pattern, D)]}.
+
+%% FR-Q06: the same probability as the binomial tail over the failing weights
+-spec repetition_failure_binomial(pos_integer()) -> pq_symbolic:sym_expr().
+repetition_failure_binomial(D) when D >= 1, D =< 20 ->
+    {add, [{mul, [binomial(D, K), term(K, D)]} || K <- lists:seq(0, D), 2 * K > D]}.
+
+%% p^k (1 - p)^(d - k)
+term(K, D) -> {mul, [pow({sym, p}, K), pow({add, [1, {mul, [-1, {sym, p}]}]}, D - K)]}.
+
+pow(_, 0) -> 1;
+pow(E, 1) -> E;
+pow(E, K) -> {pow, E, K}.
+
+patterns(D) -> [[(B bsr I) band 1 || I <- lists:seq(0, D - 1)] || B <- lists:seq(0, (1 bsl D) - 1)].
+
+weight(Pattern) -> lists:sum(Pattern).
+
+%% majority decoding: the decoder flips every bit when more than half of them are flipped, and a tie stays
+fails(Pattern, D) -> 2 * weight(Pattern) > D.
+
+binomial(N, K) ->
+    M = min(K, N - K),
+    lists:foldl(fun(I, A) -> A * (N - M + I) div I end, 1, lists:seq(1, M)).
 
 %%% Reading a result
 

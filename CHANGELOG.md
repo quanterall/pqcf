@@ -7,6 +7,12 @@ the public API is additive.
 
 ### Fixed
 
+- **No certificate raised `maxRecDepth`.** Lean's default of 512 is a few hundred terms deep, and past it a true
+  identity comes back `invalid`: the kernel stops inside `PqcfCert.eval` on the reflective path (found on the
+  256-pattern enumeration of the repetition code at d = 9, which failed while d = 7 passed), and the elaborator
+  stops inside the conjunction on the tactic path (found on Grover's 43-gate run, 344 equations). Both writers now
+  set `maxRecDepth` with the size of the statement, so every certificate carries the option line (lean-check allows
+  it and `maxHeartbeats`, nothing else).
 - **`pq_pc:pc_plane` and `pc/4,5` were badly wrong when the covariance is narrow against the hard-body radius.**
   Examples: 1.5e-15 for a true 5.8e-3, and 6.4e-5 for a true 0.256. The cause was a 48×48 quadrature over the disc,
   whose points were too sparse for a narrow Gaussian.
@@ -21,6 +27,40 @@ the public API is additive.
   quick check were rerun.
 
 ### Added
+
+- **`pq_qubit`: exact qubit circuits** (decision record [Q3](docs/decisions/Q3-exact-qubit-circuits.md)). The state
+  vector of a small circuit in exact arithmetic over ℚ(i)[√2], where every entry of the demos' gate set lives: X, Y,
+  Z, H, S, T, a phase of 2π/2^k, CNOT, CZ, SWAP, CCX and `control` around any of them. Probabilities come out as the
+  numbers they are — 121/128 for Grover on three qubits after two iterations, (2 ± √2)/4 for H T H — and
+  `rational/1` says which are rational. Checked against a dense reference built from the textbook matrices
+  independently of the module, on circuits of up to four qubits.
+- **`pq_lean:qubit_run/3` and `qubit_probability/4`** certify the run gate by gate and the probability that follows
+  from the final amplitudes, as polynomials in s for √2 and j for i with the relations s² = 2 and j² = −1 carried as
+  cofactors Lean checks (the M3 method). Valid for a Bell pair's run (903 bytes, 1.1 s), a GHZ state's (2.1 kB),
+  teleportation's (5.8 kB, 6.9 s) and Grover's 43-gate run on three qubits (41.7 kB, 344 equations, 447 s), with a
+  wrong probability invalid; a probability is one identity of about 250 bytes however long the circuit.
+- **The published demo circuits, exactly**: the Bell pair at a half, the published two-qubit Grover at certainty on
+  |11>, Grover on three qubits at 121/128 after two iterations, and Shor for N = 15, a = 7, whose counting register
+  reads one of four values at exactly a quarter each and nothing else - the period 4, and so the factors 3 and 5.
+  The demos' `cp(-pi/2)` and `cp(-pi/4)` are the ring's inverse phases. The teleportation demo's random angles do
+  not close in the ring and stay outside this record.
+
+- **`pq_mc`: the exact part of sampling** (decision record
+  [Q2](docs/decisions/Q2-exact-tests-and-code-capacity.md)). `binomial_pmf/3`, `binomial_cdf/3` and `binomial_sf/3`
+  for a rational probability, and `binomial_test_half/2`, the two-sided p-value of K of N against 1/2 that the
+  comparisons of two samplers use. Every point probability has 2^N under it, so the tail is one sum of binomial
+  coefficients and the computation stays in integers: 35 ms at N = 10,000. The values agree with SciPy's
+  `binomtest` to its own float precision (relative difference 0 to 1e-10 over a range of K and N), and are exact.
+- **The repetition code's failure probability as a polynomial**: `pq_qec:repetition_failure/1` enumerates the error
+  patterns that majority decoding fails on, one term each, and `repetition_failure_binomial/1` writes the binomial
+  closed form the published sweep uses. `pq_lean:repetition_failure/2` has Lean prove the two equal **for every p**
+  (reflection, decided by the kernel), where the sweep compares them at 22 values of p with a worst difference of
+  8e-22. Valid at every distance the sweep publishes; the kernel's cost grows steeply, from 2 s at d = 3 and 5 and
+  7 s at d = 7 to 14 minutes for the 256 patterns of d = 9 (20 kB of source), so that one is asked with a
+  `timeout`. `ring` does not carry d = 9 at all.
+- **`pq_lean:binomial_test/3`** certifies a p-value as a sum of exact point probabilities (`norm_num`), up to
+  `max_terms` (256) of them, and **`pq_lean:identity/3`** certifies any identity between two canonical expressions,
+  which both of the above are built on.
 
 - **`pq_qec`: the detector statistics of an error model, exactly** (decision record
   [Q1](docs/decisions/Q1-detector-error-models.md)). `from_dem/1` reads a detector error model in Stim's flattened
