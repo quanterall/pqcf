@@ -7,6 +7,11 @@ the public API is additive.
 
 ### Fixed
 
+- **The application did not start without the Rust NIF.** `native/build.sh` says the pure-Erlang modules work
+  without it and that only `pq_nif`'s functions raise `nif_not_loaded`, but `pq_app:start/2` called
+  `pq_nif:check_version/0` — one of those functions — before starting the supervisor, so on a machine without cargo
+  `application:start(pq)` failed outright and a dependent had to load `pq` as a library instead. The NIF's absence
+  is now a warning, a version mismatch is still an error, and `pq_app_tests` covers both.
 - **No certificate raised `maxRecDepth`.** Lean's default of 512 is a few hundred terms deep, and past it a true
   identity comes back `invalid`: the kernel stops inside `PqcfCert.eval` on the reflective path (found on the
   256-pattern enumeration of the repetition code at d = 9, which failed while d = 7 passed), and the elaborator
