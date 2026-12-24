@@ -36,6 +36,9 @@ in a container without network access.
 | `pq_lean:linear(Rows, X, Opts)` | X solves the system, Rows = `[{[a_i1, .., a_in], b_i}]` | `norm_num` |
 | `pq_lean:detector_rate(Ps, Opts)` | `pq_qec:rate/1`'s firing probability of one detector of an error model: (1 − Π(1 − 2p_e))/2 = r, over the mechanisms that flip it ([Q1](decisions/Q1-detector-error-models.md)) | `norm_num` |
 | `pq_lean:detector_total(Rs, Opts)` | `pq_qec:total/1`'s expected detection events per shot: Σ r_i = T | `norm_num` |
+| `pq_lean:repetition_failure(D, Opts)` | `pq_qec`'s enumeration over the 2^d error patterns equals its binomial closed form, as polynomials in p, so for every p ([Q2](decisions/Q2-exact-tests-and-code-capacity.md)) | kernel (reflection) |
+| `pq_lean:binomial_test(K, N, Opts)` | `pq_mc:binomial_test_half/2`'s p-value: twice the smaller tail of Binomial(N, 1/2) is the rational PQCF reports, as a sum of the exact point probabilities (up to `max_terms`) | `norm_num` |
+| `pq_lean:identity(L, R, Opts)` | any identity between two canonical expressions; `name` and `tactic` in `Opts` | kernel or `ring` |
 
 `detector_rate` and `detector_total` take `claim => Rational` as well: the value to certify instead of PQCF's own,
 which is how a wrong result is shown to be rejected.

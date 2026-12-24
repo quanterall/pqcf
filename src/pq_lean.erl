@@ -10,13 +10,20 @@
 %%   detector_rate(Ps)    pq_qec:rate/1's firing probability of one detector of an error model, from the
 %%                        probabilities of the mechanisms that flip it: (1 - Π(1 - 2p_e))/2 = r               (norm_num)
 %%   detector_total(Rs)   pq_qec:total/1's expected detection events per shot: Σ r_i = T                      (norm_num)
+%%   identity(L, R)       any two canonical expressions are equal (reflection when the coefficients are
+%%                        integers, else a tactic); Opts: name, tactic                                 (kernel / ring)
+%%   repetition_failure(D) pq_qec's enumeration over the 2^d error patterns equals its binomial closed form, as
+%%                        polynomials in p, so for every p and not only at the sampled points      (kernel / ring)
+%%   binomial_test(K, N)  pq_mc:binomial_test_half/2's p-value: twice the smaller tail of Binomial(N, 1/2) is the
+%%                        rational PQCF reports (the published value is min(1, that))                   (norm_num)
 %%
 %% Each returns {ok, #{source => LeanSource, verdict => Verdict}} with lean-check's verdict, or {ok, #{source => ..}}
 %% when no checker is asked for (Opts: checker => local | {node, Node} | none, default local when lean_check is
 %% loaded, else none), or {error, Why}. PQCF does not depend on lean-check at build time.
 -module(pq_lean).
 -export([factor/1, factor/2, gcd/2, gcd/3, linear/2, linear/3, detector_rate/1, detector_rate/2,
-         detector_total/1, detector_total/2, to_lean/1, check/2, cert_term/2]).
+         detector_total/1, detector_total/2, identity/2, identity/3, repetition_failure/1,
+         repetition_failure/2, binomial_test/2, binomial_test/3, to_lean/1, check/2, cert_term/2]).
 
 %%% Certificates
 
@@ -75,6 +82,41 @@ detector_total(Rs, Opts) ->
                                           pq_sym_exact:rat(0, 1), Qs)),
     check(theorem(<<"pqcf_detector_total">>, [], [eq({add, Qs}, num(T))], <<"norm_num">>), Opts).
 
+%% Any identity between two canonical expressions. Opts: name => Binary (the theorem's name), tactic => Binary (the
+%% proof for the statement over ℚ; the default is norm_num for an identity between numbers and ring where symbols
+%% appear). Integer coefficients take the reflective path (PqcfCert, decided by Lean's kernel), which scales.
+identity(L, R) -> identity(L, R, #{}).
+identity(L, R, Opts) ->
+    Name = maps:get(name, Opts, <<"pqcf_identity">>),
+    Tactic = maps:get(tactic, Opts, case vars([L, R]) of [] -> <<"norm_num">>; _ -> <<"ring">> end),
+    check(identities(Name, [{L, R}], Tactic, Opts), Opts).
+
+%% FR-Q05 and FR-Q06 certified: the enumeration over the error patterns and the binomial closed form are the same
+%% polynomial in p. A statement about every p, where the published sweep compares the two at 22 values of it.
+repetition_failure(D) -> repetition_failure(D, #{}).
+repetition_failure(D, Opts) ->
+    identity(pq_qec:repetition_failure(D), pq_qec:repetition_failure_binomial(D),
+             Opts#{name => <<"pqcf_repetition_failure">>}).
+
+%% FR-M02 certified: twice the smaller tail of Binomial(N, 1/2) at K, as a sum of the exact point probabilities.
+%% PQCF's p-value is that value capped at 1; the cap is a definition, the sum is the content. The statement lists
+%% every point probability, so it grows with the smaller tail: it is written while that tail has at most max_terms
+%% (256) of them, and refused above, where a reader could check the list against nothing and the source would run to
+%% megabytes. The p-value itself stays exact at any N; a compact certificate for large N (the decision p < alpha,
+%% rather than the value) is the decision record's next step.
+binomial_test(K, N) -> binomial_test(K, N, #{}).
+binomial_test(K, N, Opts) when K >= 0, K =< N ->
+    M = min(K, N - K),
+    case M + 1 > maps:get(max_terms, Opts, 256) of
+        true -> {error, {pq_lean, {certificate_too_large, M + 1}}};
+        false ->
+            {S, Cs} = pq_mc:tail_sum(M, N),
+            Terms = [num(pq_sym_exact:rat(C, 1 bsl N)) || C <- Cs],
+            Doubled = pq_sym_exact:rat(2 * S, 1 bsl N),
+            identity({mul, [2, {add, Terms}]}, num(Doubled),
+                     Opts#{name => <<"pqcf_binomial_test">>, tactic => <<"norm_num">>})
+    end.
+
 rat_of({rat, N, D}) -> pq_sym_exact:rat(N, D);
 rat_of(N) when is_integer(N) -> pq_sym_exact:rat(N, 1).
 
@@ -100,6 +142,10 @@ integral(L) when is_list(L) -> lists:all(fun integral/1, L);
 integral(_) -> true.
 
 %% theorem Name : forall rho : N -> Q, eval rho L1 = eval rho R1 /\ .. := fun rho => <cert .., ..>
+%%
+%% maxRecDepth is raised with the size of the statement: the kernel evaluates PqcfCert.eval by recursion, and the
+%% default 512 stops a few hundred terms in (a 256-term enumeration at d = 9 failed on it while d = 7 passed).
+%% lean-check allows this option and maxHeartbeats, and nothing else.
 reflect(Name, Pairs) ->
     Vars = vars(lists:append([[L, R] || {L, R} <- Pairs])),
     Index = maps:from_list(lists:zip(Vars, lists:seq(0, length(Vars) - 1))),
@@ -107,8 +153,18 @@ reflect(Name, Pairs) ->
     Eqs = [["PqcfCert.eval ρ (", cert_term(L, Index), ") = PqcfCert.eval ρ (", cert_term(R, Index), ")"] || {L, R} <- Pairs],
     Proofs = [["PqcfCert.cert _ _ (by decide +kernel) ρ"] || _ <- Pairs],
     Proof = case Proofs of [P] -> P; _ -> ["⟨", lists:join(", ", Proofs), "⟩"] end,
-    unicode:characters_to_binary(["set_option maxHeartbeats 0 in\n", Legend, "theorem ", Name, " : ∀ ρ : ℕ → ℚ,\n    ",
+    Depth = rec_depth(Pairs),
+    unicode:characters_to_binary(["set_option maxHeartbeats 0 in\nset_option maxRecDepth ", integer_to_list(Depth),
+                                  " in\n", Legend, "theorem ", Name, " : ∀ ρ : ℕ → ℚ,\n    ",
                                   lists:join(" ∧\n    ", Eqs), " :=\n  fun ρ => ", Proof, "\n"]).
+
+%% 512 (Lean's default) or 16 times the number of nodes, whichever is larger
+rec_depth(Pairs) -> max(512, 16 * lists:sum([term_nodes(L) + term_nodes(R) || {L, R} <- Pairs])).
+
+term_nodes({add, Ts}) -> 1 + lists:sum([term_nodes(T) || T <- Ts]);
+term_nodes({mul, Ts}) -> 1 + lists:sum([term_nodes(T) || T <- Ts]);
+term_nodes({pow, X, _}) -> 1 + term_nodes(X);
+term_nodes(_) -> 1.
 
 %% an expression as a PqcfCert.E term (sums and products as balanced trees: depth log n, within the parser's limits)
 cert_term(N, _) when is_integer(N), N >= 0 -> [".c ", integer_to_list(N)];

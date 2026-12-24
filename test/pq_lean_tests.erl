@@ -58,3 +58,33 @@ detector_total_test() ->
     % integers stay integers
     T = src(pq_lean:detector_total([{1, 2}, {1, 2}], #{checker => none})),
     ?assertMatch({_, _}, binary:match(T, <<"= 1 := by"/utf8>>)).
+
+%% a plain identity: integer coefficients take the reflective path, a name and a tactic can be asked for
+identity_test() ->
+    S = src(pq_lean:identity({add, [{pow, {sym, x}, 2}, 1]}, {add, [1, {pow, {sym, x}, 2}]}, #{checker => none})),
+    ?assertMatch({_, _}, binary:match(S, <<"theorem pqcf_identity : ∀ ρ : ℕ → ℚ,"/utf8>>)),
+    T = src(pq_lean:identity({mul, [{rat, 1, 2}, 2]}, 1, #{checker => none})),
+    ?assertMatch({_, _}, binary:match(T, <<":= by\n  norm_num">>)),
+    U = src(pq_lean:identity({sym, x}, {sym, x}, #{checker => none, name => <<"pqcf_trivial">>,
+                                                   method => tactic})),
+    ?assertMatch({_, _}, binary:match(U, <<"theorem pqcf_trivial (x : ℚ)"/utf8>>)),
+    ?assertMatch({_, _}, binary:match(U, <<":= by\n  ring">>)).
+
+%% the repetition code: the enumeration over the 2^d patterns against the binomial closed form, for every p
+repetition_failure_test() ->
+    S = src(pq_lean:repetition_failure(3, #{checker => none})),
+    ?assertMatch({_, _}, binary:match(S, <<"-- variables: v 0 = p">>)),
+    ?assertMatch({_, _}, binary:match(S, <<"theorem pqcf_repetition_failure : ∀ ρ : ℕ → ℚ,"/utf8>>)),
+    ?assertMatch({_, _}, binary:match(S, <<"PqcfCert.cert _ _ (by decide +kernel)">>)),
+    % the statement grows with the enumeration, not with the closed form
+    ?assert(byte_size(src(pq_lean:repetition_failure(9, #{checker => none}))) > 10 * byte_size(S)).
+
+%% the p-value of a two-sided binomial test at P = 1/2, as the sum of exact point probabilities
+binomial_test_test() ->
+    S = src(pq_lean:binomial_test(3, 10, #{checker => none})),
+    ?assertEqual(<<"set_option maxHeartbeats 0 in\ntheorem pqcf_binomial_test :\n    "
+                   "((2 * (((1 : \x{211a}) / 1024) + ((5 : \x{211a}) / 512) + ((45 : \x{211a}) / 1024) + "
+                   "((15 : \x{211a}) / 128))) : \x{211a}) = ((11 : \x{211a}) / 32) := by\n  norm_num\n"/utf8>>, S),
+    % PQCF's p-value is that value capped at 1
+    ?assertEqual({11, 32}, pq_mc:binomial_test_half(3, 10)),
+    ?assertEqual({1, 1}, pq_mc:binomial_test_half(5, 10)).

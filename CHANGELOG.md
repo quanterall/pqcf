@@ -7,6 +7,10 @@ the public API is additive.
 
 ### Fixed
 
+- **Reflective certificates did not raise `maxRecDepth`.** Lean's default of 512 stops the kernel a few hundred
+  terms into `PqcfCert.eval`, and the certificate comes back `invalid` although the identity holds: found on the
+  256-term enumeration of the repetition code at d = 9, which failed while d = 7 passed. `pq_lean` now sets
+  `maxRecDepth` with the size of the statement (lean-check allows this option and `maxHeartbeats`, nothing else).
 - **`pq_pc:pc_plane` and `pc/4,5` were badly wrong when the covariance is narrow against the hard-body radius.**
   Examples: 1.5e-15 for a true 5.8e-3, and 6.4e-5 for a true 0.256. The cause was a 48×48 quadrature over the disc,
   whose points were too sparse for a narrow Gaussian.
@@ -21,6 +25,23 @@ the public API is additive.
   quick check were rerun.
 
 ### Added
+
+- **`pq_mc`: the exact part of sampling** (decision record
+  [Q2](docs/decisions/Q2-exact-tests-and-code-capacity.md)). `binomial_pmf/3`, `binomial_cdf/3` and `binomial_sf/3`
+  for a rational probability, and `binomial_test_half/2`, the two-sided p-value of K of N against 1/2 that the
+  comparisons of two samplers use. Every point probability has 2^N under it, so the tail is one sum of binomial
+  coefficients and the computation stays in integers: 35 ms at N = 10,000. The values agree with SciPy's
+  `binomtest` to its own float precision (relative difference 0 to 1e-10 over a range of K and N), and are exact.
+- **The repetition code's failure probability as a polynomial**: `pq_qec:repetition_failure/1` enumerates the error
+  patterns that majority decoding fails on, one term each, and `repetition_failure_binomial/1` writes the binomial
+  closed form the published sweep uses. `pq_lean:repetition_failure/2` has Lean prove the two equal **for every p**
+  (reflection, decided by the kernel), where the sweep compares them at 22 values of p with a worst difference of
+  8e-22. Valid at every distance the sweep publishes; the kernel's cost grows steeply, from 2 s at d = 3 and 5 and
+  7 s at d = 7 to 14 minutes for the 256 patterns of d = 9 (20 kB of source), so that one is asked with a
+  `timeout`. `ring` does not carry d = 9 at all.
+- **`pq_lean:binomial_test/3`** certifies a p-value as a sum of exact point probabilities (`norm_num`), up to
+  `max_terms` (256) of them, and **`pq_lean:identity/3`** certifies any identity between two canonical expressions,
+  which both of the above are built on.
 
 - **`pq_qec`: the detector statistics of an error model, exactly** (decision record
   [Q1](docs/decisions/Q1-detector-error-models.md)). `from_dem/1` reads a detector error model in Stim's flattened
