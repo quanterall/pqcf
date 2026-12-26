@@ -44,7 +44,7 @@ noncomputable def A4 (k : ℕ) (x : ℝ) : ℝ :=
 
 /-- an antiderivative of -x^k log^3 x -/
 noncomputable def A3 (k : ℕ) (x : ℝ) : ℝ :=
-  let c : ℝ := k + 1
+  let c : ℝ := k + 1;
   -(x ^ k * (x * Real.log x ^ 3 / c - 3 * (x * Real.log x ^ 2) / c ^ 2 + 6 * (x * Real.log x ^ 1) / c ^ 3
     - 6 * (x * Real.log x ^ 0) / c ^ 4))
 
@@ -118,7 +118,10 @@ theorem int3 (k : ℕ) : IntervalIntegrable (fun x : ℝ => x ^ k * Real.log x ^
       have : Real.log x ^ 3 ≤ 0 := Odd.pow_nonpos (by decide) l
       have : 0 ≤ x ^ k * -(Real.log x ^ 3) := mul_nonneg (by positivity) (by linarith)
       linarith
-  simpa using h.neg
+  have g := h.neg
+  have e : (-fun x : ℝ => -(x ^ k * Real.log x ^ 3)) = fun x => x ^ k * Real.log x ^ 3 := by
+    funext x; simp
+  rwa [e] at g
 
 /-- ∫₀¹ x^k log⁴x dx = 24/(k+1)⁵ -/
 theorem moment4 (k : ℕ) : ∫ x in (0 : ℝ)..1, x ^ k * Real.log x ^ 4 = 24 / ((k : ℝ) + 1) ^ 5 := by
@@ -181,7 +184,8 @@ theorem entry_log0 :
       (q.const_mul 8) |>.add ((((((q.div_const 4).sub ((p 2).div_const 2)).add (((p 3).const_mul 2).div_const 3)).sub
       ((p 4).div_const 2)).add ((p 5).div_const 5)).const_mul (Real.pi ^ 4))
     convert s using 1
-    norm_num; ring
+    · funext y; simp only [Pi.add_apply, Pi.sub_apply, id]
+    · push_cast; ring
   rw [integral_eq_sub_of_hasDerivAt (fun x _ => d x) (Continuous.intervalIntegrable (by fun_prop) _ _)]
   norm_num; ring
 
