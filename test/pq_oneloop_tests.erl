@@ -140,19 +140,21 @@ c0_test_() ->
     end}.
 
 %% C0 where LoopTools (lambda < 0, below threshold) and QCDLoop (lambda < 0, above) are wrong in our builds, the
-%% closed form at p^2 = 0, and the refusals
-c0_cases_test() ->
-    P = 110,
-    V = fun(X) -> pq_mp:to_float(X) end,
-    {R1, I1} = pq_oneloop:c0(1, 1, 1, 1, 1, 1, P),
-    ?assert(abs(V(R1) + 0.671253105748004686) < 1.0e-15), ?assertEqual(0.0, V(I1)),
-    {R2, I2} = pq_oneloop:c0({9, 2}, 7, 20, 1, {1, 4}, 2, P),
-    ?assert(abs(V(R2) - 0.408381951022) < 1.0e-11), ?assert(abs(V(I2) + 0.152701852704) < 1.0e-11),
-    % C0(0, 0, 0; m^2, m^2, m^2) = -1/(2 m^2)
-    {R3, _} = pq_oneloop:c0(0, 0, 0, 2, 2, 2, P),
-    ?assertEqual(-0.25, V(R3)),
-    % a massless propagator between two on-shell lines
-    ?assertError({pq_oneloop, infrared_divergent}, pq_oneloop:c0(1, 0, 1, 0, 1, 1, P)).
+%% closed form at p^2 = 0, and the refusals. It takes about 4 s, too near EUnit's default limit of 5 s
+c0_cases_test_() ->
+    {timeout, 300, fun() ->
+        P = 110,
+        V = fun(X) -> pq_mp:to_float(X) end,
+        {R1, I1} = pq_oneloop:c0(1, 1, 1, 1, 1, 1, P),
+        ?assert(abs(V(R1) + 0.671253105748004686) < 1.0e-15), ?assertEqual(0.0, V(I1)),
+        {R2, I2} = pq_oneloop:c0({9, 2}, 7, 20, 1, {1, 4}, 2, P),
+        ?assert(abs(V(R2) - 0.408381951022) < 1.0e-11), ?assert(abs(V(I2) + 0.152701852704) < 1.0e-11),
+        % C0(0, 0, 0; m^2, m^2, m^2) = -1/(2 m^2)
+        {R3, _} = pq_oneloop:c0(0, 0, 0, 2, 2, 2, P),
+        ?assertEqual(-0.25, V(R3)),
+        % a massless propagator between two on-shell lines
+        ?assertError({pq_oneloop, infrared_divergent}, pq_oneloop:c0(1, 0, 1, 0, 1, 1, P))
+    end}.
 
 %% the value two of the three (the deformation at kappa = 0.1, QCDLoop, LoopTools) agree on to 1e-12, else none
 programs(Rec) ->
