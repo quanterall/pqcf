@@ -179,6 +179,30 @@ Points per copy, 8 copies: 1000000 (γγ), 500000 (γZ), 200000 (ZZ).
   The poles in d - 4 cancel for the Z and the W separately, and both parts vanish as s/M² at low energy, which tests the
   renormalisation without a published number.
 
+### e⁺e⁻ → γZ
+
+`pq_ee_weak_gz` with the on-shell renormalisation of `pq_ew`, against Table 2 of
+[arXiv:2111.11490](https://arxiv.org/abs/2111.11490) with its input. |cos θ| < 0.9, δ in per cent of the Born cross section,
+P(e⁻), P(e⁺); the printed error is 0.01.
+
+| | | 0, 0 | 1, -1 | -1, 1 | -0.8, 0.3 | 0.8, -0.3 | -0.8, 0 | 0.8, 0 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 250 GeV | SANC | 2.01 | 11.68 | -4.12 | -3.55 | 10.31 | -3.08 | 9.32 |
+| | PQCF | 2.006 | 11.677 | -4.123 | -3.546 | 10.314 | -3.084 | 9.320 |
+| 500 GeV | SANC | -1.69 | 11.60 | -10.12 | -9.33 | 9.72 | -8.69 | 8.36 |
+| | PQCF | -1.694 | 11.600 | -10.118 | -9.325 | 9.727 | -8.689 | 8.360 |
+| 1000 GeV | SANC | -8.13 | 11.47 | -20.55 | -19.38 | 8.71 | -18.45 | 6.70 |
+| | PQCF | -8.129 | 11.474 | -20.552 | -19.382 | 8.712 | -18.445 | 6.697 |
+
+- **All 21 values agree** within the printed error, polarised beams included.
+- **The Gμ scheme too**: the cross sections of the paper's Table 3 give -3.706, -7.406 and -13.838 % of the Born one in that
+  scheme, PQCF has -3.707, -7.406 and -13.841 %. The difference from α(0) is 2 Δr with Δr = 2.856 %.
+- **What is in it**: the Z and W between the electrons' lines and on the outer Z, derived with `pq_dirac` and `pq_ibp`
+  ([one_loop/weak_gz.erl](one_loop/weak_gz.erl)); the self-energies of
+  [arXiv:0709.1075](https://arxiv.org/abs/0709.1075) with all fermions; the fermion triangles e⁺e⁻ → γ*, Z* → γZ, which are 0.1 %
+  at 250 and 500 GeV. The poles in d - 4 cancel for both helicities, for any masses of the W, top quark and Higgs boson.
+- **Light quarks**: the result depends on their effective masses (0.062, 0.083 and 0.215 GeV here) through the running of α.
+
 ## Reproduce
 
 ```sh
@@ -186,8 +210,8 @@ rebar3 compile
 escript comparison/ee/born.escript          # the table and every number outside its error; "all" prints all of them
 escript comparison/ee/hard.escript bhabha   # hard photons, one process at a time; a minute or so per energy
 escript comparison/ee/qed.escript z_z      # QED corrections: gamma_gamma, gamma_z or z_z
-escript comparison/ee/weak.escript         # weak corrections to gamma gamma
-rebar3 eunit --module=pq_ee_born_tests,pq_ee_hard_tests,pq_ee_qed_tests,pq_ee_weak_tests
+escript comparison/ee/weak.escript         # weak corrections to gamma gamma and gamma Z
+rebar3 eunit --module=pq_ee_born_tests,pq_ee_hard_tests,pq_ee_qed_tests,pq_ee_weak_tests,pq_ee_weak_gz_tests
 ```
 
 The published values with their inputs are in `born.config`.

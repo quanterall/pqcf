@@ -1,20 +1,20 @@
 %% Laurent series in eps, d = 4 - 2 eps, for one-loop amplitudes: {Lowest power, [Coefficient]}, eight coefficients kept, and the
 %% values at a rational point of the coefficients that pq_ibp's reduction gives (pq_ee_qed, pq_ee_weak). Also Re Li_2.
 -module(pq_eps).
--export([coefficient/5, re_pow/2, li2/1, from/2, plus/2, times/2, inverse/1]).
+-export([coefficient/4, re_pow/2, li2/1, from/2, plus/2, times/2, inverse/1]).
 -export_type([series/0, polynomial/0]).
 
 -type series() :: {integer(), [float()]}.
-%% [{Coefficient, {power of d, of s, of t}}]
--type polynomial() :: [{integer(), {non_neg_integer(), non_neg_integer(), non_neg_integer()}}].
+%% [{Coefficient, {power of d, of s, of t, ..}}]
+-type polynomial() :: [{integer(), tuple()}].
 
 -define(PI, 3.141592653589793).
 -define(TOP, 7).                                                        % terms kept in eps
 
-%% N/D at s = S/Q, t = T/Q; both are exact integers, times the same power of Q, until the last division
--spec coefficient(polynomial(), polynomial(), integer(), integer(), pos_integer()) -> series().
-coefficient(N, D, S, T, Q) ->
-    Deg = lists:max([B + C || {_, {_, B, C}} <- N ++ D]), P = fun(L) -> polynomial(L, S, T, Q, Deg) end,
+%% N/D at s = S/Q, t = T/Q, .. for Values = [S, T, ..]; both are exact integers, times the same power of Q, until the last division
+-spec coefficient(polynomial(), polynomial(), [integer()], pos_integer()) -> series().
+coefficient(N, D, Values, Q) ->
+    Deg = lists:max([lists:sum(tl(tuple_to_list(X))) || {_, X} <- N ++ D]), P = fun(L) -> polynomial(L, Values, Q, Deg) end,
     {Low, Dn} = strip(0, P(D)), {Ln, Nm} = strip(0, P(N)), [D0 | _] = Dn,
     times({Ln, [ratio(X, D0) || X <- Nm]}, inverse({Low, [ratio(X, D0) || X <- Dn]})).
 
@@ -23,10 +23,11 @@ ratio(A, B) -> Sh = 1 bsl 200, (A * Sh div B) / Sh.
 strip(K, [0 | L]) -> strip(K + 1, L);
 strip(K, L) -> {K, L}.
 
-polynomial(L, S, T, Q, Deg) ->
-    Byd = lists:foldl(fun({C, {A, B, G}}, M) ->
-                              maps:update_with(A, fun(V) -> V + C * ipow(S, B) * ipow(T, G) * ipow(Q, Deg - B - G) end,
-                                               C * ipow(S, B) * ipow(T, G) * ipow(Q, Deg - B - G), M)
+polynomial(L, Values, Q, Deg) ->
+    Byd = lists:foldl(fun({C, X}, M) ->
+                              [A | Es] = tuple_to_list(X),
+                              V = lists:foldl(fun({Y, E}, Acc) -> Acc * ipow(Y, E) end, C * ipow(Q, Deg - lists:sum(Es)), lists:zip(Values, Es)),
+                              maps:update_with(A, fun(W) -> W + V end, V, M)
                       end, #{}, L),
     % d^A = (4 - 2 eps)^A
     [lists:sum([V * binomial(A, K) * ipow(4, A - K) * ipow(-2, K) || {A, V} <- maps:to_list(Byd), K =< A])

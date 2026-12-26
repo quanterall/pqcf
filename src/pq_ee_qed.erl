@@ -19,7 +19,7 @@
 -module(pq_ee_qed).
 -export([total/4, delta/4, soft_virtual/3, k/4, poles/4, triangle/1]).
 
--import(pq_eps, [coefficient/5, re_pow/2, li2/1, from/2, plus/2, times/2, inverse/1]).
+-import(pq_eps, [coefficient/4, re_pow/2, li2/1, from/2, plus/2, times/2, inverse/1]).
 
 -type process() :: gamma_gamma | gamma_z | z_z.
 -type estimate() :: {float(), float()}.
@@ -85,7 +85,7 @@ expansion(S0, T0, M1, M2) when M1 =< M2 ->
 %% a series in eps is {Lowest power, Coefficients}
 interference(S, T, M1, M2) ->
     [{born, N, D} | Rows] = pq_ee_qed_table:table(M1, M2), X = {S / ?Q, T / ?Q, M1, M2},
-    {lists:foldl(fun({I, A, B}, Acc) -> plus(Acc, times(coefficient(A, B, S, T, ?Q), master(I, X))) end, {-2, []}, Rows), coefficient(N, D, S, T, ?Q)}.
+    {lists:foldl(fun({I, A, B}, Acc) -> plus(Acc, times(coefficient(A, B, [S, T], ?Q), master(I, X))) end, {-2, []}, Rows), coefficient(N, D, [S, T], ?Q)}.
 
 %% the real parts of the master integrals, r_Gamma / (16 pi^2) and the scale mu = mz removed; X = {s, t, m1^2, m2^2}
 master({1, 0, 1, 0}, {_, T, _, _}) -> bubble(T);

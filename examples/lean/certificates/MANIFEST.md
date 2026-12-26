@@ -79,6 +79,9 @@ of its row says which results are numerical, and how they are checked instead.
 | pq_ee_born | partial | ee_born.lean | lowest-order e+ e- and e- e- scattering: the dependence on both polarisations, the electron's Z couplings, the photon-exchange angular dependences, the boson pairs' partial fractions and antiderivative, the H Z angular integral; the cross sections are double precision, checked against closed forms and the Born columns of seven SANC papers |
 | pq_ee_weak | partial | ee_weak.lean | the coupling left by the photon-Z mixing, the box with three W: Feynman parameters, threshold factor, roots and partial fractions; the polarised corrections' relation; the one-loop coefficients are tested by the cancellation of the poles and the decoupling at low energy |
 | pq_ee_weak_table | numerical | - | generated coefficients of pq_ee_weak, by pq_dirac and pq_ibp |
+| pq_ee_weak_gz | partial | ee_weak_gz.lean | the poles of counterterms and loops cancel for both helicities, any sw^2 and fermion masses; the triangles' anomaly cancels in a family; the helicities' mean; the loops are tested by SANC's table |
+| pq_ee_weak_gz_table | numerical | - | generated coefficients of pq_ee_weak_gz, by pq_dirac and pq_ibp |
+| pq_ew | partial | ee_weak_gz.lean | the fermion masses cancel in the pole of delta sw; the electron's coupling; the stable root in B0; self-energies in floats, tested by Delta r and the poles |
 | pq_eps | numerical | - | series in eps in floats from exact coefficients; tested through pq_ee_qed and pq_ee_weak |
 | pq_ee_qed | partial | ee_qed.lean | the independence of omega, the subtracted poles, the bubbles' series, the triangle's root, the polarised average; the one-loop coefficients are tested by the cancellation of the poles and the two-photon closed form |
 | pq_ee_qed_table | numerical | - | generated coefficients of pq_ee_qed, by pq_dirac and pq_ibp |

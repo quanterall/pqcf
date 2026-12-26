@@ -22,17 +22,19 @@
 -module(pq_ee_weak).
 -export([delta/3, delta/4, helicity_deltas/2, parts/2, v/3, poles/3, box/2, cosh_integral/3]).
 
--import(pq_eps, [coefficient/5, re_pow/2, li2/1, from/2, plus/2, times/2, inverse/1]).
+-import(pq_eps, [coefficient/4, re_pow/2, li2/1, from/2, plus/2, times/2, inverse/1]).
 
 -define(PI, 3.141592653589793).
 -define(Q, 16777216).                                                   % s and t are rounded to 1/Q, in units of the boson's mass squared
 -define(ZETA3, 1.2020569031595942).
 
 %% the correction in per cent of the Born cross section; options: cos_max (|cos theta| < cos_max < 1, default 0.9), parameters
--spec delta(gamma_gamma, number(), {number(), number()}) -> float().
+-spec delta(gamma_gamma | gamma_z, number(), {number(), number()}) -> float().
 delta(Proc, E, Pol) -> delta(Proc, E, Pol, #{}).
 
--spec delta(gamma_gamma, number(), {number(), number()}, map()) -> float().
+%% gamma_z: pq_ee_weak_gz, with its options
+-spec delta(gamma_gamma | gamma_z, number(), {number(), number()}, map()) -> float().
+delta(gamma_z, E, Pol, Opts) -> pq_ee_weak_gz:delta(gamma_z, E, Pol, Opts);
 delta(gamma_gamma, E, {P1, P2}, Opts) when abs(P1) =< 1, abs(P2) =< 1, P1 * P2 < 1 ->
     #{'-+' := Dl, '+-' := Dr} = helicity_deltas(E, Opts), L = (1 - P1) * (1 + P2), R = (1 + P1) * (1 - P2),
     (L * Dl + R * Dr) / (L + R).
@@ -69,8 +71,8 @@ expansion(B, S0, T0) ->
     S > 0 andalso T < 0 andalso U < 0 orelse error({pq_ee_weak, {not_physical, S0, T0}}),
     [{born, N, D} | Rows] = pq_ee_weak_table:table(B),
     % the photons in the other order: the same function at u
-    F = fun(X) -> lists:foldl(fun({I, A, C}, Acc) -> plus(Acc, times(coefficient(A, C, S, X, ?Q), master(B, I, S / ?Q, X / ?Q))) end, {-2, []}, Rows) end,
-    Loops = times(plus(F(T), F(U)), inverse(coefficient(N, D, S, T, ?Q))),
+    F = fun(X) -> lists:foldl(fun({I, A, C}, Acc) -> plus(Acc, times(coefficient(A, C, [S, X], ?Q), master(B, I, S / ?Q, X / ?Q))) end, {-2, []}, Rows) end,
+    Loops = times(plus(F(T), F(U)), inverse(coefficient(N, D, [S, T], ?Q))),
     Wave = times(times({0, [-4.0, 8.0, -4.0]}, inverse({0, [4.0, -2.0]})), tadpole()),
     Mixing = case B of z -> {0, [0.0]}; w -> times({0, [-4.0]}, times(gamma_ratio(), {-1, [1.0]})) end,
     lists:sublist(from(-2, times({0, [2.0]}, plus(Loops, plus(Wave, Mixing)))), 3).
