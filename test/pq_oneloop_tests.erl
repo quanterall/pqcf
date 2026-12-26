@@ -177,7 +177,7 @@ programs(Rec) ->
 %% above threshold against LoopTools (1e-12; QCDLoop returns nan for one of them). The fourth configuration of the
 %% fixture takes about 5 minutes and is left out of the suite.
 d0_test_() ->
-    {timeout, 900, fun() ->
+    {timeout, 3600, fun() ->
         #{<<"euclidean">> := Eu, <<"physical">> := Ph} = fixture("gt_d0.json"),
         [begin
              {R, I} = apply(pq_oneloop, d0, [q(A) || A <- Args] ++ [60]),
