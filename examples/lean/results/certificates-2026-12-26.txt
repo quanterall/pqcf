@@ -85,3 +85,14 @@ ee_hard.lean: valid in 16603 ms
   PqcfEeHard.polarisation_sum valid
 
 summary: 1 of 1 certificates valid
+
+ee_qed.lean: valid in 11083 ms
+  PqcfEeQed.omega_drops_out valid
+  PqcfEeQed.neutral_current_poles valid
+  PqcfEeQed.bubble_series valid
+  PqcfEeQed.inverse_step valid
+  PqcfEeQed.mandelstam_product valid
+  PqcfEeQed.triangle_root valid
+  PqcfEeQed.polarised_average valid
+
+summary: 1 of 1 certificates valid

@@ -77,6 +77,8 @@ of its row says which results are numerical, and how they are checked instead.
 | pq_qcd | partial | | beta and gamma_m coefficients exact [planned: polynomial identities from pq_lie invariants]; the running is numerical |
 | pq_oneloop | numerical | | one-loop integrals to arbitrary precision |
 | pq_ee_born | partial | ee_born.lean | lowest-order e+ e- and e- e- scattering: the dependence on both polarisations, the electron's Z couplings, the photon-exchange angular dependences, the boson pairs' partial fractions and antiderivative, the H Z angular integral; the cross sections are double precision, checked against closed forms and the Born columns of seven SANC papers |
+| pq_ee_qed | partial | ee_qed.lean | the independence of omega, the subtracted poles, the bubbles' series, the triangle's root, the polarised average; the one-loop coefficients are tested by the cancellation of the poles and the two-photon closed form |
+| pq_ee_qed_table | numerical | - | generated coefficients of pq_ee_qed, by pq_dirac and pq_ibp |
 | pq_ee_hard | partial | ee_hard.lean | hard photon radiation: the recoiling mass, the boosted cut, the collinear variables without cancellation, the sampling densities' norm; the cross sections are Monte Carlo estimates, checked against pq_ee_born's soft and helicity-flip limits and against SANC, CalcHEP and WHIZARD |
 | pq_ee_line | partial | ee_hard.lean | the denominators after an emission; the amplitudes are numerical, tested for gauge invariance through the cross sections' limits |
 | pq_ee_four | partial | ee_hard.lean | the denominators after an emission; the amplitudes are numerical, tested for gauge invariance |
