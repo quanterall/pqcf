@@ -70,3 +70,19 @@ outside_test() ->
     ?assertEqual(0.0, pq_lbl:distribution(pt, 208, A, B, 500)),
     ?assertEqual(0.0, pq_lbl:total(A, B, 500, #{m_min => 415})),
     ?assertError({pq_lbl, {not_physical, _, _}}, pq_lbl:amplitudes(1, 0.5)).
+
+%% a light fermion's amplitudes are the massless ones (arXiv:hep-ph/0611188, section 3; there all momenta are incoming, so
+%% their ++-- is ++++ here): 8 alpha^2 H with s = 1, lt = log(-t), lu = log(-u); the differences fall like m^2
+massless_fermion_test() ->
+    Pi = math:pi(), S = 1.0e4,
+    H = fun(T, U) ->
+                L = math:log(-T), R = (T - 1) / U, Q = T / U,
+                {-1 - R * L - (0.5 - T / (U * U)) * L * L, -Pi * R - (Pi * R + 2 * Pi * Q * Q) * L}
+        end,
+    [begin
+         T = -(1 - C) / 2, U = -(1 + C) / 2, D = math:log(-U) - math:log(-T),
+         A = pq_lbl:amplitudes(S, S * T, #{alpha => 1.0, mw => none, fermions => [{1.0e-3, 1, 1.0}]}),
+         Same = fun(K, {Re, Im}) -> {X, Y} = maps:get(K, A), ?assert(abs(X / 8 - Re) + abs(Y / 8 - Im) < 5.0e-6) end,
+         Same(pppp, {-1 + (T - U) * D - (0.5 - U * T) * (D * D + Pi * Pi), 0.0}),
+         Same(pmpm, H(T, U)), Same(pmmp, H(U, T)), Same(pppm, {1.0, 0.0}), Same(ppmm, {1.0, 0.0})
+     end || C <- [0.3, -0.7]].

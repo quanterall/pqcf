@@ -98,6 +98,46 @@ Eight of the nine agree within about one published error. The linear one at 500 
 its errors (arXiv:2507.06791 gives 21.809(1) for it), on every grid tried. The Higgs mass is 125 GeV, as published; its
 width is left out, since ZZ is produced far above the pole. No misprint was found in the ZZ amplitudes.
 
+## The components at fixed photon energy
+
+The totals above mix all polarisation components. Older papers plot them one by one, at a fixed photon-photon energy and
+for 30° < θ* < 150°. The points were read from the coordinates in the figures' EPS files
+([curves.config](curves.config)); `components.escript` recomputes them. Largest difference anywhere on the curve, relative
+to the curve's maximum:
+
+| published | curves | largest difference |
+| --- | --- | --- |
+| SANC, [arXiv:1212.3105](https://arxiv.org/abs/1212.3105), γγ → γZ | 11: ++ and +-; W loop, fermion loops, sum; transverse and longitudinal Z | 0.2 to 1.2 % (drawn in steps of 0.3 %) |
+| SANC, [arXiv:1709.05978](https://arxiv.org/abs/1709.05978), γγ → ZZ | σ₀, σ₃₃; σ₂₂; σ₃ | 0.05 %; 0.2 %; 1.2 % |
+| Gounaris et al., [hep-ph/9904450](https://arxiv.org/abs/hep-ph/9904450), γγ → γZ | σ₀, σ₂₂, σ₂₃, σ₃, σ₃₃′ | 2 to 3 %, nearly all of it one common factor |
+| the same | σ₃₃ | 16 %, from the longitudinal Z |
+| Gounaris et al., [hep-ph/9909243](https://arxiv.org/abs/hep-ph/9909243), γγ → ZZ | σ₀, σ₃₃; σ₃, σ₂₂; σ₂₃ | 0.2 %; 1 %; 2.4 % |
+| the same | σ₃₃′ | 19 %, below 400 GeV |
+
+- **Input**: arXiv:1212.3105 states its own. arXiv:1709.05978 does not; the same input (M_W = 80.22, m_t = 120 GeV,
+  α = 1/128) with M_H = 125 GeV gives its curves. For the other two papers α = 1/128 and M_W = 80.22 are assumed.
+- **The linear components of γγ → γZ are confirmed by an independent calculation.** σ₃, σ₂₃ and σ₃₃′ agree with
+  hep-ph/9904450, and so does σ₃₃ for a transverse Z. They are between -2.1 and 2.5 fb where σ₀ is 15 to 78 fb. This is why
+  the linear totals above, 20 % over PQCF's at 500 GeV, cannot come from the standard-model components as plotted there.
+- **The longitudinal Z in hep-ph/9904450** (figs. 5a to 5c) is lower than PQCF's: σ₀(Z_L) at 200 GeV is 0.54 fb there and
+  0.88 fb here with the assumed input. SANC's curve for the same quantity agrees with PQCF to 0.4 %. The misprint described
+  below does not explain it: with the plus sign the value is still far above 0.54 fb.
+- **σ₃₃′ of γγ → ZZ** near 300 GeV is 1.29 fb in hep-ph/9909243 and 1.53 fb here; no top or Higgs mass tried gives the
+  published value. SANC does not plot it. Not explained.
+- arXiv:1709.05978 prints the ZZ cross sections with the flux factors of γZ, β = 1 - M_Z²/s and 1/(64πs). Its curves
+  follow √(1 - 4M_Z²/s) and 1/(128πs), as PQCF does.
+
+## The exact massless limit
+
+[hep-ph/0611188](https://arxiv.org/abs/hep-ph/0611188) gives the QED amplitudes for a massless fermion and the total cross
+section in closed form,
+
+σ = α⁴/(2πω²) · (108/5 + 13π²/2 - 8π²ζ(3) + 148π⁴/225 - 24ζ(5)),
+
+written there with e⁸ for α⁴ (e² = α). PQCF's amplitudes for a light fermion tend to the published ones (the difference
+falls like m²), and the integral of the squared amplitudes is the closed form. The 15 angular integrals in its appendix
+are right to 9 digits or more, over 0 < x < 1; the limits -1 and +1 printed there do not fit the integrands.
+
 ## A misprint in the γγ → γZ amplitudes
 
 In [arXiv:hep-ph/9904450](https://arxiv.org/abs/hep-ph/9904450), appendix A, the W contribution to F₊₋₊₀ contains
@@ -143,6 +183,7 @@ escript comparison/lbl/totals.escript aa     # γγ → γγ, half a minute of C
 escript comparison/lbl/totals.escript az     # γγ → γZ, a few minutes of CPU time, spread over the cores
 escript comparison/lbl/totals.escript az-linear    # the linear γZ totals beside the unpolarised ones
 escript comparison/lbl/totals.escript zz     # γγ → ZZ, likewise
+escript comparison/lbl/components.escript    # the components at fixed energy, seconds; "points" lists every point
 rebar3 eunit --module=pq_lbl_tests,pq_lbl_z_tests,pq_lbl_zz_tests,pq_loop64_tests,pq_compton_tests    # the checks below
 ```
 
@@ -170,5 +211,7 @@ rebar3 eunit --module=pq_lbl_tests,pq_lbl_z_tests,pq_lbl_zz_tests,pq_loop64_test
   [light_by_light_z.lean](../../examples/lean/certificates/light_by_light_z.lean) (the fermion loops without the spurious
   pole, the misprint, the box's stable differences, the cut on a massive particle), and
   [light_by_light_zz.lean](../../examples/lean/certificates/light_by_light_zz.lean) (the algebra of the two-mass boxes:
-  stable differences, the factorisation, both discriminants; the cut on two equal masses). The cross sections themselves are
+  stable differences, the factorisation, both discriminants; the cut on two equal masses), and
+  [light_by_light_massless.lean](../../examples/lean/certificates/light_by_light_massless.lean) (three of the 15 exact angular
+  integrals of the massless limit, those without zeta values). The cross sections themselves are
   numerical: Lean certifies none of the numbers in the tables.

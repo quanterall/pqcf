@@ -67,3 +67,16 @@ distributions_test_() ->
 refused_test() ->
     ?assertError({pq_lbl_zz, {not_physical, _, _}}, pq_lbl_zz:amplitudes(8000, -100)),
     ?assertError({pq_lbl, {cuts, _, _}}, pq_lbl:total(circular(500), circular(500), 500, #{final => zz, m_min => 150})).
+
+%% sigma_0, sigma_22, sigma_33 and sigma_3 over 30 < theta* < 150 degrees: points of the curves of arXiv:1709.05978, figs.
+%% 1 to 4, with the input of arXiv:1212.3105 (all points: comparison/lbl/components.escript)
+published_components_test() ->
+    U = 2 / 3, D = 1 / 3, L = 0.1, Cm = math:cos(math:pi() / 6), Hs = Cm / 20,
+    P = #{alpha => 1 / 128, mw => 80.22, mz => 91.173, mh => 125.0,
+          fermions => [{L, 1, 1.0}, {L, 1, 1.0}, {L, 1, 1.0}, {L, 3, U}, {L, 3, D}, {L, 3, U}, {L, 3, D}, {120.0, 3, U}, {5.0, 3, D}]},
+    [begin
+         V = Hs / 3 * lists:sum([(case I of 0 -> 1; 40 -> 1; _ -> 2 + 2 * (I rem 2) end)
+                                 * maps:get(K, pq_lbl_zz:cross_sections(E * E, -Cm + I * Hs, P)) || I <- lists:seq(0, 40)]),
+         ?assert(abs(V / Want - 1) < Tol, {E, K, V, Want})
+     end || {K, E, Want, Tol} <- [{s0, 508.0, 1.2304e+02, 0.002}, {s0, 828.0, 1.2406e+02, 0.002}, {s22, 508.0, 6.3219e+01, 0.003}, {s22, 828.0, 6.3047e+01, 0.003},
+                              {s33, 508.0, 3.9429e+00, 0.002}, {s33, 828.0, 3.8072e+00, 0.002}, {s3, 508.0, -3.5455e+00, 0.02}, {s3, 827.9, -1.1431e+00, 0.02}]].
