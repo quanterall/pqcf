@@ -33,6 +33,11 @@ the public API is additive.
 
 ### Added
 
+- **`pq_ee_weak`: weak corrections to e⁺e⁻ → γγ with polarised beams**, virtual Z and W in the on-shell scheme with α(0),
+  derived with `pq_dirac` and `pq_ibp`. `pq_eps`: the series in d - 4 that it shares with `pq_ee_qed`.
+  - **Result**: the unpolarised corrections of [arXiv:2211.11467](https://arxiv.org/abs/2211.11467) to the last digit; its
+    polarised ones differ and look inconsistent with that paper's own figure: [comparison/ee](comparison/ee/README.md).
+  - **Certificate**: `ee_weak.lean`.
 - **`pq_lbl_two_loop`: the two-loop QED and QCD corrections to γγ → γγ** (`two_loop` in `pq_lbl`'s parameters), with the
   massless amplitudes of [hep-ph/0109079](https://arxiv.org/abs/hep-ph/0109079).
   - **Result**: all 18 corrections of [arXiv:2409.09640](https://arxiv.org/abs/2409.09640) in size, within 0.3 of their

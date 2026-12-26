@@ -96,3 +96,15 @@ ee_qed.lean: valid in 11083 ms
   PqcfEeQed.polarised_average valid
 
 summary: 1 of 1 certificates valid
+
+ee_weak.lean: valid in 2610 ms
+  PqcfEeWeak.mixing_left valid
+  PqcfEeWeak.mixing_right valid
+  PqcfEeWeak.box_linear valid
+  PqcfEeWeak.threshold_factor valid
+  PqcfEeWeak.cosh_roots valid
+  PqcfEeWeak.cosh_partial_fractions valid
+  PqcfEeWeak.unpolarised valid
+  PqcfEeWeak.right_from_two valid
+
+summary: 1 of 1 certificates valid

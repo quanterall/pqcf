@@ -1,8 +1,8 @@
 # Polarised e⁺e⁻ and e⁻e⁻ cross sections against SANC
 
 PQCF's `pq_ee_born` against the Born columns of seven papers of the SANC group, and `pq_ee_hard` against their cross sections
-with a hard photon, and `pq_ee_qed` against the QED corrections for γγ, γZ and ZZ. The weak corrections and the QED ones of the
-other processes are not computed here.
+with a hard photon, and `pq_ee_qed` against the QED corrections for γγ, γZ and ZZ. `pq_ee_weak` has the weak corrections
+for γγ. The weak corrections and the QED ones of the other processes are not computed here.
 
 - *One-loop electroweak radiative corrections to polarized Bhabha scattering*,
   [arXiv:1801.00125](https://arxiv.org/abs/1801.00125)
@@ -153,6 +153,32 @@ ZZ: [arXiv:2401.13402](https://arxiv.org/abs/2401.13402), no cut.
 
 Points per copy, 8 copies: 1000000 (γγ), 500000 (γZ), 200000 (ZZ).
 
+## Weak corrections
+
+`pq_ee_weak`: e⁺e⁻ → γγ with a virtual Z or W, on-shell scheme with α(0), |cos θ| < 0.9, against
+[arXiv:2211.11467](https://arxiv.org/abs/2211.11467). δ in per cent of the Born cross section, P(e⁻), P(e⁺).
+
+| | | 0, 0 | 0.8, 0.3 | -0.8, 0.3 |
+| --- | --- | --- | --- | --- |
+| 250 GeV | SANC | -0.32(1) | -0.13(1) | -0.57(1) |
+| | PQCF | -0.320 | -0.116 | -0.595 |
+| 500 GeV | SANC | -2.01(1) | 0.24(1) | -5.05(1) |
+| | PQCF | -2.014 | -0.752 | -3.716 |
+| 1000 GeV | SANC | -5.14(1) | -2.39(1) | -8.85(1) |
+| | PQCF | -5.144 | -1.964 | -9.433 |
+
+- **Unpolarised beams agree** to the last printed digit.
+- **The polarised values do not, and look inconsistent with the paper's own figure.** Two polarisations fix the corrections for a
+  left- and a right-handed electron, and the third column is consistent with them. For the right-handed one the table gives
+  -0.03, 1.41 and -0.96 % at the three energies. A right-handed electron does not couple to the W, so its correction is the
+  virtual Z's part alone. The paper's plot of that part for unpolarised beams is a smooth curve, about -0.1 % at 500 GeV and
+  -0.4 % at 1 TeV; PQCF has -0.12 and -0.39 %, and from it -0.01, -0.10 and -0.31 % for the right-handed electron. The
+  difference from the table is equal and opposite for the two helicities, which is why it is not seen without polarisation. Its
+  origin is not known.
+- **Derived in PQCF**: [one_loop/weak.erl](one_loop/weak.erl) takes the traces and reduces the integrals, as for the QED part.
+  The poles in d - 4 cancel for the Z and the W separately, and both parts vanish as s/M² at low energy, which tests the
+  renormalisation without a published number.
+
 ## Reproduce
 
 ```sh
@@ -160,7 +186,8 @@ rebar3 compile
 escript comparison/ee/born.escript          # the table and every number outside its error; "all" prints all of them
 escript comparison/ee/hard.escript bhabha   # hard photons, one process at a time; a minute or so per energy
 escript comparison/ee/qed.escript z_z      # QED corrections: gamma_gamma, gamma_z or z_z
-rebar3 eunit --module=pq_ee_born_tests,pq_ee_hard_tests,pq_ee_qed_tests
+escript comparison/ee/weak.escript         # weak corrections to gamma gamma
+rebar3 eunit --module=pq_ee_born_tests,pq_ee_hard_tests,pq_ee_qed_tests,pq_ee_weak_tests
 ```
 
 The published values with their inputs are in `born.config`.
@@ -174,6 +201,8 @@ The published values with their inputs are in `born.config`.
 - **Hard photons**: the amplitudes vanish when a photon's polarisation is replaced by its momentum; the dependence on ω at small ω
   is the soft-photon factor times `pq_ee_born`; the equal-helicity cross section of ZHγ is the helicity-flip probability
   α x dx / 2π folded with `pq_ee_born`.
+- **Weak**: the poles, the box with three W against direct integration and the decoupling at low energy are tests; the exact
+  statements are in [ee_weak.lean](../../examples/lean/certificates/ee_weak.lean).
 - **QED**: the poles, the γγ closed form, the triangle against its integral and the independence of ω are tests; the
   statements the evaluation relies on are in [ee_qed.lean](../../examples/lean/certificates/ee_qed.lean).
 - **Lean 4**: [ee_hard.lean](../../examples/lean/certificates/ee_hard.lean) (the propagators and the variables of the phase
