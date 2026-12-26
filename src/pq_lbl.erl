@@ -1,6 +1,7 @@
 %% Light-by-light scattering, gamma gamma -> gamma gamma, at one loop in the Standard Model: the helicity amplitudes, the
 %% polarised cross sections, and their convolution with two back-scattered photon beams (pq_compton), as at a photon
-%% collider. Double precision; the loop integrals are checked against pq_oneloop's arbitrary-precision ones.
+%% collider. The convolution also takes gamma gamma -> gamma Z (pq_lbl_z), option final => az. Double precision; the loop
+%% integrals are pq_loop64's.
 %%
 %% Amplitudes. Sixteen helicity amplitudes, five of them independent as numbers at one point: F++++(s,t,u),
 %% F+-+-(s,t,u) = F++++(u,t,s), F+--+(s,t,u) = F++++(t,s,u), F+++- and F++--. The W and charged-fermion loops are
@@ -8,39 +9,35 @@
 %% Gounaris, Porfyriadis and Renard (https://arxiv.org/abs/hep-ph/9902230), eqs. (A.9)-(A.14), in terms of
 %% B0(s; m, m), C0(0, 0, s; m, m, m) and D0(0, 0, 0, 0, s, t; m, m, m, m).
 %%
-%% Loop integrals. With x = 4 m^2, b(v) = sqrt(1 - x/v) and q = sqrt(1 - x/s - x/t), m^2 -> m^2 - i eps:
-%%   B0(s) = 2 - log m^2 - b L,   C0(s) = L^2 / (2 s),   L = log((b + 1)/(b - 1)),
-%%   D0(s, t) = 2/(s t q) {2 log^2((q + b(s))/(q + b(t))) + log((q - b(s))/(q + b(s))) log((q - b(t))/(q + b(t)))
-%%              - pi^2/2 + sum_(b = b(s), b(t)) [2 Li2((b - 1)/(q + b)) - 2 Li2(-(q - b)/(b + 1)) - log^2((b + 1)/(q + b))]}
-%% (the massless-leg box of Davydychev, https://arxiv.org/abs/hep-ph/9307323). For a light loop (an electron at 300 GeV
-%% has x/s = 1e-11) the differences b - 1 and q - b lose every digit, so they are computed as
-%%   b(v) - 1 = -(x/v)/(b(v) + 1),   q - b(s) = -(x/t)/(q + b(s)),   q - b(t) = -(x/s)/(q + b(t)),
-%% exact identities. For the same reason the infinitesimal eps is carried in the imaginary part alone.
-%%
 %% Cross sections (hep-ph/9902230, eqs. (10)-(16)), for photon beams with Stokes parameters xi2, xi3 at azimuths phi:
 %%   dsigma = L {s0 + <xi2 xi2'> s22 + [<xi3> cos 2phi + <xi3'> cos 2phi'] s3
 %%               + <xi3 xi3'> [s33 cos 2(phi + phi') + s33' cos 2(phi - phi')]
 %%               + [<xi2 xi3'> sin 2phi' - <xi3 xi2'> sin 2phi] s23}.
 %% They include the factor 1/2 for the two identical photons, so an integral over the whole range of cos theta* is the
-%% cross section.
+%% cross section. For gamma Z there is no such factor, and s3 and s23 differ between the beams (s3p, s23p).
 %%
-%% The angular cut is on both photons' angles in the laboratory (the electrons' centre of mass). In rapidities it is
-%% |y*| + |eta| < Y: y* the photons' rapidity in their own centre of mass, eta = log(x1/x2)/2 the pair's, tanh Y the
-%% cut on |cos theta|. That is the reading of arXiv:2507.06791 (https://arxiv.org/abs/2507.06791) and arXiv:2201.04350
-%% (https://arxiv.org/abs/2201.04350) that gives their published totals; the same cut on theta* gives twice as much.
+%% The angular cut is on both final particles' polar angles in the laboratory (the electrons' centre of mass),
+%% |cos theta| < tanh Y. With y* the photon's rapidity in the pair's own centre of mass and eta = log(x1/x2)/2 the pair's,
+%% it is |eta + y*| < Y for the photon and |eta - yz| < Yz for the other particle, of mass MZ and momentum p:
+%%   sinh yz = p tanh y* / mT,   sinh Yz = pt sinh Y / mT,   pt = p / cosh y*,   mT^2 = MZ^2 + pt^2,
+%% which for a second photon are yz = y*, Yz = Y, together |y*| + |eta| < Y. That is the reading of arXiv:2507.06791
+%% (https://arxiv.org/abs/2507.06791) and arXiv:2201.04350 (https://arxiv.org/abs/2201.04350) that gives their published
+%% totals; the same cut on theta* gives twice as much for two photons.
 %%
 %% Units: GeV for energies and masses, fb for cross sections.
 -module(pq_lbl).
 -export([parameters/0, amplitudes/2, amplitudes/3, cross_sections/2, cross_sections/3, total/3, total/4,
-         distribution/5, distribution/6, b0/2, c0/2, d0/3]).
+         distribution/5, distribution/6]).
 -export_type([parameters/0]).
 
--type cx() :: {float(), float()}.
-%% fermions: {mass, number of colours, charge}
--type parameters() :: #{alpha := float(), mw := float() | none, fermions := [{number(), pos_integer(), float()}]}.
+-import(pq_loop64, [b0/2, c0/2, d0/3, lin/1, cadd/2, cscale/2, cmul/2, conj/1, csum/1]).
+
+-type cx() :: pq_loop64:cx().
+%% fermions: {mass, number of colours, |charge|}; sw2 (gamma Z only) defaults to 1 - mw^2/mz^2
+-type parameters() :: #{alpha := float(), mw := float() | none, mz => float(), sw2 => float(),
+                        fermions := [{number(), pos_integer(), float()}]}.
 -type amplitudes() :: #{pppp := cx(), pmpm := cx(), pmmp := cx(), pppm := cx(), ppmm := cx()}.
 
--define(EPS, 1.0e-40).
 -define(GEV2_FB, 3.8937937e11).
 -define(PI, 3.141592653589793).
 
@@ -48,7 +45,7 @@
 -spec parameters() -> parameters().
 parameters() ->
     U = 2 / 3, D = 1 / 3,
-    #{alpha => 1 / 137.035990996, mw => 80.45149,
+    #{alpha => 1 / 137.035990996, mw => 80.45149, mz => 91.18670,
       fermions => [{0.51099907e-3, 1, 1.0}, {0.105658389, 1, 1.0}, {1.77705, 1, 1.0},
                    {0.062, 3, U}, {0.083, 3, D}, {1.5, 3, U}, {0.215, 3, D}, {173.8, 3, U}, {4.7, 3, D}]}.
 
@@ -103,49 +100,14 @@ f_loop(#{m2 := M, s := S, t := T, u := U} = L) ->
            end,
     [PPPP(S, T, U), PPPP(U, T, S), PPPP(T, S, U), cscale(-2 / 3, w_pppm(L)), cscale(-2 / 3, w_ppmm(L))].
 
-%%% Loop integrals with one mass m in the loop and massless external photons; v, s, t =/= 0
-
-%% the finite part at mu = 1 (it drops out of every amplitude)
--spec b0(number(), number()) -> cx().
-b0(V, M2) -> csub({2 - math:log(M2), 0.0}, cmul(beta(V, M2), big_l(V, M2))).
-
--spec c0(number(), number()) -> cx().
-c0(V, M2) -> L = big_l(V, M2), cscale(1 / (2 * V), cmul(L, L)).
-
-%% D0(s, t) = D0(t, s); s and t not both positive
--spec d0(number(), number(), number()) -> cx().
-d0(S, T, M2) ->
-    not (S > 0 andalso T > 0) orelse error({pq_lbl, {not_physical, S, T}}),
-    Xs = ratio(S, M2), Xt = ratio(T, M2),
-    Bs = beta(S, M2), Bt = beta(T, M2),
-    Q = csqrt(csub(csub({1.0, 0.0}, Xs), Xt)),
-    Qs = cadd(Q, Bs), Qt = cadd(Q, Bt),
-    % q - b(s) and q - b(t), without the cancellation
-    Ms = cneg(cdiv(Xt, Qs)), Mt = cneg(cdiv(Xs, Qt)),
-    L0 = clog(cdiv(Qs, Qt)),
-    Part = fun(B, X, Qp, Qm) ->
-                   B1 = cadd(B, {1.0, 0.0}),
-                   Lb = clog(cdiv(B1, Qp)),
-                   csum([cscale(2, li2(cneg(cdiv(X, cmul(B1, Qp))))), cscale(-2, li2(cneg(cdiv(Qm, B1)))),
-                         cneg(cmul(Lb, Lb))])
-           end,
-    Sum = csum([cscale(2, cmul(L0, L0)), cmul(clog(cdiv(Ms, Qs)), clog(cdiv(Mt, Qt))), {-?PI * ?PI / 2, 0.0},
-                Part(Bs, Xs, Qs, Ms), Part(Bt, Xt, Qt, Mt)]),
-    cscale(2 / (S * T), cdiv(Sum, Q)).
-
-%% 4 (m^2 - i eps) / v
-ratio(V, M2) -> X = 4 * M2 / V, {X, -X * ?EPS}.
-beta(V, M2) -> csqrt(csub({1.0, 0.0}, ratio(V, M2))).
-%% log((b + 1)/(b - 1)) = log(-(b + 1)^2 / x)
-big_l(V, M2) -> B1 = cadd(beta(V, M2), {1.0, 0.0}), clog(cneg(cdiv(cmul(B1, B1), ratio(V, M2)))).
-
 %%% Cross sections
 
 cross_sections(S, C) -> cross_sections(S, C, parameters()).
 
 %% dsigma/dcos theta* in fb at s = S, cos theta* = C, for each combination of the photons' polarisations
 -spec cross_sections(number(), number(), parameters()) ->
-          #{s0 := float(), s22 := float(), s3 := float(), s33 := float(), s33p := float(), s23 := float()}.
+          #{s0 := float(), s22 := float(), s3 := float(), s33 := float(), s33p := float(), s23 := float(),
+            s3p := float(), s23p := float()}.
 cross_sections(S, C, Par) ->
     #{pppp := A, pmpm := B, pmmp := D, pppm := X, ppmm := Y} = amplitudes(S, -S * (1 - C) / 2, Par),
     % F++.. , F+-.. , F-+.. , F--.. over the final helicities ++, +-, -+, --
@@ -155,13 +117,14 @@ cross_sections(S, C, Par) ->
     {P2, _} = Dot(PP, PP), {M2, _} = Dot(PM, PM),
     {S3, _} = Dot(PP, MP), {S33, _} = Dot(PM, MP), {S33p, _} = Dot(PP, MM), {_, S23} = Dot(PP, PM),
     #{s0 => N * (P2 + M2), s22 => N * (P2 - M2), s3 => -2 * N * S3, s33 => N * S33, s33p => N * S33p,
-      s23 => 2 * N * S23}.
+      s23 => 2 * N * S23, s3p => -2 * N * S3, s23p => 2 * N * S23}.
 
 total(Beam1, Beam2, Sqrts) -> total(Beam1, Beam2, Sqrts, #{}).
 
 %% The cross section in fb per e- e- flux of two pq_compton beams at the collider energy Sqrts = 2 E.
-%% Options: cos_max, the cut |cos theta| < cos_max on both photons in the laboratory (default cos 30 degrees); m_min,
-%% the least invariant mass (20 GeV); nodes, the Gauss-Legendre nodes per piece and dimension (24); parameters.
+%% Options: final, aa (default) or az; cos_max, the cut |cos theta| < cos_max on both particles in the laboratory
+%% (default cos 30 degrees); m_min, the least invariant mass (default 20 GeV for aa, 100 for az); nodes, the
+%% Gauss-Legendre nodes per piece and dimension (24); parameters.
 -spec total(pq_compton:beam(), pq_compton:beam(), number(), map()) -> float().
 total(B1, B2, Sqrts, Opts) ->
     #{m_min := Mmin, nodes := N} = O = options(Opts),
@@ -173,80 +136,112 @@ total(B1, B2, Sqrts, Opts) ->
 
 distribution(Var, Value, Beam1, Beam2, Sqrts) -> distribution(Var, Value, Beam1, Beam2, Sqrts, #{}).
 
-%% dsigma/dVar at Value within the same cuts: mass (fb/GeV), pt (fb/GeV, the photons' transverse momentum) or cos_theta
-%% (fb, the laboratory angle of one photon; the other passes the cut too)
+%% dsigma/dVar at Value within the same cuts: mass (fb/GeV), pt (fb/GeV, the transverse momentum) or cos_theta (fb, the
+%% laboratory angle of the photon, for aa one of the two; the other particle passes the cut too)
 -spec distribution(mass | pt | cos_theta, number(), pq_compton:beam(), pq_compton:beam(), number(), map()) -> float().
 distribution(mass, M, B1, B2, Sqrts, Opts) ->
     #{m_min := Mmin} = O = options(Opts),
     case M > Mmin andalso M < m_max(B1, B2, Sqrts) of true -> dm(M, B1, B2, Sqrts, O); false -> 0.0 end;
 distribution(pt, Pt, B1, B2, Sqrts, Opts) when Pt > 0 ->
-    % M = 2 pt cosh y*, at fixed pt: dM dcos = dpt dy* 2 cosh y* / cosh^2 y*, integrated over y* = arcosh(M / 2 pt)
-    #{m_min := Mmin, y := Y, nodes := N} = O = options(Opts),
-    Lo = case Mmin > 2 * Pt of true -> acosh(Mmin / (2 * Pt)); false -> 0.0 end,
+    % p = pt cosh y*, M = p + sqrt(p^2 + MZ^2): at fixed pt, dM dcos = dpt dy* (M / sqrt(p^2 + MZ^2)) / cosh y*
+    #{m_min := Mmin, mass := Mz, nodes := N} = O = options(Opts),
+    Mass = fun(Ys) -> P = Pt * math:cosh(Ys), P + math:sqrt(P * P + Mz * Mz) end,
+    YsOf = fun(M) -> acosh(max(1.0, momentum(M, Mz) / Pt)) end,
     Mmax = m_max(B1, B2, Sqrts),
-    case Mmax > 2 * Pt andalso min(Y, acosh(Mmax / (2 * Pt))) of
-        Hi when is_float(Hi), Hi > Lo ->
-            Breaks = [acosh(M / (2 * Pt)) || M <- mass_breaks(B1, B2, Sqrts, O), M > 2 * Pt]
-                ++ edge_breaks(fun(Ys) -> h(2 * Pt * math:cosh(Ys), B1, B2, Sqrts) - (Y - Ys) end, Lo, Hi),
-            gauss(fun(Ys) ->
-                          M = 2 * Pt * math:cosh(Ys),
-                          2 * 2 / math:cosh(Ys) * at(M, Ys, B1, B2, Sqrts, O)
-                  end, pieces(Lo, Hi, Breaks), N);
-        _ -> 0.0
+    case Mmax > Mmin andalso momentum(Mmax, Mz) > Pt of
+        false -> 0.0;
+        true ->
+            {Lo, Hi} = {YsOf(Mmin), YsOf(Mmax)},
+            Ms = [YsOf(M) || M <- mass_breaks(B1, B2, Sqrts, O), momentum(M, Mz) > Pt],
+            F = fun(Ys) ->
+                        M = Mass(Ys), P = Pt * math:cosh(Ys),
+                        M / math:sqrt(P * P + Mz * Mz) / math:cosh(Ys) * 2 * M / (Sqrts * Sqrts) * dcos(M, Ys, B1, B2, Sqrts, O)
+                end,
+            Side = fun(A, B, Brk) ->
+                           Edges = fun(Ys) -> edges(Mass(Ys), Ys, B1, B2, Sqrts, O) end,
+                           gauss(F, pieces(A, B, Brk ++ kinks(Edges, A, B)), N)
+                   end,
+            Side(Lo, Hi, Ms) + case O of
+                                   #{final := aa} -> Side(Lo, Hi, Ms);
+                                   _ -> Side(-Hi, -Lo, [-X || X <- Ms])
+                               end
     end;
 distribution(cos_theta, C, B1, B2, Sqrts, Opts) ->
-    % the photon at rapidity y3 = eta + y* in the laboratory, the other at y4 = eta - y*: |y4| < Y bounds eta
-    #{m_min := Mmin, cos_max := Cm, y := Y, nodes := N} = O = options(Opts),
+    % the photon at rapidity y3 = eta + y* in the laboratory; the other particle's cut bounds eta
+    #{m_min := Mmin, cos_max := Cm, nodes := N, mass := Mz} = O = options(Opts),
     Mmax = m_max(B1, B2, Sqrts),
     case abs(C) < Cm andalso Mmax > Mmin of
         false -> 0.0;
         true ->
             Y3 = atanh(C),
-            {Le, He} = {(Y3 - Y) / 2, (Y3 + Y) / 2},
             At = fun(M) ->
                          {H1, H2} = eta_range(M, B1, B2, Sqrts),
-                         case {max(Le, -H2), min(He, H1)} of
-                             {A, B} when A < B ->
-                                 gauss(fun(Eta) ->
+                         Room = fun(Eta) -> {Yz, Lz} = other(M, Y3 - Eta, O), Lz - abs(Eta - Yz) end,
+                         gauss(fun(Eta) ->
+                                       case Room(Eta) > 0 of
+                                           false -> 0.0;
+                                           true ->
                                                Ys = Y3 - Eta,
-                                               Ch = math:cosh(Ys),
-                                               Cs = cross_sections(M * M, math:tanh(Ys), maps:get(parameters, O)),
-                                               weigh(Cs, B1, B2, pol(M, Eta, B1, B2, Sqrts)) / (Ch * Ch)
-                                       end, [{A, B}], max(8, N div 2));
-                             _ -> 0.0
-                         end
+                                               weigh(sections(M * M, math:tanh(Ys), O), B1, B2, pol(M, Eta, B1, B2, Sqrts))
+                                                   / math:pow(math:cosh(Ys), 2)
+                                       end
+                               end, pieces(-H2, H1, kinks(fun(Eta) -> [Room(Eta)] end, -H2, H1)), max(8, N div 2))
                  end,
-            Edge = [Mk || E <- [Le, He], Mk <- [Sqrts * maps:get(x_max, B1) * math:exp(-E),
-                                               Sqrts * maps:get(x_max, B2) * math:exp(E)]],
+            % where the edge of the beams' range meets the other particle's cut
+            Edge = kinks(fun(LogM) ->
+                                 M = math:exp(LogM), {H1, H2} = eta_range(M, B1, B2, Sqrts),
+                                 [Lz - abs(Eta - Yz) || Eta <- [H1, -H2], {Yz, Lz} <- [other(M, Y3 - Eta, O)]]
+                         end, math:log(max(Mmin, Mz * 1.0001)), math:log(Mmax)),
             % dcos theta / dy3 = 1 / cosh^2 y3
             math:pow(math:cosh(Y3), 2) *
                 gauss(fun(LogM) -> M = math:exp(LogM), Tau = M * M / (Sqrts * Sqrts), 2 * Tau * At(M) end,
-                      pieces(math:log(Mmin), math:log(Mmax), [math:log(X) || X <- Edge ++ mass_breaks(B1, B2, Sqrts, O)]), N)
+                      pieces(math:log(Mmin), math:log(Mmax), Edge ++ [math:log(X) || X <- mass_breaks(B1, B2, Sqrts, O)]), N)
     end.
 
 %% dsigma/dM = (2 tau / M) int dy* / cosh^2 y* int deta ..., tau = M^2 / s = x1 x2, dx1 dx2 = dtau deta
 dm(M, B1, B2, Sqrts, #{y := Y, nodes := N} = O) ->
-    Brk = edge_breaks(fun(Ys) -> h(M, B1, B2, Sqrts) - (Y - Ys) end, 0.0, Y),
-    2 * M / (Sqrts * Sqrts)
-        * gauss(fun(Ys) -> Ch = math:cosh(Ys), 2 / (Ch * Ch) * dcos(M, Ys, B1, B2, Sqrts, O) end,
-                pieces(0.0, Y, Brk), max(8, N div 2)).
-
-%% as dcos/6 with the factor 2 tau / M of dM
-at(M, Ys, B1, B2, Sqrts, O) -> 2 * M / (Sqrts * Sqrts) * dcos(M, Ys, B1, B2, Sqrts, O).
-
-%% the cross sections at (M, y*) weighted with the beams' luminosity and polarisations, over |eta| < Y - |y*|
-dcos(M, Ys, B1, B2, Sqrts, #{y := Y, nodes := N, parameters := Par}) ->
     {H1, H2} = eta_range(M, B1, B2, Sqrts),
-    case {max(Ys - Y, -H2), min(Y - Ys, H1)} of
+    % the photon passes for some |eta| < h only if |y*| < Y + h; two photons are the same with y* and -y*
+    {Lo, Hi, K} = case O of #{final := aa} -> {0.0, Y, 2}; _ -> {-Y - H1, Y + H2, 1} end,
+    Brk = kinks(fun(Ys) -> edges(M, Ys, B1, B2, Sqrts, O) end, Lo, Hi),
+    2 * M / (Sqrts * Sqrts)
+        * gauss(fun(Ys) -> K / math:pow(math:cosh(Ys), 2) * dcos(M, Ys, B1, B2, Sqrts, O) end,
+                pieces(Lo, Hi, Brk), max(8, N div 2)).
+
+%% the cross sections at (M, y*) weighted with the beams' luminosity and polarisations, over the eta that pass
+dcos(M, Ys, B1, B2, Sqrts, #{nodes := N} = O) ->
+    {Los, His} = bounds(M, Ys, B1, B2, Sqrts, O),
+    case {lists:max(Los), lists:min(His)} of
         {A, B} when A < B ->
             Pol = gauss_list(fun(Eta) -> pol(M, Eta, B1, B2, Sqrts) end, A, B, 2 * N),
-            weigh(cross_sections(M * M, math:tanh(Ys), Par), B1, B2, Pol);
+            weigh(sections(M * M, math:tanh(Ys), O), B1, B2, Pol);
         _ -> 0.0
     end.
 
+%% the lower and the upper bounds on eta: the beams' range, the photon's cut, the other particle's
+bounds(M, Ys, B1, B2, Sqrts, #{y := Y} = O) ->
+    {H1, H2} = eta_range(M, B1, B2, Sqrts),
+    {Yz, Lz} = other(M, Ys, O),
+    {[-H2, -Y - Ys, Yz - Lz], [H1, Y - Ys, Yz + Lz]}.
+
+%% the functions of y* whose zeros are the kinks of the integral over eta: two bounds crossing, or the range closing
+edges(M, Ys, B1, B2, Sqrts, O) ->
+    {[L1, L2, L3] = Los, [H1, H2, H3] = His} = bounds(M, Ys, B1, B2, Sqrts, O),
+    [L1 - L2, L1 - L3, L2 - L3, H1 - H2, H1 - H3, H2 - H3, lists:min(His) - lists:max(Los)].
+
+%% the other particle's rapidity in the pair's centre of mass (with the opposite sign) and the half-width its cut allows
+other(_, Ys, #{mass := Mz, y := Y}) when Mz == 0 -> {Ys, Y};
+other(M, Ys, #{mass := Mz, y := Y}) ->
+    P = momentum(M, Mz), Pt = P / math:cosh(Ys), Mt = math:sqrt(Mz * Mz + Pt * Pt),
+    {asinh(P * math:tanh(Ys) / Mt), asinh(Pt * math:sinh(Y) / Mt)}.
+
+momentum(M, Mz) -> (M * M - Mz * Mz) / (2 * M).
+
+sections(S, C, #{final := aa, parameters := Par}) -> cross_sections(S, C, Par);
+sections(S, C, #{final := az, parameters := Par}) -> pq_lbl_z:cross_sections(S, C, Par).
+
 %% x1 = sqrt(tau) e^eta =< x_max of beam 1, x2 = sqrt(tau) e^-eta =< x_max of beam 2: -H2 < eta < H1
 eta_range(M, #{x_max := X1}, #{x_max := X2}, Sqrts) -> {math:log(X1 * Sqrts / M), math:log(X2 * Sqrts / M)}.
-h(M, B1, B2, Sqrts) -> {H1, H2} = eta_range(M, B1, B2, Sqrts), min(H1, H2).
 m_max(#{x_max := X1}, #{x_max := X2}, Sqrts) -> Sqrts * math:sqrt(X1 * X2).
 
 %% the products of the two beams' densities: n n', n xi2 n' xi2', n xi3 n', n n' xi3', n xi3 n' xi3', n xi2 n' xi3',
@@ -257,38 +252,50 @@ pol(M, Eta, B1, B2, Sqrts) ->
     {N2, C2, L2} = pq_compton:spectrum(B2, R * math:exp(-Eta)),
     [N1 * N2, C1 * C2, L1 * N2, N1 * L2, L1 * L2, C1 * L2, L1 * C2].
 
-weigh(#{s0 := S0, s22 := S22, s3 := S3, s33 := S33, s33p := S33p, s23 := S23}, #{phi := F1}, #{phi := F2},
-      [NN, CC, LN, NL, LL, CL, LC]) ->
-    NN * S0 + CC * S22 + (LN * math:cos(2 * F1) + NL * math:cos(2 * F2)) * S3
+weigh(#{s0 := S0, s22 := S22, s3 := S3, s3p := S3p, s33 := S33, s33p := S33p, s23 := S23, s23p := S23p},
+      #{phi := F1}, #{phi := F2}, [NN, CC, LN, NL, LL, CL, LC]) ->
+    NN * S0 + CC * S22 + LN * math:cos(2 * F1) * S3 + NL * math:cos(2 * F2) * S3p
         + LL * (S33 * math:cos(2 * (F1 + F2)) + S33p * math:cos(2 * (F1 - F2)))
-        + (CL * math:sin(2 * F2) - LC * math:sin(2 * F1)) * S23.
+        + CL * math:sin(2 * F2) * S23 - LC * math:sin(2 * F1) * S23p.
 
 options(Opts) ->
-    O = maps:merge(#{cos_max => math:sqrt(3) / 2, m_min => 20.0, nodes => 24, parameters => parameters()}, Opts),
+    Par = maps:get(parameters, Opts, parameters()),
+    {Mz, Mdef} = case maps:get(final, Opts, aa) of
+                     aa -> {0.0, 20.0};
+                     az -> {maps:get(mz, Par), max(100.0, maps:get(mz, Par))};
+                     F -> error({pq_lbl, {final, F}})
+                 end,
+    O = maps:merge(#{final => aa, cos_max => math:sqrt(3) / 2, m_min => Mdef, nodes => 24, parameters => Par}, Opts),
     #{cos_max := C, m_min := M} = O,
-    C > 0 andalso C < 1 andalso M > 0 orelse error({pq_lbl, {cuts, C, M}}),
-    O#{y => atanh(C)}.
+    C > 0 andalso C < 1 andalso M > 0 andalso M >= Mz orelse error({pq_lbl, {cuts, C, M}}),
+    O#{y => atanh(C), mass => Mz}.
 
 %% where the integrand over M is not smooth: the loops' thresholds 2 m, and where the beams' hard edge meets the cut
 mass_breaks(#{x_max := X1}, #{x_max := X2}, Sqrts, #{y := Y, parameters := #{fermions := Fs} = Par}) ->
     [2 * M || M <- [M || {M, _, _} <- Fs] ++ [Mw || Mw <- [maps:get(mw, Par, none)], Mw =/= none]]
         ++ [Sqrts * X * math:exp(-Y) || X <- [X1, X2]].
 
-%% the zero of an increasing function of y* in (Lo, Hi), if it has one
-edge_breaks(F, Lo, Hi) ->
-    case F(Lo) < 0 andalso F(Hi) > 0 of
-        true -> [bisect(F, Lo, Hi, 60)];
-        false -> []
-    end.
-bisect(_, Lo, Hi, 0) -> (Lo + Hi) / 2;
-bisect(F, Lo, Hi, K) ->
-    Mid = (Lo + Hi) / 2,
-    case F(Mid) < 0 of true -> bisect(F, Mid, Hi, K - 1); false -> bisect(F, Lo, Mid, K - 1) end.
+%% the zeros in (Lo, Hi) of the functions F returns as a list, found by their sign changes on a grid and bisection
+kinks(F, Lo, Hi) when Hi > Lo ->
+    N = 24,
+    Pts = [Lo + (Hi - Lo) * K / N || K <- lists:seq(0, N)],
+    Rows = [{X, F(X)} || X <- Pts],
+    lists:append([[bisect(fun(X) -> lists:nth(I, F(X)) end, A, B, Va < 0, 50)
+                   || {I, Va, Vb} <- lists:zip3(lists:seq(1, length(Fa)), Fa, Fb), (Va < 0) =/= (Vb < 0)]
+                  || {{A, Fa}, {B, Fb}} <- lists:zip(lists:droplast(Rows), tl(Rows))]);
+kinks(_, _, _) -> [].
+
+bisect(_, A, B, _, 0) -> (A + B) / 2;
+bisect(F, A, B, Neg, K) ->
+    Mid = (A + B) / 2,
+    case (F(Mid) < 0) =:= Neg of true -> bisect(F, Mid, B, Neg, K - 1); false -> bisect(F, A, Mid, Neg, K - 1) end.
 
 %%% Gauss-Legendre quadrature
 
 pieces(Lo, Hi, Breaks) ->
-    Ps = [Lo] ++ lists:usort([B || B <- Breaks, B > Lo, B < Hi]) ++ [Hi],
+    Eps = 1.0e-9 * (Hi - Lo),                               % coinciding breaks differ by the bisection's rounding
+    In = lists:foldl(fun(B, [P | _] = Acc) when B - P > Eps, Hi - B > Eps -> [B | Acc]; (_, Acc) -> Acc end, [Lo], lists:usort(Breaks)),
+    Ps = lists:reverse([Hi | In]),
     lists:zip(lists:droplast(Ps), tl(Ps)).
 
 gauss(F, Pieces, N) ->
@@ -321,54 +328,4 @@ legendre(N, X) ->
 
 atanh(X) -> 0.5 * math:log((1 + X) / (1 - X)).
 acosh(X) -> math:log(X + math:sqrt(max(0.0, X * X - 1))).
-
-%%% Complex numbers {Re, Im}. The parts are never mixed by rounding, so an infinitesimal imaginary part survives.
-
-cadd({A, B}, {C, D}) -> {A + C, B + D}.
-csub({A, B}, {C, D}) -> {A - C, B - D}.
-cneg({A, B}) -> {-A, -B}.
-conj({A, B}) -> {A, -B}.
-cscale(K, {A, B}) -> {K * A, K * B}.
-cmul({A, B}, {C, D}) -> {A * C - B * D, A * D + B * C}.
-cdiv({A, B}, {C, D}) -> N = C * C + D * D, {(A * C + B * D) / N, (B * C - A * D) / N}.
-csum(L) -> lists:foldl(fun cadd/2, {0.0, 0.0}, L).
-clog({A, B}) -> {0.5 * math:log(A * A + B * B), math:atan2(B, A)}.
-%% the principal root, its smaller part from the larger
-csqrt({A, B}) ->
-    R = math:sqrt((abs(A) + math:sqrt(A * A + B * B)) / 2),
-    case A >= 0 of
-        true -> {R, B / (2 * R)};
-        false when B < 0 -> {-B / (2 * R), -R};
-        false -> {B / (2 * R), R}
-    end.
-
-%% the dilogarithm: to |z| =< 1 and Re z =< 1/2, then the Bernoulli series in -log(1 - z)
-li2({A, B} = Z) ->
-    Zeta2 = ?PI * ?PI / 6,
-    One = {1.0, 0.0},
-    case {A * A + B * B > 1, A > 0.5} of
-        {true, _} -> L = clog(cneg(Z)), csub(cscale(-0.5, cmul(L, L)), cadd({Zeta2, 0.0}, li2_series(cdiv(One, Z))));
-        {false, true} ->
-            W = csub(One, Z),
-            case W of
-                {+0.0, _} -> {Zeta2, 0.0};
-                _ -> csub(csub({Zeta2, 0.0}, cmul(clog(Z), clog(W))), li2_series(W))
-            end;
-        _ -> li2_series(Z)
-    end.
-li2_series({A, _} = Z) when A > 0.5 -> li2(Z);
-li2_series(Z) ->
-    U = cneg(log1m(Z)), U2 = cmul(U, U),
-    {Sum, _} = lists:foldl(fun(B, {S, T}) -> T1 = cmul(T, U2), {cadd(S, cscale(B, T1)), T1} end,
-                           {csub(U, cscale(0.25, U2)), U},
-                           % B_2k / (2k + 1)!
-                           [1 / 36, -1 / 3600, 1 / 211680, -1 / 10886400, 1 / 526901760, -4.0647616451442255e-11,
-                            8.921691020456453e-13, -1.9939295860721076e-14, 4.518980029619918e-16, -1.0356517612181247e-17]),
-    Sum.
-%% log(1 - z), to full precision for small z
-log1m({A, B}) when A * A + B * B < 1.0e-4 ->
-    Z = {A, B},
-    {S, _} = lists:foldl(fun(K, {S0, P}) -> P1 = cmul(P, Z), {csub(S0, cscale(1 / K, P1)), P1} end,
-                         {{0.0, 0.0}, {1.0, 0.0}}, lists:seq(1, 9)),
-    S;
-log1m({A, B}) -> clog({1 - A, -B}).
+asinh(X) -> math:log(abs(X) + math:sqrt(X * X + 1)) * case X < 0 of true -> -1; false -> 1 end.

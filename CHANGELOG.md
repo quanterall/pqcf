@@ -33,6 +33,17 @@ the public API is additive.
 
 ### Added
 
+- **`pq_lbl_z`: γγ → γZ at a photon collider**, with `pq_lbl`'s convolution extended to a massive final particle
+  (`final => az` in `total/4` and `distribution/6`).
+  - **Result**: the published SANCphot totals ([arXiv:2201.04350](https://arxiv.org/abs/2201.04350)) for the circular and
+    mixed polarisations to 1e-4 from 500 GeV to 2 TeV, and to 0.15 % at 250 GeV, which is outside their errors. The
+    linear totals are 3 to 20 % away and look inconsistent with the published mixed ones:
+    [comparison/lbl](comparison/lbl/README.md).
+  - **A misprint found** in the amplitudes of [arXiv:hep-ph/9904450](https://arxiv.org/abs/hep-ph/9904450): the sign of
+    C0(u) in F+-+0. With the published sign a heavy loop does not decouple; the published totals agree with the
+    corrected one.
+  - **`pq_loop64`**: the double-precision loop integrals, moved out of `pq_lbl` and extended to one massive leg.
+  - **Certificate**: `light_by_light_z.lean`, nine theorems.
 - **`pq_lbl` and `pq_compton`: light-by-light scattering at a photon collider.** γγ → γγ at one loop in the Standard
   Model (W and all charged fermions with their masses), for photons made by scattering laser light off polarised
   electron beams: the helicity amplitudes, the six polarised cross sections, the totals and the distributions in
@@ -45,7 +56,7 @@ the public API is additive.
     its digits; equal to `pq_oneloop`'s box to 14 digits.
   - **Certificate**: `light_by_light.lean` (the spectrum's norm and polarisations, the amplitudes' symmetries and
     finiteness, the cut, the Euler-Heisenberg coefficient). The cross sections are numerical.
-  - Not included: γγ → γZ and ZZ, nonlinear Compton scattering, the beams' geometry.
+  - Not included: γγ → ZZ, nonlinear Compton scattering, the beams' geometry.
 
 - **`pq_qec`: the exact variance of any sum of detectors** (decision record Q1). `linear_variance/2` gives
   Var(Σ c_i D_i) — the total detection events, one round's sum, the first round minus the final round — in exact
