@@ -58,5 +58,5 @@ prop_roundtrip_vec() ->
             end).
 
 proper_test_() ->
-    {timeout, 60, [?_assert(proper:quickcheck(prop_roundtrip(), [{numtests, 500}, quiet])),
-                   ?_assert(proper:quickcheck(prop_roundtrip_vec(), [{numtests, 500}, quiet]))]}.
+    [{timeout, 60, ?_assert(proper:quickcheck(prop_roundtrip(), [{numtests, 500}, quiet]))},
+     {timeout, 60, ?_assert(proper:quickcheck(prop_roundtrip_vec(), [{numtests, 500}, quiet]))}].

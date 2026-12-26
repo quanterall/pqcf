@@ -21,8 +21,8 @@ mzi_test() ->
 %% P10: random circuits of beamsplitters and phase shifts with symbolic angles are unitary; one angle's sign changed
 %% in one entry, or a gate dropped from one row, is not
 p10_test_() ->
-    {timeout, 120,
-     [?_test(begin
+    [{timeout, 60,
+      ?_test(begin
                  rand:seed(exsss, {K, 5, 7}),
                  N = 3,
                  Instrs = [case rand:uniform(2) of
@@ -38,7 +38,7 @@ p10_test_() ->
                      0 -> ok;
                      _ -> ?assertEqual({ok, false}, pq_symbolic:is_unitary(Broken))
                  end
-             end) || K <- lists:seq(1, 6)]}.
+             end)} || K <- lists:seq(1, 6)].
 
 limits_test() ->
     ?assertMatch({error, {unsupported_instruction, {squeezing, symbolic_unitary}}},
