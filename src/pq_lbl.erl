@@ -35,9 +35,12 @@
 -import(pq_loop64, [b0/2, c0/2, d0/3, lin/1, cadd/2, cscale/2, cmul/2, conj/1, csum/1]).
 
 -type cx() :: pq_loop64:cx().
+%% two_loop (gamma gamma only): adds the interference with a gluon (alpha_s) or photon (alpha_v) exchanged in the loops of these
+%% fermions, taken as massless (pq_lbl_two_loop)
 %% fermions: {mass, number of colours, |charge|}; sw2 (gamma Z only) defaults to 1 - mw^2/mz^2; mh for Z Z
 -type parameters() :: #{alpha := float(), mw := float() | none, mz => float(), mh => float(), sw2 => float(),
-                        fermions := [{number(), pos_integer(), float()}]}.
+                        fermions := [{number(), pos_integer(), float()}],
+                        two_loop => #{alpha_s := float(), alpha_v := float(), fermions := [{number(), pos_integer(), float()}]}}.
 -type amplitudes() :: #{pppp := cx(), pmpm := cx(), pmmp := cx(), pppm := cx(), ppmm := cx()}.
 
 -define(GEV2_FB, 3.8937937e11).
@@ -110,8 +113,13 @@ cross_sections(S, C) -> cross_sections(S, C, parameters()).
 -spec cross_sections(number(), number(), parameters()) ->
           #{s0 := float(), s22 := float(), s3 := float(), s33 := float(), s33p := float(), s23 := float(),
             s3p := float(), s23p := float()}.
-cross_sections(S, C, Par) ->
-    #{pppp := A, pmpm := B, pmmp := D, pppm := X, ppmm := Y} = amplitudes(S, -S * (1 - C) / 2, Par),
+cross_sections(S, C, #{two_loop := Two, alpha := Al} = Par) ->
+    % one loop and its interference with two loops, without the square of two loops
+    T = -S * (1 - C) / 2, A = amplitudes(S, T, Par), B = pq_lbl_two_loop:amplitudes(S, T, Two#{alpha => Al}),
+    maps:merge_with(fun(_, X, Y) -> X - Y end, combine(S, maps:merge_with(fun(_, X, Y) -> cadd(X, Y) end, A, B)), combine(S, B));
+cross_sections(S, C, Par) -> combine(S, amplitudes(S, -S * (1 - C) / 2, Par)).
+
+combine(S, #{pppp := A, pmpm := B, pmmp := D, pppm := X, ppmm := Y}) ->
     % F++.. , F+-.. , F-+.. , F--.. over the final helicities ++, +-, -+, --
     PP = [A, X, X, Y], PM = [X, B, D, X], MP = [X, D, B, X], MM = [Y, X, X, A],
     N = ?GEV2_FB / (128 * ?PI * S),

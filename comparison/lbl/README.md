@@ -98,6 +98,34 @@ Eight of the nine agree within about one published error. The linear one at 500 
 its errors (arXiv:2507.06791 gives 21.809(1) for it), on every grid tried. The Higgs mass is 125 GeV, as published; its
 width is left out, since ZZ is produced far above the pole. No misprint was found in the ZZ amplitudes.
 
+## The two-loop corrections to γγ → γγ
+
+[arXiv:2409.09640](https://arxiv.org/abs/2409.09640) adds to SANCphot a photon (QED) or gluon (QCD) exchanged inside the
+fermion loops, with the massless amplitudes of Bern et al.,
+[hep-ph/0109079](https://arxiv.org/abs/hep-ph/0109079). The corrections to the totals, in per cent:
+
+| √s, GeV | polarisation | QED published | QED PQCF | QCD published | QCD PQCF |
+| --- | --- | --- | --- | --- | --- |
+| 250 | circular | 0.017(6) | -0.0171 | 0.184(6) | -0.1822 |
+| 500 | circular | -0.039(3) | 0.0389 | -0.415(3) | 0.4149 |
+| 1000 | circular | -0.062(3) | 0.0620 | -0.662(3) | 0.6621 |
+| 250 | linear | -0.038(6) | 0.0380 | -0.406(6) | 0.4057 |
+| 500 | linear | -0.099(2) | 0.0985 | -1.052(2) | 1.0518 |
+| 1000 | linear | -0.087(3) | 0.0868 | -0.927(2) | 0.9266 |
+| 250 | mixed | -0.042(6) | 0.0416 | -0.444(6) | 0.4444 |
+| 500 | mixed | -0.103(2) | 0.1032 | -1.101(2) | 1.1014 |
+| 1000 | mixed | -0.084(2) | 0.0843 | -0.900(2) | 0.9003 |
+
+- **Size**: all 18 agree within 0.3 published errors, with every fermion massless in the two-loop part, the top quark too.
+- **α_s**: the QCD column needs α_s = 0.1176(1), fitted to the nine values. The paper prints 0.176, which would give 1.5
+  times as much; probably a digit was lost.
+- **Sign**: all 18 are opposite. PQCF's sign follows from hep-ph/0109079: for one light lepton and 30° < θ < 150° that paper
+  states a 0.07 % decrease for photons of equal helicity and a 0.35 % increase for opposite ones, and PQCF gives -0.070 %
+  and +0.352 %. The one-loop amplitudes, whose W and fermion parts interfere, are fixed by the totals above. This points
+  to a relative sign between the one-loop and the two-loop amplitudes in the published numbers.
+- **The massless top** is the published choice, not a good approximation: at 250 GeV every photon
+  pair is below 2 m_t = 348 GeV (the most is 207 GeV), and at 500 GeV none is above 414 GeV. Without the top the QCD corrections are about two thirds of those in the table.
+
 ## The components at fixed photon energy
 
 The totals above mix all polarisation components. Older papers plot them one by one, at a fixed photon-photon energy and
@@ -183,6 +211,7 @@ escript comparison/lbl/totals.escript aa     # γγ → γγ, half a minute of C
 escript comparison/lbl/totals.escript az     # γγ → γZ, a few minutes of CPU time, spread over the cores
 escript comparison/lbl/totals.escript az-linear    # the linear γZ totals beside the unpolarised ones
 escript comparison/lbl/totals.escript zz     # γγ → ZZ, likewise
+escript comparison/lbl/totals.escript aa-two-loop    # the two-loop corrections, a minute of CPU time
 escript comparison/lbl/components.escript    # the components at fixed energy, seconds; "points" lists every point
 rebar3 eunit --module=pq_lbl_tests,pq_lbl_z_tests,pq_lbl_zz_tests,pq_loop64_tests,pq_compton_tests    # the checks below
 ```
@@ -213,5 +242,7 @@ rebar3 eunit --module=pq_lbl_tests,pq_lbl_z_tests,pq_lbl_zz_tests,pq_loop64_test
   [light_by_light_zz.lean](../../examples/lean/certificates/light_by_light_zz.lean) (the algebra of the two-mass boxes:
   stable differences, the factorisation, both discriminants; the cut on two equal masses), and
   [light_by_light_massless.lean](../../examples/lean/certificates/light_by_light_massless.lean) (three of the 15 exact angular
-  integrals of the massless limit, those without zeta values). The cross sections themselves are
+  integrals of the massless limit, those without zeta values), and
+  [light_by_light_two_loop.lean](../../examples/lean/certificates/light_by_light_two_loop.lean) (the interference, the
+  couplings, one two-loop amplitude at 90° in closed form). The cross sections themselves are
   numerical: Lean certifies none of the numbers in the tables.
