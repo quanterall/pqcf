@@ -49,3 +49,12 @@ light_by_light_massless.lean: valid in 31084 ms
   PqcfLblMassless.entry_log0 valid
 
 summary: 1 of 1 certificates valid
+
+light_by_light_two_loop.lean: valid in 8375 ms
+  PqcfLblTwoLoop.interference valid
+  PqcfLblTwoLoop.coupling_ratio valid
+  PqcfLblTwoLoop.charge_sums valid
+  PqcfLblTwoLoop.mppp_right_angle valid
+  PqcfLblTwoLoop.mppp_right_angle_im valid
+
+summary: 1 of 1 certificates valid

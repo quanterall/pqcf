@@ -33,6 +33,12 @@ the public API is additive.
 
 ### Added
 
+- **`pq_lbl_two_loop`: the two-loop QED and QCD corrections to γγ → γγ** (`two_loop` in `pq_lbl`'s parameters), with the
+  massless amplitudes of [hep-ph/0109079](https://arxiv.org/abs/hep-ph/0109079).
+  - **Result**: all 18 corrections of [arXiv:2409.09640](https://arxiv.org/abs/2409.09640) in size, within 0.3 of their
+    errors, but with the opposite sign, and with α_s = 0.1176 where that paper prints 0.176:
+    [comparison/lbl](comparison/lbl/README.md).
+  - **Certificate**: `light_by_light_two_loop.lean`.
 - **The components of γγ → γZ and γγ → ZZ at fixed photon energy against published curves**
   (`comparison/lbl/components.escript`, `curves.config`): 15 SANC curves
   ([arXiv:1212.3105](https://arxiv.org/abs/1212.3105), [arXiv:1709.05978](https://arxiv.org/abs/1709.05978)) to 1.2 % or

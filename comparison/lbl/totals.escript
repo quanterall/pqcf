@@ -4,12 +4,13 @@
 %%   escript comparison/lbl/totals.escript az                           gamma gamma -> gamma Z, a few minutes of CPU time
 %%   escript comparison/lbl/totals.escript zz                           gamma gamma -> Z Z, a few minutes of CPU time
 %%   escript comparison/lbl/totals.escript az-linear                    the linear gamma Z totals beside the unpolarised ones
+%%   escript comparison/lbl/totals.escript aa-two-loop                  the QED and QCD corrections, a minute of CPU time
 %%   escript comparison/lbl/totals.escript box                          pq_oneloop's D0 values used by pq_loop64_tests, minutes
 %% The rows are computed in parallel.
 main(Args) ->
     Root = filename:join([filename:dirname(escript:script_name()), "..", ".."]),
     true = code:add_patha(filename:join([Root, "_build", "default", "lib", "pq", "ebin"])),
-    case Args of ["box" | _] -> box(); ["az-linear" | _] -> az_linear(); ["az" | _] -> table(az, 32); ["zz" | _] -> table(zz, 32); _ -> table(aa, 48) end.
+    case Args of ["box" | _] -> box(); ["az-linear" | _] -> az_linear(); ["aa-two-loop" | _] -> two_loop(); ["az" | _] -> table(az, 32); ["zz" | _] -> table(zz, 32); _ -> table(aa, 48) end.
 
 published(aa) ->
     [{250, circular, 22.524, 0.001}, {500, circular, 9.4433, 0.0005}, {1000, circular, 6.9403, 0.0003},
@@ -39,6 +40,21 @@ az_linear() ->
     pmap(fun({E, _, _, _}) -> {Total(linear(E), E), Total(beam(E, #{}), E)} end,
          fun({E, _, W, Err}, {L, U}) -> io:format("| ~p | ~p +- ~p | ~.5f | ~.2e | ~.5f |~n", [E, W, Err, L, L / W - 1, U]) end,
          [Row || {_, linear, _, _} = Row <- published(az)]).
+
+%% arXiv:2409.09640, table 1: the corrections in per cent, and PQCF's with alpha(0) and alpha_s = 0.1176, all fermions massless
+%% in the two-loop part
+two_loop() ->
+    P = #{alpha := A0, fermions := Fs} = pq_lbl:parameters(),
+    io:format("| sqrt s, GeV | polarisation | QED published, % | QED PQCF, % | QCD published, % | QCD PQCF, % |~n| --- | --- | --- | --- | --- | --- |~n"),
+    pmap(fun({E, Set, _, _}) ->
+                 {A, B} = beams(Set, E),
+                 T = fun(Q) -> pq_lbl:total(A, B, E, #{nodes => 32, parameters => Q}) end, S = T(P),
+                 [100 * (T(P#{two_loop => #{alpha_s => As, alpha_v => Av, fermions => Fs}}) / S - 1) || {As, Av} <- [{0.0, A0}, {0.1176, 0.0}]]
+         end,
+         fun({E, Set, W1, W2}, [V1, V2]) -> io:format("| ~p | ~p | ~ts | ~.4f | ~ts | ~.4f |~n", [E, Set, W1, V1, W2, V2]) end,
+         [{250, circular, "0.017(6)", "0.184(6)"}, {500, circular, "-0.039(3)", "-0.415(3)"}, {1000, circular, "-0.062(3)", "-0.662(3)"},
+          {250, linear, "-0.038(6)", "-0.406(6)"}, {500, linear, "-0.099(2)", "-1.052(2)"}, {1000, linear, "-0.087(3)", "-0.927(2)"},
+          {250, mixed, "-0.042(6)", "-0.444(6)"}, {500, mixed, "-0.103(2)", "-1.101(2)"}, {1000, mixed, "-0.084(2)", "-0.900(2)"}]).
 
 pmap(F, Show, L) ->
     Self = self(),
