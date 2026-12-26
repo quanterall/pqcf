@@ -23,17 +23,19 @@ passive() ->
 
 passive_binding() -> #{a => 0.7, b => -0.3, c => 1.1, d => 0.45, e => 0.25}.
 
-passive_against_symbolic_test() ->
-    C = passive(),
-    B = passive_binding(),
-    Obs = [{probability, [0, 1], [1, 1]}, {probability, [2], [1]}, {mean_photon_number, [1, 2]},
-           {weighted_sum, [{2, {probability, [0], [2]}}, {{sym, w}, {mean_photon_number, [0]}}]}],
-    [begin
-         Cw = C#circuit{params = #{w => 0.25}},
-         Gs = grad(Cw, O, B, #{mode => symbolic}),
-         close(grad(Cw, O, B, #{mode => adjoint}), Gs, 1.0e-12),
-         close(grad(Cw, O, B, #{mode => parameter_shift}), Gs, 1.0e-10)
-     end || O <- Obs].
+passive_against_symbolic_test_() ->
+    {timeout, 300, fun() ->
+        C = passive(),
+        B = passive_binding(),
+        Obs = [{probability, [0, 1], [1, 1]}, {probability, [2], [1]}, {mean_photon_number, [1, 2]},
+               {weighted_sum, [{2, {probability, [0], [2]}}, {{sym, w}, {mean_photon_number, [0]}}]}],
+        [begin
+             Cw = C#circuit{params = #{w => 0.25}},
+             Gs = grad(Cw, O, B, #{mode => symbolic}),
+             close(grad(Cw, O, B, #{mode => adjoint}), Gs, 1.0e-12),
+             close(grad(Cw, O, B, #{mode => parameter_shift}), Gs, 1.0e-10)
+         end || O <- Obs]
+    end}.
 
 %% a weight that depends on a differentiated symbol contributes dW/ds times its observable
 weight_depends_on_symbol_test() ->

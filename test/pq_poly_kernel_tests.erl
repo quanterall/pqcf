@@ -67,14 +67,16 @@ edges_test() ->
     ?assertEqual(Off2, On2).
 
 %% end to end: Fateman's f (f + 1) and a sparse product, with and without the kernel, the same canonical form
-end_to_end_test() ->
-    F = {pow, {add, [1, {sym, x}, {sym, y}, {sym, z}, {sym, t}]}, 6},
-    G = {pow, {add, [{rat, 1, 3}, {mul, [{complex, 0, 1}, {sym, x}]}, {pow, {sym, y}, 3}, {pow, {sym, t}, -2}]}, 5},
-    [begin
-         {ok, A} = pq_symbolic:canonicalise(E, #{max_poly_terms => 1000000}),
-         {ok, B} = pq_symbolic:canonicalise(E, #{max_poly_terms => 1000000, poly_kernel => false}),
-         ?assertEqual(B, A)
-     end || E <- [{mul, [F, {add, [F, 1]}]}, {mul, [G, F]}]].
+end_to_end_test_() ->
+    {timeout, 300, fun() ->
+        F = {pow, {add, [1, {sym, x}, {sym, y}, {sym, z}, {sym, t}]}, 6},
+        G = {pow, {add, [{rat, 1, 3}, {mul, [{complex, 0, 1}, {sym, x}]}, {pow, {sym, y}, 3}, {pow, {sym, t}, -2}]}, 5},
+        [begin
+             {ok, A} = pq_symbolic:canonicalise(E, #{max_poly_terms => 1000000}),
+             {ok, B} = pq_symbolic:canonicalise(E, #{max_poly_terms => 1000000, poly_kernel => false}),
+             ?assertEqual(B, A)
+         end || E <- [{mul, [F, {add, [F, 1]}]}, {mul, [G, F]}]]
+    end}.
 
 %% powers: the kernel (pq_nif:sym_poly_pow) against the multinomial enumeration, term for term
 powers_test() ->

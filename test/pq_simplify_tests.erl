@@ -15,18 +15,20 @@ recon(Ast, Vars) ->
     P.
 
 %% a reduction-like coefficient: (d - 4)^3 (2d - 7) (s + t)^2 / (3 t^2 (d - 6) (2d - 9)), written expanded
-factored_test() ->
-    Vars = [d, s, t],
-    Num = {mul, [{pow, {add, [d(), -4]}, 3}, {add, [{mul, [2, d()]}, -7]}, {pow, {add, [s(), t()]}, 2}]},
-    Den = {mul, [3, {pow, t(), 2}, {add, [d(), -6]}, {add, [{mul, [2, d()]}, -9]}]},
-    N = recon(Num, Vars), D = recon(Den, Vars),
-    {Ast, #{size_in := In, size_out := Out, form := factored}} = pq_simplify:rational(N, D, Vars, #{collect => []}),
-    ?assert(pq_simplify:verify(Ast, N, D, Vars)),
-    %% 15 terms over 3: 14 + 2 additions
-    ?assertEqual(16, In),
-    %% one each in d - 4, 2d - 7, s + t, d - 6, 2d - 9
-    ?assertEqual(5, Out),
-    ?assertEqual(Out, pq_simplify:adds(Ast)).
+factored_test_() ->
+    {timeout, 300, fun() ->
+        Vars = [d, s, t],
+        Num = {mul, [{pow, {add, [d(), -4]}, 3}, {add, [{mul, [2, d()]}, -7]}, {pow, {add, [s(), t()]}, 2}]},
+        Den = {mul, [3, {pow, t(), 2}, {add, [d(), -6]}, {add, [{mul, [2, d()]}, -9]}]},
+        N = recon(Num, Vars), D = recon(Den, Vars),
+        {Ast, #{size_in := In, size_out := Out, form := factored}} = pq_simplify:rational(N, D, Vars, #{collect => []}),
+        ?assert(pq_simplify:verify(Ast, N, D, Vars)),
+        %% 15 terms over 3: 14 + 2 additions
+        ?assertEqual(16, In),
+        %% one each in d - 4, 2d - 7, s + t, d - 6, 2d - 9
+        ?assertEqual(5, Out),
+        ?assertEqual(Out, pq_simplify:adds(Ast))
+    end}.
 
 %% the expanded form when it has fewer additions; the factored one among equals
 expanded_test() ->

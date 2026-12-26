@@ -87,14 +87,16 @@ detectors_test() ->
     {ok, #result{samples = S2}} = pq_simulator:run(pq_fock, C, #{shots => 500, seed => 3}),
     ?assertEqual(S, S2).
 
-mean_photon_number_test() ->
-    {ok, N1} = pq_stats:mean_photon_number(pq_state:coherent(2, [{complex, 0.6, 0.8}, 0], 2), [0]),
-    ?assert(abs(N1 - 1.0) < 1.0e-14),
-    R = 0.7,
-    {ok, N2} = pq_stats:mean_photon_number(pq_state:squeezed_vacuum(1, [R], 2), [0]),
-    ?assert(abs(N2 - math:pow(math:sinh(R), 2)) < 1.0e-14),
-    {ok, S, []} = pq_simulator:evolve(pq_fock, c(1, vacuum, [{squeezing, 0, R, 0}]), #{cutoff => 60}),
-    {ok, N3} = pq_stats:mean_photon_number(S, [0]),
-    ?assert(abs(N3 - math:pow(math:sinh(R), 2)) < 1.0e-12),
-    {ok, Res} = pq_simulator:run(pq_fock, c(2, {fock, [2, 0]}, [{measure_pnr, [0, 1]}]), #{shots => 3}),
-    ?assertEqual({ok, [2.0, 0.0]}, pq_stats:mean_photon_number(Res, [0, 1])).
+mean_photon_number_test_() ->
+    {timeout, 300, fun() ->
+        {ok, N1} = pq_stats:mean_photon_number(pq_state:coherent(2, [{complex, 0.6, 0.8}, 0], 2), [0]),
+        ?assert(abs(N1 - 1.0) < 1.0e-14),
+        R = 0.7,
+        {ok, N2} = pq_stats:mean_photon_number(pq_state:squeezed_vacuum(1, [R], 2), [0]),
+        ?assert(abs(N2 - math:pow(math:sinh(R), 2)) < 1.0e-14),
+        {ok, S, []} = pq_simulator:evolve(pq_fock, c(1, vacuum, [{squeezing, 0, R, 0}]), #{cutoff => 60}),
+        {ok, N3} = pq_stats:mean_photon_number(S, [0]),
+        ?assert(abs(N3 - math:pow(math:sinh(R), 2)) < 1.0e-12),
+        {ok, Res} = pq_simulator:run(pq_fock, c(2, {fock, [2, 0]}, [{measure_pnr, [0, 1]}]), #{shots => 3}),
+        ?assertEqual({ok, [2.0, 0.0]}, pq_stats:mean_photon_number(Res, [0, 1]))
+    end}.

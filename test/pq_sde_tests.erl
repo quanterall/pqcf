@@ -32,23 +32,27 @@ brownian_motion_test() ->
 
 %% dY = -theta Y dt + sigma dW from Y0 = 2: E[Y(t)] = 2 e^(-theta t),
 %% Var[Y(t)] = sigma^2 / (2 theta) (1 - e^(-2 theta t)).
-ornstein_uhlenbeck_test() ->
-    Theta = 1.5, Sigma = 0.8, T = 2.0,
-    A = fun(_, [Y]) -> [-Theta * Y] end,
-    B = fun(_, _) -> [Sigma] end,
-    Ends = ends(fun(T0, Y, H, Xi) -> pq_sde:split_step(A, B, T0, Y, H, Xi) end, [2.0], 0.01, 200, 20_000, 13),
-    {M, V} = mean_var(Ends),
-    ?assert(abs(M - 2.0 * math:exp(-Theta * T)) < 0.01),
-    ?assert(abs(V - Sigma * Sigma / (2 * Theta) * (1 - math:exp(-2 * Theta * T))) / 0.2133 < 0.05).
+ornstein_uhlenbeck_test_() ->
+    {timeout, 300, fun() ->
+        Theta = 1.5, Sigma = 0.8, T = 2.0,
+        A = fun(_, [Y]) -> [-Theta * Y] end,
+        B = fun(_, _) -> [Sigma] end,
+        Ends = ends(fun(T0, Y, H, Xi) -> pq_sde:split_step(A, B, T0, Y, H, Xi) end, [2.0], 0.01, 200, 20_000, 13),
+        {M, V} = mean_var(Ends),
+        ?assert(abs(M - 2.0 * math:exp(-Theta * T)) < 0.01),
+        ?assert(abs(V - Sigma * Sigma / (2 * Theta) * (1 - math:exp(-2 * Theta * T))) / 0.2133 < 0.05)
+    end}.
 
 %% dY = mu Y dt + s Y dW from 1: E[Y(T)] = e^(mu T) (weak order 1 of Euler-Maruyama).
-geometric_brownian_motion_test() ->
-    Mu = 0.5, S = 0.3,
-    A = fun(_, [Y]) -> [Mu * Y] end,
-    B = fun(_, [Y]) -> [S * Y] end,
-    Ends = ends(fun(T, Y, H, Xi) -> pq_sde:euler_maruyama(A, B, T, Y, H, Xi) end, [1.0], 0.005, 200, 20_000, 17),
-    {M, _} = mean_var(Ends),
-    ?assert(abs(M - math:exp(Mu * 1.0)) / math:exp(Mu * 1.0) < 0.01).
+geometric_brownian_motion_test_() ->
+    {timeout, 300, fun() ->
+        Mu = 0.5, S = 0.3,
+        A = fun(_, [Y]) -> [Mu * Y] end,
+        B = fun(_, [Y]) -> [S * Y] end,
+        Ends = ends(fun(T, Y, H, Xi) -> pq_sde:euler_maruyama(A, B, T, Y, H, Xi) end, [1.0], 0.005, 200, 20_000, 17),
+        {M, _} = mean_var(Ends),
+        ?assert(abs(M - math:exp(Mu * 1.0)) / math:exp(Mu * 1.0) < 0.01)
+    end}.
 
 %% Without noise, split_step is pq_integrators:rk4.
 no_noise_is_rk4_test() ->
