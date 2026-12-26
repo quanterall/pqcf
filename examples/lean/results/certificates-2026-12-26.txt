@@ -140,3 +140,12 @@ ee_weak_zh.lean: valid in 6406 ms
   PqcfEeWeakZh.quadratic_from_three valid
 
 summary: 1 of 1 certificates valid
+
+photon_collider.lean: valid in 3341 ms
+  PqcfPhotonCollider.weak_field valid
+  PqcfPhotonCollider.spin_rates valid
+  PqcfPhotonCollider.rate_bound valid
+  PqcfPhotonCollider.cain_difference valid
+  PqcfPhotonCollider.cain_equal_iff valid
+
+summary: 1 of 1 certificates valid

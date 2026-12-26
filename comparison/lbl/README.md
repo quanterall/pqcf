@@ -196,8 +196,9 @@ twice as much for γγ.
   9.4432(5). PQCF agrees with the latter pair. Changing the mass cut, the laser's energy, or the polarisations' size,
   sign and azimuth did not lead to the first pair, so a setting that differs there is probably not stated.
 - **The linear γγ → γZ totals**, as above.
-- **The rows and curves made with CAIN** (beam geometry, repeated and nonlinear Compton scattering) need that program's
-  photon spectra. Above x₀ = 4.83 hard photons are also lost to e⁺e⁻ pairs, which neither calculation in the tables
+- **The rows and curves made with CAIN** (beam geometry, repeated and nonlinear Compton scattering) are not reproduced: the
+  papers do not state all of CAIN's settings. PQCF's own simulation of the conversion, `pq_photon_collider`, is compared
+  with CAIN in [comparison/cain](../cain/README.md). Above x₀ = 4.83 hard photons are also lost to e⁺e⁻ pairs, which neither calculation in the tables
   includes (`pq_compton:pair_threshold/1`).
 
 ## Reproduce it

@@ -33,6 +33,13 @@ the public API is additive.
 
 ### Added
 
+- **`pq_photon_collider`: the electron-to-photon conversion of a photon collider, event by event**: repeated Compton scattering
+  with up to n laser photons absorbed at once, a focused pulse, the crossing angle, the bunch's sizes and angles, and the
+  helicities of both particles. Seeded and parallel; no time steps.
+  - **Result**: agrees with CAIN 2.4.2's nonlinear mode in yields, energies and helicities. In its linear mode CAIN's
+    total cross section and energy balance have errors, found here; with both corrected it agrees too:
+    [comparison/cain](comparison/cain/README.md).
+  - **Certificate**: `photon_collider.lean`.
 - **`pq_ee_weak`: weak corrections to e⁺e⁻ → γγ with polarised beams**, virtual Z and W in the on-shell scheme with α(0),
   derived with `pq_dirac` and `pq_ibp`. `pq_eps`: the series in d - 4 that it shares with `pq_ee_qed`.
   - **Result**: the unpolarised corrections of [arXiv:2211.11467](https://arxiv.org/abs/2211.11467) to the last digit; its
