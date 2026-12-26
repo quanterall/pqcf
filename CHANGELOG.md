@@ -33,6 +33,20 @@ the public API is additive.
 
 ### Added
 
+- **`pq_lbl` and `pq_compton`: light-by-light scattering at a photon collider.** γγ → γγ at one loop in the Standard
+  Model (W and all charged fermions with their masses), for photons made by scattering laser light off polarised
+  electron beams: the helicity amplitudes, the six polarised cross sections, the totals and the distributions in
+  invariant mass, transverse momentum and laboratory angle.
+  - **Result**: the twelve published SANCphot totals ([arXiv:2201.04350](https://arxiv.org/abs/2201.04350),
+    [arXiv:2507.06791](https://arxiv.org/abs/2507.06791)), 250 GeV to 2 TeV in three polarisations, each within two of
+    its Monte Carlo errors (relative differences below 1e-4), in 0.5 to 1 s each at the default settings. Table 1 of the
+    second paper, which disagrees with its tables 2 and 3, is not reproduced: [comparison/lbl](comparison/lbl/README.md).
+  - **Loop integrals** in closed form at double precision, written without the cancellations that cost a light loop all
+    its digits; equal to `pq_oneloop`'s box to 14 digits.
+  - **Certificate**: `light_by_light.lean` (the spectrum's norm and polarisations, the amplitudes' symmetries and
+    finiteness, the cut, the Euler-Heisenberg coefficient). The cross sections are numerical.
+  - Not included: γγ → γZ and ZZ, nonlinear Compton scattering, the beams' geometry.
+
 - **`pq_qec`: the exact variance of any sum of detectors** (decision record Q1). `linear_variance/2` gives
   Var(Σ c_i D_i) — the total detection events, one round's sum, the first round minus the final round — in exact
   rationals, with `moments/1` computing the rates and the covariances once for many sums, and `total_variance/1`

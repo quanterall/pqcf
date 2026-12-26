@@ -1,0 +1,15 @@
+light_by_light.lean: valid in 40379 ms
+  PqcfLbl.G_deriv valid
+  PqcfLbl.spectrum_norm valid
+  PqcfLbl.r_range valid
+  PqcfLbl.f0_pos valid
+  PqcfLbl.stokes_physical valid
+  PqcfLbl.endpoint_helicity valid
+  PqcfLbl.bose valid
+  PqcfLbl.crossing valid
+  PqcfLbl.finite valid
+  PqcfLbl.box_differences valid
+  PqcfLbl.lab_cut valid
+  PqcfLbl.euler_heisenberg valid
+
+summary: 1 of 1 certificates valid
