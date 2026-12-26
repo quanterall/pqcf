@@ -3,12 +3,13 @@
 %%   rebar3 compile && escript comparison/lbl/totals.escript aa         gamma gamma -> gamma gamma, half a minute of CPU time
 %%   escript comparison/lbl/totals.escript az                           gamma gamma -> gamma Z, a few minutes of CPU time
 %%   escript comparison/lbl/totals.escript zz                           gamma gamma -> Z Z, a few minutes of CPU time
+%%   escript comparison/lbl/totals.escript az-linear                    the linear gamma Z totals beside the unpolarised ones
 %%   escript comparison/lbl/totals.escript box                          pq_oneloop's D0 values used by pq_loop64_tests, minutes
 %% The rows are computed in parallel.
 main(Args) ->
     Root = filename:join([filename:dirname(escript:script_name()), "..", ".."]),
     true = code:add_patha(filename:join([Root, "_build", "default", "lib", "pq", "ebin"])),
-    case Args of ["box" | _] -> box(); ["az" | _] -> table(az, 32); ["zz" | _] -> table(zz, 32); _ -> table(aa, 48) end.
+    case Args of ["box" | _] -> box(); ["az-linear" | _] -> az_linear(); ["az" | _] -> table(az, 32); ["zz" | _] -> table(zz, 32); _ -> table(aa, 48) end.
 
 published(aa) ->
     [{250, circular, 22.524, 0.001}, {500, circular, 9.4433, 0.0005}, {1000, circular, 6.9403, 0.0003},
@@ -30,6 +31,14 @@ table(Final, Nodes) ->
     pmap(fun({E, Set, _, _}) -> {A, B} = beams(Set, E), pq_lbl:total(A, B, E, #{final => Final, nodes => Nodes}) end,
          fun({E, Set, W, Err}, V) -> io:format("| ~p | ~p | ~p +- ~p | ~.5f | ~.2e |~n", [E, Set, W, Err, V, V / W - 1]) end,
          published(Final)).
+
+%% both beams linear at the azimuth pi/2, and the same beams unpolarised
+az_linear() ->
+    io:format("| sqrt s, GeV | published, fb | PQCF, fb | PQCF / published - 1 | PQCF unpolarised, fb |~n| --- | --- | --- | --- | --- |~n"),
+    Total = fun(B, E) -> pq_lbl:total(B, B, E, #{final => az, nodes => 32}) end,
+    pmap(fun({E, _, _, _}) -> {Total(linear(E), E), Total(beam(E, #{}), E)} end,
+         fun({E, _, W, Err}, {L, U}) -> io:format("| ~p | ~p +- ~p | ~.5f | ~.2e | ~.5f |~n", [E, W, Err, L, L / W - 1, U]) end,
+         [Row || {_, linear, _, _} = Row <- published(az)]).
 
 pmap(F, Show, L) ->
     Self = self(),
