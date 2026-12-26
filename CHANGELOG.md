@@ -42,6 +42,11 @@ the public API is additive.
   electroweak theory (self-energies, counterterms, Δr), for α(0) and the Gμ scheme.
   - **Result**: all 21 corrections of [arXiv:2111.11490](https://arxiv.org/abs/2111.11490) within the printed error.
   - **Certificate**: `ee_weak_gz.lean`.
+- **`pq_ee_weak_zz`: weak corrections to e⁺e⁻ → ZZ with polarised beams**, with the Higgs boson's exchange and the fermion
+  triangles with one and three axial couplings.
+  - **Result**: the 21 corrections of [arXiv:2401.13402](https://arxiv.org/abs/2401.13402) to 0.013 % of the Born cross section or
+    better, most of them within the printed error, and its Gμ scheme.
+  - **Certificate**: `ee_weak_zz.lean`.
 - **`pq_lbl_two_loop`: the two-loop QED and QCD corrections to γγ → γγ** (`two_loop` in `pq_lbl`'s parameters), with the
   massless amplitudes of [hep-ph/0109079](https://arxiv.org/abs/hep-ph/0109079).
   - **Result**: all 18 corrections of [arXiv:2409.09640](https://arxiv.org/abs/2409.09640) in size, within 0.3 of their

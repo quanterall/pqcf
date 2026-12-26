@@ -10,7 +10,8 @@
 %% right-handed and - for a left-handed electron. The anomaly cancels in each family.
 %%   The Z's width is neglected in the loops. All poles in d - 4 cancel (poles/3, a test).
 -module(pq_ee_weak_gz).
--export([delta/4, helicity_deltas/2, relative/4, poles/3, triangles/3, integral/2]).
+-export([delta/4, helicity_deltas/2, relative/4, poles/3, triangles/3]).
+-export([integral/2, tadpole/0, massless/1, bubble_t/1, tanh_sinh/3]).  % for pq_ee_weak_zz
 
 -import(pq_eps, [coefficient/4, re_pow/2, li2/1, from/2, plus/2, times/2, inverse/1]).
 
@@ -19,7 +20,7 @@
 -define(ZETA3, 1.2020569031595942).
 
 %% the correction in per cent of the Born cross section; options: cos_max (default 0.9), parameters (those of pq_ew), scheme
-%% (alpha0, the default, or gmu: relative to a Born cross section with one factor alpha(0) and two of alpha(G_mu))
+%% (alpha0, the default, or gmu: relative to a Born cross section with alpha(G_mu)^2, the loops still with alpha(0))
 -spec delta(gamma_z, number(), {number(), number()}, map()) -> float().
 delta(gamma_z, E, {P1, P2}, Opts) when abs(P1) =< 1, abs(P2) =< 1, P1 * P2 < 1 ->
     #{'-+' := Dl, '+-' := Dr} = helicity_deltas(E, Opts), P = parameters(Opts), {Gl, Gr, _} = pq_ee_born:couplings(P),

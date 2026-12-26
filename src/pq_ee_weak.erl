@@ -29,12 +29,13 @@
 -define(ZETA3, 1.2020569031595942).
 
 %% the correction in per cent of the Born cross section; options: cos_max (|cos theta| < cos_max < 1, default 0.9), parameters
--spec delta(gamma_gamma | gamma_z, number(), {number(), number()}) -> float().
+-spec delta(gamma_gamma | gamma_z | z_z, number(), {number(), number()}) -> float().
 delta(Proc, E, Pol) -> delta(Proc, E, Pol, #{}).
 
-%% gamma_z: pq_ee_weak_gz, with its options
--spec delta(gamma_gamma | gamma_z, number(), {number(), number()}, map()) -> float().
+%% gamma_z, z_z: pq_ee_weak_gz and pq_ee_weak_zz, with their options
+-spec delta(gamma_gamma | gamma_z | z_z, number(), {number(), number()}, map()) -> float().
 delta(gamma_z, E, Pol, Opts) -> pq_ee_weak_gz:delta(gamma_z, E, Pol, Opts);
+delta(z_z, E, Pol, Opts) -> pq_ee_weak_zz:delta(z_z, E, Pol, Opts);
 delta(gamma_gamma, E, {P1, P2}, Opts) when abs(P1) =< 1, abs(P2) =< 1, P1 * P2 < 1 ->
     #{'-+' := Dl, '+-' := Dr} = helicity_deltas(E, Opts), L = (1 - P1) * (1 + P2), R = (1 + P1) * (1 - P2),
     (L * Dl + R * Dr) / (L + R).
