@@ -1,7 +1,8 @@
-# Polarised e⁺e⁻ and e⁻e⁻ cross sections at tree level against SANC
+# Polarised e⁺e⁻ and e⁻e⁻ cross sections against SANC
 
 PQCF's `pq_ee_born` against the Born columns of seven papers of the SANC group, and `pq_ee_hard` against their cross sections
-with a hard photon. The one-loop columns of the same tables are not computed here.
+with a hard photon, and `pq_ee_qed` against the QED corrections for γγ, γZ and ZZ. The weak corrections and the QED ones of the
+other processes are not computed here.
 
 - *One-loop electroweak radiative corrections to polarized Bhabha scattering*,
   [arXiv:1801.00125](https://arxiv.org/abs/1801.00125)
@@ -106,13 +107,60 @@ values (S) with CalcHEP's (C) and WHIZARD's (W); PQCF's are Monte Carlo estimate
 Points per copy, 8 copies: 40000 (ZHγ, ZZγ), 200000 (γγZ), 400000 (μ⁺μ⁻γ, e⁻e⁻γ), 500000 (e⁺e⁻γ); γγγ two runs of 16 copies
 of 1000000.
 
+## QED corrections
+
+The corrections of order α to the production of two neutral bosons, `pq_ee_qed`: the virtual photon, soft photons below ω and the
+hard photons above. δ in per cent of the Born cross section; the papers' values have the error 0.01, PQCF's a common Monte
+Carlo error from the hard photons, given in the second column. The polarisations are P(e⁻), P(e⁺).
+
+| | | 0, 0 | 1, -1 | -1, 1 | -0.8, 0.3 | 0.8, -0.3 | -0.8, 0 | 0.8, 0 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| γZ, 250 GeV | SANC | 7.63 | 7.52 | 7.50 | 7.57 | 7.60 | 7.61 | 7.65 |
+| | PQCF, ±0.047 | 7.63 | 7.50 | 7.50 | 7.57 | 7.60 | 7.61 | 7.66 |
+| γZ, 500 GeV | SANC | 7.35 | 7.21 | 7.20 | 7.26 | 7.33 | 7.33 | 7.40 |
+| | PQCF, ±0.039 | 7.33 | 7.18 | 7.18 | 7.26 | 7.30 | 7.31 | 7.37 |
+| γZ, 1000 GeV | SANC | 7.56 | 7.38 | 7.39 | 7.51 | 7.52 | 7.55 | 7.58 |
+| | PQCF, ±0.042 | 7.56 | 7.41 | 7.41 | 7.49 | 7.53 | 7.54 | 7.60 |
+| ZZ, 250 GeV | SANC | -1.36 | -1.39 | -1.39 | -1.38 | -1.37 | -1.37 | -1.34 |
+| | PQCF, ±0.006 | -1.36 | -1.39 | -1.39 | -1.38 | -1.37 | -1.37 | -1.35 |
+| ZZ, 500 GeV | SANC | 9.49 | 9.32 | 9.32 | 9.40 | 9.49 | 9.46 | 9.58 |
+| | PQCF, ±0.030 | 9.50 | 9.32 | 9.32 | 9.40 | 9.49 | 9.46 | 9.58 |
+| ZZ, 1000 GeV | SANC | 15.90 | 15.58 | 15.59 | 15.73 | 15.89 | 15.82 | 16.06 |
+| | PQCF, ±0.057 | 15.93 | 15.61 | 15.61 | 15.76 | 15.92 | 15.86 | 16.09 |
+
+γZ: [arXiv:2111.11490](https://arxiv.org/abs/2111.11490), |cos θ| < 0.9 for the Z and at least one photon.
+ZZ: [arXiv:2401.13402](https://arxiv.org/abs/2401.13402), no cut.
+
+| | | 0, 0 | 0.8, 0.3 | -0.8, 0.3 |
+| --- | --- | --- | --- | --- |
+| γγ, 250 GeV | SANC | 6.42(4) | 6.48(1) | 6.32(2) |
+| | PQCF, ±0.038 | 6.44 | 6.54 | 6.38 |
+| γγ, 500 GeV | SANC | 6.67(2) | 6.72(2) | 6.62(2) |
+| | PQCF, ±0.019 | 6.72 | 6.82 | 6.66 |
+| γγ, 1000 GeV | SANC | 6.90(2) | 7.00(2) | 6.90(4) |
+| | PQCF, ±0.014 | 7.01 | 7.10 | 6.95 |
+
+γγ: [arXiv:2211.11467](https://arxiv.org/abs/2211.11467), at least two photons with |cos θ| < 0.9.
+
+- **The virtual part is derived in PQCF**, not taken from the papers: [one_loop/interference.erl](one_loop/interference.erl) takes
+  the traces in d dimensions with `pq_dirac`, reduces the integrals with `pq_ibp` and writes the coefficients to
+  `src/pq_ee_qed_table.erl`. The poles in d - 4 cancel, and for γγ the known closed form comes out to 10⁻⁹.
+- **γZ and ZZ agree** within the errors, 1.0 combined errors at most over 42 values.
+- **γγ is an open difference**: PQCF is above SANC by 0.02 to 0.06 at 250 GeV, 0.04 to 0.10 at 500 GeV and 0.05 to 0.11 at
+  1 TeV, there about four combined errors for two of the three polarisations. Part of it is the hard cross section γγγ: at 1 TeV
+  SANC's 0.3095(1) pb is below WHIZARD's 0.3097(1) and PQCF's 0.30969(4) by 0.07 % of the Born cross section, and its own last
+  digit is 0.04 %. The virtual and soft part has no counterpart in the paper's tables to compare with.
+
+Points per copy, 8 copies: 1000000 (γγ), 500000 (γZ), 200000 (ZZ).
+
 ## Reproduce
 
 ```sh
 rebar3 compile
 escript comparison/ee/born.escript          # the table and every number outside its error; "all" prints all of them
 escript comparison/ee/hard.escript bhabha   # hard photons, one process at a time; a minute or so per energy
-rebar3 eunit --module=pq_ee_born_tests,pq_ee_hard_tests
+escript comparison/ee/qed.escript z_z      # QED corrections: gamma_gamma, gamma_z or z_z
+rebar3 eunit --module=pq_ee_born_tests,pq_ee_hard_tests,pq_ee_qed_tests
 ```
 
 The published values with their inputs are in `born.config`.
@@ -126,6 +174,8 @@ The published values with their inputs are in `born.config`.
 - **Hard photons**: the amplitudes vanish when a photon's polarisation is replaced by its momentum; the dependence on ω at small ω
   is the soft-photon factor times `pq_ee_born`; the equal-helicity cross section of ZHγ is the helicity-flip probability
   α x dx / 2π folded with `pq_ee_born`.
+- **QED**: the poles, the γγ closed form, the triangle against its integral and the independence of ω are tests; the
+  statements the evaluation relies on are in [ee_qed.lean](../../examples/lean/certificates/ee_qed.lean).
 - **Lean 4**: [ee_hard.lean](../../examples/lean/certificates/ee_hard.lean) (the propagators and the variables of the phase
   space, the sampling densities) and [ee_born.lean](../../examples/lean/certificates/ee_born.lean) (the dependence on the polarisations, the
   couplings, the angular dependence, the antiderivative of the ZZ cross section). The numbers in the table are double

@@ -46,6 +46,11 @@ the public API is additive.
   γγ → ZZ: [comparison/lbl](comparison/lbl/README.md). The light-fermion limit of `pq_lbl` against the massless amplitudes
   of [hep-ph/0611188](https://arxiv.org/abs/hep-ph/0611188).
   - **Certificate**: `light_by_light_massless.lean`, three of that paper's 15 exact angular integrals.
+- **`pq_ee_qed`: QED corrections to e⁺e⁻ → γγ, γZ and ZZ with polarised beams**, the virtual part derived with `pq_dirac` and
+  `pq_ibp`, the hard photons from `pq_ee_hard`.
+  - **Result**: SANC's 42 values for γZ and ZZ within the errors; for γγ up to 0.1 % of the Born cross section above SANC's, not
+    explained: [comparison/ee](comparison/ee/README.md).
+  - **Certificate**: `ee_qed.lean`.
 - **`pq_ee_hard`: hard photon radiation in polarised e⁺e⁻ and e⁻e⁻ collisions** for the processes of `pq_ee_born`, with the
   electron's mass kept throughout (`pq_ee_line`, `pq_ee_four`: the amplitudes).
   - **Result**: the cross sections of seven SANC papers at 250, 500 and 1000 GeV within the Monte Carlo errors, 0.004 % to
