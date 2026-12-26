@@ -55,12 +55,30 @@ last column is in units of the published Monte Carlo error. PQCF's own integrati
 - **Circular and mixed, 500 GeV and up**: agreement to 1e-4 or better.
 - **250 GeV**: PQCF is 0.12 to 0.15 % lower, twenty published errors or more. The region is just above the Z threshold; without
   the 100 GeV cut on the invariant mass about half of the difference goes away. The rest is not explained.
-- **Linear**: not reproduced. The published numbers are hard to reconcile with the published mixed ones. The linear
-  cross section is σ₀ + ⟨ξ₃⟩σ₃ + ⟨ξ₃′⟩σ₃′ + ⟨ξ₃ξ₃′⟩(σ₃₃ + σ₃₃′) (with signs from φ). The mixed set, which agrees, has the same linear beam and
-  tests σ₀ and σ₃′; Bose symmetry makes σ₃ the mirror image of σ₃′. In PQCF these two give 0.2 fb at 500 GeV, and the
-  last term cannot exceed 0.6 fb (|σ₃₃ + σ₃₃′| ≤ σ₀), against 3.8 fb missing. Other cuts (no cut on the Z, none on
-  the photon, the cut on θ*) do not give the published values either. The same convolution does give the published
-  linear totals for γγ → γγ and γγ → ZZ.
+- **Linear**: not reproduced; see the next section.
+
+### The linear γγ → γZ totals
+
+Both beams have P_t = 1 at φ = π/2 (set 2 of arXiv:2201.04350). The last column is PQCF's total for the same beams
+without polarisation.
+
+| √s, GeV | published, fb | PQCF, fb | difference | PQCF unpolarised, fb |
+| --- | --- | --- | --- | --- |
+| 250 | 0.51248(3) | 0.4191 | -18 % | 0.3564 |
+| 500 | 19.374(1) | 15.581 | -20 % | 15.355 |
+| 1000 | 38.279(2) | 34.969 | -8.6 % | 34.926 |
+| 2000 | 28.887(1) | 27.895 | -3.4 % | 27.891 |
+
+The published numbers are hard to reconcile with the published mixed ones:
+
+- The linear cross section is σ₀ + ⟨ξ₃⟩σ₃ + ⟨ξ₃′⟩σ₃′ + ⟨ξ₃ξ₃′⟩(σ₃₃ + σ₃₃′), with signs from φ. In PQCF everything after σ₀
+  adds 0.23 fb at 500 GeV, and φ = π/2 is the azimuth where it adds most. The published total needs 4.0 fb.
+- The mixed set agrees. It has the same linear beam and tests σ₀ and σ₃′, and Bose symmetry makes σ₃ the mirror image
+  of σ₃′. That leaves ⟨ξ₃ξ₃′⟩(σ₃₃ + σ₃₃′), which cannot exceed 0.6 fb, since |σ₃₃ + σ₃₃′| ≤ σ₀.
+- Other cuts (no cut on the Z, none on the photon, the cut on θ*) do not give the published values.
+- The same convolution gives the published linear totals for γγ → γγ and, to 2.1e-4 or better, for γγ → ZZ.
+
+The cause is not known.
 
 ## Result for γγ → ZZ
 
@@ -123,6 +141,7 @@ git clone https://github.com/quanterall/pqcf.git && cd pqcf
 rebar3 compile
 escript comparison/lbl/totals.escript aa     # γγ → γγ, half a minute of CPU time
 escript comparison/lbl/totals.escript az     # γγ → γZ, a few minutes of CPU time, spread over the cores
+escript comparison/lbl/totals.escript az-linear    # the linear γZ totals beside the unpolarised ones
 escript comparison/lbl/totals.escript zz     # γγ → ZZ, likewise
 rebar3 eunit --module=pq_lbl_tests,pq_lbl_z_tests,pq_lbl_zz_tests,pq_loop64_tests,pq_compton_tests    # the checks below
 ```
