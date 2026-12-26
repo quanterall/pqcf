@@ -33,6 +33,13 @@ the public API is additive.
 
 ### Added
 
+- **The components of γγ → γZ and γγ → ZZ at fixed photon energy against published curves**
+  (`comparison/lbl/components.escript`, `curves.config`): 15 SANC curves
+  ([arXiv:1212.3105](https://arxiv.org/abs/1212.3105), [arXiv:1709.05978](https://arxiv.org/abs/1709.05978)) to 1.2 % or
+  better, most to 0.5 %, and those of Gounaris et al. with two differences, the longitudinal Z in γγ → γZ and σ₃₃′ of
+  γγ → ZZ: [comparison/lbl](comparison/lbl/README.md). The light-fermion limit of `pq_lbl` against the massless amplitudes
+  of [hep-ph/0611188](https://arxiv.org/abs/hep-ph/0611188).
+  - **Certificate**: `light_by_light_massless.lean`, three of that paper's 15 exact angular integrals.
 - **`pq_lbl_zz`: γγ → ZZ at a photon collider** (`final => zz` in `pq_lbl:total/4` and `distribution/6`), after
   [arXiv:hep-ph/9909243](https://arxiv.org/abs/hep-ph/9909243): W, fermion (vector and axial) and Higgs-pole parts.
   - **Result**: eight of the nine published SANCphot totals ([arXiv:2201.04350](https://arxiv.org/abs/2201.04350)) to 5e-5,

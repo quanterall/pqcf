@@ -85,3 +85,25 @@ distributions_test_() ->
 refused_test() ->
     ?assertError({pq_lbl_z, {not_physical, _, _}}, pq_lbl_z:amplitudes(8000, -100)),
     ?assertError({pq_lbl, {cuts, _, _}}, pq_lbl:total(circular(500), circular(500), 500, #{final => az, m_min => 50})).
+
+%% one photon helicity, one loop and one polarisation of the Z at a time, 30 < theta* < 150 degrees: points of the curves
+%% of arXiv:1212.3105, figs. 4 and 5, which are drawn in steps of 0.3 % (all points: comparison/lbl/components.escript)
+published_components_test() ->
+    U = 2 / 3, D = 1 / 3, L = 0.1, Mz = 91.173, Sw2 = 1 - math:pow(80.22 / Mz, 2),
+    Fs = [{L, 1, 1.0}, {L, 1, 1.0}, {L, 1, 1.0}, {L, 3, U}, {L, 3, D}, {L, 3, U}, {L, 3, D}, {120.0, 3, U}, {5.0, 3, D}],
+    Par = fun(Mw, F) -> #{alpha => 1 / 128, mw => Mw, sw2 => Sw2, mz => Mz, fermions => F} end,
+    F = Par(none, Fs), W = Par(80.22, []), All = Par(80.22, Fs),
+    PpT = [pppp, pppm, ppmp, ppmm], PmT = [pmpp, pmpm, pmmp, pmmm], PmL = [pmp0, pmm0],
+    [begin
+         S = E * E, Beta = 1 - Mz * Mz / S, N = 3.8937937e11 * Beta / (32 * math:pi() * S), Cm = math:cos(math:pi() / 6),
+         G = fun(C) ->
+                     A = pq_lbl_z:amplitudes(S, -S * Beta * (1 - C) / 2, P),
+                     lists:sum([X * X + Y * Y || K <- Ks, {X, Y} <- [maps:get(K, A)]])
+             end,
+         % Simpson, 40 steps
+         Hs = Cm / 20, V = N * Hs / 3 * lists:sum([(case I of 0 -> 1; 40 -> 1; _ -> 2 + 2 * (I rem 2) end) * G(-Cm + I * Hs)
+                                                   || I <- lists:seq(0, 40)]),
+         ?assert(abs(V / Want - 1) < 0.01, {E, Ks, V, Want})
+     end || {E, P, Ks, Want} <- [{200.1, F, PpT, 0.36701}, {200.1, W, PpT, 22.016}, {200.1, All, PpT, 17.286}, {1000.0, All, PpT, 100.45},
+                                 {200.1, F, PmL, 0.039883}, {200.1, W, PmL, 1.2989}, {200.1, All, PmL, 1.7629}, {1000.0, All, PmL, 0.12432},
+                                 {300.1, F, PmT, 0.1092}, {300.1, W, PmT, 17.34}, {300.1, All, PmT, 19.87}]].

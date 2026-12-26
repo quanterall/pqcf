@@ -32,3 +32,20 @@ light_by_light_zz.lean: valid in 15701 ms
   PqcfLblZZ.rest_cut valid
 
 summary: 3 of 3 certificates valid
+
+light_by_light_massless.lean: valid in 31084 ms
+  PqcfLblMassless.cont_mul_log_pow valid
+  PqcfLblMassless.A4_cont valid
+  PqcfLblMassless.A3_cont valid
+  PqcfLblMassless.term_deriv valid
+  PqcfLblMassless.A4_deriv valid
+  PqcfLblMassless.A3_deriv valid
+  PqcfLblMassless.int4 valid
+  PqcfLblMassless.int3 valid
+  PqcfLblMassless.moment4 valid
+  PqcfLblMassless.moment3 valid
+  PqcfLblMassless.entry_log4 valid
+  PqcfLblMassless.entry_log3 valid
+  PqcfLblMassless.entry_log0 valid
+
+summary: 1 of 1 certificates valid
