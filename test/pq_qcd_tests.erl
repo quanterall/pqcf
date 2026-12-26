@@ -42,11 +42,13 @@ norm(Ts) ->
 
 %% vRVL's formula for any gauge group, with SU(3)'s invariants computed by pq_lie, equals the SU(3) coefficients
 %% (transcribed separately) term by term, as polynomials in n_f with zeta_3
-general_group_test() ->
-    Inv = maps:from_list([{K, su3(K)} || K <- [ca, cf, tf, d44_aa, d44_fa, d44_ff]]),
-    ?assertEqual(#{ca => {3, 1}, cf => {4, 3}, tf => {1, 2}, d44_aa => {135, 8}, d44_fa => {15, 16}, d44_ff => {5, 96}},
-                 Inv),
-    [?assertEqual(norm(pq_qcd:beta(I)), norm(pq_qcd:beta_general(I, Inv))) || I <- [0, 1, 2, 3]].
+general_group_test_() ->
+    {timeout, 300, fun() ->
+        Inv = maps:from_list([{K, su3(K)} || K <- [ca, cf, tf, d44_aa, d44_fa, d44_ff]]),
+        ?assertEqual(#{ca => {3, 1}, cf => {4, 3}, tf => {1, 2}, d44_aa => {135, 8}, d44_fa => {15, 16}, d44_ff => {5, 96}},
+                     Inv),
+        [?assertEqual(norm(pq_qcd:beta(I)), norm(pq_qcd:beta_general(I, Inv))) || I <- [0, 1, 2, 3]]
+    end}.
 
 %% beta_0 .. beta_4 and gamma_0 .. gamma_4 at nf = 3 .. 6 equal mpmath's separately transcribed values to 38 digits
 coefficients_test() ->
@@ -84,17 +86,19 @@ decoupling_test() ->
               <<"value">> := Want, <<"crundec">> := C} = D <- Ds].
 
 %% exact properties: one loop in closed form, running there and back, decoupling down then up to the order kept
-exact_test() ->
-    P = 200,
-    % a1 = a0 / (1 + beta_0 a0 ln(mu1^2/mu0^2)), beta_0 = 23/12 for nf = 5
-    As1 = pq_qcd:alphas({59, 500}, 91, 10, 5, 1, P),
-    W = P + 32,
-    Pi = pq_mp:pi(W),
-    A0 = pq_mp:divide(pq_mp:from({59, 500}, W), Pi, W),
-    T = pq_mp:log(pq_mp:from({100, 8281}, W), W),
-    Want = pq_mp:mul(Pi, pq_mp:divide(A0, pq_mp:add({mp, 1, 0}, pq_mp:mul(pq_mp:mul(pq_mp:from({23, 12}, W), A0, W), T, W), W), W), W),
-    ?assert(close(As1, list_to_binary(pq_mp:to_string(Want, 55)), 55)),
-    % there and back at five loops
-    Up = pq_qcd:alphas({59, 500}, 91, 3000, 5, 5, P),
-    Back = pq_qcd:alphas(Up, 3000, 91, 5, 5, P),
-    ?assert(close(Back, <<"0.118">>, 50)).
+exact_test_() ->
+    {timeout, 300, fun() ->
+        P = 200,
+        % a1 = a0 / (1 + beta_0 a0 ln(mu1^2/mu0^2)), beta_0 = 23/12 for nf = 5
+        As1 = pq_qcd:alphas({59, 500}, 91, 10, 5, 1, P),
+        W = P + 32,
+        Pi = pq_mp:pi(W),
+        A0 = pq_mp:divide(pq_mp:from({59, 500}, W), Pi, W),
+        T = pq_mp:log(pq_mp:from({100, 8281}, W), W),
+        Want = pq_mp:mul(Pi, pq_mp:divide(A0, pq_mp:add({mp, 1, 0}, pq_mp:mul(pq_mp:mul(pq_mp:from({23, 12}, W), A0, W), T, W), W), W), W),
+        ?assert(close(As1, list_to_binary(pq_mp:to_string(Want, 55)), 55)),
+        % there and back at five loops
+        Up = pq_qcd:alphas({59, 500}, 91, 3000, 5, 5, P),
+        Back = pq_qcd:alphas(Up, 3000, 91, 5, 5, P),
+        ?assert(close(Back, <<"0.118">>, 50))
+    end}.

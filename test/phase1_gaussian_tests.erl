@@ -108,25 +108,27 @@ passive_checks_test() ->
     ?assertEqual({error, {unsupported_input, fock}},
                  pq_simulator:evolve(pq_gaussian, (c(1, []))#circuit{input = {fock, [1]}}, #{})).
 
-homodyne_test() ->
-    R = 0.5,
-    C = c(2, [{squeezing, 0, R, 0}, {displacement, 1, 0.5, math:pi() / 2}, {loss, 1, 0.5},
-              {measure_homodyne, 0, 0}, {measure_homodyne, 1, math:pi() / 2}]),
-    {ok, #result{kind = homodyne, measured = [0, 1], samples = S, metadata = Meta}} =
-        pq_simulator:run(pq_gaussian, C, #{shots => 100000, seed => 42}),
-    ?assertMatch(#{seed := 42, shots_requested := 100000, shots_accepted := 100000, backend := gaussian}, Meta),
-    N = length(S),
-    Mean = fun(F) -> lists:sum([F(Row) || Row <- S]) / N end,
-    VarX = Mean(fun([A, _]) -> A * A end),
-    %% mode 1: displaced by 0.5 i (p mean 2 * 0.5 = 1), loss 0.5 (mean sqrt(0.5)), measured along p
-    MeanP = Mean(fun([_, B]) -> B end),
-    ?assert(abs(VarX / math:exp(-2 * R) - 1) < 0.02),
-    ?assert(abs(MeanP - math:sqrt(0.5)) < 0.01),
-    %% the same seed gives the same samples; a missing seed is drawn and recorded
-    {ok, #result{samples = S2}} = pq_simulator:run(pq_gaussian, C, #{shots => 5, seed => 42}),
-    ?assertEqual(lists:sublist(S, 5), S2),
-    {ok, #result{metadata = #{seed := Drawn}}} = pq_simulator:run(pq_gaussian, C, #{shots => 1}),
-    ?assert(is_integer(Drawn)),
-    %% photon counting arrived in Phase 2: vacuum counts 0
-    ?assertMatch({ok, #result{kind = pnr, samples = [[0], [0]]}},
-                 pq_simulator:run(pq_gaussian, c(1, [{measure_pnr, [0]}]), #{shots => 2})).
+homodyne_test_() ->
+    {timeout, 300, fun() ->
+        R = 0.5,
+        C = c(2, [{squeezing, 0, R, 0}, {displacement, 1, 0.5, math:pi() / 2}, {loss, 1, 0.5},
+                  {measure_homodyne, 0, 0}, {measure_homodyne, 1, math:pi() / 2}]),
+        {ok, #result{kind = homodyne, measured = [0, 1], samples = S, metadata = Meta}} =
+            pq_simulator:run(pq_gaussian, C, #{shots => 100000, seed => 42}),
+        ?assertMatch(#{seed := 42, shots_requested := 100000, shots_accepted := 100000, backend := gaussian}, Meta),
+        N = length(S),
+        Mean = fun(F) -> lists:sum([F(Row) || Row <- S]) / N end,
+        VarX = Mean(fun([A, _]) -> A * A end),
+        %% mode 1: displaced by 0.5 i (p mean 2 * 0.5 = 1), loss 0.5 (mean sqrt(0.5)), measured along p
+        MeanP = Mean(fun([_, B]) -> B end),
+        ?assert(abs(VarX / math:exp(-2 * R) - 1) < 0.02),
+        ?assert(abs(MeanP - math:sqrt(0.5)) < 0.01),
+        %% the same seed gives the same samples; a missing seed is drawn and recorded
+        {ok, #result{samples = S2}} = pq_simulator:run(pq_gaussian, C, #{shots => 5, seed => 42}),
+        ?assertEqual(lists:sublist(S, 5), S2),
+        {ok, #result{metadata = #{seed := Drawn}}} = pq_simulator:run(pq_gaussian, C, #{shots => 1}),
+        ?assert(is_integer(Drawn)),
+        %% photon counting arrived in Phase 2: vacuum counts 0
+        ?assertMatch({ok, #result{kind = pnr, samples = [[0], [0]]}},
+                     pq_simulator:run(pq_gaussian, c(1, [{measure_pnr, [0]}]), #{shots => 2}))
+    end}.

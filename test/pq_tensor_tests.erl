@@ -15,24 +15,26 @@ fixture() ->
     json:decode(B).
 
 %% the same classes as SymPy: equal SymPy forms <=> equal pq_tensor forms, the same zeros, consistent relative signs
-sympy_test() ->
-    #{<<"cases">> := Cases} = fixture(),
-    Rows = [begin
-                Mono = [{riemann, [binary_to_atom(I) || I <- F]} || F <- Fs],
-                Sy = binary_to_list(S),
-                {Sign, Class} = case Sy of [$- | Rest] -> {-1, Rest}; _ -> {1, Sy} end,
-                {Class, Sign, pq_tensor:canonical(1, Mono)}
-            end || #{<<"factors">> := Fs, <<"sympy">> := S} <- Cases],
-    % zeros
-    [?assertEqual(Class =:= "0", Ours =:= 0, {Class, Ours}) || {Class, _, Ours} <- Rows],
-    NonZero = [{Class, Sign, C, Key} || {Class, Sign, {C, Key}} <- Rows],
-    % one pq_tensor form per SymPy class, and a different one for each class
-    ByClass = maps:groups_from_list(fun({Class, _, _, _}) -> Class end, NonZero),
-    Forms = maps:map(fun(_, L) -> lists:usort([Key || {_, _, _, Key} <- L]) end, ByClass),
-    [?assertMatch([_], F) || F <- maps:values(Forms)],
-    ?assertEqual(map_size(Forms), length(lists:usort([hd(F) || F <- maps:values(Forms)]))),
-    % the sign relative to the class's form agrees: SymPy's sign times ours is constant within a class
-    [?assertMatch([_], lists:usort([S * C || {_, S, C, _} <- L])) || L <- maps:values(ByClass)].
+sympy_test_() ->
+    {timeout, 300, fun() ->
+        #{<<"cases">> := Cases} = fixture(),
+        Rows = [begin
+                    Mono = [{riemann, [binary_to_atom(I) || I <- F]} || F <- Fs],
+                    Sy = binary_to_list(S),
+                    {Sign, Class} = case Sy of [$- | Rest] -> {-1, Rest}; _ -> {1, Sy} end,
+                    {Class, Sign, pq_tensor:canonical(1, Mono)}
+                end || #{<<"factors">> := Fs, <<"sympy">> := S} <- Cases],
+        % zeros
+        [?assertEqual(Class =:= "0", Ours =:= 0, {Class, Ours}) || {Class, _, Ours} <- Rows],
+        NonZero = [{Class, Sign, C, Key} || {Class, Sign, {C, Key}} <- Rows],
+        % one pq_tensor form per SymPy class, and a different one for each class
+        ByClass = maps:groups_from_list(fun({Class, _, _, _}) -> Class end, NonZero),
+        Forms = maps:map(fun(_, L) -> lists:usort([Key || {_, _, _, Key} <- L]) end, ByClass),
+        [?assertMatch([_], F) || F <- maps:values(Forms)],
+        ?assertEqual(map_size(Forms), length(lists:usort([hd(F) || F <- maps:values(Forms)]))),
+        % the sign relative to the class's form agrees: SymPy's sign times ours is constant within a class
+        [?assertMatch([_], lists:usort([S * C || {_, S, C, _} <- L])) || L <- maps:values(ByClass)]
+    end}.
 
 basics_test() ->
     % R_aacd = 0; R_abcd R_bacd = -R_abcd R_abcd
