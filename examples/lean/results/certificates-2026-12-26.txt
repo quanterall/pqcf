@@ -58,3 +58,17 @@ light_by_light_two_loop.lean: valid in 8375 ms
   PqcfLblTwoLoop.mppp_right_angle_im valid
 
 summary: 1 of 1 certificates valid
+
+ee_born.lean: valid in 20407 ms
+  PqcfEeBorn.polarisation valid
+  PqcfEeBorn.effective_polarisation valid
+  PqcfEeBorn.couplings valid
+  PqcfEeBorn.photon_pair valid
+  PqcfEeBorn.photon_exchange valid
+  PqcfEeBorn.bhabha_channels valid
+  PqcfEeBorn.bosons_partial_fractions valid
+  PqcfEeBorn.bosons_antiderivative valid
+  PqcfEeBorn.higgs_z_integral valid
+  PqcfEeBorn.photon_pairs valid
+
+summary: 1 of 1 certificates valid

@@ -46,6 +46,11 @@ the public API is additive.
   γγ → ZZ: [comparison/lbl](comparison/lbl/README.md). The light-fermion limit of `pq_lbl` against the massless amplitudes
   of [hep-ph/0611188](https://arxiv.org/abs/hep-ph/0611188).
   - **Certificate**: `light_by_light_massless.lean`, three of that paper's 15 exact angular integrals.
+- **`pq_ee_born`: polarised e⁺e⁻ and e⁻e⁻ cross sections at lowest order**: fermion pairs, Bhabha and Møller scattering, ZH,
+  γγ, γZ and ZZ, totals with an angular cut and distributions.
+  - **Result**: 138 published Born values of seven SANC papers, 135 within 2.5 of their printed errors; one is a misprint, and
+    for the other two PQCF agrees with the BabaYaga values printed beside them: [comparison/ee](comparison/ee/README.md).
+  - **Certificate**: `ee_born.lean`.
 - **`pq_lbl_zz`: γγ → ZZ at a photon collider** (`final => zz` in `pq_lbl:total/4` and `distribution/6`), after
   [arXiv:hep-ph/9909243](https://arxiv.org/abs/hep-ph/9909243): W, fermion (vector and axial) and Higgs-pole parts.
   - **Result**: eight of the nine published SANCphot totals ([arXiv:2201.04350](https://arxiv.org/abs/2201.04350)) to 5e-5,
