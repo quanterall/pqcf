@@ -19,11 +19,12 @@
 %% Not modelled: several laser photons absorbed at once, repeated scattering, the beams' geometry, and for
 %% x0 > 2 + 2 sqrt 2 = 4.83 the loss of hard photons to e+ e- pairs on the laser beam (pair_threshold/1 tells).
 -module(pq_compton).
--export([beam/1, x_max/1, spectrum/2, pair_threshold/1]).
+-export([beam/1, tabulated/2, x_max/1, spectrum/2, pair_threshold/1]).
 -export_type([beam/0]).
 
 -type beam() :: #{x0 := float(), x_max := float(), pe := float(), pg := float(), pt := float(), phi := float(),
-                  norm := float()}.
+                  norm := float()}
+              | #{table := tuple(), x_max := float(), phi := float()}.
 
 %% #{energy => E in GeV, laser => w0 in eV} (or x0 directly), pe, pg, pt, phi (default 0), electron_mass in MeV
 -spec beam(map()) -> beam().
@@ -41,6 +42,16 @@ beam(Opts) ->
     #{x0 => X0, x_max => X0 / (1 + X0), pe => Pe, pg => Pg, pt => Pt, phi => Phi,
       norm => d0(X0) + Pe * Pg * d1(X0)}.
 
+%% A beam given by numbers instead of the closed form, for a simulated spectrum (pq_photon_collider, CAIN): N equal bins over
+%% 0 =< x =< 1, each with {dN/dx, dN/dx xi2, dN/dx xi3}; between the bins' centres the values are interpolated linearly. phi (default
+%% 0) is the azimuth of the linear polarisation. The norm is the table's, so it need not be 1
+-spec tabulated([{number(), number(), number()}], map()) -> beam().
+tabulated(Bins, Opts) when length(Bins) >= 2 ->
+    N = length(Bins), Last = lists:max([0 | [I || {I, {D, _, _}} <- lists:zip(lists:seq(1, N), Bins), D > 0]]),
+    Last > 0 andalso lists:all(fun({D, C, L}) -> D >= 0 andalso C * C + L * L =< D * D * (1 + 1.0e-9) end, Bins)
+        orelse error({pq_compton, table}),
+    #{table => list_to_tuple(Bins), x_max => Last / N, phi => float(maps:get(phi, Opts, 0))}.
+
 -spec x_max(beam()) -> float().
 x_max(#{x_max := Xm}) -> Xm.
 
@@ -48,6 +59,10 @@ x_max(#{x_max := Xm}) -> Xm.
 %% over a beam. 0 outside [0, x_max].
 -spec spectrum(beam(), number()) -> {float(), float(), float()}.
 spectrum(#{x_max := Xm}, X) when X < 0; X > Xm -> {0.0, 0.0, 0.0};
+spectrum(#{table := T}, X) ->
+    N = tuple_size(T), P = X * N + 0.5, I = max(1, min(N - 1, trunc(P))), W = max(0.0, min(1.0, P - I)),
+    {A1, B1, C1} = element(I, T), {A2, B2, C2} = element(I + 1, T), V = 1 - W,
+    {V * A1 + W * A2, V * B1 + W * B2, V * C1 + W * C2};
 spectrum(#{x0 := X0, pe := Pe, pg := Pg, pt := Pt, norm := D}, X) ->
     Y = 1 - X,
     R = X / (X0 * Y),

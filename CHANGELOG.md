@@ -39,6 +39,8 @@ the public API is additive.
   - **Result**: agrees with CAIN 2.4.2's nonlinear mode in yields, energies and helicities. In its linear mode CAIN's
     total cross section and energy balance have errors, found here; with both corrected it agrees too:
     [comparison/cain](comparison/cain/README.md).
+  - **`pq_compton:tabulated/2` and `pq_photon_collider:spectrum/3`** put a simulated beam into `pq_lbl`'s cross sections. The
+    rows made with CAIN in [arXiv:2507.06791](https://arxiv.org/abs/2507.06791) come out within 11 % rms, without a fitted parameter.
   - **Certificate**: `photon_collider.lean`.
 - **`pq_ee_weak`: weak corrections to e⁺e⁻ → γγ with polarised beams**, virtual Z and W in the on-shell scheme with α(0),
   derived with `pq_dirac` and `pq_ibp`. `pq_eps`: the series in d - 4 that it shares with `pq_ee_qed`.

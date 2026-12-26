@@ -78,3 +78,15 @@ cross_section_test() ->
 refused_test() ->
     ?assertError({pq_photon_collider, {nonlinear_needs_circular, _}}, pq_photon_collider:convert((strong())#{nph => 1, pg => 0.5})),
     ?assertError({pq_photon_collider, {polarisation, _, _, _}}, pq_photon_collider:convert((strong())#{pt => 0.5})).
+
+%% a simulated beam in place of the closed form: the cross section of a single weak scattering comes out the same
+tabulated_test_() -> {timeout, 60, fun() ->
+    P = #{pe => 0.8, pg => -1}, B = pq_compton:beam(P#{energy => 250, laser => 1.26120984}), N = 100,
+    Exact = [begin S = [pq_compton:spectrum(B, (I + (J + 0.5) / 20) / N) || J <- lists:seq(0, 19)], list_to_tuple([lists:sum([element(K, X) || X <- S]) / 20 || K <- [1, 2, 3]]) end
+             || I <- lists:seq(0, N - 1)],
+    T0 = pq_lbl:total(B, B, 500, #{nodes => 8}), Tab = pq_compton:tabulated(Exact, #{}),
+    ?assert(abs(pq_lbl:total(Tab, Tab, 500, #{nodes => 8}) / T0 - 1) < 0.03),
+    #{photons := Ph} = pq_photon_collider:convert(maps:merge(weak(), P#{electrons => 200000})), F = [X || #{generation := 2} = X <- Ph],
+    Sim = pq_photon_collider:spectrum(F, 250, N), ?assert(abs(lists:sum([D || {D, _, _} <- Sim]) / N - 1) < 1.0e-12),
+    ?assertEqual(Sim, pq_photon_collider:spectrum([{1, X} || X <- F], 250, N)),
+    S = pq_compton:tabulated(Sim, #{}), ?assert(abs(pq_lbl:total(S, S, 500, #{nodes => 8}) / T0 - 1) < 0.05) end}.
