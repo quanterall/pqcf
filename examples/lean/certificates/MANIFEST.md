@@ -81,6 +81,8 @@ of its row says which results are numerical, and how they are checked instead.
 | pq_ee_weak_table | numerical | - | generated coefficients of pq_ee_weak, by pq_dirac and pq_ibp |
 | pq_ee_weak_gz | partial | ee_weak_gz.lean | the poles of counterterms and loops cancel for both helicities, any sw^2 and fermion masses; the triangles' anomaly cancels in a family; the helicities' mean; the loops are tested by SANC's table |
 | pq_ee_weak_gz_table | numerical | - | generated coefficients of pq_ee_weak_gz, by pq_dirac and pq_ibp |
+| pq_ee_weak_zh | partial | ee_weak_zh.lean | the poles of both s-channel vertices and of the electron's cancel their counterterms, for any sw^2 and fermion masses; the projection on form factors; the inner integral's discriminant; the loops are tested by contour integration and the published tables |
+| pq_ee_weak_zh_table | numerical | - | generated coefficients of pq_ee_weak_zh, by pq_dirac and pq_ibp |
 | pq_ee_weak_zz | partial | ee_weak_zz.lean | the poles of counterterms and loops cancel for both helicities, any sw^2 and fermion masses; the anomalies of the triangles with one and three axial couplings; the massless box in Feynman parameters; the loops are tested by SANC's table |
 | pq_ee_weak_zz_table | numerical | - | generated coefficients of pq_ee_weak_zz, by pq_dirac and pq_ibp |
 | pq_ew | partial | ee_weak_gz.lean | the fermion masses cancel in the pole of delta sw; the electron's coupling; the stable root in B0; self-energies in floats, tested by Delta r and the poles |

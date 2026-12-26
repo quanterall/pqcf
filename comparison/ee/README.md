@@ -224,6 +224,49 @@ of the Born cross section, P(e⁻), P(e⁺). The printed error is 0.01 or 0.02.
 - **What is in it**: beside the diagrams of γZ, a box with the Higgs boson between two Z and fermion triangles with three Z, with
   one and three axial couplings ([one_loop/weak_zz.erl](one_loop/weak_zz.erl)). The triangles are at most 0.04 %.
 
+### e⁺e⁻ → ZH
+
+[arXiv:1812.10965](https://arxiv.org/abs/1812.10965) prints only the whole correction of order α, with photons above 1 GeV as the
+hard part. PQCF's is the sum of `pq_ee_weak_zh`, the soft and virtual photons of `pq_ee_qed` and the hard ones of `pq_ee_hard`.
+All angles, δ in per cent of the Born cross section, P(e⁻), P(e⁺); the printed error is 0.01.
+
+| | | 0, 0 | -0.8, 0 | -0.8, -0.6 | -0.8, 0.6 |
+| --- | --- | --- | --- | --- | --- |
+| 250 GeV | SANC | -8.28 | -15.99 | -12.29 | -17.15 |
+| | PQCF | -8.281 | -15.992 | -12.297 | -17.155 |
+| | weak part | 2.473 | -5.237 | -1.552 | -6.397 |
+| 500 GeV | SANC | 16.17 | 7.80 | 12.16 | 6.43 |
+| | PQCF | 16.164 | 7.779 | 12.135 | 6.407 |
+| | weak part | 1.958 | -6.395 | -2.402 | -7.653 |
+| 1000 GeV | SANC | 20.97 | 11.31 | 16.84 | 9.57 |
+| | PQCF | 20.808 | 11.140 | 16.695 | 9.390 |
+| | weak part | -5.615 | -15.199 | -10.618 | -16.642 |
+
+- **250 GeV agrees** within the printed error for all four polarisations.
+- **500 GeV**: unpolarised beams agree; the polarised values are 0.02 to 0.03 lower in PQCF, two printed errors.
+- **1 TeV is an open difference**: PQCF is 0.15 to 0.18 lower, nearly the same for all polarisations. Both parts of PQCF's
+  correction have a second check there. The hard photons, 96.79 % of the Born cross section, are 96.79 % also from a
+  one-dimensional integral of the initial-state radiator over the Born cross section, and the weak part's energy dependence agrees
+  with three other programs, as follows.
+- **An older comparison of the weak part alone**: Table 1 of [arXiv:hep-ph/0506120](https://arxiv.org/abs/hep-ph/0506120), where
+  SANC, Grace-Loop and Denner et al. agree to six digits, for mH = 100 GeV without polarisation:
+
+  | √s, GeV | 500 | 1000 | 2000 |
+  | --- | --- | --- | --- |
+  | three programs | 4.1524 | -2.1656 | -11.5414 |
+  | PQCF | 4.2160 | -2.1007 | -11.4745 |
+  | difference | 0.064 | 0.065 | 0.067 |
+
+  The energy dependence agrees to 0.003; a constant 0.065 remains. The table gives only the W masses of its input. The rest is
+  taken here from [arXiv:0709.1075](https://arxiv.org/abs/0709.1075) (mZ = 91.177, mt = 140 GeV, its effective quark masses), with
+  which `pq_ew:delta_r` gives those W masses to 3 MeV. A constant of this size is what a change of the up quark's effective mass by
+  7 MeV makes, so it is probably the input, but this is not shown. The rows with mH = 300 and 800 GeV are not computed: the module
+  takes mH < 2 mW.
+- **What is in it**: the vertices γ*, Z* → ZH with every boson and ghost, enumerated by the program from the Feynman rules of
+  arXiv:0709.1075, and with fermions; the electron's vertices; the boxes with two Z and two W
+  ([one_loop/weak_zh.erl](one_loop/weak_zh.erl)). The poles in d - 4 cancel for both helicities, and the photon's vertex is
+  transverse for s → 0.
+
 ## Reproduce
 
 ```sh
@@ -231,8 +274,8 @@ rebar3 compile
 escript comparison/ee/born.escript          # the table and every number outside its error; "all" prints all of them
 escript comparison/ee/hard.escript bhabha   # hard photons, one process at a time; a minute or so per energy
 escript comparison/ee/qed.escript z_z      # QED corrections: gamma_gamma, gamma_z or z_z
-escript comparison/ee/weak.escript         # weak corrections to gamma gamma, gamma Z and Z Z
-rebar3 eunit --module=pq_ee_born_tests,pq_ee_hard_tests,pq_ee_qed_tests,pq_ee_weak_tests,pq_ee_weak_gz_tests,pq_ee_weak_zz_tests
+escript comparison/ee/weak.escript         # weak corrections to gamma gamma, gamma Z, Z Z and Z H
+rebar3 eunit --module=pq_ee_born_tests,pq_ee_hard_tests,pq_ee_qed_tests,pq_ee_weak_tests,pq_ee_weak_gz_tests,pq_ee_weak_zz_tests,pq_ee_weak_zh_tests
 ```
 
 The published values with their inputs are in `born.config`.

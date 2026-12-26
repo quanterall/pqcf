@@ -21,7 +21,7 @@
 
 -import(pq_eps, [coefficient/4, re_pow/2, li2/1, from/2, plus/2, times/2, inverse/1]).
 
--type process() :: gamma_gamma | gamma_z | z_z.
+-type process() :: gamma_gamma | gamma_z | z_z | higgs_z.
 -type estimate() :: {float(), float()}.
 -export_type([process/0]).
 
@@ -46,15 +46,16 @@ parts(Proc, E, Pol, Opts0) ->
 -spec soft_virtual(process(), number(), map()) -> #{born := pq_ee_born:helicities(), soft_virtual := pq_ee_born:helicities()}.
 soft_virtual(Proc, E, #{omega := W} = Opts) ->
     P = #{alpha := Al, me := Me, mz := Mz} = maps:get(parameters, Opts, pq_ee_hard:parameters()), S = float(E * E), Cm = maps:get(cos_max, Opts, 1.0),
-    {M1, M2} = masses(Proc), Sq = S / (Mz * Mz), R = (M1 + M2) / Sq, J = math:sqrt((1 - R) * (1 - R) - 4 * M1 * M2 / (Sq * Sq)),
+    {M1, M2} = case Proc of higgs_z -> Rh = maps:get(mh, P) / Mz, {1, Rh * Rh}; _ -> masses(Proc) end, Sq = S / (Mz * Mz), R = (M1 + M2) / Sq, J = math:sqrt((1 - R) * (1 - R) - 4 * M1 * M2 / (Sq * Sq)),
     % cos theta = tanh(y) / B flattens the poles; everything is even in y
-    B = case Proc of z_z -> J / (1 - R); _ -> 1.0 end, Y = math:atanh(B * Cm), N = 64, H = Y / N,
+    B = if Proc =:= z_z; Proc =:= higgs_z -> J / (1 - R); true -> 1.0 end, Y = math:atanh(B * Cm), N = 64, H = Y / N,
     Lb = 2 * Al / ?PI * (2 * math:log(E / Me) - 1) * (math:log(2 * W / E) + 0.75), Q = maps:without([me], P),
     {Born, Corr} =
         lists:foldl(fun(I, {A1, A2}) ->
                             Th = math:tanh(I * H), C = Th / B, Wt = 2 * H / 3 * (1 - Th * Th) / B * (if I =:= 0; I =:= N -> 1; true -> 2 + 2 * (I rem 2) end),
                             D = pq_ee_born:distribution(Proc, S, C, Q), T = (M1 + M2 - Sq * (1 - J * C)) / 2,
-                            F = Lb + Al / ?PI * k(Sq, T, M1, M2), {add(A1, D, Wt), add(A2, D, Wt * F)}
+                            % Z H comes from the s-channel only, V = V_DY
+                            F = Lb + Al / ?PI * (case Proc of higgs_z -> ?PI * ?PI / 3 - 0.5; _ -> k(Sq, T, M1, M2) end), {add(A1, D, Wt), add(A2, D, Wt * F)}
                     end, {#{}, #{}}, lists:seq(0, N)),
     #{born => Born, soft_virtual => Corr}.
 
