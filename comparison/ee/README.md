@@ -1,7 +1,7 @@
-# Polarised e⁺e⁻ and e⁻e⁻ cross sections at lowest order against SANC
+# Polarised e⁺e⁻ and e⁻e⁻ cross sections at tree level against SANC
 
-PQCF's `pq_ee_born` against the Born columns of seven papers of the SANC group. The one-loop columns of the same tables are
-not computed here.
+PQCF's `pq_ee_born` against the Born columns of seven papers of the SANC group, and `pq_ee_hard` against their cross sections
+with a hard photon. The one-loop columns of the same tables are not computed here.
 
 - *One-loop electroweak radiative corrections to polarized Bhabha scattering*,
   [arXiv:1801.00125](https://arxiv.org/abs/1801.00125)
@@ -17,7 +17,7 @@ not computed here.
 - *One-loop electroweak radiative corrections to polarized e⁺e⁻ → ZZ process*,
   [arXiv:2401.13402](https://arxiv.org/abs/2401.13402)
 
-## Result
+## Result at lowest order
 
 138 published SANC numbers, 250 GeV to 3 TeV (photon pairs from 1 GeV), several beam polarisations each. The errors are the
 printed ones, one or two units of the last digit in most cases, so a difference of one to two errors is rounding.
@@ -57,12 +57,62 @@ printed ones, one or two units of the last digit in most cases, so a difference 
   definition, the columns (0.8, 0.8) and (-0.8, -0.8) are exchanged. The numbers agree when P is read as the polarisation
   of the corresponding μ⁻. In PQCF's `moller` the arguments are the electrons' helicities; for μ⁺μ⁺ change both signs.
 
+## Hard photon radiation
+
+One more photon above an energy ω: 1 GeV for ZH and Bhabha scattering, 10⁻⁴ √s/2 for the others. The papers print their own
+values (S) with CalcHEP's (C) and WHIZARD's (W); PQCF's are Monte Carlo estimates with the standard error in brackets.
+
+| process | √s, GeV | polarisation (e⁻, second beam) | S | C | W | PQCF |
+| --- | --- | --- | --- | --- | --- | --- |
+| ZHγ, fb | 250 | 0, 0 | 82.0(1) | | | 81.99 |
+| | 500 | 0, 0 | 38.95(1) | | | 38.95 |
+| | 1000 | 0, 0 | 11.67(1) | | | 11.67 |
+| ZZγ, fb | 250 | -1, 1 | 2774.2(1) | 2774.1(1) | 2774.3(1) | 2774.25(10) |
+| | 500 | -1, 1 | 1217.8(1) | 1217.6(1) | 1218.1(1) | 1217.7(3) |
+| | 1000 | -1, 1 | 486.0(1) | 486.1(1) | 486.0(1) | 485.8(2) |
+| γγZ, pb | 250 | -1, 1 | 110.09(1) | 110.09(1) | 110.07(2) | 110.083(15) |
+| | 500 | -1, 1 | 26.89(1) | 26.88(1) | 26.90(1) | 26.890(6) |
+| | 1000 | -1, 1 | 7.266(1) | 7.267(1) | 7.265(1) | 7.268(3) |
+| | 250 | -1, -1 | 2.51(1) | 2.53(1) | 2.53(1) | 2.539(6) |
+| | 500 | -1, -1 | 0.74(1) | 0.76(1) | 0.76(1) | 0.764(6) |
+| | 1000 | -1, -1 | 0.202(1) | 0.206(1) | 0.206(1) | 0.211(5) |
+| γγγ, pb | 250 | 0, 0 | 4.467(2) | 4.465(1) | 4.465(1) | 4.4655(11) |
+| | 500 | 0, 0 | 1.177(1) | 1.177(1) | 1.180(1) | 1.1777(2) |
+| | 1000 | 0, 0 | 0.3095(1) | 0.3096(1) | 0.3097(1) | 0.30969(4) |
+| μ⁺μ⁻γ, fb | 250 | -1, 1 | 11263(1) | 11294(2) | 11261(2) | 11263(5) |
+| | 250 | -1, -1 | 169.0(1) | 169.8(1) | 167.3(1) | 169.05(19) |
+| | 500 | -1, 1 | 2899(1) | 2905(1) | 2900(1) | 2898.9(1.0) |
+| | 500 | -1, -1 | 47.38(1) | 47.63(3) | 46.81(1) | 47.41(7) |
+| | 1000 | -1, 1 | 778.8(1) | 780.3(2) | 778.8(1) | 778.7(2) |
+| | 1000 | -1, -1 | 12.65(1) | 12.70(1) | 12.48(2) | 12.66(2) |
+| e⁺e⁻γ, pb | 250 | 0, 0 | 48.65(1) | | 48.62(1) | 48.70(10) |
+| | 250 | -0.8, 0.6 | 50.44(1) | | 50.40(1) | 50.50(11) |
+| | 500 | 0, 0 | 15.12(1) | | 15.14(1) | 15.17(4) |
+| | 500 | -0.8, 0.6 | 18.11(2) | | 18.07(1) | 18.11(4) |
+| | 1000 | 0, 0 | 4.694(1) | | 4.693(1) | 4.700(10) |
+| | 1000 | -0.8, 0.6 | 6.043(2) | | 6.041(1) | 6.050(14) |
+| e⁻e⁻γ, pb | 250 | 0, 0 | 170.12(1) | 170.11(2) | 170.13(1) | 170.4(3) |
+| | 250 | -1, -1 | 284.58(1) | 284.55(2) | 284.58(1) | 284.9(3) |
+| | 250 | -1, 1 | 74.00(1) | 74.00(2) | 74.00(1) | 74.2(2) |
+| | 250 | 1, 1 | 247.90(1) | 247.86(2) | 247.90(1) | 248.2(3) |
+
+- **Equal helicities** need a helicity flip on the electron line and exist by the electron's mass alone. For muon pairs the
+  three programs differ there by up to 1.5 %, and PQCF agrees with SANC.
+- **A misprint in 1812.10965**: ZHγ at 250 GeV for P(e⁻) = -0.8 and unpolarised positrons is given as 47.6(1) fb. The cross
+  section is linear in each polarisation, so it is the mean of the values for P(e⁺) = -0.6 and 0.6, 46.3 and 147.1: 96.7.
+  PQCF: 96.7.
+- **The polarisation's sign**: in the table of μ⁺μ⁻γ the columns are P(e⁻), P(e⁺) in this order, in that of γγZ P(e⁺), P(e⁻).
+
+Points per copy, 8 copies: 40000 (ZHγ, ZZγ), 200000 (γγZ), 400000 (μ⁺μ⁻γ, e⁻e⁻γ), 500000 (e⁺e⁻γ); γγγ two runs of 16 copies
+of 1000000.
+
 ## Reproduce
 
 ```sh
 rebar3 compile
 escript comparison/ee/born.escript          # the table and every number outside its error; "all" prints all of them
-rebar3 eunit --module=pq_ee_born_tests
+escript comparison/ee/hard.escript bhabha   # hard photons, one process at a time; a minute or so per energy
+rebar3 eunit --module=pq_ee_born_tests,pq_ee_hard_tests
 ```
 
 The published values with their inputs are in `born.config`.
@@ -73,6 +123,10 @@ The published values with their inputs are in `born.config`.
   pair by photon exchange; Bhabha and Møller scattering by photon exchange at four angles.
 - **Limits and symmetries**: γZ goes to γγ with the Z couplings far above M_Z; Møller scattering is symmetric in the angle;
   the left-right asymmetry of the boson pairs does not depend on energy or angle.
-- **Lean 4**: [ee_born.lean](../../examples/lean/certificates/ee_born.lean) (the dependence on the polarisations, the
+- **Hard photons**: the amplitudes vanish when a photon's polarisation is replaced by its momentum; the dependence on ω at small ω
+  is the soft-photon factor times `pq_ee_born`; the equal-helicity cross section of ZHγ is the helicity-flip probability
+  α x dx / 2π folded with `pq_ee_born`.
+- **Lean 4**: [ee_hard.lean](../../examples/lean/certificates/ee_hard.lean) (the propagators and the variables of the phase
+  space, the sampling densities) and [ee_born.lean](../../examples/lean/certificates/ee_born.lean) (the dependence on the polarisations, the
   couplings, the angular dependence, the antiderivative of the ZZ cross section). The numbers in the table are double
   precision: Lean certifies none of them.
