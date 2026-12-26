@@ -96,3 +96,47 @@ ee_qed.lean: valid in 11083 ms
   PqcfEeQed.polarised_average valid
 
 summary: 1 of 1 certificates valid
+
+ee_weak.lean: valid in 2610 ms
+  PqcfEeWeak.mixing_left valid
+  PqcfEeWeak.mixing_right valid
+  PqcfEeWeak.box_linear valid
+  PqcfEeWeak.threshold_factor valid
+  PqcfEeWeak.cosh_roots valid
+  PqcfEeWeak.cosh_partial_fractions valid
+  PqcfEeWeak.unpolarised valid
+  PqcfEeWeak.right_from_two valid
+
+summary: 1 of 1 certificates valid
+
+ee_weak_gz.lean: valid in 4799 ms
+  PqcfEeWeakGz.mass_cancels valid
+  PqcfEeWeakGz.poles_right valid
+  PqcfEeWeakGz.poles_left valid
+  PqcfEeWeakGz.left_coupling valid
+  PqcfEeWeakGz.anomaly_photon valid
+  PqcfEeWeakGz.anomaly_z valid
+  PqcfEeWeakGz.stable_root valid
+  PqcfEeWeakGz.unpolarised valid
+ee_weak_zz.lean: valid in 4637 ms
+  PqcfEeWeakZz.poles_right valid
+  PqcfEeWeakZz.poles_left valid
+  PqcfEeWeakZz.poles_z valid
+  PqcfEeWeakZz.anomaly_vector valid
+  PqcfEeWeakZz.anomaly_axial valid
+  PqcfEeWeakZz.box_linear valid
+  PqcfEeWeakZz.inner_log valid
+  PqcfEeWeakZz.triangle_zero valid
+
+summary: 2 of 2 certificates valid
+
+ee_weak_zh.lean: valid in 6406 ms
+  PqcfEeWeakZh.poles_vertex valid
+  PqcfEeWeakZh.poles_photon valid
+  PqcfEeWeakZh.poles_right valid
+  PqcfEeWeakZh.poles_left valid
+  PqcfEeWeakZh.fermion_pole valid
+  PqcfEeWeakZh.projection_det valid
+  PqcfEeWeakZh.quadratic_from_three valid
+
+summary: 1 of 1 certificates valid

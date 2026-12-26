@@ -33,6 +33,25 @@ the public API is additive.
 
 ### Added
 
+- **`pq_ee_weak`: weak corrections to e⁺e⁻ → γγ with polarised beams**, virtual Z and W in the on-shell scheme with α(0),
+  derived with `pq_dirac` and `pq_ibp`. `pq_eps`: the series in d - 4 that it shares with `pq_ee_qed`.
+  - **Result**: the unpolarised corrections of [arXiv:2211.11467](https://arxiv.org/abs/2211.11467) to the last digit; its
+    polarised ones differ and look inconsistent with that paper's own figure: [comparison/ee](comparison/ee/README.md).
+  - **Certificate**: `ee_weak.lean`.
+- **`pq_ee_weak_gz`: weak corrections to e⁺e⁻ → γZ with polarised beams**, and `pq_ew`: the on-shell renormalisation of the
+  electroweak theory (self-energies, counterterms, Δr), for α(0) and the Gμ scheme.
+  - **Result**: all 21 corrections of [arXiv:2111.11490](https://arxiv.org/abs/2111.11490) within the printed error.
+  - **Certificate**: `ee_weak_gz.lean`.
+- **`pq_ee_weak_zz`: weak corrections to e⁺e⁻ → ZZ with polarised beams**, with the Higgs boson's exchange and the fermion
+  triangles with one and three axial couplings.
+  - **Result**: the 21 corrections of [arXiv:2401.13402](https://arxiv.org/abs/2401.13402) to 0.013 % of the Born cross section or
+    better, most of them within the printed error, and its Gμ scheme.
+  - **Certificate**: `ee_weak_zz.lean`.
+- **`pq_ee_weak_zh`: weak corrections to e⁺e⁻ → ZH with polarised beams**, and `pq_ee_qed` for ZH, which together with
+  `pq_ee_hard` is the whole correction of order α.
+  - **Result**: the four corrections of [arXiv:1812.10965](https://arxiv.org/abs/1812.10965) at 250 GeV to 0.01 % of the Born
+    cross section and at 500 GeV to 0.03 %. At 1 TeV PQCF is 0.15 to 0.18 % lower, an open difference.
+  - **Certificate**: `ee_weak_zh.lean`.
 - **`pq_lbl_two_loop`: the two-loop QED and QCD corrections to γγ → γγ** (`two_loop` in `pq_lbl`'s parameters), with the
   massless amplitudes of [hep-ph/0109079](https://arxiv.org/abs/hep-ph/0109079).
   - **Result**: all 18 corrections of [arXiv:2409.09640](https://arxiv.org/abs/2409.09640) in size, within 0.3 of their

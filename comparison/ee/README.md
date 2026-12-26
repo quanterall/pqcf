@@ -1,8 +1,8 @@
 # Polarised e⁺e⁻ and e⁻e⁻ cross sections against SANC
 
 PQCF's `pq_ee_born` against the Born columns of seven papers of the SANC group, and `pq_ee_hard` against their cross sections
-with a hard photon, and `pq_ee_qed` against the QED corrections for γγ, γZ and ZZ. The weak corrections and the QED ones of the
-other processes are not computed here.
+with a hard photon, and `pq_ee_qed` against the QED corrections for γγ, γZ and ZZ. `pq_ee_weak` has the weak corrections
+for γγ. The weak corrections and the QED ones of the other processes are not computed here.
 
 - *One-loop electroweak radiative corrections to polarized Bhabha scattering*,
   [arXiv:1801.00125](https://arxiv.org/abs/1801.00125)
@@ -153,6 +153,120 @@ ZZ: [arXiv:2401.13402](https://arxiv.org/abs/2401.13402), no cut.
 
 Points per copy, 8 copies: 1000000 (γγ), 500000 (γZ), 200000 (ZZ).
 
+## Weak corrections
+
+`pq_ee_weak`: e⁺e⁻ → γγ with a virtual Z or W, on-shell scheme with α(0), |cos θ| < 0.9, against
+[arXiv:2211.11467](https://arxiv.org/abs/2211.11467). δ in per cent of the Born cross section, P(e⁻), P(e⁺).
+
+| | | 0, 0 | 0.8, 0.3 | -0.8, 0.3 |
+| --- | --- | --- | --- | --- |
+| 250 GeV | SANC | -0.32(1) | -0.13(1) | -0.57(1) |
+| | PQCF | -0.320 | -0.116 | -0.595 |
+| 500 GeV | SANC | -2.01(1) | 0.24(1) | -5.05(1) |
+| | PQCF | -2.014 | -0.752 | -3.716 |
+| 1000 GeV | SANC | -5.14(1) | -2.39(1) | -8.85(1) |
+| | PQCF | -5.144 | -1.964 | -9.433 |
+
+- **Unpolarised beams agree** to the last printed digit.
+- **The polarised values do not, and look inconsistent with the paper's own figure.** Two polarisations fix the corrections for a
+  left- and a right-handed electron, and the third column is consistent with them. For the right-handed one the table gives
+  -0.03, 1.41 and -0.96 % at the three energies. A right-handed electron does not couple to the W, so its correction is the
+  virtual Z's part alone. The paper's plot of that part for unpolarised beams is a smooth curve, about -0.1 % at 500 GeV and
+  -0.4 % at 1 TeV; PQCF has -0.12 and -0.39 %, and from it -0.01, -0.10 and -0.31 % for the right-handed electron. The
+  difference from the table is equal and opposite for the two helicities, which is why it is not seen without polarisation. Its
+  origin is not known.
+- **Derived in PQCF**: [one_loop/weak.erl](one_loop/weak.erl) takes the traces and reduces the integrals, as for the QED part.
+  The poles in d - 4 cancel for the Z and the W separately, and both parts vanish as s/M² at low energy, which tests the
+  renormalisation without a published number.
+
+### e⁺e⁻ → γZ
+
+`pq_ee_weak_gz` with the on-shell renormalisation of `pq_ew`, against Table 2 of
+[arXiv:2111.11490](https://arxiv.org/abs/2111.11490) with its input. |cos θ| < 0.9, δ in per cent of the Born cross section,
+P(e⁻), P(e⁺); the printed error is 0.01.
+
+| | | 0, 0 | 1, -1 | -1, 1 | -0.8, 0.3 | 0.8, -0.3 | -0.8, 0 | 0.8, 0 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 250 GeV | SANC | 2.01 | 11.68 | -4.12 | -3.55 | 10.31 | -3.08 | 9.32 |
+| | PQCF | 2.006 | 11.677 | -4.123 | -3.546 | 10.314 | -3.084 | 9.320 |
+| 500 GeV | SANC | -1.69 | 11.60 | -10.12 | -9.33 | 9.72 | -8.69 | 8.36 |
+| | PQCF | -1.694 | 11.600 | -10.118 | -9.325 | 9.727 | -8.689 | 8.360 |
+| 1000 GeV | SANC | -8.13 | 11.47 | -20.55 | -19.38 | 8.71 | -18.45 | 6.70 |
+| | PQCF | -8.129 | 11.474 | -20.552 | -19.382 | 8.712 | -18.445 | 6.697 |
+
+- **All 21 values agree** within the printed error, polarised beams included.
+- **The Gμ scheme too**: the cross sections of the paper's Table 3 give -3.706, -7.406 and -13.838 % of the Born one in that
+  scheme, PQCF has -3.707, -7.406 and -13.841 %. The difference from α(0) is 2 Δr with Δr = 2.856 %.
+- **What is in it**: the Z and W between the electrons' lines and on the outer Z, derived with `pq_dirac` and `pq_ibp`
+  ([one_loop/weak_gz.erl](one_loop/weak_gz.erl)); the self-energies of
+  [arXiv:0709.1075](https://arxiv.org/abs/0709.1075) with all fermions; the fermion triangles e⁺e⁻ → γ*, Z* → γZ, which are 0.1 %
+  at 250 and 500 GeV. The poles in d - 4 cancel for both helicities, for any masses of the W, top quark and Higgs boson.
+- **Light quarks**: the result depends on their effective masses (0.062, 0.083 and 0.215 GeV here) through the running of α.
+
+### e⁺e⁻ → ZZ
+
+`pq_ee_weak_zz` against Table 2 of [arXiv:2401.13402](https://arxiv.org/abs/2401.13402) with its input, all angles, δ in per cent
+of the Born cross section, P(e⁻), P(e⁺). The printed error is 0.01 or 0.02.
+
+| | | 0, 0 | 1, -1 | -1, 1 | -0.8, 0.3 | 0.8, -0.3 | -0.8, 0 | 0.8, 0 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 250 GeV | SANC | 0.29 | 23.32 | -9.39 | -8.59 | 19.24 | -7.93 | 16.48 |
+| | PQCF | 0.284 | 23.319 | -9.396 | -8.594 | 19.242 | -7.937 | 16.478 |
+| 500 GeV | SANC | -2.25 | 23.17 | -12.94 | -12.05 | 18.67 | -11.33 | 15.62 |
+| | PQCF | -2.255 | 23.170 | -12.940 | -12.054 | 18.670 | -11.329 | 15.619 |
+| 1000 GeV | SANC | -4.72 | 23.13 | -16.43 | -15.46 | 18.21 | -14.67 | 14.87 |
+| | PQCF | -4.732 | 23.138 | -16.443 | -15.472 | 18.205 | -14.678 | 14.861 |
+
+- **Agreement to 0.013 or better**, polarised beams included. At 1 TeV PQCF is 0.01 lower for a left-handed electron, 1.2 to 1.3
+  printed errors.
+- **The Gμ scheme**: the cross sections of the paper's Table 3 give -5.82, -8.45 and -11.01 % of the Born one in that scheme, PQCF
+  has -5.81, -8.45 and -11.01 %. The loops are taken with α(Gμ) here; in the γZ paper they are with α(0).
+- **What is in it**: beside the diagrams of γZ, a box with the Higgs boson between two Z and fermion triangles with three Z, with
+  one and three axial couplings ([one_loop/weak_zz.erl](one_loop/weak_zz.erl)). The triangles are at most 0.04 %.
+
+### e⁺e⁻ → ZH
+
+[arXiv:1812.10965](https://arxiv.org/abs/1812.10965) prints only the whole correction of order α, with photons above 1 GeV as the
+hard part. PQCF's is the sum of `pq_ee_weak_zh`, the soft and virtual photons of `pq_ee_qed` and the hard ones of `pq_ee_hard`.
+All angles, δ in per cent of the Born cross section, P(e⁻), P(e⁺); the printed error is 0.01.
+
+| | | 0, 0 | -0.8, 0 | -0.8, -0.6 | -0.8, 0.6 |
+| --- | --- | --- | --- | --- | --- |
+| 250 GeV | SANC | -8.28 | -15.99 | -12.29 | -17.15 |
+| | PQCF | -8.281 | -15.992 | -12.297 | -17.155 |
+| | weak part | 2.473 | -5.237 | -1.552 | -6.397 |
+| 500 GeV | SANC | 16.17 | 7.80 | 12.16 | 6.43 |
+| | PQCF | 16.164 | 7.779 | 12.135 | 6.407 |
+| | weak part | 1.958 | -6.395 | -2.402 | -7.653 |
+| 1000 GeV | SANC | 20.97 | 11.31 | 16.84 | 9.57 |
+| | PQCF | 20.808 | 11.140 | 16.695 | 9.390 |
+| | weak part | -5.615 | -15.199 | -10.618 | -16.642 |
+
+- **250 GeV agrees** within the printed error for all four polarisations.
+- **500 GeV**: unpolarised beams agree; the polarised values are 0.02 to 0.03 lower in PQCF, two printed errors.
+- **1 TeV is an open difference**: PQCF is 0.15 to 0.18 lower, nearly the same for all polarisations. Both parts of PQCF's
+  correction have a second check there. The hard photons, 96.79 % of the Born cross section, are 96.79 % also from a
+  one-dimensional integral of the initial-state radiator over the Born cross section, and the weak part's energy dependence agrees
+  with three other programs, as follows.
+- **An older comparison of the weak part alone**: Table 1 of [arXiv:hep-ph/0506120](https://arxiv.org/abs/hep-ph/0506120), where
+  SANC, Grace-Loop and Denner et al. agree to six digits, for mH = 100 GeV without polarisation:
+
+  | √s, GeV | 500 | 1000 | 2000 |
+  | --- | --- | --- | --- |
+  | three programs | 4.1524 | -2.1656 | -11.5414 |
+  | PQCF | 4.2160 | -2.1007 | -11.4745 |
+  | difference | 0.064 | 0.065 | 0.067 |
+
+  The energy dependence agrees to 0.003; a constant 0.065 remains. The table gives only the W masses of its input. The rest is
+  taken here from [arXiv:0709.1075](https://arxiv.org/abs/0709.1075) (mZ = 91.177, mt = 140 GeV, its effective quark masses), with
+  which `pq_ew:delta_r` gives those W masses to 3 MeV. A constant of this size is what a change of the up quark's effective mass by
+  7 MeV makes, so it is probably the input, but this is not shown. The rows with mH = 300 and 800 GeV are not computed: the module
+  takes mH < 2 mW.
+- **What is in it**: the vertices γ*, Z* → ZH with every boson and ghost, enumerated by the program from the Feynman rules of
+  arXiv:0709.1075, and with fermions; the electron's vertices; the boxes with two Z and two W
+  ([one_loop/weak_zh.erl](one_loop/weak_zh.erl)). The poles in d - 4 cancel for both helicities, and the photon's vertex is
+  transverse for s → 0.
+
 ## Reproduce
 
 ```sh
@@ -160,7 +274,8 @@ rebar3 compile
 escript comparison/ee/born.escript          # the table and every number outside its error; "all" prints all of them
 escript comparison/ee/hard.escript bhabha   # hard photons, one process at a time; a minute or so per energy
 escript comparison/ee/qed.escript z_z      # QED corrections: gamma_gamma, gamma_z or z_z
-rebar3 eunit --module=pq_ee_born_tests,pq_ee_hard_tests,pq_ee_qed_tests
+escript comparison/ee/weak.escript         # weak corrections to gamma gamma, gamma Z, Z Z and Z H
+rebar3 eunit --module=pq_ee_born_tests,pq_ee_hard_tests,pq_ee_qed_tests,pq_ee_weak_tests,pq_ee_weak_gz_tests,pq_ee_weak_zz_tests,pq_ee_weak_zh_tests
 ```
 
 The published values with their inputs are in `born.config`.
@@ -174,6 +289,8 @@ The published values with their inputs are in `born.config`.
 - **Hard photons**: the amplitudes vanish when a photon's polarisation is replaced by its momentum; the dependence on ω at small ω
   is the soft-photon factor times `pq_ee_born`; the equal-helicity cross section of ZHγ is the helicity-flip probability
   α x dx / 2π folded with `pq_ee_born`.
+- **Weak**: the poles, the box with three W against direct integration and the decoupling at low energy are tests; the exact
+  statements are in [ee_weak.lean](../../examples/lean/certificates/ee_weak.lean).
 - **QED**: the poles, the γγ closed form, the triangle against its integral and the independence of ω are tests; the
   statements the evaluation relies on are in [ee_qed.lean](../../examples/lean/certificates/ee_qed.lean).
 - **Lean 4**: [ee_hard.lean](../../examples/lean/certificates/ee_hard.lean) (the propagators and the variables of the phase
