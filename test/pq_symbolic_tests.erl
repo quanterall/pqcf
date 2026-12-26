@@ -487,8 +487,8 @@ prop_diff_mutant() ->
             end).
 
 diff_property_test_() ->
-    {timeout, 300, [?_assert(proper:quickcheck(prop_diff_numeric(), [{numtests, 800}, {to_file, user}])),
-                    ?_assertNot(proper:quickcheck(prop_diff_mutant(), [{numtests, 800}, quiet]))]}.
+    [{timeout, 150, ?_assert(proper:quickcheck(prop_diff_numeric(), [{numtests, 800}, {to_file, user}]))},
+     {timeout, 150, ?_assertNot(proper:quickcheck(prop_diff_mutant(), [{numtests, 800}, quiet]))}].
 
 %%% Straight-line programs (SY 5.5, FR-S10) and equivalence (SY 5.4, FR-S11)
 
@@ -510,7 +510,7 @@ prop_slp() ->
 
 slp_test_() ->
     {timeout, 120,
-     [?_assert(proper:quickcheck(prop_slp(), [{numtests, 600}, {to_file, user}])),
+     [{timeout, 100, ?_assert(proper:quickcheck(prop_slp(), [{numtests, 600}, {to_file, user}]))},
       ?_test(begin
                  M = {matrix, [[{cos, {sym, t}}, {mul, [-1, {sin, {sym, t}}]}], [{sin, {sym, t}}, {cos, {sym, t}}]]},
                  {ok, P} = ?S:compile([M], [t]),
