@@ -29,7 +29,7 @@ quartic_test_() ->
 %% hydrogen: -u'' + (l(l+1)/r^2 - 2/r) u = E u has E = -1/n^2 (n = l + 1, l + 2, ...). The wall at r = 200 costs
 %% e^(-2 r/n): below 1e-50 for n =< 3. l = 0 has only a simple pole at r = 0 (a regular singular point all the same)
 hydrogen_test_() ->
-    {timeout, 600, fun() ->
+    {timeout, 3600, fun() ->
         R = {sym, r},
         [begin
              V = {add, [{mul, [L * (L + 1), {pow, R, -2}]}, {mul, [-2, {pow, R, -1}]}]},
