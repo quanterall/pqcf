@@ -1,4 +1,4 @@
-light_by_light.lean: valid in 40379 ms
+light_by_light.lean: valid in 39822 ms
   PqcfLbl.G_deriv valid
   PqcfLbl.spectrum_norm valid
   PqcfLbl.r_range valid
@@ -11,5 +11,15 @@ light_by_light.lean: valid in 40379 ms
   PqcfLbl.box_differences valid
   PqcfLbl.lab_cut valid
   PqcfLbl.euler_heisenberg valid
+light_by_light_z.lean: valid in 17036 ms
+  PqcfLblZ.fermion_pppp valid
+  PqcfLblZ.fermion_pmpm valid
+  PqcfLblZ.fermion_pmmm valid
+  PqcfLblZ.fermion_pmp0 valid
+  PqcfLblZ.fermion_bracket valid
+  PqcfLblZ.decouples valid
+  PqcfLblZ.published_sign valid
+  PqcfLblZ.box_differences valid
+  PqcfLblZ.lab_cut valid
 
-summary: 1 of 1 certificates valid
+summary: 2 of 2 certificates valid

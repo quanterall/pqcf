@@ -1,41 +1,10 @@
-%% pq_lbl: light-by-light scattering against four independent references: pq_oneloop's arbitrary-precision integrals,
-%% the Euler-Heisenberg limit, the published totals of SANCphot (arXiv:2201.04350, table 1; arXiv:2507.06791, tables 2
+%% pq_lbl: light-by-light scattering against independent references: the Euler-Heisenberg limit (the loop integrals have
+%% their own tests, pq_loop64_tests), the published totals of SANCphot (arXiv:2201.04350, table 1; arXiv:2507.06791, tables 2
 %% and 3), and its own distributions integrated back to the total.
 -module(pq_lbl_tests).
 -include_lib("eunit/include/eunit.hrl").
 
 close(X, Y, Tol) -> abs(X - Y) =< Tol * max(1.0, abs(Y)).
-
-%% pq_oneloop:value(d0, [0, 0, 0, 0, S, T, 1, 1, 1, 1], 14) (8 digits for the last): below threshold, above it, and
-%% both invariants negative. About a minute each, so the values are kept here; how to recompute them: comparison/lbl.
-box_test() ->
-    [begin
-         {R, I} = pq_lbl:d0(S, T, 1),
-         ?assert(abs(R - Re) < Tol), ?assert(abs(I - Im) < Tol),
-         {R1, I1} = pq_lbl:d0(T, S, 1),
-         ?assert(abs(R - R1) < 1.0e-14), ?assert(abs(I - I1) < 1.0e-14)
-     end || {S, T, Re, Im, Tol} <- [{-3, -2, 0.10940403210214, 0.0, 2.0e-14},
-                                    {10, -4, 0.0079422279972143, 0.17701163045620, 2.0e-14},
-                                    {2, -1, 0.19714842001191, 0.0, 2.0e-14},
-                                    {100, -37, -6.3436081e-3, 5.9549520e-3, 1.0e-10}]].
-
-two_and_three_point_test_() ->
-    {timeout, 120, fun() ->
-        [begin
-             {Br, Bi} = pq_oneloop:b0(S, 1, 1, 80), {Cr, Ci} = pq_oneloop:c0(0, 0, S, 1, 1, 1, 50),
-             {B1, B2} = pq_lbl:b0(S, 1), {C1, C2} = pq_lbl:c0(S, 1),
-             [?assert(close(X, pq_mp:to_float(Y), 1.0e-13)) || {X, Y} <- [{B1, Br}, {B2, Bi}, {C1, Cr}, {C2, Ci}]]
-         end || S <- [-3, 2, 10]]
-    end}.
-
-%% a light loop: at 4 m^2 / s = 1e-11 the box is its asymptotic form 2/(s t) (log(-s/m^2) log(-t/m^2) - pi^2/2) up to
-%% terms of order m^2/s; the direct formula would lose 11 digits
-light_loop_test() ->
-    {S, T, M2} = {1.0, -0.3, 2.5e-12},
-    Ls = -math:log(M2), Lt = math:log(0.3) - math:log(M2), Pi = math:pi(),
-    {R, I} = pq_lbl:d0(S, T, M2),
-    ?assert(close(R, 2 / (S * T) * (Ls * Lt - Pi * Pi / 2), 1.0e-9)),
-    ?assert(close(I, 2 / (S * T) * (-Pi * Lt), 1.0e-9)).
 
 %% far below the mass: F++++ = 11 s^2/45, F+-+- = 11 u^2/45, F+--+ = 11 t^2/45, F++-- = -(s^2+t^2+u^2)/15, F+++- = 0
 %% (alpha = m = 1), and the unpolarised cross section's 139
