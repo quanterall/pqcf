@@ -76,6 +76,8 @@ of its row says which results are numerical, and how they are checked instead.
 | pq_qo_exact | planned | | exact quantum-optics steady states [part 2, field_simp; ring] |
 | pq_qcd | partial | | beta and gamma_m coefficients exact [planned: polynomial identities from pq_lie invariants]; the running is numerical |
 | pq_oneloop | numerical | | one-loop integrals to arbitrary precision |
+| pq_compton | partial | light_by_light.lean | the back-scattered photon spectrum: norm 1 for every x0 and Pe Pγ (with its antiderivative), positive, physical Stokes parameters for unpolarised electrons, the endpoint's helicity; the values are double precision |
+| pq_lbl | partial | light_by_light.lean | the amplitudes' Bose and crossing symmetry and the cancellation of B0's divergence (loop integrals as arbitrary numbers), the box's cancellation-free differences, the laboratory cut in rapidities, the Euler-Heisenberg coefficient 139; the loop integrals and cross sections are numerical, checked against pq_oneloop and the published SANCphot totals |
 | pq_ibp | planned | | integral reduction [part 5: the final rational-function algebra] |
 | pq_ibp_family | planned | | integral families, symmetries [part 5] |
 | pq_ff | planned | | finite-field arithmetic [part 5, with the reductions] |
