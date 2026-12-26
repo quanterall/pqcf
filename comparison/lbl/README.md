@@ -1,18 +1,19 @@
 # Light-by-light scattering at a photon collider against SANCphot
 
-γγ → γγ and γγ → γZ at one loop in the Standard Model, with both photons made by scattering laser light off polarised electron
+γγ → γγ, γγ → γZ and γγ → ZZ at one loop in the Standard Model, with both photons made by scattering laser light off polarised electron
 beams: PQCF's `pq_compton` (the photon beams), `pq_lbl` (γγ → γγ, and the
-convolution), `pq_lbl_z` (γγ → γZ) and `pq_loop64` (the loop integrals) against the
+convolution), `pq_lbl_z` (γγ → γZ), `pq_lbl_zz` (γγ → ZZ) and `pq_loop64` (the loop integrals) against the
 published totals of SANCphot, a Fortran and C++ Monte Carlo program.
 
 - S. G. Bondarenko, L. V. Kalinovskaya, A. A. Sapronov, *Monte-Carlo tool SANCphot for polarized γγ collision
-  simulation*, [arXiv:2201.04350](https://arxiv.org/abs/2201.04350): tables 1 and 2, all three polarisation sets.
+  simulation*, [arXiv:2201.04350](https://arxiv.org/abs/2201.04350): tables 1, 2 and 3, all three polarisation sets.
 - S. G. Bondarenko, A. Issadykov, L. V. Kalinovskaya, A. A. Sapronov, *A realistic photon spectra in polarized γγ
-  processes in SANCphot*, [arXiv:2507.06791](https://arxiv.org/abs/2507.06791): the SANCphot rows for γγ → γγ and
-  γγ → γZ in tables 2 and 3, the same setup at 500 and 1000 GeV.
+  processes in SANCphot*, [arXiv:2507.06791](https://arxiv.org/abs/2507.06791): the SANCphot rows for γγ → γγ,
+  γγ → γZ and γγ → ZZ in tables 2 and 3, the same setup at 500 and 1000 GeV.
 - The amplitudes: G. J. Gounaris, P. I. Porfyriadis, F. M. Renard,
   [arXiv:hep-ph/9902230](https://arxiv.org/abs/hep-ph/9902230) (γγ → γγ), and with J. Layssac,
-  [arXiv:hep-ph/9904450](https://arxiv.org/abs/hep-ph/9904450) (γγ → γZ).
+  [arXiv:hep-ph/9904450](https://arxiv.org/abs/hep-ph/9904450) (γγ → γZ); and
+  [arXiv:hep-ph/9909243](https://arxiv.org/abs/hep-ph/9909243) (γγ → ZZ).
 
 ## Result for γγ → γγ
 
@@ -58,7 +59,26 @@ last column is in units of the published Monte Carlo error. PQCF's own integrati
   cross section is σ₀ + ⟨ξ₃⟩σ₃ + ⟨ξ₃′⟩σ₃′ + ⟨ξ₃ξ₃′⟩(σ₃₃ + σ₃₃′) (with signs from φ). The mixed set, which agrees, has the same linear beam and
   tests σ₀ and σ₃′; Bose symmetry makes σ₃ the mirror image of σ₃′. In PQCF these two give 0.2 fb at 500 GeV, and the
   last term cannot exceed 0.6 fb (|σ₃₃ + σ₃₃′| ≤ σ₀), against 3.8 fb missing. Other cuts (no cut on the Z, none on
-  the photon, the cut on θ*) do not give the published values either.
+  the photon, the cut on θ*) do not give the published values either. The same convolution does give the published
+  linear totals for γγ → γγ and γγ → ZZ.
+
+## Result for γγ → ZZ
+
+| √s, GeV | polarisation | published, fb | PQCF, fb | PQCF / published - 1 |
+| --- | --- | --- | --- | --- |
+| 500 | circular | 32.335(2) | 32.3358 | 2.4e-5 |
+| 1000 | circular | 59.678(3) | 59.6786 | 1.0e-5 |
+| 2000 | circular | 45.900(2) | 45.9011 | 2.4e-5 |
+| 500 | linear | 21.808(1) | 21.8125 | 2.1e-4 |
+| 1000 | linear | 58.945(3) | 58.9427 | -4.0e-5 |
+| 2000 | linear | 48.723(2) | 48.7247 | 3.4e-5 |
+| 500 | mixed | 24.319(1) | 24.3201 | 4.5e-5 |
+| 1000 | mixed | 58.378(3) | 58.3794 | 2.4e-5 |
+| 2000 | mixed | 46.381(2) | 46.3809 | -3.3e-6 |
+
+Eight of the nine agree within about one published error. The linear one at 500 GeV is 2.1e-4 higher, four to five of
+its errors (arXiv:2507.06791 gives 21.809(1) for it), on every grid tried. The Higgs mass is 125 GeV, as published; its
+width is left out, since ZZ is produced far above the pole. No misprint was found in the ZZ amplitudes.
 
 ## A misprint in the γγ → γZ amplitudes
 
@@ -77,8 +97,8 @@ spurious pole at M_Z² = 6m² cancel (also in the certificate).
 
 ## The setup, and what had to be inferred
 
-The laser is 1.26120984 eV, so x₀ = 4.83 at 250 GeV per beam; the invariant mass is above 20 GeV for γγ and 100 GeV for
-γZ; masses and α as in the papers (`pq_lbl:parameters/0`), sin²θ_W = 1 - M_W²/M_Z². The papers state the angular cut
+The laser is 1.26120984 eV, so x₀ = 4.83 at 250 GeV per beam; the invariant mass is above 20 GeV for γγ, 100 GeV for
+γZ and 200 GeV for ZZ; masses and α as in the papers (`pq_lbl:parameters/0`), sin²θ_W = 1 - M_W²/M_Z². The papers state the angular cut
 as 30° < θ < 150° without naming the frame. The published totals come out when **both final particles pass the cut in the
 laboratory**, the centre of mass of the electrons; the same cut on the angle in the photons' centre of mass gives about
 twice as much for γγ.
@@ -93,7 +113,6 @@ twice as much for γγ.
 - **The rows and curves made with CAIN** (beam geometry, repeated and nonlinear Compton scattering) need that program's
   photon spectra. Above x₀ = 4.83 hard photons are also lost to e⁺e⁻ pairs, which neither calculation in the tables
   includes (`pq_compton:pair_threshold/1`).
-- **γγ → ZZ** is not implemented.
 
 ## Reproduce it
 
@@ -104,10 +123,11 @@ git clone https://github.com/quanterall/pqcf.git && cd pqcf
 rebar3 compile
 escript comparison/lbl/totals.escript aa     # γγ → γγ, half a minute of CPU time
 escript comparison/lbl/totals.escript az     # γγ → γZ, a few minutes of CPU time, spread over the cores
-rebar3 eunit --module=pq_lbl_tests,pq_lbl_z_tests,pq_loop64_tests,pq_compton_tests    # the checks below
+escript comparison/lbl/totals.escript zz     # γγ → ZZ, likewise
+rebar3 eunit --module=pq_lbl_tests,pq_lbl_z_tests,pq_lbl_zz_tests,pq_loop64_tests,pq_compton_tests    # the checks below
 ```
 
-`escript comparison/lbl/totals.escript box` recomputes the nine box integrals that the tests hold as constants with
+`escript comparison/lbl/totals.escript box` recomputes nine of the box integrals that the tests hold as constants with
 `pq_oneloop:d0/11`, at arbitrary precision (a minute or so each).
 
 ## How it is checked
@@ -115,13 +135,21 @@ rebar3 eunit --module=pq_lbl_tests,pq_lbl_z_tests,pq_loop64_tests,pq_compton_tes
 - **Loop integrals**: the closed-form box equals `pq_oneloop`'s below and above threshold, for two negative invariants,
   and with a massive leg below and above its own threshold (nine points, 8 to 14 digits); B0 and C0 likewise to 1e-13;
   for a light loop (4m²/s = 1e-11) the box equals its asymptotic form.
+- **Loop integrals with two massive legs**: against `pq_oneloop` at two points each for the triangle and the box with
+  opposite legs (9 to 12 digits), and for the box with adjacent legs at three points above threshold (4 to 5 digits,
+  since more takes long) and against a two-dimensional quadrature below threshold (1e-13), and in its massless limit.
 - **Amplitudes, γγ → γγ**: the Euler-Heisenberg limit of all five, and the coefficient 139 of its cross section.
 - **Amplitudes, γγ → γZ**: for M_Z → 0 the transverse ones are those of γγ → γγ, for the W and for a fermion; all twelve
   of a heavy loop fall like 1/m⁴.
+- **Amplitudes, γγ → ZZ**: all 18 of a heavy scalar and of a heavy vector-coupled fermion fall like 1/m⁴; for M_Z → 0 the
+  W's and a fermion's are those of γγ → γγ; for a light fermion the vector and axial parts are equal. The axial part's
+  mass terms and the Higgs pole have no such limit here and are tested by the totals only.
 - **Convolution**: the distributions in mass, transverse momentum and cos θ each integrate back to the total.
 - **Lean 4**: [light_by_light.lean](../../examples/lean/certificates/light_by_light.lean) (the spectrum's norm is 1 for
   every x₀ and polarisation, its Stokes parameters are physical for unpolarised electrons, the amplitudes are Bose
   symmetric and free of the divergence, the laboratory cut is |y*| + |η| < Y, and the 139) and
   [light_by_light_z.lean](../../examples/lean/certificates/light_by_light_z.lean) (the fermion loops without the spurious
-  pole, the misprint, the box's stable differences, the cut on a massive particle). The cross sections themselves are
+  pole, the misprint, the box's stable differences, the cut on a massive particle), and
+  [light_by_light_zz.lean](../../examples/lean/certificates/light_by_light_zz.lean) (the algebra of the two-mass boxes:
+  stable differences, the factorisation, both discriminants; the cut on two equal masses). The cross sections themselves are
   numerical: Lean certifies none of the numbers in the tables.

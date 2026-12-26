@@ -2,12 +2,13 @@
 %% The published totals at a photon collider against PQCF's (README.md here).
 %%   rebar3 compile && escript comparison/lbl/totals.escript aa         gamma gamma -> gamma gamma, half a minute of CPU time
 %%   escript comparison/lbl/totals.escript az                           gamma gamma -> gamma Z, a few minutes of CPU time
+%%   escript comparison/lbl/totals.escript zz                           gamma gamma -> Z Z, a few minutes of CPU time
 %%   escript comparison/lbl/totals.escript box                          pq_oneloop's D0 values used by pq_loop64_tests, minutes
 %% The rows are computed in parallel.
 main(Args) ->
     Root = filename:join([filename:dirname(escript:script_name()), "..", ".."]),
     true = code:add_patha(filename:join([Root, "_build", "default", "lib", "pq", "ebin"])),
-    case Args of ["box" | _] -> box(); ["az" | _] -> table(az, 32); _ -> table(aa, 48) end.
+    case Args of ["box" | _] -> box(); ["az" | _] -> table(az, 32); ["zz" | _] -> table(zz, 32); _ -> table(aa, 48) end.
 
 published(aa) ->
     [{250, circular, 22.524, 0.001}, {500, circular, 9.4433, 0.0005}, {1000, circular, 6.9403, 0.0003},
@@ -18,7 +19,11 @@ published(az) ->
     [{250, circular, 0.54590, 0.00003}, {500, circular, 21.528, 0.001}, {1000, circular, 35.157, 0.002},
      {2000, circular, 26.526, 0.001}, {250, mixed, 0.52999, 0.00003}, {500, mixed, 17.016, 0.001},
      {1000, mixed, 34.528, 0.002}, {2000, mixed, 26.571, 0.001}, {250, linear, 0.51248, 0.00003},
-     {500, linear, 19.374, 0.001}, {1000, linear, 38.279, 0.002}, {2000, linear, 28.887, 0.001}].
+     {500, linear, 19.374, 0.001}, {1000, linear, 38.279, 0.002}, {2000, linear, 28.887, 0.001}];
+published(zz) ->
+    [{500, circular, 32.335, 0.002}, {1000, circular, 59.678, 0.003}, {2000, circular, 45.900, 0.002},
+     {500, linear, 21.808, 0.001}, {1000, linear, 58.945, 0.003}, {2000, linear, 48.723, 0.002},
+     {500, mixed, 24.319, 0.001}, {1000, mixed, 58.378, 0.003}, {2000, mixed, 46.381, 0.002}].
 
 table(Final, Nodes) ->
     io:format("| sqrt s, GeV | polarisation | published, fb | PQCF, fb | PQCF / published - 1 |~n| --- | --- | --- | --- | --- |~n"),

@@ -48,4 +48,25 @@ continuous_test() ->
          ?assert(abs(R - R1) < 1.0e-8), ?assert(abs(I - I1) < 1.0e-8)
      end || {S, T} <- [{10, -4}, {-3, -2}, {2, -1}]].
 
+%% two massive legs: pq_oneloop:value to 9 or 10 digits, and its 14-bit values where more take too long
+two_massive_legs_test() ->
+    Near = fun({R, I}, Re, Im, Tol) -> ?assert(abs(R - Re) < Tol), ?assert(abs(I - Im) < Tol) end,
+    [Near(pq_loop64:c0(S, P2, P2, 1), Re, Im, 1.0e-12) || {P2, S, Re, Im} <- [{1, 10, -0.2045642317295, -0.7892180887899},
+                                                                             {6, 30, 0.3004315507218, -0.1531696584586}]],
+    [Near(pq_loop64:d0_opposite(T, 2 * P2 - S - T, P2, 1), Re, Im, 1.0e-9)
+     || {P2, S, T, Re, Im} <- [{1, 10, -3, 0.1060320524, 0.0}, {6, 30, -5, 0.1177993539, 0.09957719996}]],
+    [Near(pq_loop64:d0_adjacent(S, T, P2, 1), Re, Im, 5.0e-5 * (1 + abs(Re)))
+     || {P2, S, T, Re, Im} <- [{1.3, 5.9, -0.8, 0.16094971, 0.46231079}, {1.3, 6.2, -3.1, 0.08180237, 0.37283325},
+                               {4, 30, -20, -0.04564667, 0.03057098}]],
+    % below every threshold: a two-dimensional Gauss-Legendre sum of the Feynman integral
+    [Near(pq_loop64:d0_adjacent(S, T, P2, 1), Re, 0.0, 1.0e-13)
+     || {P2, S, T, Re} <- [{0.6, 3, -0.5, 0.29661691423133}, {0.2, 2, -1.1, 0.20445078607171}, {0.5, 3.6, -2, 0.32699409471125}]].
+
+%% massless legs, and a very light loop: D0 grows like log^2 m^2, so its third difference in log m^2 vanishes
+two_massive_limits_test() ->
+    {R, I} = pq_loop64:d0_adjacent(10, -4, 1.0e-7, 1), {R0, I0} = pq_loop64:d0(10, -4, 1),
+    ?assert(abs(R - R0) + abs(I - I0) < 1.0e-6),
+    [A, B, C, D] = [element(1, pq_loop64:d0_adjacent(5.5, -1.4, 1.0, math:pow(10, -K))) || K <- [8, 9, 10, 11]],
+    ?assert(abs(A - 3 * B + 3 * C - D) < 1.0e-5).
+
 refused_test() -> ?assertError({pq_loop64, {not_physical, _, _, _}}, pq_loop64:d0(3, 2, 0, 1)).
