@@ -33,6 +33,12 @@ the public API is additive.
 
 ### Added
 
+- **`pq_lbl_zz`: γγ → ZZ at a photon collider** (`final => zz` in `pq_lbl:total/4` and `distribution/6`), after
+  [arXiv:hep-ph/9909243](https://arxiv.org/abs/hep-ph/9909243): W, fermion (vector and axial) and Higgs-pole parts.
+  - **Result**: eight of the nine published SANCphot totals ([arXiv:2201.04350](https://arxiv.org/abs/2201.04350)) to 5e-5,
+    about their errors; the linear one at 500 GeV is 2.1e-4 higher: [comparison/lbl](comparison/lbl/README.md).
+  - **`pq_loop64`**: the triangle and both boxes with two equal massive legs, in dilogarithms.
+  - **Certificate**: `light_by_light_zz.lean`, eight theorems.
 - **`pq_lbl_z`: γγ → γZ at a photon collider**, with `pq_lbl`'s convolution extended to a massive final particle
   (`final => az` in `total/4` and `distribution/6`).
   - **Result**: the published SANCphot totals ([arXiv:2201.04350](https://arxiv.org/abs/2201.04350)) for the circular and
@@ -56,7 +62,7 @@ the public API is additive.
     its digits; equal to `pq_oneloop`'s box to 14 digits.
   - **Certificate**: `light_by_light.lean` (the spectrum's norm and polarisations, the amplitudes' symmetries and
     finiteness, the cut, the Euler-Heisenberg coefficient). The cross sections are numerical.
-  - Not included: γγ → ZZ, nonlinear Compton scattering, the beams' geometry.
+  - Not included: nonlinear Compton scattering, the beams' geometry.
 
 - **`pq_qec`: the exact variance of any sum of detectors** (decision record Q1). `linear_variance/2` gives
   Var(Σ c_i D_i) — the total detection events, one round's sum, the first round minus the final round — in exact
