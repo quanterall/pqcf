@@ -72,3 +72,16 @@ ee_born.lean: valid in 20407 ms
   PqcfEeBorn.photon_pairs valid
 
 summary: 1 of 1 certificates valid
+
+ee_hard.lean: valid in 16603 ms
+  PqcfEeHard.emission_denominator valid
+  PqcfEeHard.recoil_mass valid
+  PqcfEeHard.boosted_cut valid
+  PqcfEeHard.collinear_angle valid
+  PqcfEeHard.light_cone valid
+  PqcfEeHard.sampled_cosine valid
+  PqcfEeHard.exchange_norm valid
+  PqcfEeHard.photon_weights valid
+  PqcfEeHard.polarisation_sum valid
+
+summary: 1 of 1 certificates valid
