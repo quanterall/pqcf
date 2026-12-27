@@ -1,0 +1,46 @@
+hhl_appell.lean: valid in 9688 ms
+  ABapp.P_pos valid
+  ABapp.arcsin_deriv valid
+  ABapp.base_int valid
+  ABapp.int_of_cont valid
+  ABapp.exact_part valid
+  ABapp.key valid
+  ABapp.F1p_1 valid
+  ABapp.F1p_2 valid
+  ABapp.F1m_1 valid
+  ABapp.F1m_2 valid
+  ABapp.K_pos valid
+  ABapp.E_pos valid
+  ABapp.printed_e1m_false valid
+  ABapp.printed_k2p_false valid
+  ABapp.printed_k2m_false valid
+hhl_background.lean: valid in 6873 ms
+  AB.cp1_virasoro valid
+  AB.cp1_cubic valid
+  AB.rp3_virasoro valid
+  AB.rp3_cubic valid
+  AB.dilaton_vertex valid
+  AB.eq_4_3_false valid
+  AB.rp3_vertex valid
+  AB.eps_param valid
+  AB.singlet_prefactor valid
+  AB.eq_5_3_prefactor_false valid
+  AB.j0_constant valid
+  AB.eq_3_16_constant_false valid
+  AB.gamma_misprint valid
+hhl_expansions.lean: valid in 11074 ms
+  ABexp.moment_step valid
+  ABexp.roots valid
+  ABexp.charge valid
+  ABexp.eq_3_17 valid
+  ABexp.eq_3_18 valid
+  ABexp.eq_4_5_corrected valid
+  ABexp.eq_5_5_corrected valid
+  ABexp.eq_5_6_corrected valid
+  ABexp.eq_5_7_corrected valid
+  ABexp.printed_4_5_false valid
+  ABexp.printed_5_5_false valid
+  ABexp.printed_5_6_false valid
+  ABexp.printed_5_7_false valid
+
+summary: 3 of 3 certificates valid

@@ -1,0 +1,298 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[utf8]{inputenc}\usepackage[T1]{fontenc}\usepackage{lmodern}\usepackage{mathptmx}\usepackage{textcomp}\makeatletter\begingroup\catcode39=13 \gdef\straight{\catcode39=13 \def'{\textquotesingle}}\endgroup\g@addto@macro\@noligs{\straight}\makeatother\usepackage[margin=2.2cm]{geometry}
+\usepackage{amsmath,amssymb,booktabs,longtable,array,xcolor}\usepackage[font=small,labelfont=bf]{caption}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\setlength{\emergencystretch}{3em}
+\title{\textbf{Semiclassical structure constants for AdS\ensuremath{_{4}} × CP³ recalculated and checked with Lean 4: the formulas of arXiv:1712.04816}}
+\author{Quanterall}
+\date{2026-12-27\\ \small Preprint. Calculated with PQCF; the text was written by an AI system from the calculations and is not yet reviewed by a specialist}
+\begin{document}\maketitle
+\begin{abstract}
+We recalculate the structure constants of two heavy giant magnons and one light operator in AdS\ensuremath{_{4}} × CP³ published by Ahn and Bozhilov \cite{p1}. Every closed form is compared with its defining worldsheet integral, computed with PQCF to about 40 digits. The main results for the dilaton with momentum, eqs. (3.7), (3.18), (3.24) and (3.25), and for singlet operators on RP³, eq. (5.4), are confirmed. Other formulas are not right as printed: a factor \ensuremath{\surd}\ensuremath{\pi} in (3.16), a factor 4 in (4.3), a Gamma function in (4.4), (4.6) and (4.7), a power of 4 in (5.3), three coefficients in the appendix, and the leading finite-size corrections in (3.21), (4.5), (5.5), (5.6) and (5.7). We give a corrected form for each, and all of them agree with the integrals. Lean 4 certifies the algebra of the backgrounds, the four reductions of the Appell functions as theorems about integrals, and the corrected finite-size coefficients except (3.21), as algebra from the standard expansions of the elliptic integrals.
+\end{abstract}
+\noindent\textbf{Keywords:} AdS/CFT, ABJM, giant magnons, three-point functions, finite-size corrections, Appell functions, PQCF, Lean 4, reproduction
+
+\section{Introduction}
+In the semiclassical limit, a three-point function of two heavy string states and one light state is the light state's vertex operator evaluated on the classical solution of the heavy ones \cite{p2}. The paper \cite{p1} does this for finite-size giant magnons on the subspaces CP¹ and RP³ of CP³, and for three kinds of light states: the dilaton with momentum j, primary scalars, and singlet scalars on higher string levels. The results are closed forms with hypergeometric functions, and expansions for a large but finite angular momentum J\ensuremath{_{1}}.
+
+
+Such formulas can be checked completely: each one is an integral over the string worldsheet. We compute the integrals, compare, and where a formula differs we look for the correct one.
+
+
+\section{What is compared}
+\begin{itemize}
+\item \textbf{Compared}: all closed forms for the structure constants (3.7), (3.16), (3.18), (3.24), (3.25), (4.4), (4.6), (4.7), (5.3), (5.4); the charges and the worldsheet momentum in (3.9), (3.10) and section 3.2; the expansions (3.14), (3.15), (3.17), (3.18), (3.20) with (3.21), (4.5), (5.5), (5.6), (5.7); the four reductions of Appell functions in the appendix. The algebra of sections 2 and 3 is checked for all parameters with Lean.
+\item \textbf{Not checked}: the physical input. This is the form of the vertex operators (3.1), (4.1), (5.1), the dimensions \ensuremath{\Delta} = 4 + j, \ensuremath{\Delta} = j and (5.2), the normalisation constants c, and the statement that (3.17) equals an earlier result.
+\end{itemize}
+We used version 2 of the arXiv paper, of 17 December 2017. We have not compared it with a version published in a journal.
+
+
+\section{Method}
+\textbf{The integrals.} On the giant magnon the vertex depends on the worldsheet time only through a power of 1/cosh and on the space coordinate only through \ensuremath{\chi}. The structure constant is a product of two integrals. PQCF computes both by tanh-sinh quadrature (pq\_quad) with 400-bit numbers (pq\_mp) \cite{p3}. This uses only the vertex and the solution (2.14) or (2.21), not the paper's closed forms.
+
+
+\textbf{The closed forms} are computed by other methods: the Appell function by the paper's own double series (3.19), the hypergeometric function by its series, K and E by the arithmetic-geometric mean.
+
+
+\textbf{The expansions.} For a given momentum p and \ensuremath{\epsilon} = 1e-10, eq. (3.10) is solved for v, and J\ensuremath{_{1}} follows from (3.9). The coefficient of the exponential is the exact value minus the leading term, divided by the exponential. The next order changes it by about 1e-8, relative to its size.
+
+
+\textbf{Lean 4} is a proof assistant: its small kernel checks every step of a proof. The certificates were checked with lean-check, a service around Lean 4.36.0 and the library Mathlib \cite{p4}.
+
+
+\section{Results}
+31 of the 60 comparisons agree with the paper as printed. The other 29 belong to the equations listed in the next section, and with the corrected forms all of them agree.
+
+{\small\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.070\textwidth}>{\raggedright\arraybackslash}p{0.340\textwidth}>{\raggedright\arraybackslash}p{0.170\textwidth}>{\raggedright\arraybackslash}p{0.170\textwidth}>{\raggedright\arraybackslash}p{0.110\textwidth}@{}}
+\caption{Closed forms against their defining integrals: 19 of the 40 rows of the output, to 8 digits. Agreement means a relative difference below 1e-30.}\\\toprule
+\textbf{eq.} & \textbf{quantity} & \textbf{printed form} & \textbf{integral} & \textbf{verdict} \\\midrule
+\endfirsthead\toprule
+\textbf{eq.} & \textbf{quantity} & \textbf{printed form} & \textbf{integral} & \textbf{verdict} \\\midrule
+\endhead\bottomrule\endfoot
+{}3.7 & dilaton, CP¹, j=1 & 0.45388319 & 0.45388319 & agrees \\
+{}3.7 & dilaton, CP¹, j=2 & 0.16850778 & 0.16850778 & agrees \\
+{}3.16 & dilaton, CP¹, j=0, elliptic form & 2.2296525 & 1.2579467 & differs \\
+{}3.18 & dilaton, CP¹, j=2, elliptic form & 0.16850778 & 0.16850778 & agrees \\
+{}3.24 & dilaton 13, RP³, j=1 & 0.31609948 & 0.31609948 & agrees \\
+{}3.25 & dilaton 24, RP³, j=1 & 0.7154306 & 0.7154306 & agrees \\
+{}4.4 & primary scalar 13, CP¹, j=1 & 0.29336763 & 0.35949759 & differs \\
+{}4.4 & primary scalar 13, CP¹, j=2 & 0.23842394 & 0.26903261 & differs \\
+{}4.4 & primary scalar 13, CP¹, j=4 & 0.083660952 & 0.055773968 & differs \\
+{}4.6 & primary scalar 13, RP³, j=1 & 0.0023456505 & 0.0028743992 & differs \\
+{}4.7 & primary scalar 24, RP³, j=1 & 0.74253083 & 0.90990968 & differs \\
+{}5.3 & singlet, CP¹, q=1 & \ensuremath{-}0.23719488 & \ensuremath{-}0.23719488 & agrees \\
+{}5.3 & singlet, CP¹, q=2 & 0.15869291 & 0.63477165 & differs \\
+{}5.3 & singlet, CP¹, q=3 & \ensuremath{-}0.009232711 & \ensuremath{-}0.14772338 & differs \\
+{}5.4 & singlet, RP³, q=2 & 0.98495836 & 0.98495836 & agrees \\
+{}App. & F\ensuremath{_{1}}(1/2; 1/2, \ensuremath{-}1; 1; x,y) & 1.6245002 & 1.6245002 & agrees \\
+{}App. & F\ensuremath{_{1}}(1/2; \ensuremath{-}1/2, \ensuremath{-}1; 1; x,y) & 1.3477817 & 0.9261966 & differs \\
+{}App. & F\ensuremath{_{1}}(1/2; 1/2, \ensuremath{-}2; 1; x,y) & \ensuremath{-}3.2613381 & 2.0235308 & differs \\
+{}App. & F\ensuremath{_{1}}(1/2; \ensuremath{-}1/2, \ensuremath{-}2; 1; x,y) & 0.81162137 & 1.1002399 & differs \\
+\end{longtable}}
+The parameters are v = 4/5 and \ensuremath{\kappa}² = 9/10, on RP³ also u = 1/5; c = 1, and \ensuremath{\Delta} = 5 in (5.3) and (5.4).
+
+{\small\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.070\textwidth}>{\raggedright\arraybackslash}p{0.210\textwidth}>{\raggedright\arraybackslash}p{0.170\textwidth}>{\raggedright\arraybackslash}p{0.170\textwidth}>{\raggedright\arraybackslash}p{0.250\textwidth}@{}}
+\caption{The coefficient of exp(\ensuremath{-}J\ensuremath{_{1}}/(T sin(p/2)) \ensuremath{-} 2) at p = 1.3: as printed, and from the integrals at \ensuremath{\epsilon} = 1e-10. c = 1; (5.5) to (5.7) without \ensuremath{\surd}\ensuremath{\pi} \ensuremath{\Gamma}(\ensuremath{\Delta}/2)/\ensuremath{\Gamma}((\ensuremath{\Delta}+1)/2).}\\\toprule
+\textbf{eq.} & \textbf{quantity} & \textbf{printed} & \textbf{from the integral} & \textbf{verdict on the printed one} \\\midrule
+\endfirsthead\toprule
+\textbf{eq.} & \textbf{quantity} & \textbf{printed} & \textbf{from the integral} & \textbf{verdict on the printed one} \\\midrule
+\endhead\bottomrule\endfoot
+{}3.17 & dilaton j=0 & \ensuremath{-}58.63009 & \ensuremath{-}58.63009 & agrees \\
+{}3.18 & dilaton j=2 & \ensuremath{-}27.07262 & \ensuremath{-}27.07262 & agrees \\
+{}3.21 & dilaton j=1 & 82.60645 & \ensuremath{-}45.6157 & differs; the corrected one agrees \\
+{}3.21 & dilaton j=3 & 13.06372 & \ensuremath{-}14.54715 & differs; the corrected one agrees \\
+{}4.5 & primary scalar j=2 & 312.6512 & 7.328761 & differs; the corrected one agrees \\
+{}5.5 & singlet q=1 & \ensuremath{-}501.0696 & \ensuremath{-}43.08597 & differs; the corrected one agrees \\
+{}5.6 & singlet q=2 & \ensuremath{-}2.696202 & 128.1272 & differs; the corrected one agrees \\
+{}5.7 & singlet q=3 & 13907.72 & \ensuremath{-}165.3725 & differs; the corrected one agrees \\
+\end{longtable}}
+At the second momentum, p = 1.0, the verdicts are the same.
+
+
+\section{Corrections}
+Here s = sin(p/2), \ensuremath{\ell} = J\ensuremath{_{1}}/T, and X = exp(\ensuremath{-}\ensuremath{\ell}/s \ensuremath{-} 2), so that \ensuremath{\epsilon} = 16 X.
+
+
+\subsection{Closed forms}
+{\small\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.130\textwidth}>{\raggedright\arraybackslash}p{0.380\textwidth}>{\raggedright\arraybackslash}p{0.380\textwidth}@{}}
+\caption{Formulas that differ from their integrals, and what replaces them.}\\\toprule
+\textbf{eq.} & \textbf{printed} & \textbf{correct} \\\midrule
+\endfirsthead\toprule
+\textbf{eq.} & \textbf{printed} & \textbf{correct} \\\midrule
+\endhead\bottomrule\endfoot
+{}(2.16) & ((v f' \ensuremath{-} \ensuremath{\omega})² \ensuremath{-} f')², twice & (v f' \ensuremath{-} \ensuremath{\omega})² \ensuremath{-} f'²; a misplaced bracket, found by reading \\
+{}(3.16) & the prefactor 8 \ensuremath{\surd}\ensuremath{\pi} c / (3 \ensuremath{\kappa} \ensuremath{\surd}\ensuremath{\chi}p) & 8 c / (3 \ensuremath{\kappa} \ensuremath{\surd}\ensuremath{\chi}p). Eq. (3.17), which follows from it, is right \\
+{}(4.3), second line & the factor 1 / (2 (1 \ensuremath{-} v²)) & 2 / (1 \ensuremath{-} v²), as in (3.5) \\
+{}(4.4), (4.6), (4.7) & \ensuremath{\Gamma}(\ensuremath{\Delta}/2) / \ensuremath{\Gamma}((\ensuremath{\Delta} + 2)/4) & \ensuremath{\Gamma}(\ensuremath{\Delta}/2) / \ensuremath{\Gamma}((\ensuremath{\Delta} + 1)/2). The leading term of (4.5) was computed with the right one \\
+{}(5.3) & the prefactor 1 / (2\textasciicircum{}(q\ensuremath{-}1) (1 \ensuremath{-} v²)\textasciicircum{}(q\ensuremath{-}1)) & 2\textasciicircum{}(q\ensuremath{-}1) / (1 \ensuremath{-} v²)\textasciicircum{}(q\ensuremath{-}1). The printed form is too small by 4\textasciicircum{}(q\ensuremath{-}1) and right only for q = 1 \\
+{}appendix, e\ensuremath{_{1}}\ensuremath{^{-}} & 2 (y + 3x \ensuremath{-} 6xy) / (3\ensuremath{\pi}x) & 2 (y + 3x \ensuremath{-} 2xy) / (3\ensuremath{\pi}x) \\
+{}appendix, k\ensuremath{_{2}}\ensuremath{^{+}} & 2 (3x² \ensuremath{-} 6x + 2y² + xy²) / (3\ensuremath{\pi}x²) & 2 (3x² \ensuremath{-} 6xy + 2y² + xy²) / (3\ensuremath{\pi}x²) \\
+{}appendix, k\ensuremath{_{2}}\ensuremath{^{-}} & 2y (x \ensuremath{-} 1)(y \ensuremath{-} 5x + 2xy) / (15\ensuremath{\pi}x²) & \ensuremath{-}4y (x \ensuremath{-} 1)(y \ensuremath{-} 5x + 2xy) / (15\ensuremath{\pi}x²) \\
+\end{longtable}}
+\subsection{Finite-size corrections}
+
+In (4.5) and (5.5) the leading terms are right and the coefficients of X are not. In (5.6) and (5.7) the leading terms also lack the factor 4\textasciicircum{}(q\ensuremath{-}1) of (5.3), and in (5.7) a bracket is misplaced: the leading term is 38 s \ensuremath{-} 15 \ensuremath{\ell}, while the printed one multiplies 15 \ensuremath{\ell} by X. The corrected results:
+
+
+\begin{itemize}
+\item \textbf{(4.5)}: C(2) = (c/3) \{ \ensuremath{\ell} \ensuremath{-} s + 4 s² (\ensuremath{\ell} + s) X \}
+\item \textbf{(5.5)}: C(1) = N \{ s \ensuremath{-} \ensuremath{\ell}/2 \ensuremath{-} 4 s² (2\ensuremath{\ell} + s) X \}
+\item \textbf{(5.6)}: C(2) = N \{ \ensuremath{\ell}/2 \ensuremath{-} s/3 + (\ensuremath{\ell} (32 \ensuremath{-} 8 s²)/3 + 20 s³/3 \ensuremath{-} 64 s/3) X \}
+\item \textbf{(5.7)}: C(3) = N \{ 19 s/15 \ensuremath{-} \ensuremath{\ell}/2 + (\ensuremath{\ell} (104 s² \ensuremath{-} 224)/15 \ensuremath{-} 228 s³/5 + 192 s/5) X \}
+\end{itemize}
+with N = c \ensuremath{\surd}\ensuremath{\pi} \ensuremath{\Gamma}(\ensuremath{\Delta}/2) / \ensuremath{\Gamma}((\ensuremath{\Delta} + 1)/2).
+
+
+\textbf{Eq. (3.21)}, the correction for the dilaton with odd j, is replaced by a shorter expression:
+
+
+C = (1/4)(\ensuremath{\gamma} + log 4) sec\textasciicircum{}j(p/2) \ensuremath{-} (1/4) F s ((1 + 3j) s + (1 + j) \ensuremath{\ell}) \ensuremath{-} (\ensuremath{\surd}\ensuremath{\pi}/4) D
+
+
+where F is the function \ensuremath{_{2}}F\ensuremath{_{1}} in (3.20) and D is the first of the two derivatives in (3.21), that with respect to the third parameter. The last term of the first line, the term with \ensuremath{\pi}\textasciicircum{}(3/2) and the derivative with respect to the second parameter drop out. We found this form by fitting the terms of (3.21) to exact values. It agrees with the integrals for j = 1 and 3 to the accuracy of the method, but it is not proved.
+
+
+We do not know how the differences arose. That (3.17) and the expansion in (3.18) are right shows that the method of the paper works.
+
+
+\section{What Lean 4 certifies}
+{\small\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.240\textwidth}>{\raggedright\arraybackslash}p{0.640\textwidth}@{}}
+\caption{The three certificates, 41 theorems, all valid. They use only the standard axioms of Lean.}\\\toprule
+\textbf{certificate} & \textbf{content} \\\midrule
+\endfirsthead\toprule
+\textbf{certificate} & \textbf{content} \\\midrule
+\endhead\bottomrule\endfoot
+{}hhl\_background.lean, 13 theorems & For all parameters: the solutions satisfy both Virasoro constraints on CP¹ and RP³; the cubics (2.14) and (2.21) with (2.22); the vertices (3.5), (3.22), (3.23); the parametrisation by \ensuremath{\epsilon}; the prefactor of (5.3) for every q. Proved different from the right ones: the printed (4.3), constant of (3.16), prefactor of (5.3) for every q \ensuremath{>} 1, and quotient of Gamma functions of (4.4) at \ensuremath{\Delta} = 2. \\
+{}hhl\_appell.lean, 15 theorems & F\ensuremath{_{1}}(1/2; ±1/2, \ensuremath{-}j; 1; x, y) = e E(x) + k K(x) for j = 1 and 2, every 0 \ensuremath{<} x \ensuremath{<} 1 and every y, with the corrected coefficients. The functions are defined by their integrals. The three printed coefficients are proved wrong at one point each. \\
+{}hhl\_expansions.lean, 13 theorems & The coefficients of (3.17) and (3.18) as printed, and the corrected ones of (4.5), (5.5), (5.6), (5.7), for every p and J\ensuremath{_{1}}. The printed coefficients are proved different at sin(p/2) = 3/5, J\ensuremath{_{1}} = T. \\
+\end{longtable}}
+\textbf{What is assumed.} The third certificate is exact algebra at first order in \ensuremath{\epsilon}. It starts from the known expansions of K and E near 1 and from (3.14); these are not proved in Lean but confirmed numerically. The step from the worldsheet integrals to the closed forms is checked numerically, not in Lean. Eq. (3.21) is not covered.
+
+
+\section{Conventions}
+Two points are not errors, but matter to anyone who uses the formulas:
+
+
+\begin{itemize}
+\item The text says that the integral over \ensuremath{\sigma} from \ensuremath{-}L to L is twice the integral over \ensuremath{\chi}. Eq. (3.6) as displayed, and all results after it, contain this integral once. All structure constants are therefore half of what the definition gives. The factor is the same everywhere and can be put into c.
+\item On RP³ the charges J\ensuremath{_{1}} and J\ensuremath{_{2}} are half of those with the normalisation of (3.9). The one called J\ensuremath{_{1}} belongs to the angle \ensuremath{\phi}\ensuremath{_{2}} and the one called J\ensuremath{_{2}} to \ensuremath{\phi}\ensuremath{_{1}}.
+\end{itemize}
+
+\section{Limitations}
+\begin{itemize}
+\item Agreement with the integrals shows that a formula follows from the paper's vertex and solution. It does not show that these describe the dual gauge theory.
+\item The numerical comparison is made at one set of parameters for the closed forms and at two momenta for the expansions. For the formulas certified by Lean the result holds in general.
+\item The differences have not yet been discussed with the authors.
+\item The text was written by an AI system from the calculations and has not been reviewed by a specialist.
+\end{itemize}
+
+\section{How to reproduce the results}
+\subsection{What you need}
+
+A Linux machine, x86\_64 or aarch64, with git and Docker. The numbers need about 3 GB of disk and 4 GB of memory. The Lean certificates need about 12 GB more disk and 8 GB of memory. No Mathematica, Maple or Python is needed.
+
+
+The files are part of PQCF from the change that adds this report: comparison/hhl (program and output) and examples/lean/certificates (the files hhl\_*.lean). A checkout that has this report has them.
+
+
+{\footnotesize\begin{verbatim}
+git clone https://github.com/quanterall/pqcf.git
+git clone https://github.com/quanterall/erlang-lean4.git
+cd pqcf
+ls comparison/hhl examples/lean/certificates/hhl_*.lean
+\end{verbatim}}
+
+
+All further commands are run in the folder pqcf.
+
+
+\subsection{The numbers}
+
+{\footnotesize\begin{verbatim}
+docker build -t pqcf-dev .
+sh comparison/hhl/run.sh > hhl.txt
+diff hhl.txt comparison/hhl/results/hhl.txt
+\end{verbatim}}
+
+
+The first command takes a few minutes, once. The second took 35 seconds here, of which 7 are the calculation. The container has no network and works on a copy of the source. There are no random numbers, so only the last line, the time, may differ. The line before it must be:
+
+
+{\footnotesize\begin{verbatim}
+summary: 60 checks; printed form agrees in 31, differs in 29;
+         of 30 proposed corrections 30 agree
+\end{verbatim}}
+
+
+(on one line). The environment variables CPUS (6), MEMORY (4g) and PQCF\_IMAGE (pqcf-dev) change the limits and the image; the defaults are in brackets. With Erlang/OTP 27 and rebar3 installed, Docker is not needed:
+
+
+{\footnotesize\begin{verbatim}
+rebar3 compile
+escript comparison/hhl/hhl.escript hhl.txt
+\end{verbatim}}
+
+
+The argument is the file for the output, which is also printed. Rust is not needed: without it the build skips the native library, which this calculation does not use.
+
+
+\subsection{Input parameters}
+{\small\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.400\textwidth}>{\raggedright\arraybackslash}p{0.480\textwidth}@{}}
+\caption{The parameters, and where they are set in comparison/hhl/hhl.escript.}\\\toprule
+\textbf{quantity} & \textbf{value and place} \\\midrule
+\endfirsthead\toprule
+\textbf{quantity} & \textbf{value and place} \\\midrule
+\endhead\bottomrule\endfoot
+{}CP¹ magnon & v = 4/5, \ensuremath{\kappa}² = 9/10: B1 in run/1 \\
+{}RP³ magnon & v = 4/5, \ensuremath{\kappa}² = 9/10, u = 1/5: B3 in run/1 \\
+{}expansions & p = 1.3 and 1.0: Ps; \ensuremath{\epsilon} = 1e-10: Ep in run/1 \\
+{}momentum j, level q & the lists in run/1; \ensuremath{\Delta} = 5 for the singlets \\
+{}c, T & 1, 1 \\
+{}precision & 150 bits for results (P), 400 bits inside the integrals (W) \\
+{}agreement & relative difference below 1e-30 for closed forms, 1e-6 for the coefficients: Tol in run/1 \\
+\end{longtable}}
+Other values can be put in. The Appell series (3.19) needs \ensuremath{\chi}p \ensuremath{<} 1/2, on CP¹ that is v² \ensuremath{\kappa}² \ensuremath{>} 1/2, and eq. (3.21) needs p \ensuremath{<} \ensuremath{\pi}/2. The input must be exact, for example \{4, 5\} for 4/5.
+
+
+\subsection{Reading the output}
+
+Each line has the equation, the quantity, a verdict on the printed form, the printed value, the value from the integral, and a verdict on the corrected form where there is one. For example:
+
+
+{\footnotesize\begin{verbatim}
+5.3  singlet, CP1, q=2  DIFFERS  1.586929118856272e-1  6.347716475425088e-1  AGREES (rel. err. 6.6e-46)
+\end{verbatim}}
+
+
+\subsection{The Lean 4 certificates}
+
+{\footnotesize\begin{verbatim}
+docker build -t lean-check ../erlang-lean4/docker
+LEAN_CHECK_SRC=../erlang-lean4 \
+  sh examples/lean/certify_all.sh \
+  hhl_background.lean hhl_appell.lean hhl_expansions.lean
+\end{verbatim}}
+
+
+The image takes 15 to 30 minutes to build the first time. The check took one minute here, mostly to load Mathlib. LEAN\_CHECK\_SRC is the folder of erlang-lean4; LEAN\_CHECK\_MEMORY (8g) is the memory limit. Every theorem must be reported as valid, and the last line must be:
+
+
+{\footnotesize\begin{verbatim}
+summary: 3 of 3 certificates valid
+\end{verbatim}}
+
+
+The script writes the verdicts to examples/lean/results/certificates-DATE.txt. If that file exists already, it is overwritten. Our output is in comparison/hhl/results/lean.txt.
+
+
+A valid verdict means that Lean accepts the proof of the statement in the file. Whether the statement is the formula of the paper has to be judged by reading it; each theorem names its equation.
+
+
+\subsection{Versions}
+{\small\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.400\textwidth}>{\raggedright\arraybackslash}p{0.480\textwidth}@{}}
+\caption{What our run used.}\\\toprule
+\textbf{program} & \textbf{version} \\\midrule
+\endfirsthead\toprule
+\textbf{program} & \textbf{version} \\\midrule
+\endhead\bottomrule\endfoot
+{}PQCF, pq\_mp and pq\_quad & as at commit 942deee of github.com/quanterall/pqcf \\
+{}Erlang/OTP & 27 \\
+{}erlang-lean4 & commit 43fd20e; the image was built on 9 December 2026 from an earlier one, with an older PolyCert2.lean, which these certificates do not use \\
+{}Lean, Mathlib & 4.36.0, commit fc4f59e of Mathlib \\
+{}machine & aarch64, 20 cores, of which 6 were used \\
+\end{longtable}}
+The files and the full output are in the folder comparison/hhl \cite{p5}.
+
+
+\section{Conclusion}
+The central results of the paper, the dilaton structure constants with momentum for finite-size giant magnons on CP¹ and RP³, are confirmed. The formulas for primary scalars and for singlets on CP¹ need the corrections given here, and so do five of the seven finite-size expansions. The appendix is right after three small changes, which are now theorems checked by Lean.
+
+
+\begin{thebibliography}{99}\small
+\bibitem{p1} C. Ahn, P. Bozhilov. Some semiclassical structure constants for AdS\ensuremath{_{4}} × CP³ (2017). \href{https://arxiv.org/abs/1712.04816}{arXiv:1712.04816}.
+\bibitem{p2} R. Roiban, A. A. Tseytlin. On semiclassical computation of 3-point functions of closed string vertex operators in AdS\ensuremath{_{5}} × S\ensuremath{^{5}}. Phys. Rev. D 82, 106011 (2010). \href{https://arxiv.org/abs/1008.4921}{arXiv:1008.4921}.
+\bibitem{p3} Quanterall. PQCF, exact and numerical calculation in Erlang and Rust. \href{https://github.com/quanterall/pqcf}{github.com/quanterall/pqcf}.
+\bibitem{p4} Quanterall. lean-check: Lean 4 proof checking for Erlang/OTP. \href{https://github.com/quanterall/erlang-lean4}{github.com/quanterall/erlang-lean4}.
+\bibitem{p5} Quanterall. PQCF's check of the structure constants of arXiv:1712.04816: program and output. \href{https://github.com/quanterall/pqcf/blob/main/comparison/hhl/README.md}{comparison/hhl}.
+\end{thebibliography}
+\end{document}
