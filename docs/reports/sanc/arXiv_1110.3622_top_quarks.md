@@ -246,7 +246,7 @@ A Linux machine with git, Erlang/OTP 27 and rebar3. Rust (cargo) is recommended:
 ```sh
 git clone https://github.com/quanterall/pqcf.git
 cd pqcf
-git checkout b6f8f00
+git checkout f45f0ad
 rebar3 compile
 ```
 
