@@ -1,0 +1,123 @@
+title: Hard gluon radiation in prompt-photon production recalculated: the cross sections of arXiv:2506.09700
+date: 2026-12-27
+source: 2506.09700
+keywords: prompt photons, gluon bremsstrahlung, polarised quarks, helicity amplitudes, SANC, PQCF, reproduction
+abstract: We recalculate the cross sections for the annihilation of a charm quark and its antiquark into a photon and two gluons, published in [@2506.09700] for the SANC system. PQCF calculates the tree-level amplitudes with massive quarks numerically, for each helicity and each colour order. All 15 cross sections, for unpolarised quarks and four helicity combinations at 24, 91 and 500 GeV, agree with ReneSANCe, CalcHEP and WHIZARD within 1.4 units of the last printed digit. PQCF's values have statistical errors of about 0.02 %, against 0.1 to 1 % for the published ones. The photon and rapidity distributions, which the paper shows as figures, are not compared.
+
+# Introduction
+
+Prompt photons come directly from the scattering of quarks and gluons. With polarised protons they give access to the polarisation of the gluons, which is a goal of the experiment SPD at the collider NICA [@2404.08317, @2011.15005] and of the programme at RHIC [@2302.00605].
+
+For predictions beyond the lowest order the radiation of a further gluon or photon is needed. The paper derives the amplitudes for this radiation in a spinor formalism related to that of [@hep-ph/9805445], for quarks with mass and all helicities. It is meant for the generator ReneSANCe [@2001.10755, @2207.04332] of the SANC system [@hep-ph/0411186]. The author tests them with CalcHEP [@1207.6082] and WHIZARD [@0708.4233, @hep-ph/0102195] for one process, the annihilation of charm quarks into a photon and two gluons.
+
+# What is compared
+
+- **Compared**: the four tables of the paper, 15 cross sections.
+- **Not compared**: the distributions in the photon's angle and rapidity, which the paper gives only as figures, and the radiation of a second photon, for which it has no numbers.
+
+# Method
+
+The amplitude has eight diagrams: six with the photon and the two gluons in all orders along the quark line, and two with the three-gluon vertex. PQCF groups them by the order of the two colour matrices. Each of the two groups is independent of the gauge by itself. The spinors and polarisation vectors are evaluated numerically, with the quark's mass everywhere.
+
+The squares of the groups have the colour factor 16/3, and their interference has −2/3 for each of the two mixed products. The average over the quarks' colours gives 1/9, and the two equal gluons 1/2. The strong coupling is kept at its value at the Z mass for all energies, as in the paper.
+
+The phase space is integrated by a quasi-Monte Carlo method. The sampling follows the peaks for a soft photon, for a small mass of the gluon pair and for a soft gluon. The inner loop is written in Rust; an Erlang version of the same formulas gives the same digits.
+
+Every photon and gluon must have at least 10⁻⁴ of the beam energy and an angle between 20 and 160 degrees to the beams, and the two gluons together a mass above 1 GeV.
+
+# Results
+
+The first helicity is that of the antiquark. The published values are written out here: 106(1)·10² in the paper is 10600(100) below.
+
+@md comparison/sanc/results/prompt.md | ## 24 GeV | * | * | 0.15,0.13,0.13,0.13,0.13,0.13 | Charm quark + antiquark → gγg at 24 GeV, cross section in pb.
+
+@md comparison/sanc/results/prompt.md | ## 91 GeV | * | * | 0.15,0.13,0.13,0.13,0.13,0.13 | Charm quark + antiquark → gγg at 91 GeV, cross section in pb.
+
+@md comparison/sanc/results/prompt.md | ## 500 GeV | * | * | 0.15,0.13,0.13,0.13,0.13,0.13 | Charm quark + antiquark → gγg at 500 GeV, cross section in pb.
+
+All published values agree with PQCF's within 1.4 units of their last digit; the error given for them is one or two units.
+
+Quarks of equal helicity annihilate only because of their mass. The ratio of equal to opposite helicities is 1/12 at 24 GeV, 1/174 at 91 GeV and 1/5400 at 500 GeV. The paper's text describes the suppression at 91 GeV as one order of magnitude; its own table gives two.
+
+# How the calculation is checked
+
+- Each colour group vanishes, to 10⁻¹² of a typical amplitude, when the polarisation of the photon or of either gluon is replaced by its momentum. Without the three-gluon vertex this fails for the gluons.
+- Parity makes the cross sections for ++ and −−, and for +− and −+, equal. PQCF finds this to all digits.
+- The Rust and the Erlang version agree to 10⁻⁹ or better at the same points.
+- Lean 4, a proof assistant [@1910.09336], checks the algebra on which the program relies, for all values of the variables: the colour factors, the current of the gluon pair under a change of gauge, the light-like momenta and the sampling density [@lean]. It does not certify the numbers in the tables, which are Monte Carlo results.
+
+# Limitations
+
+- This is a comparison of numbers. Agreement shows that two calculations made separately give the same result for the same input; it does not show that the input or the model describes nature.
+- The differences and questions raised here have not yet been discussed with the authors.
+- The text was written by an AI system from the calculations and has not been reviewed by a specialist.
+- This is one part of a cross section beyond the lowest order. It depends on the cuts, and is not a prediction for an experiment by itself.
+- The errors are estimated from eight shifted copies of the sampling lattice. The values for different helicities use the same points, so their errors are correlated.
+
+# How to reproduce the results
+
+## What you need
+
+A Linux machine with git, Erlang/OTP 27 and rebar3. Rust (cargo) is recommended: if it is installed, rebar3 compile also builds the fast library. Without it a warning is printed, the digits are the same, and the runs are slower. No SANC program, CalcHEP or WHIZARD is needed. The commands below were run in a new clone at the commit given.
+
+@code
+git clone https://github.com/quanterall/pqcf.git
+cd pqcf
+git checkout aa185f4
+rebar3 compile
+
+All further commands are run in this folder. Without the checkout the newest version is used, which should give the same numbers.
+
+## Input parameters
+
+@inline 0.42,0.42 | The input of the calculation, from the paper.
+quantity | value
+fine structure constant α(0) | 1/137.035999084
+strong coupling | 0.1178 at all energies
+charm quark | mass 1.67 GeV, charge 2/3
+energy of photon and gluons | above 10⁻⁴ of the beam energy
+angle of photon and gluons | 20 to 160 degrees
+mass of the gluon pair | above 1 GeV
+
+## The commands
+
+**All tables**
+
+@code
+escript comparison/sanc/prompt.escript
+
+This takes about ten seconds with Rust on 20 processors. The optional argument is the number of points in millions for each of 8 copies of the sampling lattice; the tables were made with the default, 1. The same command gives the same digits. The output is stored in comparison/sanc/results/prompt.md. Without Rust 0.02 is a reasonable number; its errors are about 0.2 %, and it takes about a minute.
+
+## Another energy, polarisation or quark
+
+Bottom quarks at 200 GeV, with half-polarised beams and a gluon pair above 5 GeV. The polarisations are those of the quark and the antiquark. The further options are alpha, omega (the energy cut as a part of the beam energy) and cos_max.
+
+@code
+erl -noshell -pa _build/default/lib/pq/ebin -eval '
+O = #{charge => 1 / 3, mass => 4.7, mgg => 5.0, alpha_s => 0.118, points => 100000},
+{X, D} = pq_qq_prompt:total(200, {-0.5, 0.5}, O),
+io:format("~.3f(~.3f) pb~n", [X, D]),
+halt().'
+
+This prints:
+
+@code
+62.941(0.035) pb
+
+## The Lean 4 certificates
+
+This part needs Docker, about 12 GB of disk and 16 GB of memory; the image takes 15 to 30 minutes to build the first time.
+
+@code
+git clone https://github.com/quanterall/erlang-lean4.git ../erlang-lean4
+docker build -t lean-check ../erlang-lean4/docker
+LEAN_CHECK_SRC=../erlang-lean4 sh examples/lean/certify_all.sh \
+    qq_prompt.lean
+
+Every theorem must be reported as valid, and the last line must be "summary: 1 of 1 certificates valid".
+
+The script, the published values and the stored output are in the folder comparison/sanc [@sanc].
+
+# Conclusion
+
+The cross sections of the paper are confirmed by an independent calculation with smaller errors, for all helicities and energies. The distributions remain to be compared.

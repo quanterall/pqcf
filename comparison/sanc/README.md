@@ -9,12 +9,16 @@ published values and the input; their output is in `results`. A report on each p
 | [arXiv:2001.10755](https://arxiv.org/abs/2001.10755), the generator ReneSANCe | `renesance.escript` | [ZH](results/renesance_zh.md), [Bhabha](results/renesance_bhabha.md) |
 | [arXiv:2112.09361](https://arxiv.org/abs/2112.09361), polarised μ⁻e⁻ and μ⁺e⁻ scattering | `mue.escript` | [mue.md](results/mue.md) |
 | [arXiv:2206.09469](https://arxiv.org/abs/2206.09469), lepton pairs at 5 and 7 GeV | `tau_factory.escript` | [tau_factory.md](results/tau_factory.md) |
+| [arXiv:2312.14766](https://arxiv.org/abs/2312.14766), small-angle Bhabha scattering | `sabs.escript` | [sabs.md](results/sabs.md) |
+| [arXiv:2506.09700](https://arxiv.org/abs/2506.09700), c̄c → gγg | `prompt.escript` | [prompt.md](results/prompt.md) |
 
 ```sh
 rebar3 compile
 escript comparison/sanc/zh.escript
 escript comparison/sanc/mue.escript 8
 escript comparison/sanc/tau_factory.escript
+escript comparison/sanc/sabs.escript
+escript comparison/sanc/prompt.escript
 escript comparison/sanc/renesance.escript zh 8            # millions of points per copy of the lattice
 escript comparison/sanc/renesance.escript bhabha 8        # 5 minutes; "bhabha 2 1000" is one energy with fewer points
 ```
@@ -24,6 +28,10 @@ slower without it, with the same digits.
 
 ## Findings
 
+- **2312.14766, selections of the LEP workshop**: PQCF agrees with BHLUMI and OLDBIS within 1.4 of their errors. ReneSANCe's BARE1 values are
+  0.03 to 0.05 % lower, 4 to 8 times their printed error in four of the five cases.
+- **2312.14766, Z pole**: the lowest order is 0.015 % above PQCF's at 91.18 GeV and agrees within 10⁻⁶ at 240 GeV. The convention
+  for the Z's mass and width does not explain it; the cause is not known.
 - **1 TeV**: all one-loop values of ReneSANCe for ZH agree with PQCF, also at 1 TeV, where the group's
   [2018 paper](https://arxiv.org/abs/1812.10965) differs from both by 0.15 to 0.18 %.
 - **A misprint in 2001.10755**: Bhabha scattering at 250 GeV, polarisations (1, 1), ReneSANCe's lowest order is printed as 55.253 pb. It must
