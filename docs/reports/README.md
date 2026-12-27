@@ -36,6 +36,8 @@ the input and what is printed; all these commands were run in a new clone. All r
 | --- | --- | --- |
 | [hep-th/0008006](strings/arXiv_hep-th_0008006_exact_strings.pdf) | strings in backgrounds with Killing vectors | the equations and the exact solution agree; a factor in a constraint and a sign in the example are corrected |
 | [hep-th/0103154](strings/arXiv_hep-th_0103154_strings_D_strings.pdf) | strings and D-strings in backgrounds with Killing vectors | the general solutions agree; details of the examples are corrected, among them the B field of a fundamental string |
+| [hep-th/0307113](strings/arXiv_hep-th_0307113_classical_strings_duality.pdf) | exact string solutions as functions of τ, pulsating strings | the general method agrees; with t = τ and a constant worldsheet metric, the energy is not conserved |
+| [hep-th/0308087](strings/arXiv_hep-th_0308087_classical_strings_duality_II.pdf) | exact string solutions as functions of σ, strings in an AdS black hole | the general method agrees; two factors are corrected, and the last example has fewer charges |
 | [hep-th/0309215](strings/arXiv_hep-th_0309215_M2_AdS7_S4.pdf) | M2-branes on AdS₇ × S⁴ | the general formulas and the solutions in general gauges agree except for one sign; in linear gauges the energy is not constant |
 | [hep-th/0503026](strings/arXiv_hep-th_0503026_strings_general_backgrounds.pdf) | strings in backgrounds with a 2-form field | 130 of 132 formulas agree; one sign in an equation of motion is corrected |
 | [hep-th/0507149](strings/arXiv_hep-th_0507149_membrane_solutions.pdf) | membranes in a generic background and on AdS₄ × S⁷ | the method agrees except for one sign; two solutions need another modulus, one energy a factor 2 |
