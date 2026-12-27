@@ -71,6 +71,22 @@ published_test() ->
                             abs(pq_ee_born:total(Proc, E, Pol, #{parameters => scheme(Par), cos_max => Cut}) / Unit - V) > 2.5 * Err],
     ?assertEqual([{"2211.11467", 160, 12.884}, {"2211.11467", 365, 2.4758}, {"2401.13402", 1000, 0.94571}], Off).
 
+%% exchange in t only: what remains of Moller scattering where u is far away, and of Bhabha scattering with equal helicities
+exchange_test() ->
+    P = pq_ee_born:parameters(), S = 62500.0, D = fun(X, C) -> pq_ee_born:distribution(X, S, C, P) end,
+    #{'--' := A, '++' := A2} = D({exchange, antimuon}, 0.3), #{'--' := B} = D(bhabha, 0.3), ?assert(abs(A / B - 1) < 1.0e-12), ?assert(abs(A2 / B - 1) < 1.0e-12),
+    #{'--' := M, '-+' := N} = D({exchange, muon}, 0.99999), #{'--' := M1, '-+' := N1} = D(moller, 0.99999),
+    % the exchange in u belongs to electrons going backwards; Moller counts both electrons, 1/2 on twice the range
+    ?assert(abs(2 * M1 / M - 1) < 1.0e-3), ?assert(abs(2 * N1 / N - 1) < 1.0e-3).
+
+%% Delta alpha: -q^2/(5 m^2) alpha/(3 pi) for small q^2 and log(-q^2/m^2) - 5/3 for large
+delta_alpha_test() ->
+    One = maps:from_list([{K, 1.0} || K <- [me, mmu, mtau, mu, md, ms, mc, mb, mt]]), K = 8 * pq_maps_alpha() / (3 * math:pi()),
+    F = fun(Q) -> pq_ew:delta_alpha(Q, One) / K end,
+    ?assert(abs(F(-1.0e-2) / 2.0e-3 - 1) < 2.0e-3), ?assert(abs(F(1.0e-2) / -2.0e-3 - 1) < 2.0e-3), ?assert(abs(F(-1.0e8) - (math:log(1.0e8) - 5 / 3)) < 1.0e-6),
+    ?assert(abs(F(4.0) - (-8 / 3)) < 1.0e-9), ?assert(abs(F(3.999999) - F(4.000001)) < 0.005).
+pq_maps_alpha() -> maps:get(alpha, pq_ew:parameters()).
+
 scheme(#{gmu := G} = Par) -> P = maps:remove(gmu, Par), P#{alpha => pq_ee_born:alpha_gmu(G, P)};
 scheme(P) -> P.
 

@@ -20,7 +20,7 @@
 -module(pq_ee_hard).
 -export([total/4, helicity_totals/3, parameters/0]).
 
--type process() :: {pair, muon | tau | float()} | bhabha | moller | higgs_z | gamma_gamma | gamma_z | z_z.
+-type process() :: {pair, muon | tau | float()} | {exchange, muon | antimuon} | bhabha | moller | higgs_z | gamma_gamma | gamma_z | z_z.
 -type estimate() :: {float(), float()}.                                 % value and standard error, pb
 -type helicities() :: #{'--' := estimate(), '-+' := estimate(), '+-' := estimate(), '++' := estimate()}.
 -export_type([process/0, estimate/0, helicities/0]).
@@ -47,6 +47,7 @@ helicity_totals(Process, E, Opts0) ->
     {Proc, Opts, Mass} =
         case Process of
             {pair, L} -> M = lepton(L), {pair, Opts0#{mf => M}, 2 * M};
+            {exchange, Mu} -> M = maps:get(mmu, P, lepton(muon)), {case Mu of muon -> exchange; antimuon -> anti_exchange end, Opts0#{mf => M}, maps:get(me, P) + M};
             higgs_z -> {higgs_z, Opts0, maps:get(mh, P) + maps:get(mz, P)};
             z_z -> {z_z, Opts0, 2 * maps:get(mz, P)};
             gamma_z -> {gamma_z, Opts0, maps:get(mz, P)};
@@ -54,7 +55,7 @@ helicity_totals(Process, E, Opts0) ->
         end,
     is_number(W0) andalso W0 > 0 andalso 2 * W0 < Rs - Mass * Mass / Rs orelse error({pq_ee_hard, {omega, W0}}),
     C = maps:get(cos_max, Opts, 1.0), C > 0 andalso C =< 1 orelse error({pq_ee_hard, {cos_max, C}}),
-    C < 1 orelse not lists:member(Proc, [bhabha, moller, gamma_gamma]) orelse error({pq_ee_hard, {divergent_without_cut, Proc}}),
+    C < 1 orelse not lists:member(Proc, [bhabha, moller, gamma_gamma, exchange, anti_exchange]) orelse error({pq_ee_hard, {divergent_without_cut, Proc}}),
     N = maps:get(points, Opts, 20000), R = maps:get(copies, Opts, 8), Seed = maps:get(seed, Opts, 1), Self = self(),
     Pids = [spawn_link(fun() -> _ = rand:seed(exsss, {Seed, J, 7919}), Self ! {self(), copy(Proc, Rs, P, Opts#{cos_max => C}, N)} end)
             || J <- lists:seq(1, R)],
@@ -85,7 +86,7 @@ copy(Proc, Rs, P, Opts, N) ->
 native(_, _, _, 0, S) -> S;
 native(I, V, Sh, N, S) ->
     K = min(N, 500000), {ok, {S1, Sh1}} = pq_nif:ee_hard_sum(I, V, Sh, K), native(I, V, Sh1, N - K, lists:zipwith(fun(X, Y) -> X + Y end, S, S1)).
-index(Proc) -> maps:get(Proc, #{pair => 0, bhabha => 1, moller => 2, higgs_z => 3, z_z => 4, gamma_z => 5, gamma_gamma => 6}).
+index(Proc) -> maps:get(Proc, #{pair => 0, bhabha => 1, moller => 2, higgs_z => 3, z_z => 4, gamma_z => 5, gamma_gamma => 6, exchange => 7, anti_exchange => 8}).
 
 loop(0, _, _, _, {A, B, C, D}, N) -> {A / N, B / N, C / N, D / N};
 loop(J, [U1, U2, U3, U4, U5], [A1, A2, A3, A4, A5] = A, F, {S1, S2, S3, S4}, N) ->
@@ -97,7 +98,7 @@ fr(X) -> X.
 -define(ZERO, {0.0, {0.0, 0.0, 0.0, 0.0}}).
 
 %% one point: {weight, the four squared amplitudes}
-point(Proc, Rs, P, Opts, U) when Proc =:= pair; Proc =:= bhabha; Proc =:= moller -> four(Proc, Rs, P, Opts, U);
+point(Proc, Rs, P, Opts, U) when Proc =:= pair; Proc =:= bhabha; Proc =:= moller; Proc =:= exchange; Proc =:= anti_exchange -> four(Proc, Rs, P, Opts, U);
 point(Proc, Rs, #{alpha := Al, mz := Mz, mh := Mh} = Par, Opts, [U1, U2, U3, U4, U5]) ->
     Me = maps:get(me, Par), S = Rs * Rs, E = Rs / 2, Pe = math:sqrt(E * E - Me * Me), Be = Pe / E,
     {Ma, Mb} = case Proc of higgs_z -> {Mz, Mh}; z_z -> {Mz, Mz}; gamma_z -> {0.0, Mz}; gamma_gamma -> {0.0, 0.0} end,
@@ -188,13 +189,15 @@ pols({T, X, Y, Z}, M) ->
 %% four leptons and a photon: the photon near a beam (a) or near a final lepton (b), and for Bhabha scattering a photon at any
 %% angle against a light e- e+ pair from a virtual photon (c), which has a logarithm of its own; all on the same variables
 four(Proc, Rs, #{alpha := Al, mz := Mz, gz := Gz, me := Me} = Par, Opts, [U1, U2, U3, U4, U5]) ->
-    Mf = case Proc of pair -> maps:get(mf, Opts); _ -> Me end, Cm = maps:get(cos_max, Opts, 1.0),
-    S = Rs * Rs, E = Rs / 2, Pe = math:sqrt(E * E - Me * Me), Be = Pe / E,
-    W0 = maps:get(omega, Opts), W1 = E - Mf * Mf / E,
+    % the masses of the second beam and of the final leptons; the beams have the same momentum Pe, and the energies E and E2
+    Ex = Proc =:= exchange orelse Proc =:= anti_exchange, Mb = if Ex -> maps:get(mf, Opts); true -> Me end,
+    {M3, M4} = case Proc of pair -> Mf = maps:get(mf, Opts), {Mf, Mf}; _ -> {Me, Mb} end, Cm = maps:get(cos_max, Opts, 1.0),
+    S = Rs * Rs, De = (Mb * Mb - Me * Me) / Rs, E = (Rs - De) / 2, E2 = E + De, Pe = math:sqrt(E * E - Me * Me), Be = Pe / E,
+    W0 = maps:get(omega, Opts), M2a = (M3 + M4) * (M3 + M4), W1 = (S - M2a) / (2 * Rs),
     Fc = case Proc of bhabha -> 0.2; _ -> 0.0 end, Fa = (1 - Fc) / 2,
     {Chan, V1} = if U1 < Fa -> {a, U1 / Fa}; U1 < 2 * Fa -> {b, U1 / Fa - 1}; true -> {c, (U1 - 2 * Fa) / Fc} end,
     % omega: d omega / omega, d M^2 / M^2, the Z peak, flat; weights per channel
-    La = math:log(W1 / W0), M2a = 4 * Mf * Mf, M2b = S - 2 * Rs * W0, Lb = math:log(M2b / M2a),
+    La = math:log(W1 / W0), M2b = S - 2 * Rs * W0, Lb = math:log(M2b / M2a),
     T1 = math:atan((M2a - Mz * Mz) / (Mz * Gz)), T2 = math:atan((M2b - Mz * Mz) / (Mz * Gz)),
     {Q1, Q2, Q3, Q4} = case {Proc, Chan} of {pair, a} -> {0.35, 0.3, 0.3, 0.05}; {_, a} -> {0.7, 0.0, 0.15, 0.15}; {_, b} -> {0.7, 0.0, 0.0, 0.3}; {_, c} -> {0.0, 1.0, 0.0, 0.0} end,
     Vw = fun(X) -> {X, max(M2a * (1 + 1.0e-9), S - 2 * Rs * X)} end,
@@ -210,7 +213,7 @@ four(Proc, Rs, #{alpha := Al, mz := Mz, gz := Gz, me := Me} = Par, Opts, [U1, U2
     Yy = math:log((1 + Be) * E / Me), D = Me * Me / (E * E * (1 + Be)),
     Bo = W / (Rs - W), Ca = max(0.05, (Cm - Bo) / (1 - Cm * Bo)),         % the cut seen from the pair's rest frame
     Kc = {case Proc of pair -> flat; _ -> both end, Cm},
-    {Ka1, Ka2} = case Proc of pair -> {{flat, Ca}, {flat, Ca}}; bhabha -> {{forward, Ca}, {backward, Ca}}; moller -> {{both, Ca}, {both, Ca}} end,
+    {Ka1, Ka2} = case Proc of pair -> {{flat, Ca}, {flat, Ca}}; moller -> {{both, Ca}, {both, Ca}}; _ -> {{forward, Ca}, {backward, Ca}} end,
     {C, OneM, OneP} =
         case Chan of
             a -> Eta = Yy * (2 * U2 - 1), {math:tanh(Eta) / Be, 2 / (1 + math:exp(2 * Eta)), 2 / (1 + math:exp(-2 * Eta))};
@@ -219,32 +222,33 @@ four(Proc, Rs, #{alpha := Al, mz := Mz, gz := Gz, me := Me} = Par, Opts, [U1, U2
     HcA = Be / (OneM * OneP * 2 * Yy), HcB = dens(Kc, C),
     Si = math:sqrt(max(0.0, (OneM - C * D) * (OneP + C * D))),
     K = {W, W * Si, 0.0, W * C}, {Q0, Qx, _, Qz} = Q = {Rs - W, -W * Si, 0.0, -W * C},
-    Bs = math:sqrt(1 - 4 * Mf * Mf / M2), Ps = M / 2 * Bs,
+    % the pair's energies E3, E4 and momentum Ps, and the velocity B3 of the lighter one, the electron
+    Dm = (M4 * M4 - M3 * M3) / M, E3 = (M - Dm) / 2, Ps = math:sqrt(max(0.0, (M2 - M2a) * (M2 - (M3 - M4) * (M3 - M4)))) / (2 * M), Bs = Ps / E3,
     % axes in the pair's rest frame: the beam direction (bisector) and the photon
     [N1, N2, Ng] = [begin G = (T * Q0 - X * Qx - Z * Qz) / M, F = (T + G) / (Q0 + M), X1 = X - F * Qx, Z1 = Z - F * Qz, Nn = math:sqrt(X1 * X1 + Z1 * Z1), {X1 / Nn, Z1 / Nn} end
-                    || {T, X, Z} <- [{E, 0.0, Pe}, {E, 0.0, -Pe}, {W, W * Si, W * C}]],
-    Yf = math:log((1 + Bs) * M / (2 * Mf)),
+                    || {T, X, Z} <- [{E, 0.0, Pe}, {E2, 0.0, -Pe}, {W, W * Si, W * C}]],
+    Yf = math:log((1 + Bs) * E3 / M3),
     Ph = 2 * ?PI * U4,
     {{Ax, Az}, Cs, Ss, G3, G4} =
         case Chan of
             c -> Cc = 2 * U3 - 1, {N1, Cc, math:sqrt(1 - Cc * Cc), none, none};
             a -> {Nx0, Kx} = if U5 < 0.5 -> {N1, Ka1}; true -> {N2, Ka2} end, Cc = ang(Kx, U3), {Nx0, Cc, math:sqrt(max(0.0, 1 - Cc * Cc)), none, none};
             b -> Et = Yf * (2 * U3 - 1), Cc = math:tanh(Et) / Bs, Om = 2 / (1 + math:exp(2 * Et)), Op = 2 / (1 + math:exp(-2 * Et)),
-                 Df = 4 * Mf * Mf / (M2 * (1 + Bs)), {Ng, Cc, math:sqrt(max(0.0, (Om - Cc * Df) * (Op + Cc * Df))), Om, Op}
+                 Df = M3 * M3 / (E3 * E3 * (1 + Bs)), {Ng, Cc, math:sqrt(max(0.0, (Om - Cc * Df) * (Op + Cc * Df))), Om, Op}
         end,
     Sc = Ss * math:cos(Ph), Sn = Ss * math:sin(Ph), Nx = Cs * Ax - Sn * Az, Ny = Sc, Nz = Cs * Az + Sn * Ax,
     Dot = fun({X, Z}) -> Nx * X + Nz * Z end,
     {O3, O4} = case G3 of none -> Cg = Dot(Ng), {1 - Bs * Cg, 1 + Bs * Cg}; _ -> {G3, G4} end,
     Den = Fc * RhoC * 0.5 / (4 * ?PI) + Fa * RhoA * HcA * 0.5 * (dens(Ka1, Dot(N1)) + dens(Ka2, Dot(N2))) / (2 * ?PI) + Fa * RhoB * HcB * Bs / (O3 * O4 * 2 * Yf * 2 * ?PI),
-    P3 = boost(Q, M, {M / 2, Ps * Nx, Ps * Ny, Ps * Nz}), P4 = sub(Q, P3),
+    P3 = boost(Q, M, {E3, Ps * Nx, Ps * Ny, Ps * Nz}), P4 = sub(Q, P3),
     case cut(P3, Cm) andalso cut(P4, Cm) andalso Ss > 0 of
         false -> ?ZERO;
         true ->
             Wg = (S - M2) / (2 * M), Ee = 4 * ?PI * Al,
-            Wt = ?GEV2_PB / (2 * S * Be) * W / (2 * math:pow(2 * ?PI, 2)) * Bs / (32 * ?PI * ?PI) / Den * Ee * Ee * Ee * (case Proc of moller -> 0.5; _ -> 1.0 end),
+            Wt = ?GEV2_PB / (4 * Rs * Pe) * W / (2 * math:pow(2 * ?PI, 2)) * (2 * Ps / M) / (32 * ?PI * ?PI) / Den * Ee * Ee * Ee * (case Proc of moller -> 0.5; _ -> 1.0 end),
             {L, R, _} = pq_ee_born:couplings(maps:remove(me, Par)),
-            {Wt, pq_ee_four:squared(Proc, {{{E, 0.0, 0.0, Pe}, Me, W * E * OneM}, {{E, 0.0, 0.0, -Pe}, Me, W * E * OneP},
-                                           {P3, Mf, M / 2 * Wg * O3}, {P4, Mf, M / 2 * Wg * O4}, {K, pols(K, 0.0)}},
+            {Wt, pq_ee_four:squared(Proc, {{{E, 0.0, 0.0, Pe}, Me, W * E * OneM}, {{E2, 0.0, 0.0, -Pe}, Mb, W * (E * OneP + De)},
+                                           {P3, M3, Wg * E3 * O3}, {P4, M4, Wg * (E3 * O4 + Dm)}, {K, pols(K, 0.0)}},
                                     #{couplings => {L, R}, mz => Mz, gz => Gz})}
     end.
 cut(_, Cm) when Cm >= 1 -> true;

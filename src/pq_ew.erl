@@ -4,7 +4,7 @@
 %%   Everything is in units of mW, {pole, finite part} at the scale mW and without the factor alpha/(4 pi). Real parts only. The quark
 %% masses are effective parameters: they set the hadronic part of the vacuum polarisation, so results with alpha(0) depend on them.
 -module(pq_ew).
--export([parameters/0, model/1, fermions/1, couplings/3, self_energy/3, vacuum_polarisation/1, counterterms/1, delta_r/1, b0/3, c0/1, triangle/3]).
+-export([parameters/0, model/1, fermions/1, couplings/3, self_energy/3, vacuum_polarisation/1, counterterms/1, delta_r/1, delta_alpha/2, b0/3, c0/1, triangle/3]).
 -export_type([model/0]).
 
 -type pair() :: {float(), float()}.
@@ -144,3 +144,16 @@ triangle(K2, Q2, _) -> D = Q2 - K2, 1 / (2 * D) - K2 / 2 * math:log(Q2 / K2) / (
 scale(C, {P, F}) -> {C * P, C * F}.
 
 sum(L) -> {lists:sum([P || {P, _} <- L]), lists:sum([F || {_, F} <- L])}.
+
+%% Delta alpha(Q2), GeV^2, one loop, real part: leptons and quarks with the masses of parameters(); positive in Q2 < 0,
+%%   alpha/(3 pi) sum_f N Q^2 (-5/3 - x + (1 + x/2) b log|(b + 1)/(b - 1)|), x = 4 m^2/Q2, b = (1 - x)^(1/2);
+%% between 0 and the threshold b is imaginary and b log becomes 2 b' atan(1/b')
+-spec delta_alpha(float(), map()) -> float().
+delta_alpha(Q2, P0) when Q2 =/= 0 ->
+    #{alpha := Al} = P = maps:merge(parameters(), P0),
+    Al / (3 * ?PI) * lists:sum(
+        [begin
+             X = 4 * M * M / Q2, D = 1 - X,
+             BL = if D > 0 -> B = math:sqrt(D), B * math:log(abs((B + 1) / (B - 1))); D == 0 -> 0.0; true -> B = math:sqrt(-D), 2 * B * math:atan(1 / B) end,
+             N * (-5 / 3 - X + (1 + X / 2) * BL)
+         end || {N, K} <- [{1, me}, {1, mmu}, {1, mtau}, {4 / 3, mu}, {1 / 3, md}, {4 / 3, mc}, {1 / 3, ms}, {4 / 3, mt}, {1 / 3, mb}], M <- [maps:get(K, P)]]).

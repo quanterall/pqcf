@@ -36,3 +36,18 @@ elliptic.lean: valid in 7605 ms
 
 summary: 1 of 1 certificates valid
 
+ee_hard.lean: valid in 9631 ms
+  PqcfEeHard.emission_denominator valid
+  PqcfEeHard.recoil_mass valid
+  PqcfEeHard.boosted_cut valid
+  PqcfEeHard.collinear_angle valid
+  PqcfEeHard.light_cone valid
+  PqcfEeHard.sampled_cosine valid
+  PqcfEeHard.exchange_norm valid
+  PqcfEeHard.photon_weights valid
+  PqcfEeHard.polarisation_sum valid
+  PqcfEeHard.unequal_energies valid
+  PqcfEeHard.second_beam valid
+  PqcfEeHard.crossing valid
+
+summary: 1 of 1 certificates valid

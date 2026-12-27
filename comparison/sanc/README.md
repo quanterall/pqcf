@@ -7,10 +7,12 @@ published values and the input; their output is in `results`. A report on each p
 | --- | --- | --- |
 | [arXiv:2105.11708](https://arxiv.org/abs/2105.11708), e⁺e⁻ → ZH beyond one loop | `zh.escript` | [zh.md](results/zh.md) |
 | [arXiv:2001.10755](https://arxiv.org/abs/2001.10755), the generator ReneSANCe | `renesance.escript` | [ZH](results/renesance_zh.md), [Bhabha](results/renesance_bhabha.md) |
+| [arXiv:2112.09361](https://arxiv.org/abs/2112.09361), polarised μ⁻e⁻ and μ⁺e⁻ scattering | `mue.escript` | [mue.md](results/mue.md) |
 
 ```sh
 rebar3 compile
 escript comparison/sanc/zh.escript
+escript comparison/sanc/mue.escript 8
 escript comparison/sanc/renesance.escript zh 8            # millions of points per copy of the lattice
 escript comparison/sanc/renesance.escript bhabha 8        # 5 minutes; "bhabha 2 1000" is one energy with fewer points
 ```

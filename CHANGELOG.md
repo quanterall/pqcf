@@ -45,6 +45,9 @@ the public API is additive.
 - **The hard-photon Monte Carlo loop in Rust** (`eehard.rs`, `pq_nif:ee_hard_sum/4`, NIF 1.4.0 with one more function), used by `pq_ee_hard`
   when the library is there; `backend => erlang` takes the Erlang version.
   - **Same numbers**: same points, same formulas; the seven processes agree to the last digits; 12 to 40 times faster.
+- **Muon-electron scattering**: `{exchange, muon}` and `{exchange, antimuon}` in `pq_ee_born` and `pq_ee_hard`, with both masses, and
+  `pq_ew:delta_alpha/2`, the vacuum polarisation at one loop.
+  - **Result**: hard photons, lowest order and vacuum polarisation of [arXiv:2112.09361](https://arxiv.org/abs/2112.09361) agree.
 - **`comparison/sanc`**: the generator ReneSANCe ([arXiv:2001.10755](https://arxiv.org/abs/2001.10755)) and ZH beyond one loop. The former
   settles PQCF's difference at 1 TeV with the group's 2018 paper: the newer values agree with PQCF.
 - **`comparison/decoding/union_find.escript`** checks another decoder's corrections against the syndrome and the proved least weight. The

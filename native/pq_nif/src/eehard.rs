@@ -24,6 +24,8 @@ pub enum Proc {
     ZZ,
     GammaZ,
     GammaGamma,
+    Exchange,
+    AntiExchange,
 }
 
 #[derive(Clone, Copy, Debug)]
@@ -71,7 +73,7 @@ const ZERO: (f64, [f64; 4]) = (0.0, [0.0; 4]);
 
 fn point(p: &Par, u: &[f64; 5]) -> (f64, [f64; 4]) {
     match p.proc {
-        Proc::Pair | Proc::Bhabha | Proc::Moller => four(p, u),
+        Proc::Pair | Proc::Bhabha | Proc::Moller | Proc::Exchange | Proc::AntiExchange => four(p, u),
         _ => bosons(p, u),
     }
 }
@@ -385,12 +387,17 @@ enum Chan {
 
 fn four(p: &Par, u: &[f64; 5]) -> (f64, [f64; 4]) {
     let (rs, mz, gz, me, cm) = (p.rs, p.mz, p.gz, p.me, p.cos_max);
-    let mf = if p.proc == Proc::Pair { p.mf } else { me };
-    let (s, e) = (rs * rs, rs / 2.0);
+    // the masses of the second beam and of the final leptons; the beams have the same momentum pe, and the energies e and e2
+    let mb = if matches!(p.proc, Proc::Exchange | Proc::AntiExchange) { p.mf } else { me };
+    let (m3, m4) = if p.proc == Proc::Pair { (p.mf, p.mf) } else { (me, mb) };
+    let (s, de) = (rs * rs, (mb * mb - me * me) / rs);
+    let e = (rs - de) / 2.0;
+    let e2 = e + de;
     let pe = (e * e - me * me).sqrt();
     let be = pe / e;
     let w0 = p.omega;
-    let w1 = e - mf * mf / e;
+    let m2a = (m3 + m4) * (m3 + m4);
+    let w1 = (s - m2a) / (2.0 * rs);
     let fc = if p.proc == Proc::Bhabha { 0.2 } else { 0.0 };
     let fa = (1.0 - fc) / 2.0;
     let (chan, v1) = if u[0] < fa {
@@ -401,7 +408,6 @@ fn four(p: &Par, u: &[f64; 5]) -> (f64, [f64; 4]) {
         (Chan::C, (u[0] - 2.0 * fa) / fc)
     };
     let la = (w1 / w0).ln();
-    let m2a = 4.0 * mf * mf;
     let m2b = s - 2.0 * rs * w0;
     let lb = (m2b / m2a).ln();
     let t1 = ((m2a - mz * mz) / (mz * gz)).atan();
@@ -438,8 +444,8 @@ fn four(p: &Par, u: &[f64; 5]) -> (f64, [f64; 4]) {
     let kc = (if p.proc == Proc::Pair { Shape::Flat } else { Shape::Both }, cm);
     let (ka1, ka2) = match p.proc {
         Proc::Pair => ((Shape::Flat, ca), (Shape::Flat, ca)),
-        Proc::Bhabha => ((Shape::Forward, ca), (Shape::Backward, ca)),
-        _ => ((Shape::Both, ca), (Shape::Both, ca)),
+        Proc::Moller => ((Shape::Both, ca), (Shape::Both, ca)),
+        _ => ((Shape::Forward, ca), (Shape::Backward, ca)),
     };
     let (c, onem, onep) = if chan == Chan::A {
         let eta = yy * (2.0 * u[1] - 1.0);
@@ -453,16 +459,19 @@ fn four(p: &Par, u: &[f64; 5]) -> (f64, [f64; 4]) {
     let si = ((onem - c * d) * (onep + c * d)).max(0.0).sqrt();
     let k = [w, w * si, 0.0, w * c];
     let q = [rs - w, -w * si, 0.0, -w * c];
-    let bs = (1.0 - 4.0 * mf * mf / m2).sqrt();
-    let ps = m / 2.0 * bs;
+    // the pair's energies e3, e4 and momentum ps, and the velocity bs of the lighter one, the electron
+    let dm = (m4 * m4 - m3 * m3) / m;
+    let e3 = (m - dm) / 2.0;
+    let ps = ((m2 - m2a) * (m2 - (m3 - m4) * (m3 - m4))).max(0.0).sqrt() / (2.0 * m);
+    let bs = ps / e3;
     // axes in the pair's rest frame
     let dir = |t: f64, x: f64, z: f64| {
         let g = (t * q[0] - x * q[1] - z * q[3]) / m;
         let f = (t + g) / (q[0] + m);
         unit(x - f * q[1], z - f * q[3])
     };
-    let (n1, n2, ng) = (dir(e, 0.0, pe), dir(e, 0.0, -pe), dir(w, w * si, w * c));
-    let yf = ((1.0 + bs) * m / (2.0 * mf)).ln();
+    let (n1, n2, ng) = (dir(e, 0.0, pe), dir(e2, 0.0, -pe), dir(w, w * si, w * c));
+    let yf = ((1.0 + bs) * e3 / m3).ln();
     let ph = 2.0 * PI * u[3];
     let (ax, cs, ss, g34) = match chan {
         Chan::C => {
@@ -478,7 +487,7 @@ fn four(p: &Par, u: &[f64; 5]) -> (f64, [f64; 4]) {
             let et = yf * (2.0 * u[2] - 1.0);
             let cc = et.tanh() / bs;
             let (om, op) = (2.0 / (1.0 + (2.0 * et).exp()), 2.0 / (1.0 + (-2.0 * et).exp()));
-            let df = 4.0 * mf * mf / (m2 * (1.0 + bs));
+            let df = m3 * m3 / (e3 * e3 * (1.0 + bs));
             (ng, cc, ((om - cc * df) * (op + cc * df)).max(0.0).sqrt(), Some((om, op)))
         }
     };
@@ -492,7 +501,7 @@ fn four(p: &Par, u: &[f64; 5]) -> (f64, [f64; 4]) {
     let den = fc * rho_c * 0.5 / (4.0 * PI)
         + fa * rho_a * hca * 0.5 * (dens(ka1, dt(n1)) + dens(ka2, dt(n2))) / (2.0 * PI)
         + fa * rho_b * hcb * bs / (o3 * o4 * 2.0 * yf * 2.0 * PI);
-    let p3 = boost(&q, m, &[m / 2.0, ps * nx, ps * ny, ps * nz]);
+    let p3 = boost(&q, m, &[e3, ps * nx, ps * ny, ps * nz]);
     let p4 = sub4(&q, &p3);
     // written so that a NaN fails too, as in the Erlang version's false branch
     if !(inside(&p3, cm) && inside(&p4, cm) && ss > 0.0) {
@@ -501,13 +510,13 @@ fn four(p: &Par, u: &[f64; 5]) -> (f64, [f64; 4]) {
     let wg = (s - m2) / (2.0 * m);
     let ee = 4.0 * PI * p.alpha;
     let sym = if p.proc == Proc::Moller { 0.5 } else { 1.0 };
-    let wt = GEV2_PB / (2.0 * s * be) * w / (2.0 * (2.0 * PI).powi(2)) * bs / (32.0 * PI * PI) / den * ee * ee * ee * sym;
+    let wt = GEV2_PB / (4.0 * rs * pe) * w / (2.0 * (2.0 * PI).powi(2)) * (2.0 * ps / m) / (32.0 * PI * PI) / den * ee * ee * ee * sym;
     let l = |q: V4, m: f64, d: f64| Lep { p: q, m, d };
     let legs = [
         l([e, 0.0, 0.0, pe], me, w * e * onem),
-        l([e, 0.0, 0.0, -pe], me, w * e * onep),
-        l(p3, mf, m / 2.0 * wg * o3),
-        l(p4, mf, m / 2.0 * wg * o4),
+        l([e2, 0.0, 0.0, -pe], mb, w * (e * onep + de)),
+        l(p3, m3, wg * e3 * o3),
+        l(p4, m4, wg * (e3 * o4 + dm)),
     ];
     (wt, squared(p, &legs, &k, &pols(&k, 0.0)))
 }
@@ -607,6 +616,16 @@ fn squared(p: &Par, l: &[Lep; 4], k: &V4, es: &Pols) -> [f64; 4] {
                     add(ex(&a.e[h1][h3][e], &b.n[h2][h4], &g24), ex(&a.n[h1][h3], &b.e[h2][h4][e], &g13)),
                     add(ex(&c.e[h1][h4][e], &d.n[h2][h3], &g23), ex(&c.n[h1][h4], &d.e[h2][h3][e], &g14)),
                 )
+            })
+        }
+        Proc::Exchange | Proc::AntiExchange => {
+            let anti = p.proc == Proc::AntiExchange;
+            let a = line(Leg::In, p1, Leg::Out, p3, k, es);
+            let b = if anti { line(Leg::AntiOut, p4, Leg::AntiIn, p2, k, es) } else { line(Leg::In, p2, Leg::Out, p4, k, es) };
+            let (g13, g24) = (g(mq(p1, p3, -1.0)), g(mq(p2, p4, -1.0)));
+            helicities(|h1, h2, h3, h4, e| {
+                let (i, j) = if anti { (h4, h2) } else { (h2, h4) };
+                add(ex(&a.e[h1][h3][e], &b.n[i][j], &g24), ex(&a.n[h1][h3], &b.e[i][j][e], &g13))
             })
         }
         _ => {
@@ -770,7 +789,7 @@ mod tests {
     /// it allows a term odd in the angle out of the plane, which cancels only in the integral
     #[test]
     fn parity_with_vector_couplings() {
-        for proc in [Proc::Pair, Proc::Bhabha, Proc::Moller, Proc::HiggsZ, Proc::ZZ, Proc::GammaZ, Proc::GammaGamma] {
+        for proc in [Proc::Pair, Proc::Bhabha, Proc::Moller, Proc::HiggsZ, Proc::ZZ, Proc::GammaZ, Proc::GammaGamma, Proc::Exchange, Proc::AntiExchange] {
             let p = Par { gl: 0.4, gr: 0.4, gz: 1e-7, ..par(proc) };
             let s = sum(&p, &mut [0.1, 0.2, 0.3, 0.4, 0.6], 3000);
             assert!(s[1] > 0.0 && (s[1] / s[2] - 1.0).abs() < 1e-8, "{proc:?} {s:?}");

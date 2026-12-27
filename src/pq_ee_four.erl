@@ -20,6 +20,12 @@ squared(moller, {P1, P2, P3, P4, K}, G) ->
                 sub(add(ex(e(A, H1, H3, E), n(B, H2, H4), G24), ex(n(A, H1, H3), e(B, H2, H4, E), G13)),
                     add(ex(e(C, H1, H4, E), n(D, H2, H3), G23), ex(n(C, H1, H4), e(D, H2, H3, E), G14)))
         end);
+squared(exchange, {P1, P2, P3, P4, K}, G) ->
+    A = line(in, P1, out, P3, K), B = line(in, P2, out, P4, K), G13 = g(q2(P1, P3), G), G24 = g(q2(P2, P4), G),
+    sum(fun(H1, H2, H3, H4, E) -> add(ex(e(A, H1, H3, E), n(B, H2, H4), G24), ex(n(A, H1, H3), e(B, H2, H4, E), G13)) end);
+squared(anti_exchange, {P1, P2, P3, P4, K}, G) ->
+    A = line(in, P1, out, P3, K), B = line(anti_out, P4, anti_in, P2, K), G13 = g(q2(P1, P3), G), G24 = g(q2(P2, P4), G),
+    sum(fun(H1, H2, H3, H4, E) -> add(ex(e(A, H1, H3, E), n(B, H4, H2), G24), ex(n(A, H1, H3), e(B, H4, H2, E), G13)) end);
 squared(Proc, {P1, P2, P3, P4, K}, G) ->
     A = line(in, P1, anti_in, P2, K), B = line(anti_out, P4, out, P3, K),
     Gi = g(s2(P3, P4), G), Gf = g(s2(P1, P2), G),

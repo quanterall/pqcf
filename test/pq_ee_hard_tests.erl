@@ -15,7 +15,7 @@ gauge_invariance_test() ->
     N = {1.0, 0.6, 0.0, 0.8},                               % K / 30
     [begin
          A = sum4(Sq(Proc, [{0.0, 0.8, 0.0, -0.6}, {0.0, 0.0, 1.0, 0.0}])), B = sum4(Sq(Proc, [N, N])), ?assert(A > 0), ?assert(B < 1.0e-20 * A)
-     end || Proc <- [pair, bhabha, moller]].
+     end || Proc <- [pair, bhabha, moller, exchange, anti_exchange]].
 
 %% as omega goes down the cross section grows by the soft photon factor times the Born one:
 %% d sigma / d log omega = (2 alpha / pi)(log(s / me^2) - 1) sigma_born for radiation from the beams only
@@ -81,6 +81,16 @@ rust_test_() ->
                      O = #{omega => 0.05, points => 400, copies => 2, cos_max => C},
                      [R, S] = [pq_ee_hard:helicity_totals(Pr, E, O#{backend => B}) || B <- [rust, erlang]],
                      [begin {V, _} = maps:get(K, R), {W, _} = maps:get(K, S), ?assert(abs(V - W) < 1.0e-9 * W) end || K <- ['--', '-+', '+-', '++']]
-                 end || {Pr, C} <- [{{pair, muon}, 1.0}, {bhabha, 0.9}, {moller, 0.9}, {higgs_z, 1.0}, {z_z, 1.0}, {gamma_z, 0.9}, {gamma_gamma, 0.9}], E <- [250.0, 1000.0]]
+                 end || {Pr, C} <- [{{pair, muon}, 1.0}, {bhabha, 0.9}, {moller, 0.9}, {higgs_z, 1.0}, {z_z, 1.0}, {gamma_z, 0.9}, {gamma_gamma, 0.9}, {{exchange, muon}, 0.9}, {{exchange, antimuon}, 0.9}], E <- [250.0, 1000.0]]
         end
+    end}.
+
+%% arXiv:2112.09361, mu- e- and mu+ e- at 250 GeV with a photon above 12.5 MeV
+exchange_test_() ->
+    {timeout, 120, fun() ->
+        P = maps:merge(pq_ee_hard:parameters(), #{alpha => 1 / 137.035999084, mz => 91.1876, mw => 80.379, gz => 2.4952, me => 0.51099895e-3}),
+        [begin
+             H = pq_ee_hard:helicity_totals({exchange, Mu}, 250, #{omega => 0.0125, cos_max => 0.9, points => 20000, parameters => P}), {V, D} = maps:get(K, H),
+             ?assert(abs(V - X) < 4 * D + 0.02), ?assert(D < 0.02 * X)
+         end || {Mu, K, X} <- [{muon, '--', 157.64}, {muon, '-+', 56.52}, {antimuon, '-+', 112.12}, {antimuon, '--', 77.27}]]
     end}.

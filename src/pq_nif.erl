@@ -433,7 +433,7 @@ ff_linsys_all(_Program, _P, _Points) -> erlang:nif_error(nif_not_loaded).
           {[non_neg_integer()], [non_neg_integer()], [non_neg_integer()]}.
 ff_pivots(_P, _Rows, _N, _Targets) -> erlang:nif_error(nif_not_loaded).
 
-%% N points of pq_ee_hard's Monte Carlo loop, from a lattice state on: {ok, {the four sums, the next state}}; Process 0..6 = pair, bhabha,
-%% moller, higgs_z, z_z, gamma_z, gamma_gamma, Parameters = [sqrt(s), alpha, mZ, mH, GammaZ, me, mf, gL, gR, sin^2 thetaW, omega, cos_max]
--spec ee_hard_sum(0..6, [float()], [float()], non_neg_integer()) -> {ok, {[float()], [float()]}} | {error, term()}.
+%% N points of pq_ee_hard's Monte Carlo loop, from a lattice state on: {ok, {the four sums, the next state}}; Process 0..8 = pair, bhabha,
+%% moller, higgs_z, z_z, gamma_z, gamma_gamma, exchange, anti_exchange, Parameters = [sqrt(s), alpha, mZ, mH, GammaZ, me, mf, gL, gR, sin^2 thetaW, omega, cos_max]
+-spec ee_hard_sum(0..8, [float()], [float()], non_neg_integer()) -> {ok, {[float()], [float()]}} | {error, term()}.
 ee_hard_sum(_Process, _Parameters, _Lattice, _N) -> erlang:nif_error(nif_not_loaded).

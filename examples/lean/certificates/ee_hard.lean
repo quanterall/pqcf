@@ -67,4 +67,19 @@ theorem polarisation_sum (p1 p2 A B C D : ℝ) :
     ((1 - 0) * (1 - 0) * A + (1 - 0) * (1 + 0) * B + (1 + 0) * (1 - 0) * C + (1 + 0) * (1 + 0) * D) / 4 = (A + B + C + D) / 4 := by
   constructor <;> ring
 
+/-- beams of masses a and b with one momentum: the energies (r - d) / 2 and (r + d) / 2 with d = (b^2 - a^2) / r -/
+theorem unequal_energies (r a b : ℝ) (h : r ≠ 0) :
+    ((r - (b ^ 2 - a ^ 2) / r) / 2) ^ 2 - a ^ 2 = ((r - (b ^ 2 - a ^ 2) / r) / 2 + (b ^ 2 - a ^ 2) / r) ^ 2 - b ^ 2 := by
+  field_simp
+  ring
+
+/-- the second beam's p.k from the collinear variable of the first, 1 + (p/e) c -/
+theorem second_beam (w e d p c : ℝ) (h : e ≠ 0) : w * (e * (1 + p / e * c) + d) = w * ((e + d) + p * c) := by
+  field_simp
+  ring
+
+/-- crossing the muon line exchanges s and u: with s + t + u = 0 both numbers are fixed by t and the angle -/
+theorem crossing (s c : ℝ) : s + -s * (1 - c) / 2 + -s * (1 + c) / 2 = 0 := by
+  ring
+
 end PqcfEeHard
