@@ -4,6 +4,7 @@
 %% coordinates 0, 3, 4 (no field depends on them) and 1, 2 with g_MN and b_MNP bilinear in x^1, x^2. The formulas with indices are written out by einstein.py.
 -module(m2_branes).
 -export([ids/0, run/2]).
+-export([gmn/1, tens/1, cramer/2, add/2, sc/2, e/2, df/1, half/1, pt/0, mg/1, g/2]).           % also for probe_strings.erl
 -import(bz, [f/1, a/2, s/2, m/2, m/1, sum/1, d/2, r/1, n/1, sq/1, ip/2, sn/1, cs/1, lg/1, ex/1, ev/2, row/4, row/5]).
 
 ids() -> ["hep-th/0507149", "hep-th/0309215"].

@@ -929,6 +929,32 @@
     "note": "Preprint. Calculated with PQCF; the text was written by an AI system from the calculations and is not yet reviewed by a specialist"
   },
   {
+    "id": "arXiv_1204.1322_three_point_AdS3",
+    "title": "Semiclassical 3-point function in Euclidean AdS₃, recalculated and checked with Lean 4: the formulas of arXiv:1204.1322",
+    "authors": "Quanterall",
+    "date": "2026-12-27",
+    "kind": "Reproduction",
+    "source": {
+      "cite": "P. Bozhilov, P. Furlan, V. B. Petkova, M. Stanishkov. On the semiclassical 3-point function in AdS₃ (2012).",
+      "url": "https://arxiv.org/abs/1204.1322"
+    },
+    "file": "strings/arXiv_1204.1322_three_point_AdS3.pdf",
+    "pages": 6,
+    "abstract": "We recalculate the classical limit of the three-point function in the Euclidean AdS₃ model, derived by Bozhilov, Furlan, Petkova and Stanishkov from the Knizhnik-Zamolodchikov equation. The reference values are computed in PQCF from the action, from the Ward identities, and from the integral for Υ. Of 53 formulas compared, 49 agree with the paper, among them the solutions, their normalisation, the action with sources and the final constant. The other four are side formulas: the limit of Υ lacks a term that cancels later, a factor belongs in the denominator, and two components have the opposite sign. The central steps are also proved in Lean 4.",
+    "keywords": [
+      "AdS/CFT",
+      "WZW model",
+      "Liouville theory",
+      "Knizhnik-Zamolodchikov equation",
+      "three-point functions",
+      "PQCF",
+      "Rust",
+      "Lean 4",
+      "reproduction"
+    ],
+    "note": "Preprint. Calculated with PQCF; the text was written by an AI system from the calculations and is not yet reviewed by a specialist"
+  },
+  {
     "id": "arXiv_1212.3485_magnon_finite_size",
     "title": "Leading finite-size effects on three-point correlators in AdS₅ × S⁵, recalculated and checked with Lean 4: the formulas of arXiv:1212.3485",
     "authors": "Quanterall",
@@ -1192,6 +1218,32 @@
       "finite-size corrections",
       "Appell functions",
       "PQCF",
+      "Lean 4",
+      "reproduction"
+    ],
+    "note": "Preprint. Calculated with PQCF; the text was written by an AI system from the calculations and is not yet reviewed by a specialist"
+  },
+  {
+    "id": "arXiv_hep-th_0008006_exact_strings",
+    "title": "Exact string solutions in curved backgrounds, recalculated and checked with Lean 4: the formulas of hep-th/0008006",
+    "authors": "Quanterall",
+    "date": "2026-12-27",
+    "kind": "Reproduction",
+    "source": {
+      "cite": "P. Bozhilov. Exact String Solutions in Curved Backgrounds (2000).",
+      "url": "https://arxiv.org/abs/hep-th/0008006"
+    },
+    "file": "strings/arXiv_hep-th_0008006_exact_strings.pdf",
+    "pages": 6,
+    "abstract": "We recalculate the reduction of string dynamics in backgrounds with Killing vectors and the exact solutions that follow, published by Bozhilov. The reference values are computed in PQCF from the gauge-fixed string Lagrangian in a background without further symmetry. Of 44 formulas compared, 38 agree with the paper, among them all equations of motion, the first integrals and the exact solution. Corrections are needed for a factor in a constraint, a term for two isometries, and a sign in the example for null strings. The momenta of the reduced Lagrangian are not conserved, but the solution does not use them. The central steps are also proved in Lean 4.",
+    "keywords": [
+      "string theory",
+      "curved backgrounds",
+      "Killing vectors",
+      "exact solutions",
+      "null strings",
+      "PQCF",
+      "Rust",
       "Lean 4",
       "reproduction"
     ],

@@ -45,6 +45,17 @@ def sums(t):
         L = [sub(sub(x, m[1][0], p), m[1][2], q) for p in range(lo, hi + 1) for q in range(p + 1, hi + 1)] if '<' in m[1] else [sub(x, m[1], p) for p in range(lo, hi + 1)]
         t = t[:m.start()] + '(' + '+'.join('(' + y + ')' for y in L) + ')' + t[i:]
 
+def over(t):
+    """{a \\over b} of plain TeX to \\frac{a}{b}, the innermost first"""
+    while True:
+        m = re.search(r'\\over(?![a-zA-Z])', t)
+        if not m: return t
+        i, dep = m.start(), 0
+        while dep or t[i - 1] != '{' or t[i - 2:i - 1] == '\\': i -= 1; dep += {'}': 1, '{': -1}.get(t[i], 0)
+        j, dep = m.end(), 0
+        while dep or t[j] != '}': dep += {'{': 1, '}': -1}.get(t[j], 0); j += 1
+        t = t[:i - 1] + '\\frac{' + t[i:m.start()] + '}{' + t[m.end():j] + '}' + t[j + 1:]
+
 def main(d, ids):
     for f in sorted((HERE / 'rules').glob('*.py')):
         spec = importlib.util.spec_from_file_location(f.stem, f); m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
@@ -56,6 +67,7 @@ def main(d, ids):
                     s = cut(t, after, start, end); val = None
                     for a, b in (rep[0] if rep else []):
                         if a == '#sums': s = sums(s); continue
+                        if a == '#over': s = over(s); continue
                         if a == '#ein': s = einstein.norm(s); val = einstein.free(b); continue       # tensors, with the values of the free indices
                         if a[0] == '~': s = re.sub(r'\s*'.join(re.escape(c) for c in a[1:] if not c.isspace()), lambda _: b, s); continue   # optional, any spacing
                         if a[0] == '?': a = a[1:]                   # optional
