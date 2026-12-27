@@ -61,3 +61,13 @@ ee_sabs.lean: valid in 3150 ms
   PqcfEeSabs.mass_terms valid
 
 summary: 1 of 1 certificates valid
+
+qq_prompt.lean: valid in 2672 ms
+  PqcfQqPrompt.colour valid
+  PqcfQqPrompt.two_orders valid
+  PqcfQqPrompt.pair_current valid
+  PqcfQqPrompt.light_like valid
+  PqcfQqPrompt.recoil valid
+  PqcfQqPrompt.density valid
+
+summary: 1 of 1 certificates valid

@@ -10,6 +10,7 @@ published values and the input; their output is in `results`. A report on each p
 | [arXiv:2112.09361](https://arxiv.org/abs/2112.09361), polarised μ⁻e⁻ and μ⁺e⁻ scattering | `mue.escript` | [mue.md](results/mue.md) |
 | [arXiv:2206.09469](https://arxiv.org/abs/2206.09469), lepton pairs at 5 and 7 GeV | `tau_factory.escript` | [tau_factory.md](results/tau_factory.md) |
 | [arXiv:2312.14766](https://arxiv.org/abs/2312.14766), small-angle Bhabha scattering | `sabs.escript` | [sabs.md](results/sabs.md) |
+| [arXiv:2506.09700](https://arxiv.org/abs/2506.09700), c̄c → gγg | `prompt.escript` | [prompt.md](results/prompt.md) |
 
 ```sh
 rebar3 compile
@@ -17,6 +18,7 @@ escript comparison/sanc/zh.escript
 escript comparison/sanc/mue.escript 8
 escript comparison/sanc/tau_factory.escript
 escript comparison/sanc/sabs.escript
+escript comparison/sanc/prompt.escript
 escript comparison/sanc/renesance.escript zh 8            # millions of points per copy of the lattice
 escript comparison/sanc/renesance.escript bhabha 8        # 5 minutes; "bhabha 2 1000" is one energy with fewer points
 ```

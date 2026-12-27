@@ -43,6 +43,9 @@ the public API is additive.
   - **Result**: 55 values agree with mpmath to 48 digits. Needed to check the giant-magnon structure constants of
     [arXiv:1712.04816](https://arxiv.org/abs/1712.04816), whose appendix has three misprints in the reductions of F1.
   - **Certificate**: `elliptic.lean`, the corrected reductions.
+- **`pq_qq_prompt`: a prompt photon with two gluons from polarised, massive quarks** at tree level, loop in Rust (`prompt.rs`,
+  `pq_nif:qq_prompt_sum/3`), certificate `qq_prompt.lean`. All cross sections of [arXiv:2506.09700](https://arxiv.org/abs/2506.09700)
+  agree (`comparison/sanc/prompt.escript`).
 - **`pq_ee_sabs`: small-angle Bhabha scattering in first order** for selections of luminosity monitors, with radiation from each lepton line,
   loop in Rust (`sabs.rs`, `pq_nif:ee_sabs_sum/4`), certificate `ee_sabs.lean`. Agrees with BHLUMI for the selections of the 1996 LEP
   workshop and with the corrections of [arXiv:2312.14766](https://arxiv.org/abs/2312.14766) (`comparison/sanc/sabs.escript`).

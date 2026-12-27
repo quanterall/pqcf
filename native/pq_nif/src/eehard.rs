@@ -7,7 +7,7 @@ use std::f64::consts::PI;
 
 pub type V4 = [f64; 4];
 type Sp = [f64; 8];
-type Cx = (f64, f64);
+pub(crate) type Cx = (f64, f64);
 /// a complex four-vector, {re, im} of t, x, y, z
 type Cur = [f64; 8];
 /// left- and right-handed current
@@ -249,13 +249,13 @@ fn pols(k: &V4, m: f64) -> Pols {
     }
 }
 
-fn u_spinor(e: f64, m: f64, h: usize) -> Sp {
+pub(crate) fn u_spinor(e: f64, m: f64, h: usize) -> Sp {
     let a = (e + (e * e - m * m).sqrt()).sqrt();
     let b = m / a;
     if h == 1 { [b, 0.0, 0.0, 0.0, a, 0.0, 0.0, 0.0] } else { [0.0, 0.0, a, 0.0, 0.0, 0.0, b, 0.0] }
 }
 
-fn v_spinor(e: f64, m: f64, h: usize) -> Sp {
+pub(crate) fn v_spinor(e: f64, m: f64, h: usize) -> Sp {
     let a = (e + (e * e - m * m).sqrt()).sqrt();
     let b = m / a;
     if h == 1 { [a, 0.0, 0.0, 0.0, -b, 0.0, 0.0, 0.0] } else { [0.0, 0.0, b, 0.0, 0.0, 0.0, -a, 0.0] }
@@ -263,7 +263,7 @@ fn v_spinor(e: f64, m: f64, h: usize) -> Sp {
 
 /// a-slash (gL PL + gR PR) psi
 #[inline]
-fn slash(a: &V4, gl: f64, gr: f64, s: &Sp) -> Sp {
+pub(crate) fn slash(a: &V4, gl: f64, gr: f64, s: &Sp) -> Sp {
     let [t, x, y, z] = *a;
     let [l1, m1, l2, m2, r1, s1, r2, s2] = *s;
     let (p, q) = (t + z, t - z);
@@ -281,7 +281,7 @@ fn slash(a: &V4, gl: f64, gr: f64, s: &Sp) -> Sp {
 
 /// (q-slash + m) psi / d
 #[inline]
-fn propagate(q: &V4, m: f64, d: f64, a: &Sp) -> Sp {
+pub(crate) fn propagate(q: &V4, m: f64, d: f64, a: &Sp) -> Sp {
     let b = slash(q, 1.0, 1.0, a);
     let i = 1.0 / d;
     let mut o = [0.0; 8];
@@ -293,7 +293,7 @@ fn propagate(q: &V4, m: f64, d: f64, a: &Sp) -> Sp {
 
 /// bar(chi) psi
 #[inline]
-fn dot(a: &Sp, c: &Sp) -> Cx {
+pub(crate) fn dot(a: &Sp, c: &Sp) -> Cx {
     (
         a[0] * c[4] + a[1] * c[5] + a[2] * c[6] + a[3] * c[7] + a[4] * c[0] + a[5] * c[1] + a[6] * c[2] + a[7] * c[3],
         a[0] * c[5] - a[1] * c[4] + a[2] * c[7] - a[3] * c[6] + a[4] * c[1] - a[5] * c[0] + a[6] * c[3] - a[7] * c[2],
