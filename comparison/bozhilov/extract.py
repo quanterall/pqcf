@@ -12,6 +12,8 @@ def erl(a):
     if k == 'n': return str(int(a[1]))
     if k == 'v' and a[1] == 'pi': return 'pi'
     if k == 'v': return '{v,"%s"}' % a[1]
+    if k == 'f' and a[1] == 'arcsinh': x = a[2][0]; return erl(('f', 'log', [('+', x, ('f', 'sqrt', [('+', ('*', x, x), ('n', '1'))]))]))
+    if k == 'f' and a[1] == 'arctanh': x = a[2][0]; return erl(('/', ('f', 'log', [('/', ('+', ('n', '1'), x), ('-', ('n', '1'), x))]), ('n', '2')))
     if k == 'f': return "{f,'%s',[%s]}" % ({'ellK': 'K', 'ellE': 'E', 'appellf1': 'appell'}.get(a[1], a[1]), ','.join(erl(b) for b in a[2]))
     return "{'%s',%s,%s}" % (k, erl(a[1]), erl(a[2]))
 

@@ -1,0 +1,66 @@
+E='\\eea'
+c=lambda s:[(s,' ')]
+X=('\\exp(-f)',' X ')
+T=lambda *s:[(a,' ') for a in s]
+RULES={
+'1406.0628':[
+ ('roots1','\\label{roots1}','\\chi_\\eta+\\chi_p+\\chi_m+\\chi_n=',E),
+ ('roots2','\\label{roots2}','\\chi_p + \\chi_\\eta +\\chi_n) =',E),
+ ('roots3','\\label{roots3}','\\chi_n\\chi_p\\chi_\\eta=',E),
+ ('roots4','\\label{roots4}','\\chi_m\\chi_n\\chi_p\\chi_\\eta=',E),
+ ('V1','\\label{V1}','&=&',E),
+ ('Esf','\\label{Esf}','E_s=',E),('J1f','\\label{J1f}','J_1&=&',E),('J2f','\\label{J2f}','J_2&=&',E),('adf','\\label{adf}','\\Delta\\phi_1 &=&',E),
+ ('chi_m','in correspondence with','\\chi_m=',E),
+ ('roots1r','\\label{roots1r}','}','=0'),('roots2r','\\label{roots2r}','}','=0'),('roots3r','\\label{roots3r}','}','=0'),
+ ('chi_p1','\\label{chisol}','\\chi_{p 1}=',',\\h \\chi_{p 2}'),('W_1','\\label{chisol}','W_1=',E),
+ ('v_1','\\label{v1v2}','v_1=',',\n\\h v_2'),('v_2','\\label{v1v2}','v_2=',E),('v_0','\\label{v0sol}','v_0=',E),
+ ('fr','\\label{fr}','E_s-J_1=',E),('eps','\\label{eps}','\\epsilon =',E)],
+'1412.6668':[
+ ('Le3','\\label{Le3}','L_{S_{\\eta}^{2}}=',E),
+ ('C1','\\label{C1}','C_3^{\\tilde{\\eta}}=',',\n\\eea',c('c_\\Delta^d')),
+ ('epsil','\\label{epsil}','\\epsilon=',E),
+ ('J1','world-sheet momentum $p$ from','J_1&=&',',\\label{J1}'),
+ ('p','\\label{J1}','p&=&','.\n\\eea'),
+ ('E','energy of the giant magnon','E=','.\\label{E1}'),
+ ('C10','\\label{C10}','C_3^{0}=',',\n\\h',c('c_\\Delta^d')),
+ ('CLO1','\\label{CLO1}','\\approx','.\\eea',c('c_{\\Delta}^{d}')),
+ ('CLO2','\\label{CLO2}','\\approx','.\\eea',c('c_\\Delta^d')+[('((1-v_0^2)}','(1-v_0^2)}')]),
+ ('C3','\\label{C3}','\\approx','.\\eea',c('c_\\Delta^d')),
+ ('C3f','\\label{C3f}','\\approx','.\\eea',c('c_\\Delta^d')),
+ ('C30','in the limit $\\tilde{\\eta} \\to 0$, (\\ref{C3f})','\\approx',',\\eea',c('c_\\Delta^d')),
+ ('fr','\\label{fr}','\\approx','.\\eea')],
+'1502.00610':[
+ ('ecs','\\label{ecs}','\\p X_K \\bar{\\p} X_K =',',\\eea'),
+ ('c3prsf','\\label{c3prsf}','&=&',',\\eea',c('c_{\\Delta}^{pr,j}')),
+ ('prlim','\\label{c3prsf}','\\mathcal{C}^{pr,j}&=&','.\\eea',c('c_{\\Delta}^{pr,j}')+[('1;,','1;'),('\\kappa^2)}{1-v^2 \\kappa^2}\\right)\\Bigg]','\\kappa^2}{1-v^2 \\kappa^2}\\right)\\Bigg]')]),
+ ('pr1','simplest case when $j=1$','&=&',',\\eea',c('c_{\\Delta}^{pr,1}')),
+ ('d_b','\\label{etadj}','&=&2\\pi^{\\frac{3}{2}}','\\\\ \n&=&',c('c_\\Delta^{d,j}')),
+ ('d_c','-\\frac{\\chi_p-\\chi_m}{\\chi_m}\\right)\\Bigg]','&=&','.\\eea',c('c_\\Delta^{d,j}')),
+ ('dud','\\label{dud}','&=&','.\\eea',c('c_\\Delta^{d,j}')+[('(1-v^2)\\kappa^2)}','(1-v^2)\\kappa^2}')]),
+ ('d1','(\\ref{etadj}) simplifies to','\\mathcal{C}_{\\eta}^{d,1}=','.\\eea',c('c_\\Delta^{d,1}')),
+ ('d1lim','$\\mathcal{C}_{\\eta}^{d,1}$ becomes','\\mathcal{C}^{d,1}=','.\\eea',c('c_\\Delta^{d,1}')),
+ ('q1','$q=1$ (level $n=0$)','&=&','.\\eea',c('c_{\\Delta}^{1}')+[('\\Delta_1^\\eta','D')]),
+ ('q2','$q=2$ (level $n=1$)','&=&','.\\eea',c('c_{\\Delta}^{2}')+[('\\Delta_2^\\eta','D')]),
+ ('q1lim','the above two expressions simplify','&=&',',\\eea',c('c_{\\Delta}^{1}')+[('\\Delta_1','D')]),
+ ('q2lim','the above two expressions simplify','\\mathcal{C}^2 &=&','.\\eea',c('c_{\\Delta}^{2}')+[('\\Delta_2','D')]),
+ ('Jpref','\\label{c3prs}','&=&','\\left[',c('c_{\\Delta}^{pr,j}'))],
+'1601.00127':[
+ ('etadjW','\\label{etadjW}','&=&',',\\eea',c('c_\\Delta^{d,j}')),
+ ('epsW','\\label{epsW}','\\epsilon=','.\\eea'),
+ ('W_1','\\label{W1}','W_1=',',\\eea'),('v_1','\\label{v1}','v_1=',',\\eea'),('v_2','\\label{v2}','v_2=',',\\eea'),
+ ('fcd','\\label{fcd}','\\approx',',\\eea',c('c_\\Delta^{d,j}')+[X]),
+ ('f','\\label{f}','f=','\\eea'),
+ ('fcd1','\\label{fcd1}','\\approx','.\\eea',c('c_\\Delta^{d,1}')+[X]),
+ ('fcd1c','\\label{fcd1}','\\approx','.\\eea',c('c_\\Delta^{d,1}')+[X,('-4(4+5','-(4+5')]),
+ ('fcd2','\\label{fcd2}','\\approx','.\\eea',c('c_\\Delta^{d,2}')+[X]),
+ ('c3prf','\\label{c3prf}','&=&','.\\eea',c('c_{\\Delta}^{pr,j}')),
+ # brackets unbalanced as printed: the first [ is dropped and the second doubled (the terms with exp(-f)), and one ) is added
+ ('appj','\\label{appj}','\\approx','.\\eea',c('c_{\\Delta}^{pr,j}')+[X,('\\Bigg\\{\\Bigg[\\frac{2\\pi','\\Bigg\\{\\frac{2\\pi'),('+\\Bigg[\\Bigg(\\Gamma','+\\Bigg[\\Bigg[\\Bigg(\\Gamma'),('\\Bigg)\\Bigg]','\\Bigg)\\Bigg)\\Bigg]'),('\\Biggr','\\Bigg')]),
+ ('appjc','\\label{appj}','\\approx','.\\eea',c('c_{\\Delta}^{pr,j}')+[X,('\\Bigg\\{\\Bigg[\\frac{2\\pi','\\Bigg\\{\\frac{2\\pi'),('+\\Bigg[\\Bigg(\\Gamma','+\\Bigg[\\Bigg[\\Bigg(\\Gamma'),('\\Bigg)\\Bigg]','\\Bigg)\\Bigg)\\Bigg]'),('\\Biggr','\\Bigg'),('8\\Gamma\\left(1+\\frac{j}{2}\\right)','0\\Gamma\\left(1+\\frac{j}{2}\\right)')]),
+ # ...c: corrected forms. One ) is missing: before the division by (eta^2+csc^2)^2
+ ('app1','\\label{app1}','\\approx','\n.\\eea',c('c_{\\Delta}^{pr,1}')+[X,('/\\left(\\tilde{\\eta}^2+\\csc^2 p/2\\right)^2','\\Bigg)/\\left(\\tilde{\\eta}^2+\\csc^2 p/2\\right)^2')]),
+ ('app1c','\\label{app1}','\\approx','\n.\\eea',c('c_{\\Delta}^{pr,1}')+[X,('/\\left(\\tilde{\\eta}^2+\\csc^2 p/2\\right)^2','\\Bigg)/\\left(\\tilde{\\eta}^2+\\csc^2 p/2\\right)^2'),('8\\tilde{\\eta}^2\\cos^2','4\\tilde{\\eta}^2\\cos^2')]),
+ ('dun','\\label{dun}','\\approx',',\\eea',c('c_\\Delta^j')+[X]),
+ ('fud','\\label{fud}','f=','='),
+ ('upr','\\label{upr}','\\approx',',\\eea',c('c_{\\Delta}^{pr,j}')+[X])],
+}

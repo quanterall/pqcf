@@ -8,7 +8,7 @@ at 400 bits. The reports, with the corrected formulas, are in [docs/reports/stri
 docker build -t pqcf-dev . && sh comparison/bozhilov/run.sh > out.txt               # all papers, under a minute after the build
 sh comparison/bozhilov/run.sh 1212.3485                                             # one paper
 rebar3 compile && escript comparison/bozhilov/check.escript 1212.3485               # without Docker; needs Rust
-LEAN_CHECK_SRC=../erlang-lean4 sh examples/lean/certify_all.sh magnon_algebra.lean magnon_primary1.lean magnon_levels.lean
+LEAN_CHECK_SRC=../erlang-lean4 sh examples/lean/certify_all.sh magnon_algebra.lean magnon_primary1.lean magnon_levels.lean magnon_eta.lean
 ```
 
 | paper | comparisons | agree as printed | corrected |
@@ -19,8 +19,12 @@ LEAN_CHECK_SRC=../erlang-lean4 sh examples/lean/certify_all.sh magnon_algebra.le
 | [1108.3812](https://arxiv.org/abs/1108.3812) | 21 | 21 | none |
 | [1212.3485](https://arxiv.org/abs/1212.3485) | 59 | 37 | a coefficient for the dilaton with j = 1; the ε terms of (3.14) |
 | [1304.2139](https://arxiv.org/abs/1304.2139) | 51 | 32 | the dilaton formula after (3.18); the ε terms for five string levels; (A.3); a bracket in (A.4) |
+| [1406.0628](https://arxiv.org/abs/1406.0628) | 28 | 28 | none |
+| [1412.6668](https://arxiv.org/abs/1412.6668) | 25 | 24 | the sign of p in (2.17) |
+| [1502.00610](https://arxiv.org/abs/1502.00610) | 31 | 28 | the undeformed limit of the primary scalar, p. 8 |
+| [1601.00127](https://arxiv.org/abs/1601.00127) | 61 | 51 | a factor 4 in (3.11); the terms with f in (4.3) and (4.4), counted twice; a new form for j = 2 |
 
-- `check.escript` runs the program of each family of papers: `hhl_ads5.erl` for these six; `bz.erl` has the shared parts.
+- `check.escript` runs the program of each family of papers: `hhl_ads5.erl` for the first six, `eta_magnons.erl` for the next four; `bz.erl` has the shared parts.
 - `formulas/ID.config`: the formulas, as LaTeX and as `pq_mpk` trees. `extract.py` makes them from the sources with `rules/`,
   which names the place of each formula and the small changes made to read it. `labels.config` has the printed equation numbers.
 - `results/ID.txt`: the output; `results/lean.txt`: lean-check's verdicts.

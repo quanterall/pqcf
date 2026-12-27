@@ -56,6 +56,7 @@ load(Dir, Id) ->
 %% in Rust (pq_mpk); Gamma, Legendre's polynomials and Appell's F1, which the kernel does not have, first, as numbers
 ev(T, E) -> pq_mpk:eval(prep(T, E), E, ?W, ?RUST).
 prep({f, F, L}, E) when F =:= 'Gamma'; F =:= legendre; F =:= appell -> fn(F, [ev(X, E) || X <- L]);
+prep({f, hyp2f1, [A, B, C, 1]}, E) -> [X, Y, Z] = [ev(Q, E) || Q <- [A, B, C]], d(m(g(Z), g(s(s(Z, X), Y))), m(g(s(Z, X)), g(s(Z, Y))));   % Gauss
 prep({f, F, L}, E) -> {f, F, [prep(X, E) || X <- L]};
 prep({O, X, Y}, E) when O =:= '+'; O =:= '-'; O =:= '*'; O =:= '/'; O =:= '^' -> {O, prep(X, E), prep(Y, E)};
 prep(X, _) -> X.
