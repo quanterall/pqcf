@@ -33,6 +33,8 @@ the public API is additive.
 
 ### Added
 
+- **`comparison/decoding/union_find.escript`** checks another decoder's corrections against the syndrome and the proved least weight. The
+  union-find decoder of quantum_computing_simulations: 240,000 corrections, all explain their syndrome, at most 4.8 % heavier on average.
 - **`pq_matching`: minimum-weight decoding with a proof of optimality** (decision record
   [Q6](docs/decisions/Q6-decoding.md)): Edmonds' matching in integers on the decoding graph of a Stim error model. Each correction
   comes with a packing of odd cuts that bounds the weight of every other one.

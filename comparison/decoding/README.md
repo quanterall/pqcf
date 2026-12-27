@@ -28,6 +28,30 @@ it returns are checked against the whole graph ([decision record Q6](../../docs/
 "Proved minimal" is `pq_matching:check/3`, in Erlang. The general argument is proved in Lean 4, and single syndromes are certified by its
 kernel with `pq_lean:decoding/3`: `examples/lean/certificates/decoding.lean` is one with 8 fired detectors at distance 5.
 
+## A union-find decoder, checked
+
+The union-find decoder of [quantum_computing_simulations](https://github.com/quanterall/quantum_computing_simulations) is a fast
+approximation. It returns its corrections (`QxDecode.correction/2`), so `union_find.escript` can check each one: whether it explains the syndrome,
+and how far its weight is from the least one. On the same 240,000 syndromes (20,000 for each model) all corrections explain theirs:
+
+| model | explain the syndrome | of least weight | mean excess weight | largest excess | failures | failures at least weight |
+| --- | --- | --- | --- | --- | --- | --- |
+| d3_p001 | 20000 | 19946 | 0.7 % | 46 % | 20 | 17 |
+| d3_p004 | 20000 | 19539 | 1.2 % | 44 % | 231 | 225 |
+| d3_p006 | 20000 | 19401 | 1.1 % | 53 % | 494 | 485 |
+| d3_p008 | 20000 | 19044 | 1.4 % | 62 % | 880 | 811 |
+| d5_p001 | 20000 | 19829 | 0.7 % | 252 % | 1 | 2 |
+| d5_p004 | 20000 | 17890 | 1.7 % | 136 % | 161 | 139 |
+| d5_p006 | 20000 | 16115 | 2.3 % | 126 % | 568 | 506 |
+| d5_p008 | 20000 | 14018 | 3.3 % | 142 % | 1188 | 1031 |
+| d7_p001 | 20000 | 19585 | 0.6 % | 131 % | 1 | 0 |
+| d7_p004 | 20000 | 14019 | 2.3 % | 101 % | 97 | 79 |
+| d7_p006 | 20000 | 9225 | 3.6 % | 71 % | 501 | 414 |
+| d7_p008 | 20000 | 6027 | 4.8 % | 70 % | 1289 | 1053 |
+
+The graphs are that repository's (`tools/dem_graph.py`), which merges edges between the same detectors even if they differ in the
+observable.
+
 ## Reproduce it
 
 ```sh
@@ -45,3 +69,5 @@ escript comparison/decoding/compare.escript /tmp/decoding
 
 Stim's samples depend on its version and the processor's vector width, so other machines may draw other syndromes; the columns "proved
 minimal" and "weight as PyMatching" must equal the number of syndromes on all of them.
+
+`union_find.escript DIR` checks another decoder's corrections; its header says which files it reads.
