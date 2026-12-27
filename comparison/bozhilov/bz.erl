@@ -57,7 +57,7 @@ load(Dir, Id) ->
     maps:from_list([{N, A} || {N, _Tex, A} <- L]).
 %% in Rust (pq_mpk); Gamma, Legendre's polynomials, Appell's F1 and inverse sines, which the kernel does not have, first, as numbers
 ev(T, E) -> pq_mpk:eval(prep(T, E), E, ?W, ?RUST).
-prep({f, F, L}, E) when F =:= 'Gamma'; F =:= legendre; F =:= appell; F =:= arctan; F =:= arcsin; F =:= arccos -> fn(F, [ev(X, E) || X <- L]);
+prep({f, F, L}, E) when F =:= 'Gamma'; F =:= legendre; F =:= appell; F =:= lauricella; F =:= arctan; F =:= arcsin; F =:= arccos -> fn(F, [ev(X, E) || X <- L]);
 prep({f, hyp2f1, [A, B, C, 1]}, E) -> [X, Y, Z] = [ev(Q, E) || Q <- [A, B, C]], d(m(g(Z), g(s(s(Z, X), Y))), m(g(s(Z, X)), g(s(Z, Y))));   % Gauss
 prep({f, hyp2f1, [A, B, C, Z]}, E) ->                                                                    % z < -0.9: Euler's integral
     case [ev(Q, E) || Q <- [A, B, C, Z]] of [A1, B1, C1, Z1] -> case fl(Z1) < -0.9 of true -> appell(A1, B1, f(0), C1, Z1, f(0)); false -> {f, hyp2f1, [A1, B1, C1, Z1]} end end;
@@ -69,12 +69,27 @@ fn(arctan, [X]) -> at(X);
 fn(arcsin, [X]) -> as(X);
 fn(arccos, [X]) -> s(d(pi(), 2), as(X));
 fn(legendre, [N, X]) -> legendre(round(fl(N)), X);
-fn(appell, [A, B1, B2, C, X, Y]) -> appell(A, B1, B2, C, X, Y).
+fn(appell, [A, B1, B2, C, X, Y]) -> appell(A, B1, B2, C, X, Y);
+fn(lauricella, [A | L]) -> N = (length(L) - 1) div 2, {B, [C | Z]} = lists:split(N, L), lauricella(A, B, C, Z).
 %% F1 by Euler's integral, a >= 1/2, c - a >= 1/2, x, y < 1
 appell(A, B1, B2, C, X, Y) ->
     P = fun(Q, Z) -> {'^', Q, Z} end, Tt = {v, t}, U = {v, u}, One = fun(Z, Zc) -> {'+', Zc, {'*', Z, U}} end,
     T = {'let', u, {'-', 1, Tt}, mul([P(Tt, s(A, 1)), P(U, s(s(C, A), 1)), P(One(f(X), s(1, X)), n(B1)), P(One(f(Y), s(1, Y)), n(B2))])},
     m(d(g(C), m(g(A), g(s(C, A)))), q(T, t, #{}, 0, 1, [{1, 2} | [Z || Z <- [X, Y], fl(Z) > 0]])).
+%% Lauricella's F_D^(n), any n, a and c - a positive multiples of 1/4, z_i <= 1: Euler's integral with t = sin(p)^2, so that
+%% int 2 sin^(2a - 1) cos^(2c - 2a - 1) prod (1 - z_i sin^2)^(-b_i) dp has no singular end for a, c - a >= 1/2; z_i = 1 joins the cosine
+lauricella(A, B, C, Z) ->
+    P = {v, p}, Sn = {v, sn}, Cn = {v, cn}, C2 = {'*', Cn, Cn}, Bz = lists:zip(B, Z), One = f(1),
+    Unit = fun(X) -> zero(s(X, One)) end, Bc = sum([Bi || {Bi, Zi} <- Bz, Unit(Zi)]),
+    F = [{'^', {'+', s(1, Zi), {'*', Zi, C2}}, n(Bi)} || {Bi, Zi} <- Bz, not Unit(Zi)],
+    T = {'let', sn, {f, sin, [P]}, {'let', cn, {f, cos, [P]}, mul([{'^', Sn, s(m(2, A), 1)}, {'^', Cn, s(m(2, s(s(C, A), Bc)), 1)} | F])}},
+    H = d(pi(), 2), Br = [case fl(Zi) < 0 of true -> r(d(1, s(1, Zi))); false -> s(H, r(s(1, Zi))) end || Zi <- Z, abs(fl(Zi)) > 0.5, fl(s(1, Zi)) > 0.0],
+    m([2, d(g(C), m(g(A), g(s(C, A)))), q(T, p, #{}, 0, H, uniq(Br, f(0), H))]).
+%% break points, ascending, inside (Lo, Hi) and apart from each other
+uniq(L, Lo, Hi) ->
+    lists:reverse(lists:foldl(fun(X, [Y | _] = R) -> case fl(d(s(X, Y), X)) > 0.2 andalso fl(d(s(Hi, X), Hi)) > 1.0e-30 of true -> [X | R]; false -> R end;
+                                 (X, []) -> case fl(s(X, Lo)) > 0.0 andalso fl(s(Hi, X)) > 0.0 of true -> [X]; false -> [] end end,
+                              [], lists:sort(fun(X, Y) -> fl(s(Y, X)) >= 0.0 end, L))).
 mul([T]) -> T;
 mul([A | L]) -> {'*', A, mul(L)}.
 add([T]) -> T;

@@ -34,6 +34,8 @@ the input and what is printed; all these commands were run in a new clone. All r
 
 | paper | subject | result |
 | --- | --- | --- |
+| [hep-th/0511253](strings/arXiv_hep-th_0511253_membranes_g2.pdf) | rotating membranes on a G₂ manifold | the exact solutions agree except for two misprints; in one energy-charge relation the next term is positive, in another it is a logarithm |
+| [hep-th/0605157](strings/arXiv_hep-th_0605157_strings_d2_branes_g2.pdf) | rotating strings and D2-branes from a G₂ manifold | the relations of the strings agree; a numerical factor in one type of relation of the D2-branes |
 | [hep-th/0607116](strings/arXiv_hep-th_0607116_magnon_M_theory.pdf) | a membrane with the dispersion relation of a giant magnon | the main result agrees; the energy-charge relation in the appendix has the wrong sign and coefficient, and the second solution there is not a solution |
 | [hep-th/0612175](strings/arXiv_hep-th_0612175_two_spin_membranes.pdf) | membranes with two-spin magnon-like relations | everything agrees |
 | [0704.3082](strings/arXiv_0704.3082_Neumann_Rosochatius.pdf) | Neumann and Neumann-Rosochatius systems from membranes on AdS₄ × S⁷ | everything agrees except one general Lagrangian, which lacks the time derivatives |
