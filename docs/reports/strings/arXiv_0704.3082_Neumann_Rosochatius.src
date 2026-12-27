@@ -75,7 +75,7 @@ In (3.26) the coordinates depend on ξ = ασ₁ + βτ and η = γσ₂ + δτ.
 
 −Σ ((β∂_ξ r + δ∂_η r)² + r²(ω + β∂_ξ μ + δ∂_η μ)²),
 
-where r, μ and ω have the index a. The reduced Lagrangian (3.27) contains these terms, with δ too, and agrees with the action. Nothing that follows is affected.
+where r, μ and ω have the index a. The later summary of the results [@0711.1524] prints the Lagrangian with these terms. The reduced Lagrangian (3.27) contains these terms, with δ too, and agrees with the action. Nothing that follows is affected.
 
 # What Lean 4 certifies
 

@@ -28,7 +28,7 @@ def sums(t):
     t = clean(t)
     while True:
         m = None
-        for m in re.finditer(r'\\sum(?:\\limits)?_\{(a|i|r|s|a<b)=(\d)\}\^\{(\d)\}', t): pass           # the last one first: it has no sum inside
+        for m in re.finditer(r'\\sum(?:\\limits)?_\{(a|i|r|s|k|n|a<b|k<n)=(\d)\}\^\{(\d)\}', t): pass           # the last one first: it has no sum inside
         if not m: return t
         i, dep = m.end(), 0
         while i < len(t):
@@ -41,7 +41,7 @@ def sums(t):
             i += 1
         while t[i - 1] == '\\': i -= 1                                                              # \} belongs to the outside
         x, lo, hi = t[m.end():i], int(m[2]), int(m[3]); sub = lambda x, k, n: re.sub(r'_(?:%s(?![a-zA-Z])|\{%s\})' % (k, k), '_%d' % n, re.sub(r'_\{%s(\d)\}' % k, r'_{%d\1}' % n, x))
-        L = [sub(sub(x, 'a', p), 'b', q) for p in range(lo, hi + 1) for q in range(p + 1, hi + 1)] if m[1] == 'a<b' else [sub(x, m[1], p) for p in range(lo, hi + 1)]
+        L = [sub(sub(x, m[1][0], p), m[1][2], q) for p in range(lo, hi + 1) for q in range(p + 1, hi + 1)] if '<' in m[1] else [sub(x, m[1], p) for p in range(lo, hi + 1)]
         t = t[:m.start()] + '(' + '+'.join('(' + y + ')' for y in L) + ')' + t[i:]
 
 def main(d, ids):
