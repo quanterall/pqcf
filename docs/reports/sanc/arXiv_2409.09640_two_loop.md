@@ -13,16 +13,18 @@ We recalculate the two-loop QED and QCD corrections to γγ → γγ at a photon
 
 At one loop, light scatters on light through W bosons and charged fermions. At two loops a photon or a gluon is exchanged inside the fermion loop. These amplitudes are known for massless fermions [2]. The SANC group has added them to its program SANCphot and published the corrections to the total cross sections [1].
 
+Light-by-light scattering itself has been seen in collisions of lead nuclei at the LHC, by ATLAS [3] and CMS [4]. The photon collider was worked out in detail for the TESLA project [5], and the scattering of photons at such a machine was calculated early on by Jikia and Tkabladze [6]. The SANC system [7] has its own amplitudes for this family of processes [8, 9]. The loop integrals are treated in [10] and [11], numerical programs for them in [12], and electroweak corrections in general in [13].
+
 ## 2. What is compared
 
-- **Compared**: the QED and QCD corrections to the total cross section at 250, 500 and 1000 GeV for three polarisation setups, 18 values. The one-loop totals beside them are those of an earlier paper [3] and are confirmed in our report on it.
+- **Compared**: the QED and QCD corrections to the total cross section at 250, 500 and 1000 GeV for three polarisation setups, 18 values. The one-loop totals beside them are those of an earlier paper [14] and are confirmed in our report on it.
 - **Not compared**: the distributions.
 
 ## 3. Method
 
-**The photon beams** (pq_compton). Laser light of 1.26 eV scatters back from the electron beams, one laser photon per electron, with the known spectrum and polarisation [4].
+**The photon beams** (pq_compton). Laser light of 1.26 eV scatters back from the electron beams, one laser photon per electron, with the known spectrum and polarisation [15].
 
-**The one-loop amplitudes** are those of Gounaris, Porfyriadis and Renard [5], with W bosons and all charged fermions with their masses.
+**The one-loop amplitudes** are those of Gounaris, Porfyriadis and Renard [16], with W bosons and all charged fermions with their masses.
 
 **The two-loop amplitudes** are the massless ones of Bern and others [2], for all charged fermions, the top quark included, as in the paper. They interfere with the one-loop amplitudes, and the correction is this interference relative to the one-loop cross section.
 
@@ -63,7 +65,7 @@ The published calculation, and ours for the comparison, take the top quark as ma
 ## 8. How the calculation is checked
 
 - The result for one light lepton agrees with the original paper, as above.
-- Lean 4, a proof assistant, checks the interference formula, the couplings, and one two-loop amplitude at 90° in closed form [6]. It does not certify the numbers in the table.
+- Lean 4, a proof assistant, checks the interference formula, the couplings, and one two-loop amplitude at 90° in closed form [17]. It does not certify the numbers in the table.
 
 ## 9. Limitations
 
@@ -146,7 +148,7 @@ LEAN_CHECK_SRC=../erlang-lean4 sh examples/lean/certify_all.sh \
 
 Every theorem must be reported as valid, and the last line must be "summary: 2 of 2 certificates valid".
 
-The published values are in the same folder [7].
+The published values are in the same folder [18].
 
 ## 11. Conclusion
 
@@ -158,13 +160,35 @@ The size of the published corrections is confirmed, with αs = 0.1176. Their sig
 
 [2] Z. Bern, A. De Freitas, L. Dixon, A. Ghinculov, H. L. Wong. QCD and QED corrections to light-by-light scattering. JHEP 0111, 031 (2001). <https://arxiv.org/abs/hep-ph/0109079>
 
-[3] S. Bondarenko, L. Kalinovskaya, A. Sapronov. Monte-Carlo tool SANCphot for polarized γγ collision simulation (2022). <https://arxiv.org/abs/2201.04350>
+[3] ATLAS Collaboration. Observation of light-by-light scattering in ultraperipheral Pb+Pb collisions with the ATLAS detector. Phys. Rev. Lett. 123, 052001 (2019). <https://arxiv.org/abs/1904.03536>
 
-[4] I. F. Ginzburg, G. L. Kotkin, S. L. Panfil, V. G. Serbo, V. I. Telnov. Nucl. Instrum. Meth. A 219, 5 (1984). <https://doi.org/10.1016/0167-5087(84)90128-5>
+[4] CMS Collaboration. Evidence for light-by-light scattering and searches for axion-like particles in ultraperipheral PbPb collisions at 5.02 TeV. Phys. Lett. B 797 134826 (2019). <https://arxiv.org/abs/1810.04602>
 
-[5] G. J. Gounaris, P. I. Porfyriadis, F. M. Renard. The γγ → γγ process in the Standard and SUSY models at high energies. Eur. Phys. J. C 9, 673 (1999). <https://arxiv.org/abs/hep-ph/9902230>
+[5] B. Badelek, C. Blochinger, J. Blumlein and others. TESLA Technical Design Report, Part VI, Chapter 1: The Photon Collider at TESLA. Int.J.Mod.Phys.A19:5097-5186 (2004). <https://arxiv.org/abs/hep-ex/0108012>
 
-[6] Quanterall. The Lean 4 certificates of PQCF, with what each one covers. <https://github.com/quanterall/pqcf/blob/main/examples/lean/certificates/MANIFEST.md>
+[6] G. Jikia, A. Tkabladze. Photon-Photon Scattering at the Photon Linear Collider. Phys.Lett. B323 453-458 (1994). <https://arxiv.org/abs/hep-ph/9312228>
 
-[7] Quanterall. PQCF's comparison with SANCphot and earlier papers on light-by-light scattering: all tables, scripts and input. <https://github.com/quanterall/pqcf/blob/main/comparison/lbl/README.md>
+[7] A. Andonov, A. Arbuzov, D. Bardin and others. SANCscope – v.1.00. Comput.Phys.Commun.174:481-517 (2006); Erratum-ibid.177:623-624,2007. <https://arxiv.org/abs/hep-ph/0411186>
+
+[8] D. Bardin, L. Kalinovskaya, V. Kolesnikov, E. Uglov. Light-by-light scattering in SANC. arXiv preprint (2006). <https://arxiv.org/abs/hep-ph/0611188>
+
+[9] D. Bardin, L. Kalinovskaya, E. Uglov. Standard Model light-by-light scattering in SANC: analytic and numeric evaluation. Phys.Atom.Nucl.73:1878-1888 (2010). <https://arxiv.org/abs/0911.5634>
+
+[10] A. I. Davydychev. Standard and hypergeometric representations for loop diagrams and the photon-photon scattering. arXiv preprint (1993). <https://arxiv.org/abs/hep-ph/9307323>
+
+[11] A. Denner, S. Dittmaier. Scalar one-loop 4-point integrals. Nucl.Phys.B844:199-242 (2011). <https://arxiv.org/abs/1005.2076>
+
+[12] T. Hahn, M. Perez-Victoria. Automatized One-Loop Calculations in 4 and D dimensions. Comput.Phys.Commun.118:153-165 (1999). <https://arxiv.org/abs/hep-ph/9807565>
+
+[13] A. Denner, S. Dittmaier. Electroweak Radiative Corrections for Collider Physics. arXiv preprint (2019). <https://arxiv.org/abs/1912.06823>
+
+[14] S. Bondarenko, L. Kalinovskaya, A. Sapronov. Monte-Carlo tool SANCphot for polarized γγ collision simulation (2022). <https://arxiv.org/abs/2201.04350>
+
+[15] I. F. Ginzburg, G. L. Kotkin, S. L. Panfil, V. G. Serbo, V. I. Telnov. Nucl. Instrum. Meth. A 219, 5 (1984). <https://doi.org/10.1016/0167-5087(84)90128-5>
+
+[16] G. J. Gounaris, P. I. Porfyriadis, F. M. Renard. The γγ → γγ process in the Standard and SUSY models at high energies. Eur. Phys. J. C 9, 673 (1999). <https://arxiv.org/abs/hep-ph/9902230>
+
+[17] Quanterall. The Lean 4 certificates of PQCF, with what each one covers. <https://github.com/quanterall/pqcf/blob/main/examples/lean/certificates/MANIFEST.md>
+
+[18] Quanterall. PQCF's comparison with SANCphot and earlier papers on light-by-light scattering: all tables, scripts and input. <https://github.com/quanterall/pqcf/blob/main/comparison/lbl/README.md>
 

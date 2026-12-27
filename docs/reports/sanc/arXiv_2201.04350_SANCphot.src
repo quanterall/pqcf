@@ -8,6 +8,8 @@ abstract: We recalculate all 33 total cross sections of γγ → γγ, γγ → 
 
 Light scatters on light through loops of charged particles only. A photon collider, made from an electron collider by scattering laser light off its beams, could measure this at hundreds of GeV and be sensitive to new charged particles. SANCphot simulates the three processes with photon, Z and photon, and Z pair in the final state for polarised beams [@2201.04350]. We recalculate its published totals without Monte Carlo methods.
 
+Light-by-light scattering itself has been seen in collisions of lead nuclei at the LHC, by ATLAS [@1904.03536] and CMS [@1810.04602]. The photon collider was worked out in detail for the TESLA project [@hep-ex/0108012], and the scattering of photons at such a machine was calculated early on by Jikia and Tkabladze [@hep-ph/9312228]. The SANC system [@hep-ph/0411186] has its own amplitudes for this family of processes [@hep-ph/0611188, @0911.5634]. The loop integrals are treated in [@hep-ph/9307323] and [@1005.2076], numerical programs for them in [@hep-ph/9807565], and electroweak corrections in general in [@1912.06823].
+
 # What is compared
 
 - **Compared**: all values of the paper's three tables of integrated cross sections, 12 for γγ → γγ, 12 for γγ → γZ and 9 for γγ → ZZ.

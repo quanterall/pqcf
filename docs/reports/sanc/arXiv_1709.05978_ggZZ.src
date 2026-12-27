@@ -8,6 +8,8 @@ abstract: We recalculate the cross section of γγ → ZZ and its polarisation c
 
 A photon pair can turn into two Z bosons through loops of W bosons and charged fermions, and through a Higgs boson that such a loop produces. The SANC group has implemented the process with its own amplitudes [@1709.05978] and compared it with the older calculation of Gounaris, Layssac, Porfyriadis and Renard [@gprzz]. PQCF uses the amplitudes of the latter, so the present comparison tests both.
 
+Light-by-light scattering itself has been seen in collisions of lead nuclei at the LHC, by ATLAS [@1904.03536] and CMS [@1810.04602]. The photon collider was worked out in detail for the TESLA project [@hep-ex/0108012], and the scattering of photons at such a machine was calculated early on by Jikia and Tkabladze [@hep-ph/9312228]. The SANC system [@hep-ph/0411186] has its own amplitudes for this family of processes [@hep-ph/0611188, @0911.5634]. The loop integrals are treated in [@hep-ph/9307323] and [@1005.2076], numerical programs for them in [@hep-ph/9807565], and electroweak corrections in general in [@1912.06823].
+
 # What is compared
 
 - **Compared**: the components σ₀, σ₂₂, σ₃₃ and σ₃ in figures 1 to 4, at a fixed photon-photon energy and for angles from 30° to 150°. σ₀ is the unpolarised cross section; σ₂₂ belongs to the circular polarisation of both photons, σ₃ to the linear polarisation of one, and σ₃₃ to that of both.

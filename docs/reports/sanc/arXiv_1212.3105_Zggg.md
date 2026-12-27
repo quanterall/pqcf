@@ -13,6 +13,8 @@ We recalculate the cross sections of γγ → γZ for photons of equal and oppos
 
 A photon pair can turn into a photon and a Z boson only through a loop of charged particles. The SANC group has implemented this process and the related decay Z → γγγ [1]. Unlike the later results for photon colliders, the paper shows the cross sections separately for the two helicity states and for the kinds of particle in the loop. This makes it a more detailed test of the amplitudes.
 
+Light-by-light scattering itself has been seen in collisions of lead nuclei at the LHC, by ATLAS [2] and CMS [3]. The photon collider was worked out in detail for the TESLA project [4], and the scattering of photons at such a machine was calculated early on by Jikia and Tkabladze [5]. The SANC system [6] has its own amplitudes for this family of processes [7, 8]. The loop integrals are treated in [9] and [10], numerical programs for them in [11], and electroweak corrections in general in [12].
+
 ## 2. What is compared
 
 - **Compared**: the cross sections in figures 4 and 5 for photon helicities ++ and +−, at a fixed photon-photon energy and for angles from 30° to 150°.
@@ -20,7 +22,7 @@ A photon pair can turn into a photon and a Z boson only through a loop of charge
 
 ## 3. Method
 
-**The amplitudes** (pq_lbl_z) are those of Gounaris, Layssac, Porfyriadis and Renard [2], with one sign corrected: in the W boson's part for a longitudinal Z, C₀(t) + C₀(u) must read C₀(t) − C₀(u), since otherwise a heavy particle in the loop would not decouple.
+**The amplitudes** (pq_lbl_z) are those of Gounaris, Layssac, Porfyriadis and Renard [13], with one sign corrected: in the W boson's part for a longitudinal Z, C₀(t) + C₀(u) must read C₀(t) − C₀(u), since otherwise a heavy particle in the loop would not decouple.
 
 **The loop integrals** (pq_loop64) are closed forms in double precision, written so that they stay accurate for light particles in the loop, and tested against PQCF's integration at arbitrary precision.
 
@@ -58,7 +60,7 @@ The older paper's own curves for the longitudinal Z are lower: 0.54 fb for the u
 
 - The loop integrals agree with PQCF's arbitrary-precision ones.
 - For a massless Z the transverse amplitudes are those of γγ → γγ, and all amplitudes of a heavy loop fall like 1/m⁴.
-- Lean 4, a proof assistant, proves that the leading term of a heavy loop vanishes with the corrected sign and not with the printed one, and that a pole in the fermion part, which cannot be physical, cancels [3]. It does not certify the numbers in the table.
+- Lean 4, a proof assistant, proves that the leading term of a heavy loop vanishes with the corrected sign and not with the printed one, and that a pole in the fermion part, which cannot be physical, cancels [14]. It does not certify the numbers in the table.
 
 ## 7. Limitations
 
@@ -135,7 +137,7 @@ LEAN_CHECK_SRC=../erlang-lean4 sh examples/lean/certify_all.sh \
 
 Every theorem must be reported as valid, and the last line must be "summary: 1 of 1 certificates valid".
 
-The published values are in the same folder [4].
+The published values are in the same folder [15].
 
 ## 9. Conclusion
 
@@ -145,9 +147,31 @@ SANC's cross sections of γγ → γZ are confirmed for each helicity, each kind
 
 [1] D. Bardin, L. Kalinovskaya, E. Uglov. Zγγγ → 0 processes in SANC (2012). <https://arxiv.org/abs/1212.3105>
 
-[2] G. J. Gounaris, J. Layssac, P. I. Porfyriadis, F. M. Renard. The γγ → γZ process at high energies and the search for virtual SUSY effects. Eur. Phys. J. C 10, 499 (1999). <https://arxiv.org/abs/hep-ph/9904450>
+[2] ATLAS Collaboration. Observation of light-by-light scattering in ultraperipheral Pb+Pb collisions with the ATLAS detector. Phys. Rev. Lett. 123, 052001 (2019). <https://arxiv.org/abs/1904.03536>
 
-[3] Quanterall. The Lean 4 certificates of PQCF, with what each one covers. <https://github.com/quanterall/pqcf/blob/main/examples/lean/certificates/MANIFEST.md>
+[3] CMS Collaboration. Evidence for light-by-light scattering and searches for axion-like particles in ultraperipheral PbPb collisions at 5.02 TeV. Phys. Lett. B 797 134826 (2019). <https://arxiv.org/abs/1810.04602>
 
-[4] Quanterall. PQCF's comparison with SANCphot and earlier papers on light-by-light scattering: all tables, scripts and input. <https://github.com/quanterall/pqcf/blob/main/comparison/lbl/README.md>
+[4] B. Badelek, C. Blochinger, J. Blumlein and others. TESLA Technical Design Report, Part VI, Chapter 1: The Photon Collider at TESLA. Int.J.Mod.Phys.A19:5097-5186 (2004). <https://arxiv.org/abs/hep-ex/0108012>
+
+[5] G. Jikia, A. Tkabladze. Photon-Photon Scattering at the Photon Linear Collider. Phys.Lett. B323 453-458 (1994). <https://arxiv.org/abs/hep-ph/9312228>
+
+[6] A. Andonov, A. Arbuzov, D. Bardin and others. SANCscope – v.1.00. Comput.Phys.Commun.174:481-517 (2006); Erratum-ibid.177:623-624,2007. <https://arxiv.org/abs/hep-ph/0411186>
+
+[7] D. Bardin, L. Kalinovskaya, V. Kolesnikov, E. Uglov. Light-by-light scattering in SANC. arXiv preprint (2006). <https://arxiv.org/abs/hep-ph/0611188>
+
+[8] D. Bardin, L. Kalinovskaya, E. Uglov. Standard Model light-by-light scattering in SANC: analytic and numeric evaluation. Phys.Atom.Nucl.73:1878-1888 (2010). <https://arxiv.org/abs/0911.5634>
+
+[9] A. I. Davydychev. Standard and hypergeometric representations for loop diagrams and the photon-photon scattering. arXiv preprint (1993). <https://arxiv.org/abs/hep-ph/9307323>
+
+[10] A. Denner, S. Dittmaier. Scalar one-loop 4-point integrals. Nucl.Phys.B844:199-242 (2011). <https://arxiv.org/abs/1005.2076>
+
+[11] T. Hahn, M. Perez-Victoria. Automatized One-Loop Calculations in 4 and D dimensions. Comput.Phys.Commun.118:153-165 (1999). <https://arxiv.org/abs/hep-ph/9807565>
+
+[12] A. Denner, S. Dittmaier. Electroweak Radiative Corrections for Collider Physics. arXiv preprint (2019). <https://arxiv.org/abs/1912.06823>
+
+[13] G. J. Gounaris, J. Layssac, P. I. Porfyriadis, F. M. Renard. The γγ → γZ process at high energies and the search for virtual SUSY effects. Eur. Phys. J. C 10, 499 (1999). <https://arxiv.org/abs/hep-ph/9904450>
+
+[14] Quanterall. The Lean 4 certificates of PQCF, with what each one covers. <https://github.com/quanterall/pqcf/blob/main/examples/lean/certificates/MANIFEST.md>
+
+[15] Quanterall. PQCF's comparison with SANCphot and earlier papers on light-by-light scattering: all tables, scripts and input. <https://github.com/quanterall/pqcf/blob/main/comparison/lbl/README.md>
 

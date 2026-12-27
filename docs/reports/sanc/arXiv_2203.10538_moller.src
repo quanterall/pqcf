@@ -8,6 +8,8 @@ abstract: We recalculate the lowest-order cross sections of polarised e⁻e⁻ �
 
 Møller scattering of polarised beams measures the weak mixing angle, and its antimuon counterpart is proposed for μTRISTAN, a collider of positive muons. The SANC group has published both with one-loop electroweak corrections [@2203.10538].
 
+The corrections come from the group's system SANC [@hep-ph/0411186], and its generator ReneSANCe uses them for simulated events [@2001.10755]; the methods for such corrections are reviewed in [@1912.06823]. Polarised beams are planned for the linear colliders ILC [@1306.6352] and CLIC [@1202.5940], and [@hep-ph/0507011] describes what they are good for. The circular colliders CEPC [@1811.10545] and FCC-ee [@1905.05078] need the same cross sections with still higher precision. For the lowest order and the hard photons there are other programs to compare with, among them CalcHEP [@1207.6082] and WHIZARD [@0708.4233], which takes its amplitudes from O'Mega [@hep-ph/0102195].
+
 # What is compared
 
 - **Compared**: the lowest-order cross sections of the paper's Table 2 (e⁻e⁻, 18 values) and Table 3 (μ⁺μ⁺, 9 values), and the hard-photon cross sections of its Table 1 (5 values of each of three programs).

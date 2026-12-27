@@ -16,6 +16,9 @@ We recalculate the lowest-order and hard-photon cross sections of muon pair prod
 Muon pair production is the simplest process of electron-positron annihilation and a precise test of the electroweak couplings. The SANC group has published it with complete one-loop corrections and with polarised beams, in two electroweak schemes \cite{p1}. The paper's comparison of three programs for the hard photons shows a disagreement for equal helicities. A fourth calculation can say which value to trust.
 
 
+The corrections come from the group's system SANC \cite{p2}, and its generator ReneSANCe uses them for simulated events \cite{p3}; the methods for such corrections are reviewed in \cite{p4}. Polarised beams are planned for the linear colliders ILC \cite{p5} and CLIC \cite{p6}, and \cite{p7} describes what they are good for. The circular colliders CEPC \cite{p8} and FCC-ee \cite{p9} need the same cross sections with still higher precision. For the lowest order and the hard photons there are other programs to compare with, among them CalcHEP \cite{p10} and WHIZARD \cite{p11}, which takes its amplitudes from O'Mega \cite{p12}.
+
+
 \section{What is compared}
 \begin{itemize}
 \item \textbf{Compared}: the lowest-order cross sections in both schemes (30 values) and the hard-photon cross sections of SANC, CalcHEP and WHIZARD (12 values each).
@@ -108,7 +111,7 @@ A symmetry gives a test without any calculation. Exchanging particles with antip
 \begin{itemize}
 \item The pair by photon exchange alone, for muons and for a heavy quark, is compared with the closed form.
 \item The hard-photon amplitudes vanish when the photon's polarisation is replaced by its momentum, and for a small \ensuremath{\omega} the cross section depends on it as the soft-photon factor says.
-\item Lean 4, a proof assistant, checks the algebra on which the programs rely, for all values of the variables: for this process the dependence on the polarisations, the couplings, the propagators and the sampling densities \cite{p2}. It does not certify the numbers in the tables, which are double-precision or Monte Carlo results.
+\item Lean 4, a proof assistant, checks the algebra on which the programs rely, for all values of the variables: for this process the dependence on the polarisations, the couplings, the propagators and the sampling densities \cite{p13}. It does not certify the numbers in the tables, which are double-precision or Monte Carlo results.
 \end{itemize}
 
 \section{Limitations}
@@ -211,7 +214,7 @@ LEAN_CHECK_SRC=../erlang-lean4 sh examples/lean/certify_all.sh \
 Every theorem must be reported as valid, and the last line must be \textquotedbl{}summary: 2 of 2 certificates valid\textquotedbl{}.
 
 
-The published values with their inputs, and the points and seeds of the Monte Carlo runs, are in the same folder \cite{p3}.
+The published values with their inputs, and the points and seeds of the Monte Carlo runs, are in the same folder \cite{p14}.
 
 
 \section{Conclusion}
@@ -220,7 +223,18 @@ The lowest-order values are confirmed in both schemes. For hard photons PQCF sup
 
 \begin{thebibliography}{99}\small
 \bibitem{p1} S. Bondarenko, Ya. Dydyshka, L. Kalinovskaya, R. Sadykov, V. Yermolchyk. One-loop electroweak radiative corrections to lepton pair production in polarized electron-positron collisions. Phys. Rev. D 102, 033004 (2020). \href{https://arxiv.org/abs/2005.04748}{arXiv:2005.04748}.
-\bibitem{p2} Quanterall. The Lean 4 certificates of PQCF, with what each one covers. \href{https://github.com/quanterall/pqcf/blob/main/examples/lean/certificates/MANIFEST.md}{certificates/MANIFEST.md}.
-\bibitem{p3} Quanterall. PQCF's comparison with seven SANC papers on e\ensuremath{^{+}}e\ensuremath{^{-}} and e\ensuremath{^{-}}e\ensuremath{^{-}} processes: all tables, scripts and input. \href{https://github.com/quanterall/pqcf/blob/main/comparison/ee/README.md}{comparison/ee}.
+\bibitem{p2} A. Andonov, A. Arbuzov, D. Bardin and others. SANCscope -- v.1.00. Comput.Phys.Commun.174:481-517 (2006); Erratum-ibid.177:623-624,2007. \href{https://arxiv.org/abs/hep-ph/0411186}{arXiv:hep-ph/0411186}.
+\bibitem{p3} R. Sadykov, V. Yermolchyk. Polarized NLO EW e\ensuremath{^{+}}e\ensuremath{^{-}} cross section calculations with ReneSANCe-v1.0.0. arXiv preprint (2020). \href{https://arxiv.org/abs/2001.10755}{arXiv:2001.10755}.
+\bibitem{p4} A. Denner, S. Dittmaier. Electroweak Radiative Corrections for Collider Physics. arXiv preprint (2019). \href{https://arxiv.org/abs/1912.06823}{arXiv:1912.06823}.
+\bibitem{p5} H. Baer, T. Barklow, K. Fujii and others. The International Linear Collider Technical Design Report - Volume 2: Physics. arXiv preprint (2013). \href{https://arxiv.org/abs/1306.6352}{arXiv:1306.6352}.
+\bibitem{p6} L. Linssen, A. Miyamoto, M. Stanitzki, H. Weerts. Physics and Detectors at CLIC: CLIC Conceptual Design Report. arXiv preprint (2012). \href{https://arxiv.org/abs/1202.5940}{arXiv:1202.5940}.
+\bibitem{p7} G. Moortgat-Pick, T. Abe, G. Alexander and others. The role of polarized positrons and electrons in revealing fundamental interactions at the Linear Collider. Phys.Rept.460:131-243 (2008). \href{https://arxiv.org/abs/hep-ph/0507011}{arXiv:hep-ph/0507011}.
+\bibitem{p8} The CEPC Study Group. CEPC Conceptual Design Report: Volume 2 - Physics \& Detector. arXiv preprint (2018). \href{https://arxiv.org/abs/1811.10545}{arXiv:1811.10545}.
+\bibitem{p9} A. Blondel, J. Gluza, S. Jadach and others. Theory for the FCC-ee: Report on the 11th FCC-ee Workshop. CERN Yellow Reports: Monographs, CERN-2020-003 (2019). \href{https://arxiv.org/abs/1905.05078}{arXiv:1905.05078}.
+\bibitem{p10} A. Belyaev, N. D. Christensen, A. Pukhov. CalcHEP 3.4 for collider physics within and beyond the Standard Model. arXiv preprint (2012). \href{https://arxiv.org/abs/1207.6082}{arXiv:1207.6082}.
+\bibitem{p11} W. Kilian, T. Ohl, J. Reuter. WHIZARD: Simulating Multi-Particle Processes at LHC and ILC. Eur.Phys.J.C71:1742 (2011). \href{https://arxiv.org/abs/0708.4233}{arXiv:0708.4233}.
+\bibitem{p12} M. Moretti, T. Ohl, J. Reuter. O'Mega: An Optimizing Matrix Element Generator. arXiv preprint (2001). \href{https://arxiv.org/abs/hep-ph/0102195}{arXiv:hep-ph/0102195}.
+\bibitem{p13} Quanterall. The Lean 4 certificates of PQCF, with what each one covers. \href{https://github.com/quanterall/pqcf/blob/main/examples/lean/certificates/MANIFEST.md}{certificates/MANIFEST.md}.
+\bibitem{p14} Quanterall. PQCF's comparison with seven SANC papers on e\ensuremath{^{+}}e\ensuremath{^{-}} and e\ensuremath{^{-}}e\ensuremath{^{-}} processes: all tables, scripts and input. \href{https://github.com/quanterall/pqcf/blob/main/comparison/ee/README.md}{comparison/ee}.
 \end{thebibliography}
 \end{document}

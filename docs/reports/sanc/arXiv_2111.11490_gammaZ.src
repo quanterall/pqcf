@@ -8,6 +8,8 @@ abstract: We recalculate the cross sections of e⁺e⁻ → γZ with polarised b
 
 The production of a photon with a Z boson tests the couplings among the neutral gauge bosons, which are absent in the Standard Model at lowest order. The SANC group has published its cross section with complete one-loop electroweak corrections and polarised beams [@2111.11490], and gives the QED and the weak corrections separately. This makes the paper a strong test: each part can be compared on its own.
 
+The corrections come from the group's system SANC [@hep-ph/0411186], and its generator ReneSANCe uses them for simulated events [@2001.10755]; the methods for such corrections are reviewed in [@1912.06823]. Polarised beams are planned for the linear colliders ILC [@1306.6352] and CLIC [@1202.5940], and [@hep-ph/0507011] describes what they are good for. The circular colliders CEPC [@1811.10545] and FCC-ee [@1905.05078] need the same cross sections with still higher precision. For the lowest order and the hard photons there are other programs to compare with, among them CalcHEP [@1207.6082] and WHIZARD [@0708.4233], which takes its amplitudes from O'Mega [@hep-ph/0102195].
+
 # What is compared
 
 - **Compared**: the lowest order, the QED and the weak corrections (21 values each), the hard-photon cross sections of SANC, CalcHEP and WHIZARD (12 values each), and the weak corrections in the Gμ scheme (3 values).

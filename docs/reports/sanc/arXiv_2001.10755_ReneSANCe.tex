@@ -1,0 +1,291 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[utf8]{inputenc}\usepackage[T1]{fontenc}\usepackage{lmodern}\usepackage{mathptmx}\usepackage{textcomp}\makeatletter\begingroup\catcode39=13 \gdef\straight{\catcode39=13 \def'{\textquotesingle}}\endgroup\g@addto@macro\@noligs{\straight}\makeatother\usepackage[margin=2.2cm]{geometry}
+\usepackage{amsmath,amssymb,booktabs,longtable,array,xcolor}\usepackage[font=small,labelfont=bf]{caption}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\setlength{\emergencystretch}{3em}
+\title{\textbf{The generator ReneSANCe recalculated: polarised e\ensuremath{^{+}}e\ensuremath{^{-}} \ensuremath{\rightarrow} ZH and Bhabha scattering of arXiv:2001.10755}}
+\author{Quanterall}
+\date{2026-12-27\\ \small Preprint. Calculated with PQCF; the text was written by an AI system from the calculations and is not yet reviewed by a specialist}
+\begin{document}\maketitle
+\begin{abstract}
+We recalculate the reference cross sections of the Monte Carlo generator ReneSANCe \cite{p1} for fully polarised beams at 250, 500 and 1000 GeV. For e\ensuremath{^{+}}e\ensuremath{^{-}} \ensuremath{\rightarrow} ZH every published value is compared: the lowest order, the hard photons, the sum of lowest order, virtual and soft corrections, and the complete one-loop cross section. All agree within the printed errors, one unit or two of the last digit, for both choices of the photon energy that separates soft and hard. This includes 1 TeV, where an earlier paper of the group differs from PQCF by 0.15 to 0.18 \%; the present values settle that question. For Bhabha scattering the lowest-order and hard-photon cross sections agree, the 24 hard-photon values within 1.5 combined errors. One lowest-order value, 55.253 pb, is a misprint of 55.263 pb.
+\end{abstract}
+\noindent\textbf{Keywords:} electroweak corrections, polarised beams, electron-positron collider, Monte Carlo generator, SANC, ReneSANCe, PQCF, reproduction, Higgs boson, Bhabha scattering
+
+\section{Introduction}
+ReneSANCe generates events of e\ensuremath{^{+}}e\ensuremath{^{-}} \ensuremath{\rightarrow} e\ensuremath{^{+}}e\ensuremath{^{-}} and e\ensuremath{^{+}}e\ensuremath{^{-}} \ensuremath{\rightarrow} ZH with complete one-loop electroweak corrections, for polarised beams and with all masses kept \cite{p1}. Its paper gives cross sections for the four combinations of fully polarised beams, from which those for any polarisation follow, and gives the parts of the correction separately. That makes it a stronger test than a table of the complete correction alone.
+
+
+The corrections come from the group's system SANC \cite{p2}; for ZH they were first published in \cite{p3} and for Bhabha scattering in \cite{p4}. The paper compares its parts with CalcHEP \cite{p5}, WHIZARD \cite{p6}, aITALC \cite{p7} and Grace-Loop \cite{p8}. Electroweak corrections in general are reviewed in \cite{p9}. Polarised beams are planned for the linear colliders ILC \cite{p10} and CLIC \cite{p11}, and \cite{p12} describes their uses.
+
+
+\section{What is compared}
+\begin{itemize}
+\item \textbf{Compared for ZH}: all values of the tables for 250, 500 and 1000 GeV: the lowest order, and for two values of \ensuremath{\omega} the hard photons, B+v+s (lowest order, virtual and soft corrections) and their sum, the one-loop cross section.
+\item \textbf{Compared for Bhabha scattering}: the lowest order (12 values) and the hard photons for two values of \ensuremath{\omega} (24 values).
+\item \textbf{Not compared}: B+v+s and the one-loop cross section of Bhabha scattering, for which PQCF has no virtual corrections yet, and the generator's distributions.
+\end{itemize}
+
+\section{Method}
+The lowest order is a closed formula or a one-dimensional integral. The virtual and soft part for ZH is that of our report on the one-loop paper \cite{p3}: weak corrections with all masses, derived anew in PQCF, and the photonic part in closed form. The hard photons are integrated by a quasi-Monte Carlo method over the complete tree-level amplitudes with the electron's mass. The inner loop is written in Rust; an Erlang version of the same formulas gives the same digits at the same points and is used where the Rust library is missing.
+
+
+For equal helicities there is no lowest order and no soft photon, and the paper sets \ensuremath{\omega} to zero. PQCF takes \ensuremath{\omega} = 10\ensuremath{^{-}}\ensuremath{^{6}} of the beam energy, below which the contribution is negligible.
+
+
+\section{ZH with polarised beams}
+In the tables log \ensuremath{\omega} is the decimal logarithm of the least photon energy in units of the beam energy, and the number in brackets is the error in the last digits. The column of the lowest order has the published value and PQCF's.
+
+{\small\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.070\textwidth}>{\raggedright\arraybackslash}p{0.045\textwidth}>{\raggedright\arraybackslash}p{0.140\textwidth}>{\raggedright\arraybackslash}p{0.085\textwidth}>{\raggedright\arraybackslash}p{0.100\textwidth}>{\raggedright\arraybackslash}p{0.085\textwidth}>{\raggedright\arraybackslash}p{0.075\textwidth}>{\raggedright\arraybackslash}p{0.085\textwidth}>{\raggedright\arraybackslash}p{0.100\textwidth}@{}}
+\caption{e\ensuremath{^{+}}e\ensuremath{^{-}} \ensuremath{\rightarrow} ZH at 250 GeV, fb.}\\\toprule
+\textbf{P(e\ensuremath{^{+}}), P(e\ensuremath{^{-}})} & \textbf{log \ensuremath{\omega}} & \textbf{lowest order} & \textbf{hard} & \textbf{PQCF} & \textbf{B+v+s} & \textbf{PQCF} & \textbf{one loop} & \textbf{PQCF} \\\midrule
+\endfirsthead\toprule
+\textbf{P(e\ensuremath{^{+}}), P(e\ensuremath{^{-}})} & \textbf{log \ensuremath{\omega}} & \textbf{lowest order} & \textbf{hard} & \textbf{PQCF} & \textbf{B+v+s} & \textbf{PQCF} & \textbf{one loop} & \textbf{PQCF} \\\midrule
+\endhead\bottomrule\endfoot
+{}\ensuremath{-}1, \ensuremath{-}1 & 0 & 0 & 0.0260(1) & 0.025999(1) &  &  & 0.0260(1) & 0.025999(1) \\
+{}1, 1 & 0 & 0 & 0.0260(1) & 0.025999(1) &  &  & 0.0260(1) & 0.025999(1) \\
+{}\ensuremath{-}1, 1 & \ensuremath{-}5 & 350.00(1) / 349.994 & 400.85(1) & 400.85388(31) & \ensuremath{-}28.82(1) & \ensuremath{-}28.821 & 372.03(1) & 372.03277(31) \\
+{}\ensuremath{-}1, 1 & \ensuremath{-}4 & 350.00(1) / 349.994 & 306.51(1) & 306.50619(23) & 65.53(1) & 65.529 & 372.04(1) & 372.03538(23) \\
+{}1, \ensuremath{-}1 & \ensuremath{-}5 & 552.45(1) / 552.447 & 632.74(1) & 632.72669(48) & \ensuremath{-}177.74(1) & \ensuremath{-}177.738 & 455.00(1) & 454.98836(48) \\
+{}1, \ensuremath{-}1 & \ensuremath{-}4 & 552.45(1) / 552.447 & 483.80(1) & 483.80384(36) & \ensuremath{-}28.81(1) & \ensuremath{-}28.811 & 454.99(1) & 454.99248(36) \\
+\end{longtable}}
+{\small\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.070\textwidth}>{\raggedright\arraybackslash}p{0.045\textwidth}>{\raggedright\arraybackslash}p{0.140\textwidth}>{\raggedright\arraybackslash}p{0.085\textwidth}>{\raggedright\arraybackslash}p{0.100\textwidth}>{\raggedright\arraybackslash}p{0.085\textwidth}>{\raggedright\arraybackslash}p{0.075\textwidth}>{\raggedright\arraybackslash}p{0.085\textwidth}>{\raggedright\arraybackslash}p{0.100\textwidth}@{}}
+\caption{e\ensuremath{^{+}}e\ensuremath{^{-}} \ensuremath{\rightarrow} ZH at 500 GeV, fb.}\\\toprule
+\textbf{P(e\ensuremath{^{+}}), P(e\ensuremath{^{-}})} & \textbf{log \ensuremath{\omega}} & \textbf{lowest order} & \textbf{hard} & \textbf{PQCF} & \textbf{B+v+s} & \textbf{PQCF} & \textbf{one loop} & \textbf{PQCF} \\\midrule
+\endfirsthead\toprule
+\textbf{P(e\ensuremath{^{+}}), P(e\ensuremath{^{-}})} & \textbf{log \ensuremath{\omega}} & \textbf{lowest order} & \textbf{hard} & \textbf{PQCF} & \textbf{B+v+s} & \textbf{PQCF} & \textbf{one loop} & \textbf{PQCF} \\\midrule
+\endhead\bottomrule\endfoot
+{}\ensuremath{-}1, \ensuremath{-}1 & 0 & 0 & 0.2199(1) & 0.219981(31) &  &  & 0.2199(1) & 0.219981(31) \\
+{}1, 1 & 0 & 0 & 0.2200(1) & 0.219980(32) &  &  & 0.2200(1) & 0.219980(32) \\
+{}\ensuremath{-}1, 1 & \ensuremath{-}5 & 83.373(1) / 83.373 & 121.97(1) & 121.97095(50) & \ensuremath{-}12.05(1) & \ensuremath{-}12.054 & 109.92(1) & 109.91656(50) \\
+{}\ensuremath{-}1, 1 & \ensuremath{-}4 & 83.373(1) / 83.373 & 98.26(1) & 98.25892(40) & 11.66(1) & 11.657 & 109.92(1) & 109.91637(40) \\
+{}1, \ensuremath{-}1 & \ensuremath{-}5 & 131.60(1) / 131.600 & 192.53(1) & 192.52471(79) & \ensuremath{-}53.16(1) & \ensuremath{-}53.159 & 139.37(1) & 139.36587(79) \\
+{}1, \ensuremath{-}1 & \ensuremath{-}4 & 131.60(1) / 131.600 & 155.10(1) & 155.09652(63) & \ensuremath{-}15.73(1) & \ensuremath{-}15.731 & 139.37(1) & 139.36557(63) \\
+\end{longtable}}
+{\small\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.070\textwidth}>{\raggedright\arraybackslash}p{0.045\textwidth}>{\raggedright\arraybackslash}p{0.140\textwidth}>{\raggedright\arraybackslash}p{0.085\textwidth}>{\raggedright\arraybackslash}p{0.100\textwidth}>{\raggedright\arraybackslash}p{0.085\textwidth}>{\raggedright\arraybackslash}p{0.075\textwidth}>{\raggedright\arraybackslash}p{0.085\textwidth}>{\raggedright\arraybackslash}p{0.100\textwidth}@{}}
+\caption{e\ensuremath{^{+}}e\ensuremath{^{-}} \ensuremath{\rightarrow} ZH at 1000 GeV, fb.}\\\toprule
+\textbf{P(e\ensuremath{^{+}}), P(e\ensuremath{^{-}})} & \textbf{log \ensuremath{\omega}} & \textbf{lowest order} & \textbf{hard} & \textbf{PQCF} & \textbf{B+v+s} & \textbf{PQCF} & \textbf{one loop} & \textbf{PQCF} \\\midrule
+\endfirsthead\toprule
+\textbf{P(e\ensuremath{^{+}}), P(e\ensuremath{^{-}})} & \textbf{log \ensuremath{\omega}} & \textbf{lowest order} & \textbf{hard} & \textbf{PQCF} & \textbf{B+v+s} & \textbf{PQCF} & \textbf{one loop} & \textbf{PQCF} \\\midrule
+\endhead\bottomrule\endfoot
+{}\ensuremath{-}1, \ensuremath{-}1 & 0 & 0 & 0.1327(1) & 0.132710(32) &  &  & 0.1327(1) & 0.132710(32) \\
+{}1, 1 & 0 & 0 & 0.1327(1) & 0.132709(33) &  &  & 0.1327(1) & 0.132709(33) \\
+{}\ensuremath{-}1, 1 & \ensuremath{-}5 & 18.702(1) / 18.702 & 30.874(1) & 30.87605(18) & \ensuremath{-}4.979(1) & \ensuremath{-}4.979 & 25.895(1) & 25.89673(18) \\
+{}\ensuremath{-}1, 1 & \ensuremath{-}4 & 18.702(1) / 18.702 & 25.280(1) & 25.27959(15) & 0.617(1) & 0.617 & 25.897(1) & 25.89669(15) \\
+{}1, \ensuremath{-}1 & \ensuremath{-}5 & 29.521(1) / 29.521 & 48.734(2) & 48.73622(28) & \ensuremath{-}16.644(1) & \ensuremath{-}16.644 & 32.090(2) & 32.09196(28) \\
+{}1, \ensuremath{-}1 & \ensuremath{-}4 & 29.521(1) / 29.521 & 39.904(1) & 39.90249(23) & \ensuremath{-}7.810(1) & \ensuremath{-}7.811 & 32.094(1) & 32.09191(23) \\
+\end{longtable}}
+The hard photons and B+v+s each change by up to 150 fb between the two values of \ensuremath{\omega}, and their sum does not. Both parts agree separately.
+
+
+\section{The question at 1 TeV}
+Our report on the group's first paper on ZH \cite{p3} found its one-loop corrections at 1 TeV 0.15 to 0.18 \% higher than PQCF's for all polarisations. From the table for 1 TeV above, the corrections for those polarisations can be calculated.
+
+{\small\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.340\textwidth}>{\raggedright\arraybackslash}p{0.120\textwidth}>{\raggedright\arraybackslash}p{0.120\textwidth}>{\raggedright\arraybackslash}p{0.120\textwidth}>{\raggedright\arraybackslash}p{0.120\textwidth}@{}}
+\caption{The complete one-loop correction to ZH at 1 TeV in per cent, for the polarisations of electron and positron.}\\\toprule
+\textbf{source} & \textbf{0, 0} & \textbf{\ensuremath{-}0.8, 0} & \textbf{\ensuremath{-}0.8, \ensuremath{-}0.6} & \textbf{\ensuremath{-}0.8, 0.6} \\\midrule
+\endfirsthead\toprule
+\textbf{source} & \textbf{0, 0} & \textbf{\ensuremath{-}0.8, 0} & \textbf{\ensuremath{-}0.8, \ensuremath{-}0.6} & \textbf{\ensuremath{-}0.8, 0.6} \\\midrule
+\endhead\bottomrule\endfoot
+{}arXiv:1812.10965 (2018) & 20.97 & 11.31 & 16.84 & 9.57 \\
+{}ReneSANCe (2020) & 20.80 & 11.14 & 16.69 & 9.39 \\
+{}PQCF & 20.81 & 11.14 & 16.70 & 9.39 \\
+\end{longtable}}
+ReneSANCe agrees with PQCF, so the values of 2018 are the ones in doubt.
+
+
+\section{Bhabha scattering}
+Both final leptons must have \ensuremath{|}cos \ensuremath{\theta}\ensuremath{|} \ensuremath{<} 0.9.
+
+{\small\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.100\textwidth}>{\raggedright\arraybackslash}p{0.110\textwidth}>{\raggedright\arraybackslash}p{0.100\textwidth}>{\raggedright\arraybackslash}p{0.140\textwidth}>{\raggedright\arraybackslash}p{0.130\textwidth}>{\raggedright\arraybackslash}p{0.140\textwidth}>{\raggedright\arraybackslash}p{0.130\textwidth}@{}}
+\caption{Bhabha scattering at 250 GeV, pb.}\\\toprule
+\textbf{P(e\ensuremath{^{+}}), P(e\ensuremath{^{-}})} & \textbf{lowest order} & \textbf{PQCF} & \textbf{hard, log \ensuremath{\omega} = \ensuremath{-}6} & \textbf{PQCF} & \textbf{hard, log \ensuremath{\omega} = \ensuremath{-}5} & \textbf{PQCF} \\\midrule
+\endfirsthead\toprule
+\textbf{P(e\ensuremath{^{+}}), P(e\ensuremath{^{-}})} & \textbf{lowest order} & \textbf{PQCF} & \textbf{hard, log \ensuremath{\omega} = \ensuremath{-}6} & \textbf{PQCF} & \textbf{hard, log \ensuremath{\omega} = \ensuremath{-}5} & \textbf{PQCF} \\\midrule
+\endhead\bottomrule\endfoot
+{}\ensuremath{-}1, \ensuremath{-}1 & 55.263(1) & 55.2626 & 154.99(1) & 154.985(19) & 127.65(1) & 127.651(16) \\
+{}\ensuremath{-}1, 1 & 55.346(1) & 55.3459 & 152.23(1) & 152.266(23) & 125.11(1) & 125.125(20) \\
+{}1, \ensuremath{-}1 & 60.834(1) & 60.8339 & 167.56(1) & 167.588(24) & 137.71(1) & 137.745(21) \\
+{}1, 1 & 55.253(1) & 55.2626 & 154.99(1) & 154.985(19) & 127.66(1) & 127.651(16) \\
+\end{longtable}}
+{\small\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.100\textwidth}>{\raggedright\arraybackslash}p{0.110\textwidth}>{\raggedright\arraybackslash}p{0.100\textwidth}>{\raggedright\arraybackslash}p{0.140\textwidth}>{\raggedright\arraybackslash}p{0.130\textwidth}>{\raggedright\arraybackslash}p{0.140\textwidth}>{\raggedright\arraybackslash}p{0.130\textwidth}@{}}
+\caption{Bhabha scattering at 500 GeV, pb.}\\\toprule
+\textbf{P(e\ensuremath{^{+}}), P(e\ensuremath{^{-}})} & \textbf{lowest order} & \textbf{PQCF} & \textbf{hard, log \ensuremath{\omega} = \ensuremath{-}6} & \textbf{PQCF} & \textbf{hard, log \ensuremath{\omega} = \ensuremath{-}5} & \textbf{PQCF} \\\midrule
+\endfirsthead\toprule
+\textbf{P(e\ensuremath{^{+}}), P(e\ensuremath{^{-}})} & \textbf{lowest order} & \textbf{PQCF} & \textbf{hard, log \ensuremath{\omega} = \ensuremath{-}6} & \textbf{PQCF} & \textbf{hard, log \ensuremath{\omega} = \ensuremath{-}5} & \textbf{PQCF} \\\midrule
+\endhead\bottomrule\endfoot
+{}\ensuremath{-}1, \ensuremath{-}1 & 10.554(1) & 10.5543 & 31.406(1) & 31.4053(54) & 25.866(1) & 25.8646(44) \\
+{}\ensuremath{-}1, 1 & 16.574(1) & 16.5744 & 48.166(3) & 48.1710(100) & 39.547(2) & 39.5523(81) \\
+{}1, \ensuremath{-}1 & 19.832(1) & 19.8326 & 57.618(3) & 57.619(12) & 47.300(3) & 47.3039(94) \\
+{}1, 1 & 10.554(1) & 10.5543 & 31.407(1) & 31.4053(54) & 25.865(1) & 25.8646(44) \\
+\end{longtable}}
+{\small\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.100\textwidth}>{\raggedright\arraybackslash}p{0.110\textwidth}>{\raggedright\arraybackslash}p{0.100\textwidth}>{\raggedright\arraybackslash}p{0.140\textwidth}>{\raggedright\arraybackslash}p{0.130\textwidth}>{\raggedright\arraybackslash}p{0.140\textwidth}>{\raggedright\arraybackslash}p{0.130\textwidth}@{}}
+\caption{Bhabha scattering at 1000 GeV, pb.}\\\toprule
+\textbf{P(e\ensuremath{^{+}}), P(e\ensuremath{^{-}})} & \textbf{lowest order} & \textbf{PQCF} & \textbf{hard, log \ensuremath{\omega} = \ensuremath{-}6} & \textbf{PQCF} & \textbf{hard, log \ensuremath{\omega} = \ensuremath{-}5} & \textbf{PQCF} \\\midrule
+\endfirsthead\toprule
+\textbf{P(e\ensuremath{^{+}}), P(e\ensuremath{^{-}})} & \textbf{lowest order} & \textbf{PQCF} & \textbf{hard, log \ensuremath{\omega} = \ensuremath{-}6} & \textbf{PQCF} & \textbf{hard, log \ensuremath{\omega} = \ensuremath{-}5} & \textbf{PQCF} \\\midrule
+\endhead\bottomrule\endfoot
+{}\ensuremath{-}1, \ensuremath{-}1 & 2.2208(1) & 2.2208 & 6.9922(2) & 6.99186(97) & 5.7579(1) & 5.75763(83) \\
+{}\ensuremath{-}1, 1 & 4.5715(1) & 4.5714 & 14.040(1) & 14.0422(27) & 11.532(1) & 11.5308(23) \\
+{}1, \ensuremath{-}1 & 5.7038(1) & 5.7038 & 17.512(1) & 17.5134(33) & 14.381(1) & 14.3801(28) \\
+{}1, 1 & 2.2208(1) & 2.2208 & 6.9920(2) & 6.99186(97) & 5.7579(1) & 5.75763(82) \\
+\end{longtable}}
+The lowest order for (1, 1) at 250 GeV is printed as 55.253(1) pb. Parity makes it equal to that for (\ensuremath{-}1, \ensuremath{-}1), 55.263 pb, and the paper's own lines for CalcHEP and WHIZARD have 55.263. It is a misprint; the relative correction in the same row, 11.46 \%, belongs to 55.263.
+
+
+\section{How the calculation is checked}
+\begin{itemize}
+\item The one-loop cross section does not depend on \ensuremath{\omega}, and the poles of the virtual corrections cancel for both helicities.
+\item The amplitudes with a photon vanish when the photon's polarisation is replaced by its momentum, and have the right soft limit.
+\item The equal-helicity cross section is the known helicity-flip probability folded with the lowest order.
+\item The Rust and the Erlang version agree to 10\ensuremath{^{-}}\ensuremath{^{9}} or better at the same points for all processes.
+\item Lean 4, a proof assistant, checks the algebra on which the programs rely, for all values of the variables \cite{p13}. It does not certify the numbers in the tables, which are double-precision or Monte Carlo results.
+\end{itemize}
+
+\section{Limitations}
+\begin{itemize}
+\item This is a comparison of numbers. Agreement shows that two calculations made separately give the same result for the same input; it does not show that the input or the model describes nature.
+\item The differences and questions raised here have not yet been discussed with the authors.
+\item The text was written by an AI system from the calculations and has not been reviewed by a specialist.
+\item The errors of the hard-photon values are estimated from eight shifted copies of the sampling lattice.
+\item The corrections with \ensuremath{\alpha}(0) depend on effective light-quark masses, which stand for the hadronic vacuum polarisation.
+\end{itemize}
+
+\section{How to reproduce the results}
+\subsection{What you need}
+
+A Linux machine with git, Erlang/OTP 27 and rebar3. Rust (cargo) is optional: if it is installed, rebar3 compile also builds the fast library, and the Monte Carlo runs are 12 to 40 times faster. Without it they give the same digits. No SANC, CalcHEP or WHIZARD is needed. The commands below were run in a new clone at the commit given.
+
+
+{\footnotesize\begin{verbatim}
+git clone https://github.com/quanterall/pqcf.git
+cd pqcf
+git checkout 4af9dd6
+rebar3 compile
+\end{verbatim}}
+
+
+All further commands are run in this folder. Without the checkout the newest version is used, which should give the same numbers.
+
+
+\subsection{Input parameters}
+{\small\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.420\textwidth}>{\raggedright\arraybackslash}p{0.420\textwidth}@{}}
+\caption{The input of the calculation, from the paper.}\\\toprule
+\textbf{quantity} & \textbf{value} \\\midrule
+\endfirsthead\toprule
+\textbf{quantity} & \textbf{value} \\\midrule
+\endhead\bottomrule\endfoot
+{}fine structure constant \ensuremath{\alpha}(0) & 1/137.03599976 \\
+{}W mass & 80.4515 GeV \\
+{}Z mass; Z width & 91.1867 GeV; 2.49977 GeV \\
+{}Higgs mass & 125 GeV \\
+{}electron mass & 0.51099907 MeV \\
+{}muon; \ensuremath{\tau} mass & 105.658389 MeV; 1.77705 GeV \\
+{}quarks u, d, s & 0.062, 0.083, 0.215 GeV \\
+{}quarks c, b, t & 1.5, 4.7, 173.8 GeV \\
+{}cuts & none for ZH; both angles with abs(cos \ensuremath{\theta}) \ensuremath{<} 0.9 for Bhabha scattering \\
+\end{longtable}}
+\subsection{The commands}
+
+\textbf{ZH}
+
+
+{\footnotesize\begin{verbatim}
+escript comparison/sanc/renesance.escript zh 8
+\end{verbatim}}
+
+
+The arguments are the process, the number of points in millions for each of 8 copies of the sampling lattice, and optionally the energies in GeV. The tables of this report were made with 8 million points, which takes about a minute with Rust on 8 processors. Without Rust the program prints a warning that the library is not available and is much slower. This command, for one energy and 100 000 points, then takes about a minute and has errors below 0.1 \%:
+
+
+{\footnotesize\begin{verbatim}
+escript comparison/sanc/renesance.escript zh 0.1 250
+\end{verbatim}}
+
+
+\textbf{Bhabha scattering}
+
+
+{\footnotesize\begin{verbatim}
+escript comparison/sanc/renesance.escript bhabha 8
+\end{verbatim}}
+
+
+This takes about 5 minutes with Rust. For a quick look, one energy with fewer points takes less than a minute:
+
+
+{\footnotesize\begin{verbatim}
+escript comparison/sanc/renesance.escript bhabha 2 1000
+\end{verbatim}}
+
+
+The random numbers have a fixed start, so the same command gives the same digits. The output is stored in comparison/sanc/results.
+
+
+\subsection{Another energy, polarisation or parameter}
+
+The hard photons of ZH at 365 GeV for all four helicity combinations, electron first. omega is the least photon energy in GeV; the process names are higgs\_z, bhabha, moller, z\_z, gamma\_z, gamma\_gamma and \{pair, muon\}, and cos\_max =\ensuremath{>} C sets a cut on the angles.
+
+
+{\footnotesize\begin{verbatim}
+erl -noshell -pa _build/default/lib/pq/ebin -eval '
+P = maps:merge(pq_ee_hard:parameters(), #{alpha => 1 / 137.03599976,
+      mz => 91.1867, mw => 80.4515, gz => 2.49977, mh => 125.0, me => 0.51099907e-3}),
+H = pq_ee_hard:helicity_totals(higgs_z, 365.0,
+      #{omega => 1.0e-4 * 365 / 2, points => 200000, copies => 8, parameters => P}),
+[io:format("~s: ~.3f(~b) fb~n", [K, 1000 * V, ceil(1.0e6 * D)]) || {K, {V, D}} <- lists:sort(maps:to_list(H))],
+halt().'
+\end{verbatim}}
+
+
+This prints:
+
+
+{\footnotesize\begin{verbatim}
+++: 0.181(1) fb
++-: 184.660(6) fb
+-+: 291.477(9) fb
+--: 0.181(1) fb
+\end{verbatim}}
+
+
+\subsection{The Lean 4 certificates}
+
+This part needs Docker, about 12 GB of disk and 16 GB of memory; the image takes 15 to 30 minutes to build the first time.
+
+
+{\footnotesize\begin{verbatim}
+git clone https://github.com/quanterall/erlang-lean4.git ../erlang-lean4
+docker build -t lean-check ../erlang-lean4/docker
+LEAN_CHECK_SRC=../erlang-lean4 sh examples/lean/certify_all.sh \
+    ee_born.lean ee_hard.lean ee_qed.lean ee_weak_zh.lean
+\end{verbatim}}
+
+
+Every theorem must be reported as valid, and the last line must be \textquotedbl{}summary: 4 of 4 certificates valid\textquotedbl{}.
+
+
+The scripts, the published values and the stored output are in the folder comparison/sanc \cite{p14}.
+
+
+\section{Conclusion}
+ReneSANCe's numbers for ZH are confirmed completely, part by part, and those for Bhabha scattering as far as PQCF can calculate them. The paper also decides an older disagreement at 1 TeV in favour of its own and PQCF's values.
+
+
+\begin{thebibliography}{99}\small
+\bibitem{p1} R. Sadykov, V. Yermolchyk. Polarized NLO EW e\ensuremath{^{+}}e\ensuremath{^{-}} cross section calculations with ReneSANCe-v1.0.0. arXiv preprint (2020). \href{https://arxiv.org/abs/2001.10755}{arXiv:2001.10755}.
+\bibitem{p2} A. Andonov, A. Arbuzov, D. Bardin and others. SANCscope -- v.1.00. Comput.Phys.Commun.174:481-517 (2006); Erratum-ibid.177:623-624,2007. \href{https://arxiv.org/abs/hep-ph/0411186}{arXiv:hep-ph/0411186}.
+\bibitem{p3} S. Bondarenko, Ya. Dydyshka, L. Kalinovskaya, L. Rumyantsev, R. Sadykov, V. Yermolchyk. One-loop electroweak radiative corrections to polarized e\ensuremath{^{+}}e\ensuremath{^{-}} \ensuremath{\rightarrow} ZH. Phys. Rev. D 100, 073002 (2019). \href{https://arxiv.org/abs/1812.10965}{arXiv:1812.10965}.
+\bibitem{p4} D. Bardin, Ya. Dydyshka, L. Kalinovskaya, L. Rumyantsev, A. Arbuzov, R. Sadykov, S. Bondarenko. One-loop electroweak radiative corrections to polarized Bhabha scattering. Phys. Rev. D 98, 013001 (2018). \href{https://arxiv.org/abs/1801.00125}{arXiv:1801.00125}.
+\bibitem{p5} A. Belyaev, N. D. Christensen, A. Pukhov. CalcHEP 3.4 for collider physics within and beyond the Standard Model. arXiv preprint (2012). \href{https://arxiv.org/abs/1207.6082}{arXiv:1207.6082}.
+\bibitem{p6} W. Kilian, T. Ohl, J. Reuter. WHIZARD: Simulating Multi-Particle Processes at LHC and ILC. Eur.Phys.J.C71:1742 (2011). \href{https://arxiv.org/abs/0708.4233}{arXiv:0708.4233}.
+\bibitem{p7} A. Lorca, T. Riemann. An Integrated Tool for Loop Calculations: aITALC. Comput.Phys.Commun. 174 71-82 (2006). \href{https://arxiv.org/abs/hep-ph/0412047}{arXiv:hep-ph/0412047}.
+\bibitem{p8} G. Belanger, F. Boudjema, J. Fujimoto and others. GRACE at ONE-LOOP: Automatic calculation of 1-loop diagrams in the electroweak theory with gauge parameter independence checks. Phys.Rept.430:117-209 (2006). \href{https://arxiv.org/abs/hep-ph/0308080}{arXiv:hep-ph/0308080}.
+\bibitem{p9} A. Denner, S. Dittmaier. Electroweak Radiative Corrections for Collider Physics. arXiv preprint (2019). \href{https://arxiv.org/abs/1912.06823}{arXiv:1912.06823}.
+\bibitem{p10} H. Baer, T. Barklow, K. Fujii and others. The International Linear Collider Technical Design Report - Volume 2: Physics. arXiv preprint (2013). \href{https://arxiv.org/abs/1306.6352}{arXiv:1306.6352}.
+\bibitem{p11} L. Linssen, A. Miyamoto, M. Stanitzki, H. Weerts. Physics and Detectors at CLIC: CLIC Conceptual Design Report. arXiv preprint (2012). \href{https://arxiv.org/abs/1202.5940}{arXiv:1202.5940}.
+\bibitem{p12} G. Moortgat-Pick, T. Abe, G. Alexander and others. The role of polarized positrons and electrons in revealing fundamental interactions at the Linear Collider. Phys.Rept.460:131-243 (2008). \href{https://arxiv.org/abs/hep-ph/0507011}{arXiv:hep-ph/0507011}.
+\bibitem{p13} Quanterall. The Lean 4 certificates of PQCF, with what each one covers. \href{https://github.com/quanterall/pqcf/blob/main/examples/lean/certificates/MANIFEST.md}{certificates/MANIFEST.md}.
+\bibitem{p14} Quanterall. PQCF's comparison with further SANC papers: scripts, published values and output. \href{https://github.com/quanterall/pqcf/blob/main/comparison/sanc/README.md}{comparison/sanc}.
+\end{thebibliography}
+\end{document}

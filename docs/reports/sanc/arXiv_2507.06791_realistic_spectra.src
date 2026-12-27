@@ -8,6 +8,8 @@ abstract: We examine the SANCphot results for photon colliders with realistic ph
 
 The usual calculation of a photon collider assumes that each electron scatters once on one laser photon. In a strong, focused laser an electron scatters several times and can absorb several laser photons at once. The SANC group has extended SANCphot to photon spectra from the program CAIN, which simulates this [@2507.06791], and finds large effects on the cross sections. We recalculate the results with the analytic spectrum, and simulate the photon beams with a program of our own.
 
+Light-by-light scattering itself has been seen in collisions of lead nuclei at the LHC, by ATLAS [@1904.03536] and CMS [@1810.04602]. The photon collider was worked out in detail for the TESLA project [@hep-ex/0108012], and the scattering of photons at such a machine was calculated early on by Jikia and Tkabladze [@hep-ph/9312228]. The SANC system [@hep-ph/0411186] has its own amplitudes for this family of processes [@hep-ph/0611188, @0911.5634]. The loop integrals are treated in [@hep-ph/9307323] and [@1005.2076], numerical programs for them in [@hep-ph/9807565], and electroweak corrections in general in [@1912.06823].
+
 # What is compared
 
 - **Compared**: the 12 SANCphot values with the analytic spectrum in the paper's tables 2 and 3, its table 1, and those rows with CAIN's spectra for which the laser's treatment is known. The photon beam itself is compared with CAIN 2.4.2.

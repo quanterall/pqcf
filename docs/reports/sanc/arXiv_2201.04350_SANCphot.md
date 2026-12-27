@@ -13,6 +13,8 @@ We recalculate all 33 total cross sections of γγ → γγ, γγ → γZ and γ
 
 Light scatters on light through loops of charged particles only. A photon collider, made from an electron collider by scattering laser light off its beams, could measure this at hundreds of GeV and be sensitive to new charged particles. SANCphot simulates the three processes with photon, Z and photon, and Z pair in the final state for polarised beams [1]. We recalculate its published totals without Monte Carlo methods.
 
+Light-by-light scattering itself has been seen in collisions of lead nuclei at the LHC, by ATLAS [2] and CMS [3]. The photon collider was worked out in detail for the TESLA project [4], and the scattering of photons at such a machine was calculated early on by Jikia and Tkabladze [5]. The SANC system [6] has its own amplitudes for this family of processes [7, 8]. The loop integrals are treated in [9] and [10], numerical programs for them in [11], and electroweak corrections in general in [12].
+
 ## 2. What is compared
 
 - **Compared**: all values of the paper's three tables of integrated cross sections, 12 for γγ → γγ, 12 for γγ → γZ and 9 for γγ → ZZ.
@@ -20,9 +22,9 @@ Light scatters on light through loops of charged particles only. A photon collid
 
 ## 3. Method
 
-**The photon beams** (pq_compton). Laser light of 1.26 eV scatters back from the electron beams, one laser photon per electron, with the known spectrum and polarisation [2].
+**The photon beams** (pq_compton). Laser light of 1.26 eV scatters back from the electron beams, one laser photon per electron, with the known spectrum and polarisation [13].
 
-**The amplitudes** are those of Gounaris, Porfyriadis, Renard and Layssac for γγ → γγ [3], γZ [4] and ZZ [5], with loops of W bosons and all charged fermions (modules pq_lbl, pq_lbl_z and pq_lbl_zz).
+**The amplitudes** are those of Gounaris, Porfyriadis, Renard and Layssac for γγ → γγ [14], γZ [15] and ZZ [16], with loops of W bosons and all charged fermions (modules pq_lbl, pq_lbl_z and pq_lbl_zz).
 
 **The loop integrals** (pq_loop64) are closed forms in double precision, written so that they stay accurate for light particles in the loop, and tested against PQCF's integration at arbitrary precision.
 
@@ -102,14 +104,14 @@ The published linear values are hard to reconcile with the published mixed ones:
 - What is left are the terms with both beams polarised. They cannot exceed 0.6 fb, because their cross section is bounded by the unpolarised one.
 - Other cuts do not give the published values, and the same convolution gives the published linear totals for γγ and ZZ.
 
-Older papers plot the linear components of γγ → γZ [4], and PQCF agrees with them. The cause of the difference is not known.
+Older papers plot the linear components of γγ → γZ [15], and PQCF agrees with them. The cause of the difference is not known.
 
 ## 6. A misprint in the amplitudes of γγ → γZ
 
-In appendix A of the older paper [4] the W boson's contribution to the amplitude with a longitudinal Z contains the sum C₀(t) + C₀(u). The sign of C₀(u) should be minus:
+In appendix A of the older paper [15] the W boson's contribution to the amplitude with a longitudinal Z contains the sum C₀(t) + C₀(u). The sign of C₀(u) should be minus:
 
 - A loop of a very heavy particle must become small like 1/m⁴. The other amplitudes do. This one tends to a constant with the plus, and falls like 1/m⁴ with the minus.
-- Lean 4 confirms the leading term: it is exactly zero with the minus, and not zero with the plus, for any kinematics [6].
+- Lean 4 confirms the leading term: it is exactly zero with the minus, and not zero with the plus, for any kinematics [17].
 - The published SANCphot totals agree with the minus. With the plus the mixed total at 250 GeV would be 0.519 fb, where 0.52999(3) is published and the minus gives 0.529.
 
 ## 7. How the calculation is checked
@@ -117,7 +119,7 @@ In appendix A of the older paper [4] the W boson's contribution to the amplitude
 - The loop integrals agree with PQCF's arbitrary-precision ones below and above the thresholds, to between 4 and 14 digits depending on the integral.
 - The amplitudes of a heavy loop fall like 1/m⁴; for a massless Z those of γZ and ZZ go over to those of γγ; at low energy the Euler-Heisenberg result comes out.
 - The distributions in mass, transverse momentum and angle each integrate back to the total.
-- Lean 4, a proof assistant, checks the algebra: that the photon spectrum has norm 1 for every energy and polarisation, the symmetry of the amplitudes, the stable form of the integrals, and the geometry of the cut [6]. It does not certify the numbers in the tables.
+- Lean 4, a proof assistant, checks the algebra: that the photon spectrum has norm 1 for every energy and polarisation, the symmetry of the amplitudes, the stable form of the integrals, and the geometry of the cut [17]. It does not certify the numbers in the tables.
 
 ## 8. Limitations
 
@@ -221,7 +223,7 @@ LEAN_CHECK_SRC=../erlang-lean4 sh examples/lean/certify_all.sh \
 
 Every theorem must be reported as valid, and the last line must be "summary: 3 of 3 certificates valid".
 
-The published values are in the same folder [7].
+The published values are in the same folder [18].
 
 ## 10. Conclusion
 
@@ -231,15 +233,37 @@ The published totals are confirmed for γγ → γγ and γγ → ZZ, and for γ
 
 [1] S. Bondarenko, L. Kalinovskaya, A. Sapronov. Monte-Carlo tool SANCphot for polarized γγ collision simulation (2022). <https://arxiv.org/abs/2201.04350>
 
-[2] I. F. Ginzburg, G. L. Kotkin, S. L. Panfil, V. G. Serbo, V. I. Telnov. Nucl. Instrum. Meth. A 219, 5 (1984). <https://doi.org/10.1016/0167-5087(84)90128-5>
+[2] ATLAS Collaboration. Observation of light-by-light scattering in ultraperipheral Pb+Pb collisions with the ATLAS detector. Phys. Rev. Lett. 123, 052001 (2019). <https://arxiv.org/abs/1904.03536>
 
-[3] G. J. Gounaris, P. I. Porfyriadis, F. M. Renard. The γγ → γγ process in the Standard and SUSY models at high energies. Eur. Phys. J. C 9, 673 (1999). <https://arxiv.org/abs/hep-ph/9902230>
+[3] CMS Collaboration. Evidence for light-by-light scattering and searches for axion-like particles in ultraperipheral PbPb collisions at 5.02 TeV. Phys. Lett. B 797 134826 (2019). <https://arxiv.org/abs/1810.04602>
 
-[4] G. J. Gounaris, J. Layssac, P. I. Porfyriadis, F. M. Renard. The γγ → γZ process at high energies and the search for virtual SUSY effects. Eur. Phys. J. C 10, 499 (1999). <https://arxiv.org/abs/hep-ph/9904450>
+[4] B. Badelek, C. Blochinger, J. Blumlein and others. TESLA Technical Design Report, Part VI, Chapter 1: The Photon Collider at TESLA. Int.J.Mod.Phys.A19:5097-5186 (2004). <https://arxiv.org/abs/hep-ex/0108012>
 
-[5] G. J. Gounaris, J. Layssac, P. I. Porfyriadis, F. M. Renard. The γγ → ZZ process and the search for virtual SUSY effects at a γγ collider. Eur. Phys. J. C 13, 79 (2000). <https://arxiv.org/abs/hep-ph/9909243>
+[5] G. Jikia, A. Tkabladze. Photon-Photon Scattering at the Photon Linear Collider. Phys.Lett. B323 453-458 (1994). <https://arxiv.org/abs/hep-ph/9312228>
 
-[6] Quanterall. The Lean 4 certificates of PQCF, with what each one covers. <https://github.com/quanterall/pqcf/blob/main/examples/lean/certificates/MANIFEST.md>
+[6] A. Andonov, A. Arbuzov, D. Bardin and others. SANCscope – v.1.00. Comput.Phys.Commun.174:481-517 (2006); Erratum-ibid.177:623-624,2007. <https://arxiv.org/abs/hep-ph/0411186>
 
-[7] Quanterall. PQCF's comparison with SANCphot and earlier papers on light-by-light scattering: all tables, scripts and input. <https://github.com/quanterall/pqcf/blob/main/comparison/lbl/README.md>
+[7] D. Bardin, L. Kalinovskaya, V. Kolesnikov, E. Uglov. Light-by-light scattering in SANC. arXiv preprint (2006). <https://arxiv.org/abs/hep-ph/0611188>
+
+[8] D. Bardin, L. Kalinovskaya, E. Uglov. Standard Model light-by-light scattering in SANC: analytic and numeric evaluation. Phys.Atom.Nucl.73:1878-1888 (2010). <https://arxiv.org/abs/0911.5634>
+
+[9] A. I. Davydychev. Standard and hypergeometric representations for loop diagrams and the photon-photon scattering. arXiv preprint (1993). <https://arxiv.org/abs/hep-ph/9307323>
+
+[10] A. Denner, S. Dittmaier. Scalar one-loop 4-point integrals. Nucl.Phys.B844:199-242 (2011). <https://arxiv.org/abs/1005.2076>
+
+[11] T. Hahn, M. Perez-Victoria. Automatized One-Loop Calculations in 4 and D dimensions. Comput.Phys.Commun.118:153-165 (1999). <https://arxiv.org/abs/hep-ph/9807565>
+
+[12] A. Denner, S. Dittmaier. Electroweak Radiative Corrections for Collider Physics. arXiv preprint (2019). <https://arxiv.org/abs/1912.06823>
+
+[13] I. F. Ginzburg, G. L. Kotkin, S. L. Panfil, V. G. Serbo, V. I. Telnov. Nucl. Instrum. Meth. A 219, 5 (1984). <https://doi.org/10.1016/0167-5087(84)90128-5>
+
+[14] G. J. Gounaris, P. I. Porfyriadis, F. M. Renard. The γγ → γγ process in the Standard and SUSY models at high energies. Eur. Phys. J. C 9, 673 (1999). <https://arxiv.org/abs/hep-ph/9902230>
+
+[15] G. J. Gounaris, J. Layssac, P. I. Porfyriadis, F. M. Renard. The γγ → γZ process at high energies and the search for virtual SUSY effects. Eur. Phys. J. C 10, 499 (1999). <https://arxiv.org/abs/hep-ph/9904450>
+
+[16] G. J. Gounaris, J. Layssac, P. I. Porfyriadis, F. M. Renard. The γγ → ZZ process and the search for virtual SUSY effects at a γγ collider. Eur. Phys. J. C 13, 79 (2000). <https://arxiv.org/abs/hep-ph/9909243>
+
+[17] Quanterall. The Lean 4 certificates of PQCF, with what each one covers. <https://github.com/quanterall/pqcf/blob/main/examples/lean/certificates/MANIFEST.md>
+
+[18] Quanterall. PQCF's comparison with SANCphot and earlier papers on light-by-light scattering: all tables, scripts and input. <https://github.com/quanterall/pqcf/blob/main/comparison/lbl/README.md>
 

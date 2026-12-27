@@ -13,6 +13,8 @@ We recalculate the cross sections of photon-pair production in polarised e⁺e�
 
 Photon pairs can measure the luminosity of an electron-positron collider independently of Bhabha scattering, if their cross section is known precisely. The SANC group has published it with complete one-loop corrections and polarised beams [1], and gives the QED and the weak corrections separately.
 
+The corrections come from the group's system SANC [2], and its generator ReneSANCe uses them for simulated events [3]; the methods for such corrections are reviewed in [4]. Polarised beams are planned for the linear colliders ILC [5] and CLIC [6], and [7] describes what they are good for. The circular colliders CEPC [8] and FCC-ee [9] need the same cross sections with still higher precision. For the lowest order and the hard photons there are other programs to compare with, among them CalcHEP [10] and WHIZARD [11], which takes its amplitudes from O'Mega [12].
+
 ## 2. What is compared
 
 - **Compared**: the lowest order (15 values), the hard-photon cross sections (3), the QED and the weak corrections (9 values each).
@@ -26,7 +28,7 @@ The calculation is written in Erlang and does not use SANC, CalcHEP or WHIZARD. 
 
 **Hard photons** (pq_ee_hard). The amplitudes with one more photon are computed at tree level with the electron's mass kept everywhere: in the spinors, the propagators and the phase space. Photons along a beam therefore need no special treatment, and cross sections for equal helicities, which exist by the mass alone, come out with the others. The phase space is sampled with lattices in five variables; each has 8 copies with independent random shifts, and their spread is the error in brackets. Here ω is 10⁻⁴ of the beam energy.
 
-**QED corrections** (pq_ee_qed). The virtual photon on the electron line, soft photons below an energy ω and the hard photons above it. The virtual part is derived in PQCF: traces in d dimensions, then reduction to master integrals. The collinear logarithms are fixed by the known result for a neutral current [2]. The poles in d − 4 cancel.
+**QED corrections** (pq_ee_qed). The virtual photon on the electron line, soft photons below an energy ω and the hard photons above it. The virtual part is derived in PQCF: traces in d dimensions, then reduction to master integrals. The collinear logarithms are fixed by the known result for a neutral current [13]. The poles in d − 4 cancel.
 
 **Weak corrections** (pq_ee_weak). A virtual Z or W in the on-shell scheme with α(0), derived in PQCF in the same way. The Z acts on both helicities of the electron, the W on the left-handed one only.
 
@@ -113,7 +115,7 @@ Six of the nine values agree within 1.4 combined errors. The other three, one at
 - The poles in d − 4 cancel, for the Z and the W separately.
 - Both weak parts vanish as s/M² at low energy, which tests the renormalisation without a published number.
 - The virtual and soft photons are compared with the known closed form, and the QED correction does not depend on ω.
-- Lean 4, a proof assistant, checks the algebra on which the programs rely, for all values of the variables: the dependence on the polarisations, the couplings, and exact statements used by the QED and weak corrections [3]. It does not certify the numbers in the tables, which are double-precision or Monte Carlo results.
+- Lean 4, a proof assistant, checks the algebra on which the programs rely, for all values of the variables: the dependence on the polarisations, the couplings, and exact statements used by the QED and weak corrections [14]. It does not certify the numbers in the tables, which are double-precision or Monte Carlo results.
 
 ## 9. Limitations
 
@@ -215,7 +217,7 @@ LEAN_CHECK_SRC=../erlang-lean4 sh examples/lean/certify_all.sh \
 
 Every theorem must be reported as valid, and the last line must be "summary: 4 of 4 certificates valid".
 
-The published values with their inputs, and the points and seeds of the Monte Carlo runs, are in the same folder [4].
+The published values with their inputs, and the points and seeds of the Monte Carlo runs, are in the same folder [15].
 
 ## 11. Conclusion
 
@@ -225,9 +227,31 @@ The lowest-order cross sections and the weak corrections without polarisation ar
 
 [1] S. Bondarenko, Ya. Dydyshka, L. Kalinovskaya, A. Kampf, L. Rumyantsev, R. Sadykov, V. Yermolchyk. One-loop radiative corrections to photon-pair production in polarized positron-electron annihilation. Phys. Rev. D 107, 073003 (2023). <https://arxiv.org/abs/2211.11467>
 
-[2] F. A. Berends, W. L. van Neerven, G. J. H. Burgers. Nucl. Phys. B 297, 429 (1988). <https://doi.org/10.1016/0550-3213(88)90313-6>
+[2] A. Andonov, A. Arbuzov, D. Bardin and others. SANCscope – v.1.00. Comput.Phys.Commun.174:481-517 (2006); Erratum-ibid.177:623-624,2007. <https://arxiv.org/abs/hep-ph/0411186>
 
-[3] Quanterall. The Lean 4 certificates of PQCF, with what each one covers. <https://github.com/quanterall/pqcf/blob/main/examples/lean/certificates/MANIFEST.md>
+[3] R. Sadykov, V. Yermolchyk. Polarized NLO EW e⁺e⁻ cross section calculations with ReneSANCe-v1.0.0. arXiv preprint (2020). <https://arxiv.org/abs/2001.10755>
 
-[4] Quanterall. PQCF's comparison with seven SANC papers on e⁺e⁻ and e⁻e⁻ processes: all tables, scripts and input. <https://github.com/quanterall/pqcf/blob/main/comparison/ee/README.md>
+[4] A. Denner, S. Dittmaier. Electroweak Radiative Corrections for Collider Physics. arXiv preprint (2019). <https://arxiv.org/abs/1912.06823>
+
+[5] H. Baer, T. Barklow, K. Fujii and others. The International Linear Collider Technical Design Report - Volume 2: Physics. arXiv preprint (2013). <https://arxiv.org/abs/1306.6352>
+
+[6] L. Linssen, A. Miyamoto, M. Stanitzki, H. Weerts. Physics and Detectors at CLIC: CLIC Conceptual Design Report. arXiv preprint (2012). <https://arxiv.org/abs/1202.5940>
+
+[7] G. Moortgat-Pick, T. Abe, G. Alexander and others. The role of polarized positrons and electrons in revealing fundamental interactions at the Linear Collider. Phys.Rept.460:131-243 (2008). <https://arxiv.org/abs/hep-ph/0507011>
+
+[8] The CEPC Study Group. CEPC Conceptual Design Report: Volume 2 - Physics & Detector. arXiv preprint (2018). <https://arxiv.org/abs/1811.10545>
+
+[9] A. Blondel, J. Gluza, S. Jadach and others. Theory for the FCC-ee: Report on the 11th FCC-ee Workshop. CERN Yellow Reports: Monographs, CERN-2020-003 (2019). <https://arxiv.org/abs/1905.05078>
+
+[10] A. Belyaev, N. D. Christensen, A. Pukhov. CalcHEP 3.4 for collider physics within and beyond the Standard Model. arXiv preprint (2012). <https://arxiv.org/abs/1207.6082>
+
+[11] W. Kilian, T. Ohl, J. Reuter. WHIZARD: Simulating Multi-Particle Processes at LHC and ILC. Eur.Phys.J.C71:1742 (2011). <https://arxiv.org/abs/0708.4233>
+
+[12] M. Moretti, T. Ohl, J. Reuter. O'Mega: An Optimizing Matrix Element Generator. arXiv preprint (2001). <https://arxiv.org/abs/hep-ph/0102195>
+
+[13] F. A. Berends, W. L. van Neerven, G. J. H. Burgers. Nucl. Phys. B 297, 429 (1988). <https://doi.org/10.1016/0550-3213(88)90313-6>
+
+[14] Quanterall. The Lean 4 certificates of PQCF, with what each one covers. <https://github.com/quanterall/pqcf/blob/main/examples/lean/certificates/MANIFEST.md>
+
+[15] Quanterall. PQCF's comparison with seven SANC papers on e⁺e⁻ and e⁻e⁻ processes: all tables, scripts and input. <https://github.com/quanterall/pqcf/blob/main/comparison/ee/README.md>
 

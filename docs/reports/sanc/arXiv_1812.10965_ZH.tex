@@ -8,12 +8,15 @@
 \date{2026-12-27\\ \small Preprint. Calculated with PQCF; the text was written by an AI system from the calculations and is not yet reviewed by a specialist}
 \begin{document}\maketitle
 \begin{abstract}
-We recalculate the cross sections of e\ensuremath{^{+}}e\ensuremath{^{-}} \ensuremath{\rightarrow} ZH with polarised beams published by the SANC group \cite{p1}: the lowest order, the hard photons and the complete correction of order \ensuremath{\alpha}, all derived anew in PQCF. All 12 lowest-order values agree. The complete correction agrees within the printed error at 250 GeV, and within 0.03 \% of the lowest-order cross section at 500 GeV. At 1 TeV PQCF is 0.15 to 0.18 \% lower, a difference that we have not been able to explain. One hard-photon value at 250 GeV, 47.6 fb, contradicts the others in its own table and should be about 96.7 fb.
+We recalculate the cross sections of e\ensuremath{^{+}}e\ensuremath{^{-}} \ensuremath{\rightarrow} ZH with polarised beams published by the SANC group \cite{p1}: the lowest order, the hard photons and the complete correction of order \ensuremath{\alpha}, all derived anew in PQCF. All 12 lowest-order values agree. The complete correction agrees within the printed error at 250 GeV, and within 0.03 \% of the lowest-order cross section at 500 GeV. At 1 TeV PQCF is 0.15 to 0.18 \% lower. A later paper of the same group \cite{p2} has values that agree with PQCF there, so the published 1 TeV corrections are the ones in doubt. One hard-photon value at 250 GeV, 47.6 fb, contradicts the others in its own table and should be about 96.7 fb.
 \end{abstract}
 \noindent\textbf{Keywords:} electroweak corrections, polarised beams, electron-positron collider, SANC, PQCF, reproduction, Higgs boson
 
 \section{Introduction}
 ZH production is the main source of Higgs bosons at an electron-positron collider of 250 GeV. The SANC group has published its cross section with complete one-loop electroweak corrections for polarised beams \cite{p1}. The paper gives the whole correction only, so a comparison tests the weak, virtual, soft and hard parts together.
+
+
+The corrections come from the group's system SANC \cite{p3}, and its generator ReneSANCe uses them for simulated events \cite{p2}; the methods for such corrections are reviewed in \cite{p4}. Polarised beams are planned for the linear colliders ILC \cite{p5} and CLIC \cite{p6}, and \cite{p7} describes what they are good for. The circular colliders CEPC \cite{p8} and FCC-ee \cite{p9} need the same cross sections with still higher precision. For the lowest order and the hard photons there are other programs to compare with, among them CalcHEP \cite{p10} and WHIZARD \cite{p11}, which takes its amplitudes from O'Mega \cite{p12}.
 
 
 \section{What is compared}
@@ -35,7 +38,7 @@ The calculation is written in Erlang and does not use SANC, CalcHEP or WHIZARD. 
 \textbf{Virtual and soft photons} (pq\_ee\_qed) are those of the electron line, with soft photons up to the same 1 GeV.
 
 
-\textbf{Weak corrections} (pq\_ee\_weak\_zh) use the on-shell scheme with \ensuremath{\alpha}(0) and the conventions of Denner \cite{p2}. The program enumerates the diagrams with every boson and ghost from the Feynman rules, takes the traces in d dimensions and reduces the integrals. It includes the vertices \ensuremath{\gamma}*, Z* \ensuremath{\rightarrow} ZH with bosons and fermions, the electron's vertices, the self-energies, and the boxes with two Z and two W.
+\textbf{Weak corrections} (pq\_ee\_weak\_zh) use the on-shell scheme with \ensuremath{\alpha}(0) and the conventions of Denner \cite{p13}. The program enumerates the diagrams with every boson and ghost from the Feynman rules, takes the traces in d dimensions and reduces the integrals. It includes the vertices \ensuremath{\gamma}*, Z* \ensuremath{\rightarrow} ZH with bosons and fermions, the electron's vertices, the self-energies, and the boxes with two Z and two W.
 
 
 \section{Results}
@@ -105,7 +108,7 @@ PQCF's correction is 0.15 to 0.18 \% lower for every polarisation. Both parts of
 \item The weak part's dependence on the energy agrees with three other programs, as the next table shows.
 \end{itemize}
 {\small\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.300\textwidth}>{\raggedright\arraybackslash}p{0.150\textwidth}>{\raggedright\arraybackslash}p{0.150\textwidth}>{\raggedright\arraybackslash}p{0.150\textwidth}@{}}
-\caption{The weak correction in per cent for a Higgs mass of 100 GeV, unpolarised, against SANC, Grace-Loop and Denner et al., who agree with each other to six digits [3].}\\\toprule
+\caption{The weak correction in per cent for a Higgs mass of 100 GeV, unpolarised, against SANC, Grace-Loop and Denner et al., who agree with each other to six digits [14].}\\\toprule
 \textbf{\ensuremath{\surd}s, GeV} & \textbf{500} & \textbf{1000} & \textbf{2000} \\\midrule
 \endfirsthead\toprule
 \textbf{\ensuremath{\surd}s, GeV} & \textbf{500} & \textbf{1000} & \textbf{2000} \\\midrule
@@ -114,7 +117,22 @@ PQCF's correction is 0.15 to 0.18 \% lower for every polarisation. Both parts of
 {}PQCF & 4.2160 & \ensuremath{-}2.1007 & \ensuremath{-}11.4745 \\
 {}difference & 0.064 & 0.065 & 0.067 \\
 \end{longtable}}
-A constant of 0.065 remains there. A change of the up quark's effective mass by 7 MeV gives a constant of this size, and the table's source does not state these masses, so the input is a likely cause, but this is not shown. A constant cannot explain a difference that appears at 1 TeV and not at 250 GeV. Its cause is open.
+A constant of 0.065 remains there. A change of the up quark's effective mass by 7 MeV gives a constant of this size, and the table's source does not state these masses, so the input is a likely cause, but this is not shown. A constant cannot explain a difference that appears at 1 TeV and not at 250 GeV.
+
+
+The question is settled by the group's own later paper on the generator ReneSANCe \cite{p2}. It gives the one-loop cross sections at 1 TeV for fully polarised beams, from which those for any polarisation follow. The input is the same except for the Z mass, 91.1867 instead of 91.1876 GeV.
+
+{\small\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.340\textwidth}>{\raggedright\arraybackslash}p{0.120\textwidth}>{\raggedright\arraybackslash}p{0.120\textwidth}>{\raggedright\arraybackslash}p{0.120\textwidth}>{\raggedright\arraybackslash}p{0.120\textwidth}@{}}
+\caption{The complete correction at 1 TeV in per cent for the polarisations P(1), P(2). The second line is calculated from the table for 1 TeV in [2].}\\\toprule
+\textbf{source} & \textbf{0, 0} & \textbf{\ensuremath{-}0.8, 0} & \textbf{\ensuremath{-}0.8, \ensuremath{-}0.6} & \textbf{\ensuremath{-}0.8, 0.6} \\\midrule
+\endfirsthead\toprule
+\textbf{source} & \textbf{0, 0} & \textbf{\ensuremath{-}0.8, 0} & \textbf{\ensuremath{-}0.8, \ensuremath{-}0.6} & \textbf{\ensuremath{-}0.8, 0.6} \\\midrule
+\endhead\bottomrule\endfoot
+{}this paper (2018) & 20.97 & 11.31 & 16.84 & 9.57 \\
+{}ReneSANCe (2020) & 20.80 & 11.14 & 16.69 & 9.39 \\
+{}PQCF & 20.81 & 11.14 & 16.70 & 9.39 \\
+\end{longtable}}
+PQCF and the later paper agree within 0.01 for all four. What was different in the calculation of the earlier paper is not known.
 
 
 \section{A misprint in the hard-photon table}
@@ -124,9 +142,9 @@ For P(1) = \ensuremath{-}0.8 and an unpolarised positron beam at 250 GeV the pap
 \section{How the calculation is checked}
 \begin{itemize}
 \item The poles in d \ensuremath{-} 4 cancel for both helicities, and the photon's vertex is transverse for s \ensuremath{\rightarrow} 0.
-\item The renormalisation reproduces the W masses in the table of an older comparison \cite{p3} to 3 MeV.
+\item The renormalisation reproduces the W masses in the table of an older comparison \cite{p14} to 3 MeV.
 \item The equal-helicity cross section with a photon is the known helicity-flip probability folded with the lowest order.
-\item Lean 4, a proof assistant, checks the algebra on which the programs rely, for all values of the variables: the dependence on the polarisations, the couplings, and exact statements used by the weak corrections \cite{p4}. It does not certify the numbers in the tables, which are double-precision or Monte Carlo results.
+\item Lean 4, a proof assistant, checks the algebra on which the programs rely, for all values of the variables: the dependence on the polarisations, the couplings, and exact statements used by the weak corrections \cite{p15}. It does not certify the numbers in the tables, which are double-precision or Monte Carlo results.
 \end{itemize}
 
 \section{Limitations}
@@ -259,18 +277,29 @@ LEAN_CHECK_SRC=../erlang-lean4 sh examples/lean/certify_all.sh \
 Every theorem must be reported as valid, and the last line must be \textquotedbl{}summary: 4 of 4 certificates valid\textquotedbl{}.
 
 
-The published values with their inputs, and the points and seeds of the Monte Carlo runs, are in the same folder \cite{p5}.
+The published values with their inputs, and the points and seeds of the Monte Carlo runs, are in the same folder \cite{p16}.
 
 
 \section{Conclusion}
-The paper's results are confirmed at 250 GeV, the energy that matters most for this process, for all polarisations. At 1 TeV two separate calculations differ by 0.15 to 0.18 \%. A table of the weak and photonic parts at that energy, which the paper does not have, would show where the difference comes from.
+The paper's results are confirmed at 250 GeV, the energy that matters most for this process, for all polarisations. At 1 TeV its corrections are 0.15 to 0.18 \% too high: PQCF and the same group's later program agree with each other and not with them.
 
 
 \begin{thebibliography}{99}\small
 \bibitem{p1} S. Bondarenko, Ya. Dydyshka, L. Kalinovskaya, L. Rumyantsev, R. Sadykov, V. Yermolchyk. One-loop electroweak radiative corrections to polarized e\ensuremath{^{+}}e\ensuremath{^{-}} \ensuremath{\rightarrow} ZH. Phys. Rev. D 100, 073002 (2019). \href{https://arxiv.org/abs/1812.10965}{arXiv:1812.10965}.
-\bibitem{p2} A. Denner. Techniques for the calculation of electroweak radiative corrections at the one-loop level and results for W-physics at LEP200. Fortschr. Phys. 41, 307 (1993). \href{https://arxiv.org/abs/0709.1075}{arXiv:0709.1075}.
-\bibitem{p3} D. Bardin, S. Bondarenko, L. Kalinovskaya, G. Nanava, L. Rumyantsev, W. von Schlippe. SANCnews: sector ffbb. Comput. Phys. Commun. 177, 738 (2007). \href{https://arxiv.org/abs/hep-ph/0506120}{arXiv:hep-ph/0506120}.
-\bibitem{p4} Quanterall. The Lean 4 certificates of PQCF, with what each one covers. \href{https://github.com/quanterall/pqcf/blob/main/examples/lean/certificates/MANIFEST.md}{certificates/MANIFEST.md}.
-\bibitem{p5} Quanterall. PQCF's comparison with seven SANC papers on e\ensuremath{^{+}}e\ensuremath{^{-}} and e\ensuremath{^{-}}e\ensuremath{^{-}} processes: all tables, scripts and input. \href{https://github.com/quanterall/pqcf/blob/main/comparison/ee/README.md}{comparison/ee}.
+\bibitem{p2} R. Sadykov, V. Yermolchyk. Polarized NLO EW e\ensuremath{^{+}}e\ensuremath{^{-}} cross section calculations with ReneSANCe-v1.0.0. arXiv preprint (2020). \href{https://arxiv.org/abs/2001.10755}{arXiv:2001.10755}.
+\bibitem{p3} A. Andonov, A. Arbuzov, D. Bardin and others. SANCscope -- v.1.00. Comput.Phys.Commun.174:481-517 (2006); Erratum-ibid.177:623-624,2007. \href{https://arxiv.org/abs/hep-ph/0411186}{arXiv:hep-ph/0411186}.
+\bibitem{p4} A. Denner, S. Dittmaier. Electroweak Radiative Corrections for Collider Physics. arXiv preprint (2019). \href{https://arxiv.org/abs/1912.06823}{arXiv:1912.06823}.
+\bibitem{p5} H. Baer, T. Barklow, K. Fujii and others. The International Linear Collider Technical Design Report - Volume 2: Physics. arXiv preprint (2013). \href{https://arxiv.org/abs/1306.6352}{arXiv:1306.6352}.
+\bibitem{p6} L. Linssen, A. Miyamoto, M. Stanitzki, H. Weerts. Physics and Detectors at CLIC: CLIC Conceptual Design Report. arXiv preprint (2012). \href{https://arxiv.org/abs/1202.5940}{arXiv:1202.5940}.
+\bibitem{p7} G. Moortgat-Pick, T. Abe, G. Alexander and others. The role of polarized positrons and electrons in revealing fundamental interactions at the Linear Collider. Phys.Rept.460:131-243 (2008). \href{https://arxiv.org/abs/hep-ph/0507011}{arXiv:hep-ph/0507011}.
+\bibitem{p8} The CEPC Study Group. CEPC Conceptual Design Report: Volume 2 - Physics \& Detector. arXiv preprint (2018). \href{https://arxiv.org/abs/1811.10545}{arXiv:1811.10545}.
+\bibitem{p9} A. Blondel, J. Gluza, S. Jadach and others. Theory for the FCC-ee: Report on the 11th FCC-ee Workshop. CERN Yellow Reports: Monographs, CERN-2020-003 (2019). \href{https://arxiv.org/abs/1905.05078}{arXiv:1905.05078}.
+\bibitem{p10} A. Belyaev, N. D. Christensen, A. Pukhov. CalcHEP 3.4 for collider physics within and beyond the Standard Model. arXiv preprint (2012). \href{https://arxiv.org/abs/1207.6082}{arXiv:1207.6082}.
+\bibitem{p11} W. Kilian, T. Ohl, J. Reuter. WHIZARD: Simulating Multi-Particle Processes at LHC and ILC. Eur.Phys.J.C71:1742 (2011). \href{https://arxiv.org/abs/0708.4233}{arXiv:0708.4233}.
+\bibitem{p12} M. Moretti, T. Ohl, J. Reuter. O'Mega: An Optimizing Matrix Element Generator. arXiv preprint (2001). \href{https://arxiv.org/abs/hep-ph/0102195}{arXiv:hep-ph/0102195}.
+\bibitem{p13} A. Denner. Techniques for the calculation of electroweak radiative corrections at the one-loop level and results for W-physics at LEP200. Fortschr. Phys. 41, 307 (1993). \href{https://arxiv.org/abs/0709.1075}{arXiv:0709.1075}.
+\bibitem{p14} D. Bardin, S. Bondarenko, L. Kalinovskaya, G. Nanava, L. Rumyantsev, W. von Schlippe. SANCnews: sector ffbb. Comput. Phys. Commun. 177, 738 (2007). \href{https://arxiv.org/abs/hep-ph/0506120}{arXiv:hep-ph/0506120}.
+\bibitem{p15} Quanterall. The Lean 4 certificates of PQCF, with what each one covers. \href{https://github.com/quanterall/pqcf/blob/main/examples/lean/certificates/MANIFEST.md}{certificates/MANIFEST.md}.
+\bibitem{p16} Quanterall. PQCF's comparison with seven SANC papers on e\ensuremath{^{+}}e\ensuremath{^{-}} and e\ensuremath{^{-}}e\ensuremath{^{-}} processes: all tables, scripts and input. \href{https://github.com/quanterall/pqcf/blob/main/comparison/ee/README.md}{comparison/ee}.
 \end{thebibliography}
 \end{document}

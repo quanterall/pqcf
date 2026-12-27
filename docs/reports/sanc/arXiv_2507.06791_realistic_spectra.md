@@ -13,6 +13,8 @@ We examine the SANCphot results for photon colliders with realistic photon spect
 
 The usual calculation of a photon collider assumes that each electron scatters once on one laser photon. In a strong, focused laser an electron scatters several times and can absorb several laser photons at once. The SANC group has extended SANCphot to photon spectra from the program CAIN, which simulates this [1], and finds large effects on the cross sections. We recalculate the results with the analytic spectrum, and simulate the photon beams with a program of our own.
 
+Light-by-light scattering itself has been seen in collisions of lead nuclei at the LHC, by ATLAS [2] and CMS [3]. The photon collider was worked out in detail for the TESLA project [4], and the scattering of photons at such a machine was calculated early on by Jikia and Tkabladze [5]. The SANC system [6] has its own amplitudes for this family of processes [7, 8]. The loop integrals are treated in [9] and [10], numerical programs for them in [11], and electroweak corrections in general in [12].
+
 ## 2. What is compared
 
 - **Compared**: the 12 SANCphot values with the analytic spectrum in the paper's tables 2 and 3, its table 1, and those rows with CAIN's spectra for which the laser's treatment is known. The photon beam itself is compared with CAIN 2.4.2.
@@ -20,9 +22,9 @@ The usual calculation of a photon collider assumes that each electron scatters o
 
 ## 3. Method
 
-**The cross sections** are PQCF's for γγ → γγ, γZ and ZZ, described in our report on the group's earlier paper [2]: published amplitudes, closed forms for the loop integrals, and integration without Monte Carlo methods.
+**The cross sections** are PQCF's for γγ → γγ, γZ and ZZ, described in our report on the group's earlier paper [13]: published amplitudes, closed forms for the loop integrals, and integration without Monte Carlo methods.
 
-**The photon beam** (pq_photon_collider) is simulated electron by electron: a bunch crosses a focused laser pulse, and each electron may scatter several times and absorb several laser photons, with the rates of Tsai [3]. There are no time steps. The photons, weighted with the density of the other beam where they arrive, become a table over which the cross section is integrated. No parameter is fitted.
+**The photon beam** (pq_photon_collider) is simulated electron by electron: a bunch crosses a focused laser pulse, and each electron may scatter several times and absorb several laser photons, with the rates of Tsai [14]. There are no time steps. The photons, weighted with the density of the other beam where they arrive, become a table over which the cross section is integrated. No parameter is fitted.
 
 ## 4. Results with the analytic spectrum
 
@@ -73,17 +75,17 @@ The paper gives 4.1 and 5.6 photons per electron at 500 GeV and 1 TeV. Compton s
 
 ## 7. Two errors in CAIN's linear mode
 
-CAIN [4] is used here as published by its maintainers. Its nonlinear mode agrees with PQCF. Its linear mode (NPH = 0) does not, for two reasons:
+CAIN [15] is used here as published by its maintainers. Its nonlinear mode agrees with PQCF. Its linear mode (NPH = 0) does not, for two reasons:
 
-- **The helicity part of the total cross section** (routine WINT1, equation 5.103 of the manual) is not the integral of the program's own spectrum. The number of photons is wrong by 10 to 15 % when electrons and laser are both polarised. Lean 4 proves that the correct form is the integral, and that the two forms are equal at a single energy only [5].
+- **The helicity part of the total cross section** (routine WINT1, equation 5.103 of the manual) is not the integral of the program's own spectrum. The number of photons is wrong by 10 to 15 % when electrons and laser are both polarised. Lean 4 proves that the correct form is the integral, and that the two forms are equal at a single energy only [16].
 - **A sum is used without being set to zero** (file lsrgeo.f). What happens depends on the compiler; with gfortran the electrons lose energy that nobody receives.
 
-With both corrected, the two programs agree in the number of photons, their energies and helicities [6]. Whether these errors are in the paper's rows with n = 0 cannot be told from its tables.
+With both corrected, the two programs agree in the number of photons, their energies and helicities [17]. Whether these errors are in the paper's rows with n = 0 cannot be told from its tables.
 
 ## 8. How the calculation is checked
 
 - The simulated beam reproduces the closed formula for a weak laser and single scattering, and CAIN's photon energies in 13 focused-laser cases.
-- Lean 4 checks the limit of the nonlinear rates for a weak laser and the two statements on CAIN's formula [5]. It does not certify the numbers in the tables.
+- Lean 4 checks the limit of the nonlinear rates for a weak laser and the two statements on CAIN's formula [16]. It does not certify the numbers in the tables.
 
 ## 9. Limitations
 
@@ -137,7 +139,7 @@ escript comparison/lbl/totals.escript az
 escript comparison/lbl/totals.escript zz
 ```
 
-The argument is the process: aa for γγ → γγ, az for γγ → γZ, zz for γγ → ZZ. The rows for 500 and 1000 GeV, circular and linear, are those of Table 1. There are no random numbers. (The published column printed is that of the earlier paper [2], which differs in the last digit only.)
+The argument is the process: aa for γγ → γγ, az for γγ → γZ, zz for γγ → ZZ. The rows for 500 and 1000 GeV, circular and linear, are those of Table 1. There are no random numbers. (The published column printed is that of the earlier paper [13], which differs in the last digit only.)
 
 **Table 2, simulated beams**
 
@@ -153,7 +155,7 @@ The arguments are DISTANCE_MM, from the conversion to the collision, and XI2, th
 escript comparison/cain/compare.escript 400000
 ```
 
-The argument is the number of simulated electrons per case; "bins" after it prints every energy bin. CAIN's numbers are stored in comparison/cain/results.config, so CAIN itself is not needed. How they were made, with CAIN's input files, is described beside them [6].
+The argument is the number of simulated electrons per case; "bins" after it prints every energy bin. CAIN's numbers are stored in comparison/cain/results.config, so CAIN itself is not needed. How they were made, with CAIN's input files, is described beside them [17].
 
 ### Another energy, polarisation or parameter
 
@@ -182,7 +184,7 @@ LEAN_CHECK_SRC=../erlang-lean4 sh examples/lean/certify_all.sh \
 
 Every theorem must be reported as valid, and the last line must be "summary: 2 of 2 certificates valid".
 
-The published values with their inputs, and the points and seeds of the Monte Carlo runs, are in the same folder [6].
+The published values with their inputs, and the points and seeds of the Monte Carlo runs, are in the same folder [17].
 
 ## 11. Conclusion
 
@@ -192,13 +194,35 @@ The analytic results are confirmed apart from the linear γγ → γZ values and
 
 [1] S. G. Bondarenko, A. Issadykov, L. V. Kalinovskaya, A. A. Sapronov. A realistic photon spectra in polarized γγ processes in SANCphot. Eur. Phys. J. C 85, 1165 (2025). <https://arxiv.org/abs/2507.06791>
 
-[2] S. Bondarenko, L. Kalinovskaya, A. Sapronov. Monte-Carlo tool SANCphot for polarized γγ collision simulation (2022). <https://arxiv.org/abs/2201.04350>
+[2] ATLAS Collaboration. Observation of light-by-light scattering in ultraperipheral Pb+Pb collisions with the ATLAS detector. Phys. Rev. Lett. 123, 052001 (2019). <https://arxiv.org/abs/1904.03536>
 
-[3] Y. S. Tsai. Phys. Rev. D 48, 96 (1993). <https://doi.org/10.1103/PhysRevD.48.96>
+[3] CMS Collaboration. Evidence for light-by-light scattering and searches for axion-like particles in ultraperipheral PbPb collisions at 5.02 TeV. Phys. Lett. B 797 134826 (2019). <https://arxiv.org/abs/1810.04602>
 
-[4] K. Yokoya and others. CAIN, a Monte Carlo program for beam-beam interactions; source, version 2.4.2. <https://github.com/slaclab/cain>
+[4] B. Badelek, C. Blochinger, J. Blumlein and others. TESLA Technical Design Report, Part VI, Chapter 1: The Photon Collider at TESLA. Int.J.Mod.Phys.A19:5097-5186 (2004). <https://arxiv.org/abs/hep-ex/0108012>
 
-[5] Quanterall. The Lean 4 certificates of PQCF, with what each one covers. <https://github.com/quanterall/pqcf/blob/main/examples/lean/certificates/MANIFEST.md>
+[5] G. Jikia, A. Tkabladze. Photon-Photon Scattering at the Photon Linear Collider. Phys.Lett. B323 453-458 (1994). <https://arxiv.org/abs/hep-ph/9312228>
 
-[6] Quanterall. PQCF's comparison with CAIN: all tables, scripts and input. <https://github.com/quanterall/pqcf/blob/main/comparison/cain/README.md>
+[6] A. Andonov, A. Arbuzov, D. Bardin and others. SANCscope – v.1.00. Comput.Phys.Commun.174:481-517 (2006); Erratum-ibid.177:623-624,2007. <https://arxiv.org/abs/hep-ph/0411186>
+
+[7] D. Bardin, L. Kalinovskaya, V. Kolesnikov, E. Uglov. Light-by-light scattering in SANC. arXiv preprint (2006). <https://arxiv.org/abs/hep-ph/0611188>
+
+[8] D. Bardin, L. Kalinovskaya, E. Uglov. Standard Model light-by-light scattering in SANC: analytic and numeric evaluation. Phys.Atom.Nucl.73:1878-1888 (2010). <https://arxiv.org/abs/0911.5634>
+
+[9] A. I. Davydychev. Standard and hypergeometric representations for loop diagrams and the photon-photon scattering. arXiv preprint (1993). <https://arxiv.org/abs/hep-ph/9307323>
+
+[10] A. Denner, S. Dittmaier. Scalar one-loop 4-point integrals. Nucl.Phys.B844:199-242 (2011). <https://arxiv.org/abs/1005.2076>
+
+[11] T. Hahn, M. Perez-Victoria. Automatized One-Loop Calculations in 4 and D dimensions. Comput.Phys.Commun.118:153-165 (1999). <https://arxiv.org/abs/hep-ph/9807565>
+
+[12] A. Denner, S. Dittmaier. Electroweak Radiative Corrections for Collider Physics. arXiv preprint (2019). <https://arxiv.org/abs/1912.06823>
+
+[13] S. Bondarenko, L. Kalinovskaya, A. Sapronov. Monte-Carlo tool SANCphot for polarized γγ collision simulation (2022). <https://arxiv.org/abs/2201.04350>
+
+[14] Y. S. Tsai. Phys. Rev. D 48, 96 (1993). <https://doi.org/10.1103/PhysRevD.48.96>
+
+[15] K. Yokoya and others. CAIN, a Monte Carlo program for beam-beam interactions; source, version 2.4.2. <https://github.com/slaclab/cain>
+
+[16] Quanterall. The Lean 4 certificates of PQCF, with what each one covers. <https://github.com/quanterall/pqcf/blob/main/examples/lean/certificates/MANIFEST.md>
+
+[17] Quanterall. PQCF's comparison with CAIN: all tables, scripts and input. <https://github.com/quanterall/pqcf/blob/main/comparison/cain/README.md>
 

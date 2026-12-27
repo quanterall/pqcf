@@ -2,11 +2,13 @@ title: Polarised e⁺e⁻ → ZH recalculated: lowest order, hard photons and th
 date: 2026-12-27
 source: 1812.10965
 keywords: electroweak corrections, polarised beams, electron-positron collider, SANC, PQCF, reproduction, Higgs boson
-abstract: We recalculate the cross sections of e⁺e⁻ → ZH with polarised beams published by the SANC group [@1812.10965]: the lowest order, the hard photons and the complete correction of order α, all derived anew in PQCF. All 12 lowest-order values agree. The complete correction agrees within the printed error at 250 GeV, and within 0.03 % of the lowest-order cross section at 500 GeV. At 1 TeV PQCF is 0.15 to 0.18 % lower, a difference that we have not been able to explain. One hard-photon value at 250 GeV, 47.6 fb, contradicts the others in its own table and should be about 96.7 fb.
+abstract: We recalculate the cross sections of e⁺e⁻ → ZH with polarised beams published by the SANC group [@1812.10965]: the lowest order, the hard photons and the complete correction of order α, all derived anew in PQCF. All 12 lowest-order values agree. The complete correction agrees within the printed error at 250 GeV, and within 0.03 % of the lowest-order cross section at 500 GeV. At 1 TeV PQCF is 0.15 to 0.18 % lower. A later paper of the same group [@2001.10755] has values that agree with PQCF there, so the published 1 TeV corrections are the ones in doubt. One hard-photon value at 250 GeV, 47.6 fb, contradicts the others in its own table and should be about 96.7 fb.
 
 # Introduction
 
 ZH production is the main source of Higgs bosons at an electron-positron collider of 250 GeV. The SANC group has published its cross section with complete one-loop electroweak corrections for polarised beams [@1812.10965]. The paper gives the whole correction only, so a comparison tests the weak, virtual, soft and hard parts together.
+
+The corrections come from the group's system SANC [@hep-ph/0411186], and its generator ReneSANCe uses them for simulated events [@2001.10755]; the methods for such corrections are reviewed in [@1912.06823]. Polarised beams are planned for the linear colliders ILC [@1306.6352] and CLIC [@1202.5940], and [@hep-ph/0507011] describes what they are good for. The circular colliders CEPC [@1811.10545] and FCC-ee [@1905.05078] need the same cross sections with still higher precision. For the lowest order and the hard photons there are other programs to compare with, among them CalcHEP [@1207.6082] and WHIZARD [@0708.4233], which takes its amplitudes from O'Mega [@hep-ph/0102195].
 
 # What is compared
 
@@ -44,7 +46,17 @@ PQCF's correction is 0.15 to 0.18 % lower for every polarisation. Both parts of 
 
 @md comparison/ee/README.md | without polarisation: | * | * | 0.3,0.15,0.15,0.15 | The weak correction in per cent for a Higgs mass of 100 GeV, unpolarised, against SANC, Grace-Loop and Denner et al., who agree with each other to six digits [@zhold].
 
-A constant of 0.065 remains there. A change of the up quark's effective mass by 7 MeV gives a constant of this size, and the table's source does not state these masses, so the input is a likely cause, but this is not shown. A constant cannot explain a difference that appears at 1 TeV and not at 250 GeV. Its cause is open.
+A constant of 0.065 remains there. A change of the up quark's effective mass by 7 MeV gives a constant of this size, and the table's source does not state these masses, so the input is a likely cause, but this is not shown. A constant cannot explain a difference that appears at 1 TeV and not at 250 GeV.
+
+The question is settled by the group's own later paper on the generator ReneSANCe [@2001.10755]. It gives the one-loop cross sections at 1 TeV for fully polarised beams, from which those for any polarisation follow. The input is the same except for the Z mass, 91.1867 instead of 91.1876 GeV.
+
+@inline 0.34,0.12,0.12,0.12,0.12 | The complete correction at 1 TeV in per cent for the polarisations P(1), P(2). The second line is calculated from the table for 1 TeV in [@2001.10755].
+source | 0, 0 | −0.8, 0 | −0.8, −0.6 | −0.8, 0.6
+this paper (2018) | 20.97 | 11.31 | 16.84 | 9.57
+ReneSANCe (2020) | 20.80 | 11.14 | 16.69 | 9.39
+PQCF | 20.81 | 11.14 | 16.70 | 9.39
+
+PQCF and the later paper agree within 0.01 for all four. What was different in the calculation of the earlier paper is not known.
 
 # A misprint in the hard-photon table
 
@@ -160,4 +172,4 @@ The published values with their inputs, and the points and seeds of the Monte Ca
 
 # Conclusion
 
-The paper's results are confirmed at 250 GeV, the energy that matters most for this process, for all polarisations. At 1 TeV two separate calculations differ by 0.15 to 0.18 %. A table of the weak and photonic parts at that energy, which the paper does not have, would show where the difference comes from.
+The paper's results are confirmed at 250 GeV, the energy that matters most for this process, for all polarisations. At 1 TeV its corrections are 0.15 to 0.18 % too high: PQCF and the same group's later program agree with each other and not with them.
