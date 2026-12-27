@@ -11,7 +11,7 @@ We recalculate the structure constants of two heavy giant magnons and one light 
 
 ## 1. Introduction
 
-In the semiclassical limit, a three-point function of two heavy string states and one light state is the light state's vertex operator evaluated on the classical solution of the heavy ones [2]. The paper [1] does this for finite-size giant magnons on the subspaces CP¹ and RP³ of CP³, and for three kinds of light states: the dilaton with momentum j, primary scalars, and singlet scalars on higher string levels. The results are closed forms with hypergeometric functions, and expansions for a large but finite angular momentum J₁.
+In the semiclassical limit, a three-point function of two heavy string states and one light state is the light state's vertex operator evaluated on the classical solution of the heavy ones [2] [3] [4]. The paper [1] does this for finite-size giant magnons on the subspaces CP¹ and RP³ of CP³, and for three kinds of light states: the dilaton with momentum j, primary scalars, and singlet scalars on higher string levels. Giant magnons were found in [5], and those of finite size in [6]. Other three-point functions in this background are studied in [7], [8], [9] and [10]. The results are closed forms with hypergeometric functions, and expansions for a large but finite angular momentum J₁.
 
 Such formulas can be checked completely: each one is an integral over the string worldsheet. We compute the integrals, compare, and where a formula differs we look for the correct one.
 
@@ -24,13 +24,13 @@ We used version 2 of the arXiv paper, of 17 December 2017. We have not compared 
 
 ## 3. Method
 
-**The integrals.** On the giant magnon the vertex depends on the worldsheet time only through a power of 1/cosh and on the space coordinate only through χ. The structure constant is a product of two integrals. PQCF computes both by tanh-sinh quadrature (pq_quad) with 400-bit numbers (pq_mp) [3]. This uses only the vertex and the solution (2.14) or (2.21), not the paper's closed forms.
+**The integrals.** On the giant magnon the vertex depends on the worldsheet time only through a power of 1/cosh and on the space coordinate only through χ. The structure constant is a product of two integrals. PQCF computes both by tanh-sinh quadrature [11] (pq_quad) with 400-bit numbers (pq_mp) [12]. This uses only the vertex and the solution (2.14) or (2.21), not the paper's closed forms.
 
 **The closed forms** are computed by other methods: the Appell function by the paper's own double series (3.19), the hypergeometric function by its series, K and E by the arithmetic-geometric mean.
 
 **The expansions.** For a given momentum p and ε = 1e-10, eq. (3.10) is solved for v, and J₁ follows from (3.9). The coefficient of the exponential is the exact value minus the leading term, divided by the exponential. The next order changes it by about 1e-8, relative to its size.
 
-**Lean 4** is a proof assistant: its small kernel checks every step of a proof. The certificates were checked with lean-check, a service around Lean 4.36.0 and the library Mathlib [4].
+**Lean 4** [13] is a proof assistant: its small kernel checks every step of a proof. The certificates were checked with lean-check, a service around Lean 4.36.0 and the library Mathlib [14] [15].
 
 ## 4. Results
 
@@ -237,7 +237,7 @@ A valid verdict means that Lean accepts the proof of the statement in the file. 
 | Lean, Mathlib | 4.36.0, commit fc4f59e of Mathlib |
 | machine | aarch64, 20 cores, of which 6 were used |
 
-The files and the full output are in the folder comparison/hhl [5].
+The files and the full output are in the folder comparison/hhl [16].
 
 ## 10. Conclusion
 
@@ -247,11 +247,33 @@ The central results of the paper, the dilaton structure constants with momentum 
 
 [1] C. Ahn, P. Bozhilov. Some semiclassical structure constants for AdS₄ × CP³ (2017). <https://arxiv.org/abs/1712.04816>
 
-[2] R. Roiban, A. A. Tseytlin. On semiclassical computation of 3-point functions of closed string vertex operators in AdS₅ × S⁵. Phys. Rev. D 82, 106011 (2010). <https://arxiv.org/abs/1008.4921>
+[2] K. Zarembo. Holographic three-point functions of semiclassical states. JHEP 1009, 030 (2010). <https://arxiv.org/abs/1008.1059>
 
-[3] Quanterall. PQCF, exact and numerical calculation in Erlang and Rust. <https://github.com/quanterall/pqcf>
+[3] M. S. Costa, R. Monteiro, J. E. Santos, D. Zoakos. On three-point correlation functions in the gauge/gravity duality. JHEP 1011, 141 (2010). <https://arxiv.org/abs/1008.1070>
 
-[4] Quanterall. lean-check: Lean 4 proof checking for Erlang/OTP. <https://github.com/quanterall/erlang-lean4>
+[4] R. Roiban, A. A. Tseytlin. On semiclassical computation of 3-point functions of closed string vertex operators in AdS₅ × S⁵. Phys. Rev. D 82, 106011 (2010). <https://arxiv.org/abs/1008.4921>
 
-[5] Quanterall. PQCF's check of the structure constants of arXiv:1712.04816: program and output. <https://github.com/quanterall/pqcf/blob/main/comparison/hhl/README.md>
+[5] D. M. Hofman, J. Maldacena. Giant Magnons. J. Phys. A39, 13095 (2006). <https://arxiv.org/abs/hep-th/0604135>
+
+[6] G. Arutyunov, S. Frolov, M. Zamaklar. Finite-size Effects from Giant Magnons. Nucl. Phys. B778, 1 (2007). <https://arxiv.org/abs/hep-th/0606126>
+
+[7] D. Arnaudov, R. C. Rashkov. On semiclassical calculation of three-point functions in AdS₄ × CP³. Phys. Rev. D83, 066011 (2011). <https://arxiv.org/abs/1011.4669>
+
+[8] S. Hirano, C. Kristjansen, D. Young. Giant Gravitons on AdS₄ × CP³ and their Holographic Three-point Functions. JHEP 1207, 006 (2012). <https://arxiv.org/abs/1205.1959>
+
+[9] A. Bissi, C. Kristjansen, A. Martirosyan, M. Orselli. On Three-point Functions in the AdS₄/CFT₃ Correspondence. JHEP 1301, 137 (2013). <https://arxiv.org/abs/1211.1359>
+
+[10] B.-H. Lee, B. Gwak, C. Park. Correlation functions of the ABJM model (2012). <https://arxiv.org/abs/1211.5838>
+
+[11] H. Takahasi, M. Mori. Double exponential formulas for numerical integration. Publ. Res. Inst. Math. Sci. 9, 721 (1973). <https://doi.org/10.2977/prims/1195192451>
+
+[12] Quanterall. PQCF, exact and numerical calculation in Erlang and Rust. <https://github.com/quanterall/pqcf>
+
+[13] L. de Moura, S. Ullrich. The Lean 4 theorem prover and programming language. Automated Deduction, CADE 28, 625 (2021). <https://doi.org/10.1007/978-3-030-79876-5_37>
+
+[14] The mathlib Community. The Lean mathematical library. Proc. 9th ACM SIGPLAN Int. Conf. on Certified Programs and Proofs, 367 (2020). <https://doi.org/10.1145/3372885.3373824>
+
+[15] Quanterall. lean-check: Lean 4 proof checking for Erlang/OTP. <https://github.com/quanterall/erlang-lean4>
+
+[16] Quanterall. PQCF's check of the structure constants of arXiv:1712.04816: program and output. <https://github.com/quanterall/pqcf/blob/main/comparison/hhl/README.md>
 

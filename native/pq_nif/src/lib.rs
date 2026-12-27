@@ -20,6 +20,7 @@ pub mod hafnian;
 pub mod mesh;
 pub mod mfactor;
 pub mod mgcd;
+pub mod mpreal;
 pub mod num;
 pub mod perm;
 pub mod polymul;
@@ -39,7 +40,7 @@ mod atoms {
         max_photons, max_per_mode, max_clicks, truncated_mass, negative_probability, nonzero_mean_threshold,
         phaseshift, kerr, passive, displacement, squeezing, loss, fix_outcome, stream, singular_matrix, stream_ref, metropolis, burn_in, thin, chains, acceptance_rate,
         probability, photons, shared, thermal_loss, extra, device, cpu, gpu, auto, reason,
-        overflow, packing, q, add, mul, pow, rat, complex, expi, sym, exp, bad_prime, sub, singular, bad, failed, const_ = "const"
+        overflow, packing, q, add, mul, pow, rat, complex, expi, sym, exp, bad_prime, sub, singular, bad, failed, domain, no_convergence, bad_program, const_ = "const"
     }
 }
 
@@ -1965,6 +1966,89 @@ fn ee_hard_sum<'a>(env: Env<'a>, process: u8, v: Vec<f64>, lattice: Vec<f64>, n:
     Ok(guarded(env, || {
         let s = eehard::sum(&p, &mut x, n);
         if s.iter().all(|y| y.is_finite()) { (atoms::ok(), (s.to_vec(), x.to_vec())).encode(env) } else { error(env, atoms::non_finite()) }
+    }))
+}
+
+type RawMp = (rustler::BigInt, i64);
+
+fn mp_in(x: RawMp) -> mpreal::Mp {
+    mpreal::Mp { m: x.0, e: x.1 }
+}
+
+/// the operations of a program as pq_mpk:compile/2 numbers them: {Code, Integer, Exponent | Denominator | Slot}
+fn mp_program(ops: Vec<(u8, rustler::BigInt, rustler::BigInt)>) -> Option<Vec<mpreal::Op>> {
+    use mpreal::Op::*;
+    use num_traits::ToPrimitive;
+    ops.into_iter()
+        .map(|(c, a, b)| {
+            Some(match c {
+                0 => Const(mpreal::Mp { e: b.to_i64()?, m: a }),
+                1 => Rat(a, b),
+                2 => Load(a.to_usize()?),
+                3 => Store(a.to_usize()?),
+                4 => Add,
+                5 => Sub,
+                6 => Mul,
+                7 => Div,
+                8 => Pow,
+                9 => Neg,
+                10 => Sqrt,
+                11 => Exp,
+                12 => Log,
+                13 => Sin,
+                14 => Cos,
+                15 => Pi,
+                16 => EllK,
+                17 => EllE,
+                18 => EllPi,
+                19 => EllKc,
+                20 => EllEc,
+                21 => EllPic,
+                22 => Hyp2f1,
+                _ => return None,
+            })
+        })
+        .collect()
+}
+
+fn mp_out(env: Env, r: Result<mpreal::Mp, mpreal::Fail>) -> Term {
+    match r {
+        Ok(x) => (atoms::ok(), (x.m, x.e)).encode(env),
+        Err(mpreal::Fail::Domain(f)) => error(env, (atoms::domain(), f)),
+        Err(mpreal::Fail::NoConvergence) => (atoms::error(), atoms::no_convergence()).encode(env),
+        Err(mpreal::Fail::Cancelled) => (atoms::error(), atoms::cancelled()).encode(env),
+        Err(mpreal::Fail::Program) => (atoms::error(), atoms::bad_program()).encode(env),
+    }
+}
+
+/// mp_eval(Program, Slots, P) -> {ok, {M, E}} | {error, _}: the program's value at P bits
+#[rustler::nif(schedule = "DirtyCpu")]
+fn mp_eval<'a>(env: Env<'a>, ops: Vec<(u8, rustler::BigInt, rustler::BigInt)>, slots: Vec<RawMp>, p: u64) -> NifResult<Term<'a>> {
+    let prog = mp_program(ops).ok_or(rustler::Error::BadArg)?;
+    if !(8..=1_000_000).contains(&p) {
+        return Err(rustler::Error::BadArg);
+    }
+    let mut s: Vec<_> = slots.into_iter().map(mp_in).collect();
+    Ok(guarded(env, move || mp_out(env, mpreal::run(&prog, &mut s, p))))
+}
+
+/// mp_integrate(Program, Slots, Points, P, MaxLevel, Opts) -> {ok, {M, E}} | {error, _}: the integral over slot 0 from the
+/// first point to the last, in pieces between the points (increasing), by tanh-sinh quadrature to P bits
+#[rustler::nif(schedule = "DirtyCpu")]
+fn mp_integrate<'a>(
+    env: Env<'a>, ops: Vec<(u8, rustler::BigInt, rustler::BigInt)>, slots: Vec<RawMp>, points: Vec<RawMp>, p: u64, max_level: u32, opts: Term<'a>,
+) -> NifResult<Term<'a>> {
+    let prog = mp_program(ops).ok_or(rustler::Error::BadArg)?;
+    if !(8..=100_000).contains(&p) || max_level > 24 {
+        return Err(rustler::Error::BadArg);
+    }
+    let o = kernel_opts(opts)?;
+    let slots: Vec<_> = slots.into_iter().map(mp_in).collect();
+    let pts: Vec<_> = points.into_iter().map(mp_in).collect();
+    Ok(guarded(env, move || {
+        let cancel = cancelled_fn(&o);
+        let q = mpreal::Quad { prog: &prog, slots, p, max_level, threads: o.threads, cancel: &cancel };
+        mp_out(env, q.integrate(&pts))
     }))
 }
 
