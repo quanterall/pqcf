@@ -34,6 +34,7 @@ the input and what is printed; all these commands were run in a new clone. All r
 
 | paper | subject | result |
 | --- | --- | --- |
+| [hep-th/0008006](strings/arXiv_hep-th_0008006_exact_strings.pdf) | strings in backgrounds with Killing vectors | the equations and the exact solution agree; a factor in a constraint and a sign in the example are corrected |
 | [hep-th/0309215](strings/arXiv_hep-th_0309215_M2_AdS7_S4.pdf) | M2-branes on AdS₇ × S⁴ | the general formulas and the solutions in general gauges agree except for one sign; in linear gauges the energy is not constant |
 | [hep-th/0507149](strings/arXiv_hep-th_0507149_membrane_solutions.pdf) | membranes in a generic background and on AdS₄ × S⁷ | the method agrees except for one sign; two solutions need another modulus, one energy a factor 2 |
 | [hep-th/0511253](strings/arXiv_hep-th_0511253_membranes_g2.pdf) | rotating membranes on a G₂ manifold | the exact solutions agree except for two misprints; in one energy-charge relation the next term is positive, in another it is a logarithm |
@@ -56,6 +57,7 @@ the input and what is printed; all these commands were run in a new clone. All r
 | [1106.5656](strings/arXiv_1106.5656_magnon_LM.pdf) | finite-size giant magnons and the dilaton, Lunin-Maldacena background | agrees; one square root removed from (2.12) |
 | [1107.2645](strings/arXiv_1107.2645_magnon_momentum.pdf) | dilatons and primary scalars of momentum j | agrees; an exact form for the primary scalar with j = 1 is added |
 | [1108.3812](strings/arXiv_1108.3812_magnon_levels.pdf) | singlet scalars on higher string levels | agrees |
+| [1204.1322](strings/arXiv_1204.1322_three_point_AdS3.pdf) | 3-point function in Euclidean AdS₃ from the KZ equation | the solutions, the action and the constant agree; four side formulas are corrected |
 | [1212.3485](strings/arXiv_1212.3485_magnon_finite_size.pdf) | leading finite-size corrections, AdS₅ × S⁵ | agrees for primary scalars and dilatons, with one coefficient corrected; the coefficients for ten string levels are corrected and proved |
 | [1304.2139](strings/arXiv_1304.2139_magnon_TsT_finite_size.pdf) | leading finite-size corrections, TsT-deformed | primary scalars agree; the dilaton formula, five string levels, (A.3) and (A.4) are corrected |
 | [1404.7644](strings/arXiv_1404.7644_AdS3_S3_T4.pdf) | strings and dyonic giant magnons in AdS₃ × S³ × T⁴ with NS-NS flux | the dispersion relation agrees; five misprints, and the contribution of T⁴ is added to a Virasoro constraint |
