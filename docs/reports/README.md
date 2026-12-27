@@ -9,8 +9,12 @@ the input and what is printed; all these commands were run in a new clone. All r
 
 | paper | process | result |
 | --- | --- | --- |
+| [0810.2079](strings/arXiv_0810.2079_magnon_CP3.pdf) | dispersion relation of dyonic giant magnons, AdS₄ × CP³ | the string result agrees; a factor 2 in the energy (2.15); numerical factors and the length in the Lüscher forms on p. 11 |
+| [1005.2508](strings/arXiv_1005.2508_magnon_twisted.pdf) | dispersion relation of dyonic giant magnons, TsT-transformed AdS₅ × S⁵ | agrees; the constant Λ is 1/2; three misprints corrected |
+| [1106.3686](strings/arXiv_1106.3686_magnon_CP3_gamma.pdf) | dispersion relation of dyonic giant magnons, γ-deformed AdS₄ × CP³ | agrees; one factor in (3.4) |
 | [1212.3105](sanc/arXiv_1212.3105_Zggg.pdf) | γγ → γZ | 11 curves agree to about 1 % or better |
 | [1709.05978](sanc/arXiv_1709.05978_ggZZ.pdf) | γγ → ZZ | 4 curves agree to about 1 % or better; the printed flux factors are those of γZ |
+| [1711.09252](strings/arXiv_1711.09252_magnon_Schrodinger.pdf) | giant magnon-like string in Sch₅ × S⁵ | agrees at infinite size and for β = 0; for β ≠ 0 the leading finite-size correction is a power of 1/J, not exponential |
 | [1801.00125](sanc/arXiv_1801.00125_bhabha.pdf) | e⁺e⁻ → e⁺e⁻ | lowest order and hard photons agree, with M_Z = 91.1867 GeV instead of the printed 91.1876 |
 | [1812.10965](sanc/arXiv_1812.10965_ZH.pdf) | e⁺e⁻ → ZH | agrees at 250 GeV; at 1 TeV 0.15 to 0.18 % lower, where the group's later paper agrees with PQCF; one misprint |
 | [2001.10755](sanc/arXiv_2001.10755_ReneSANCe.pdf) | e⁺e⁻ → e⁺e⁻, ZH, polarised | all ZH values agree at all energies; Bhabha lowest order and hard photons agree; one misprint |
