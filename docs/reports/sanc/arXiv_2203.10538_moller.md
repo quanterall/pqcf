@@ -13,6 +13,8 @@ We recalculate the lowest-order cross sections of polarised e⁻e⁻ → e⁻e�
 
 Møller scattering of polarised beams measures the weak mixing angle, and its antimuon counterpart is proposed for μTRISTAN, a collider of positive muons. The SANC group has published both with one-loop electroweak corrections [1].
 
+The corrections come from the group's system SANC [2], and its generator ReneSANCe uses them for simulated events [3]; the methods for such corrections are reviewed in [4]. Polarised beams are planned for the linear colliders ILC [5] and CLIC [6], and [7] describes what they are good for. The circular colliders CEPC [8] and FCC-ee [9] need the same cross sections with still higher precision. For the lowest order and the hard photons there are other programs to compare with, among them CalcHEP [10] and WHIZARD [11], which takes its amplitudes from O'Mega [12].
+
 ## 2. What is compared
 
 - **Compared**: the lowest-order cross sections of the paper's Table 2 (e⁻e⁻, 18 values) and Table 3 (μ⁺μ⁺, 9 values), and the hard-photon cross sections of its Table 1 (5 values of each of three programs).
@@ -83,7 +85,7 @@ The table for μ⁺μ⁺ has the larger cross section for P = −0.8, −0.8, as
 
 - Photon exchange alone is compared with its closed form at four angles, and the cross section is symmetric in the angle, as it must be for equal particles.
 - The hard-photon amplitudes vanish when the photon's polarisation is replaced by its momentum, and for a small ω the cross section depends on it as the soft-photon factor says.
-- Lean 4, a proof assistant, checks the algebra on which the programs rely, for all values of the variables: for this process the dependence on the polarisations, the couplings, the propagators and the sampling densities [2]. It does not certify the numbers in the tables, which are double-precision or Monte Carlo results.
+- Lean 4, a proof assistant, checks the algebra on which the programs rely, for all values of the variables: for this process the dependence on the polarisations, the couplings, the propagators and the sampling densities [13]. It does not certify the numbers in the tables, which are double-precision or Monte Carlo results.
 
 ## 7. Limitations
 
@@ -167,7 +169,7 @@ LEAN_CHECK_SRC=../erlang-lean4 sh examples/lean/certify_all.sh \
 
 Every theorem must be reported as valid, and the last line must be "summary: 2 of 2 certificates valid".
 
-The published values with their inputs, and the points and seeds of the Monte Carlo runs, are in the same folder [3].
+The published values with their inputs, and the points and seeds of the Monte Carlo runs, are in the same folder [14].
 
 ## 9. Conclusion
 
@@ -177,7 +179,29 @@ The lowest-order and the hard-photon values of the paper are confirmed. The mean
 
 [1] S. G. Bondarenko, L. V. Kalinovskaya, L. A. Rumyantsev, V. L. Yermolchyk. One-loop electroweak radiative corrections to polarized Møller scattering (2022). <https://arxiv.org/abs/2203.10538>
 
-[2] Quanterall. The Lean 4 certificates of PQCF, with what each one covers. <https://github.com/quanterall/pqcf/blob/main/examples/lean/certificates/MANIFEST.md>
+[2] A. Andonov, A. Arbuzov, D. Bardin and others. SANCscope – v.1.00. Comput.Phys.Commun.174:481-517 (2006); Erratum-ibid.177:623-624,2007. <https://arxiv.org/abs/hep-ph/0411186>
 
-[3] Quanterall. PQCF's comparison with seven SANC papers on e⁺e⁻ and e⁻e⁻ processes: all tables, scripts and input. <https://github.com/quanterall/pqcf/blob/main/comparison/ee/README.md>
+[3] R. Sadykov, V. Yermolchyk. Polarized NLO EW e⁺e⁻ cross section calculations with ReneSANCe-v1.0.0. arXiv preprint (2020). <https://arxiv.org/abs/2001.10755>
+
+[4] A. Denner, S. Dittmaier. Electroweak Radiative Corrections for Collider Physics. arXiv preprint (2019). <https://arxiv.org/abs/1912.06823>
+
+[5] H. Baer, T. Barklow, K. Fujii and others. The International Linear Collider Technical Design Report - Volume 2: Physics. arXiv preprint (2013). <https://arxiv.org/abs/1306.6352>
+
+[6] L. Linssen, A. Miyamoto, M. Stanitzki, H. Weerts. Physics and Detectors at CLIC: CLIC Conceptual Design Report. arXiv preprint (2012). <https://arxiv.org/abs/1202.5940>
+
+[7] G. Moortgat-Pick, T. Abe, G. Alexander and others. The role of polarized positrons and electrons in revealing fundamental interactions at the Linear Collider. Phys.Rept.460:131-243 (2008). <https://arxiv.org/abs/hep-ph/0507011>
+
+[8] The CEPC Study Group. CEPC Conceptual Design Report: Volume 2 - Physics & Detector. arXiv preprint (2018). <https://arxiv.org/abs/1811.10545>
+
+[9] A. Blondel, J. Gluza, S. Jadach and others. Theory for the FCC-ee: Report on the 11th FCC-ee Workshop. CERN Yellow Reports: Monographs, CERN-2020-003 (2019). <https://arxiv.org/abs/1905.05078>
+
+[10] A. Belyaev, N. D. Christensen, A. Pukhov. CalcHEP 3.4 for collider physics within and beyond the Standard Model. arXiv preprint (2012). <https://arxiv.org/abs/1207.6082>
+
+[11] W. Kilian, T. Ohl, J. Reuter. WHIZARD: Simulating Multi-Particle Processes at LHC and ILC. Eur.Phys.J.C71:1742 (2011). <https://arxiv.org/abs/0708.4233>
+
+[12] M. Moretti, T. Ohl, J. Reuter. O'Mega: An Optimizing Matrix Element Generator. arXiv preprint (2001). <https://arxiv.org/abs/hep-ph/0102195>
+
+[13] Quanterall. The Lean 4 certificates of PQCF, with what each one covers. <https://github.com/quanterall/pqcf/blob/main/examples/lean/certificates/MANIFEST.md>
+
+[14] Quanterall. PQCF's comparison with seven SANC papers on e⁺e⁻ and e⁻e⁻ processes: all tables, scripts and input. <https://github.com/quanterall/pqcf/blob/main/comparison/ee/README.md>
 

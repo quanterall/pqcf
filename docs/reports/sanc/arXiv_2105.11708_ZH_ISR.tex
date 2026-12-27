@@ -1,0 +1,251 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[utf8]{inputenc}\usepackage[T1]{fontenc}\usepackage{lmodern}\usepackage{mathptmx}\usepackage{textcomp}\makeatletter\begingroup\catcode39=13 \gdef\straight{\catcode39=13 \def'{\textquotesingle}}\endgroup\g@addto@macro\@noligs{\straight}\makeatother\usepackage[margin=2.2cm]{geometry}
+\usepackage{amsmath,amssymb,booktabs,longtable,array,xcolor}\usepackage[font=small,labelfont=bf]{caption}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\setlength{\emergencystretch}{3em}
+\title{\textbf{e\ensuremath{^{+}}e\ensuremath{^{-}} \ensuremath{\rightarrow} ZH beyond one loop recalculated: radiation logarithms to the fourth order and three electroweak schemes of arXiv:2105.11708}}
+\author{Quanterall}
+\date{2026-12-27\\ \small Preprint. Calculated with PQCF; the text was written by an AI system from the calculations and is not yet reviewed by a specialist}
+\begin{document}\maketitle
+\begin{abstract}
+We recalculate the higher-order corrections to e\ensuremath{^{+}}e\ensuremath{^{-}} \ensuremath{\rightarrow} ZH published by the SANC group \cite{p1}: the leading logarithms of photon and lepton-pair radiation from the second to the fourth order at 240 and 250 GeV, and the weak corrections in three electroweak schemes. PQCF uses its own method for the logarithms, without a cut between soft and hard photons. All 14 published logarithmic corrections agree within 0.0015 \% of the cross section, that is 1.5 units of the last printed digit, and all 18 values of the scheme comparison agree within two units. Two points in the formulas are questioned: the coefficient of one third-order term, which has no visible effect on the numbers, and the logarithm used for muon pairs, which changes the correction by 0.03 to 0.04 \%.
+\end{abstract}
+\noindent\textbf{Keywords:} electroweak corrections, initial-state radiation, leading logarithms, structure functions, electron-positron collider, SANC, PQCF, reproduction, Higgs boson
+
+\section{Introduction}
+A Higgs factory at 240 to 250 GeV will measure the cross section of e\ensuremath{^{+}}e\ensuremath{^{-}} \ensuremath{\rightarrow} ZH to a few tenths of a per cent. The threshold is near, so photons radiated by the beams change the cross section strongly, and one order of perturbation theory is not enough. The SANC group has added the leading logarithms of the higher orders to its one-loop calculation \cite{p2} and has compared three choices of the electroweak input parameters \cite{p1}.
+
+
+The corrections come from the group's system SANC \cite{p3} and are used in its generator ReneSANCe \cite{p4}. Structure functions of the electron in this approximation are treated in \cite{p5}; the complete second order of initial-state radiation, beyond the logarithms, is known as well \cite{p6}. The methods for electroweak corrections are reviewed in \cite{p7}, and mixed corrections of the strong and electroweak interactions to this process were calculated in \cite{p8,p9}. The colliders for which such precision is needed are CEPC \cite{p10}, FCC-ee \cite{p11} and ILC \cite{p12}.
+
+
+\section{What is compared}
+\begin{itemize}
+\item \textbf{Compared}: the corrections by photons and pairs at 240 and 250 GeV, order by order (14 values and 2 sums), the sums for two other scales of the logarithm (4), the convergence of the series (8), and the lowest order, the weak correction and their sum in the schemes \ensuremath{\alpha}(0), G\ensuremath{\mu} and \ensuremath{\alpha}(MZ) (18).
+\item \textbf{Not compared}: the two exponentiated forms of the structure functions, and the energy dependence, which the paper shows as figures.
+\end{itemize}
+
+\section{Method}
+In the leading logarithmic approximation each beam electron keeps the fraction x of its energy with the probability density D(x), the structure function. The cross section is that at the reduced energy, summed over both beams. The orders of D are built from the splitting function P(x) = (1 + x²)/(1 \ensuremath{-} x), regularised at x = 1, and a kernel R(x) for an electron that comes from a photon which comes from an electron. With \ensuremath{\ell} = (\ensuremath{\alpha}/2\ensuremath{\pi})(L \ensuremath{-} 1) for photons, \ensuremath{\ell} = (\ensuremath{\alpha}/2\ensuremath{\pi})L for pairs, and L = log(s/m²) with the electron's mass m, the two beams together give
+
+
+\begin{itemize}
+\item photons, order n: \ensuremath{\ell}\ensuremath{^{n}} 2\ensuremath{^{n}}/n! P\ensuremath{^{n}}, where powers are convolutions;
+\item pairs, order 2: \ensuremath{\ell}² (2/3 P + R);
+\item pairs, order 3: \ensuremath{\ell}³ (4/3 P² + 8/27 P + 5/3 P·R + 2c R), with a coefficient c that is discussed below.
+\end{itemize}
+The usual way is to split P at a small photon energy into a soft and a hard part. PQCF lets the operators act on the cross section instead of on D: f(y) = \ensuremath{\sigma}(ys)/\ensuremath{\sigma}(s) is kept as a polynomial in a variable that is regular at the threshold, P and R become matrices on its values, and the n-th order is the n-th power of a matrix. No cut is needed, and the numbers do not change when the number of points is raised from 40 to 64.
+
+
+The weak corrections are those of our report on the one-loop paper \cite{p2}, derived anew in PQCF. In the scheme \ensuremath{\alpha}(MZ) the running of the charge to 1/129.02, and in G\ensuremath{\mu} the correction \ensuremath{\Delta}r to the muon's decay, is taken out once for each power of \ensuremath{\alpha} of the lowest order; the coupling inside the loops stays \ensuremath{\alpha}(0).
+
+
+\section{Radiation order by order}
+{\small\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.060\textwidth}>{\raggedright\arraybackslash}p{0.090\textwidth}>{\raggedright\arraybackslash}p{0.070\textwidth}>{\raggedright\arraybackslash}p{0.080\textwidth}>{\raggedright\arraybackslash}p{0.080\textwidth}>{\raggedright\arraybackslash}p{0.080\textwidth}>{\raggedright\arraybackslash}p{0.080\textwidth}>{\raggedright\arraybackslash}p{0.080\textwidth}>{\raggedright\arraybackslash}p{0.080\textwidth}>{\raggedright\arraybackslash}p{0.080\textwidth}@{}}
+\caption{The leading logarithms in per cent of the lowest order.}\\\toprule
+\textbf{\ensuremath{\surd}s, GeV} & \textbf{} & \textbf{\ensuremath{\gamma}, L²} & \textbf{e\ensuremath{^{+}}e\ensuremath{^{-}}, L²} & \textbf{\ensuremath{\mu}\ensuremath{^{+}}\ensuremath{\mu}\ensuremath{^{-}}, L²} & \textbf{\ensuremath{\gamma}, L³} & \textbf{e\ensuremath{^{+}}e\ensuremath{^{-}}, L³} & \textbf{\ensuremath{\mu}\ensuremath{^{+}}\ensuremath{\mu}\ensuremath{^{-}}, L³} & \textbf{\ensuremath{\gamma}, L\ensuremath{^{4}}} & \textbf{sum} \\\midrule
+\endfirsthead\toprule
+\textbf{\ensuremath{\surd}s, GeV} & \textbf{} & \textbf{\ensuremath{\gamma}, L²} & \textbf{e\ensuremath{^{+}}e\ensuremath{^{-}}, L²} & \textbf{\ensuremath{\mu}\ensuremath{^{+}}\ensuremath{\mu}\ensuremath{^{-}}, L²} & \textbf{\ensuremath{\gamma}, L³} & \textbf{e\ensuremath{^{+}}e\ensuremath{^{-}}, L³} & \textbf{\ensuremath{\mu}\ensuremath{^{+}}\ensuremath{\mu}\ensuremath{^{-}}, L³} & \textbf{\ensuremath{\gamma}, L\ensuremath{^{4}}} & \textbf{sum} \\\midrule
+\endhead\bottomrule\endfoot
+{}240 & published & 0.500(1) & \ensuremath{-}0.163(1) & \ensuremath{-}0.097(1) & 0.078(1) & 0.008(1) & 0.005(1) & \ensuremath{-}0.010(1) & 0.322(1) \\
+{} & PQCF & 0.5014 & \ensuremath{-}0.1632 & \ensuremath{-}0.0966 & 0.0779 & 0.0084 & 0.0050 & \ensuremath{-}0.0099 & 0.3230 \\
+{}250 & published & \ensuremath{-}0.099(1) & \ensuremath{-}0.119(1) & \ensuremath{-}0.070(1) & 0.094(1) & \ensuremath{-}0.004(1) & \ensuremath{-}0.003(1) & \ensuremath{-}0.007(1) & \ensuremath{-}0.207(1) \\
+{} & PQCF & \ensuremath{-}0.0982 & \ensuremath{-}0.1186 & \ensuremath{-}0.0703 & 0.0934 & \ensuremath{-}0.0043 & \ensuremath{-}0.0026 & \ensuremath{-}0.0070 & \ensuremath{-}0.2075 \\
+\end{longtable}}
+The muon pairs are calculated here as the published numbers require: see the section on open points.
+
+{\small\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.150\textwidth}>{\raggedright\arraybackslash}p{0.150\textwidth}>{\raggedright\arraybackslash}p{0.200\textwidth}>{\raggedright\arraybackslash}p{0.200\textwidth}@{}}
+\caption{The sum of all these corrections in per cent when the logarithm's scale is not \ensuremath{\surd}s.}\\\toprule
+\textbf{\ensuremath{\surd}s, GeV} & \textbf{scale} & \textbf{published} & \textbf{PQCF} \\\midrule
+\endfirsthead\toprule
+\textbf{\ensuremath{\surd}s, GeV} & \textbf{scale} & \textbf{published} & \textbf{PQCF} \\\midrule
+\endhead\bottomrule\endfoot
+{}240 & 2\ensuremath{\surd}s & 0.361(1) & 0.3615 \\
+{}240 & \ensuremath{\surd}s/2 & 0.286(1) & 0.2870 \\
+{}250 & 2\ensuremath{\surd}s & \ensuremath{-}0.228(1) & \ensuremath{-}0.2285 \\
+{}250 & \ensuremath{\surd}s/2 & \ensuremath{-}0.187(1) & \ensuremath{-}0.1872 \\
+\end{longtable}}
+{\small\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.120\textwidth}>{\raggedright\arraybackslash}p{0.140\textwidth}>{\raggedright\arraybackslash}p{0.120\textwidth}>{\raggedright\arraybackslash}p{0.120\textwidth}>{\raggedright\arraybackslash}p{0.120\textwidth}>{\raggedright\arraybackslash}p{0.120\textwidth}@{}}
+\caption{The cross section with photon radiation up to the order N. The paper divides by its exponentiated form of the third order, PQCF by its own sum of eight orders.}\\\toprule
+\textbf{\ensuremath{\surd}s, GeV} & \textbf{} & \textbf{N = 1} & \textbf{N = 2} & \textbf{N = 3} & \textbf{N = 4} \\\midrule
+\endfirsthead\toprule
+\textbf{\ensuremath{\surd}s, GeV} & \textbf{} & \textbf{N = 1} & \textbf{N = 2} & \textbf{N = 3} & \textbf{N = 4} \\\midrule
+\endhead\bottomrule\endfoot
+{}240 & published & 0.9934 & 0.9993 & 1.0002 & 1.0001 \\
+{} & PQCF & 0.9933 & 0.9992 & 1.0001 & 1.0000 \\
+{}250 & published & 1.0001 & 0.9990 & 1.0000 & 0.9999 \\
+{} & PQCF & 1.0001 & 0.9990 & 1.0001 & 1.0000 \\
+\end{longtable}}
+The different denominators explain differences of 0.0001 in the last table. Both show that four orders give the cross section to 10\ensuremath{^{-}}\ensuremath{^{4}}.
+
+
+\section{Three electroweak schemes}
+{\small\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.080\textwidth}>{\raggedright\arraybackslash}p{0.090\textwidth}>{\raggedright\arraybackslash}p{0.120\textwidth}>{\raggedright\arraybackslash}p{0.100\textwidth}>{\raggedright\arraybackslash}p{0.110\textwidth}>{\raggedright\arraybackslash}p{0.100\textwidth}>{\raggedright\arraybackslash}p{0.120\textwidth}>{\raggedright\arraybackslash}p{0.100\textwidth}@{}}
+\caption{Lowest order, weak correction and their sum in three schemes.}\\\toprule
+\textbf{\ensuremath{\surd}s, GeV} & \textbf{scheme} & \textbf{lowest order, fb} & \textbf{PQCF} & \textbf{weak, \%} & \textbf{PQCF} & \textbf{sum, fb} & \textbf{PQCF} \\\midrule
+\endfirsthead\toprule
+\textbf{\ensuremath{\surd}s, GeV} & \textbf{scheme} & \textbf{lowest order, fb} & \textbf{PQCF} & \textbf{weak, \%} & \textbf{PQCF} & \textbf{sum, fb} & \textbf{PQCF} \\\midrule
+\endhead\bottomrule\endfoot
+{}240 & \ensuremath{\alpha}(0) & 225.74(1) & 225.73 & 2.72(1) & 2.724 & 231.88(1) & 231.88 \\
+{} & G\ensuremath{\mu} & 240.43(1) & 240.43 & \ensuremath{-}2.99(1) & \ensuremath{-}2.988 & 233.25(1) & 233.25 \\
+{} & \ensuremath{\alpha}(MZ) & 254.65(1) & 254.66 & \ensuremath{-}8.97(1) & \ensuremath{-}8.975 & 231.80(1) & 231.80 \\
+{}250 & \ensuremath{\alpha}(0) & 225.59(1) & 225.59 & 2.47(1) & 2.473 & 231.17(1) & 231.17 \\
+{} & G\ensuremath{\mu} & 240.27(1) & 240.27 & \ensuremath{-}3.24(1) & \ensuremath{-}3.239 & 232.49(1) & 232.49 \\
+{} & \ensuremath{\alpha}(MZ) & 254.49(1) & 254.49 & \ensuremath{-}9.22(1) & \ensuremath{-}9.226 & 231.01(1) & 231.01 \\
+\end{longtable}}
+The lowest order and the correction agree in all schemes. The spread of the sums, 0.6 \% between the lowest and the highest, is a measure of the missing second order of the weak corrections.
+
+
+\section{Two open points}
+\begin{itemize}
+\item \textbf{The coefficient c.} The paper prints \ensuremath{-}1/9 for the term R in the third order of D. Expanding the evolution equations of electrons and photons, with the same running coupling everywhere, gives 2/9: \ensuremath{-}1/9 from the vacuum polarisation of the exchanged photon and +1/3 from the running of the coupling. The other coefficients of the paper follow from the same expansion. Lean 4 checks it \cite{p13}. The term changes the ZH cross section by less than 0.0001 \%, so the published numbers of this paper cannot decide between the two. Those of the group's later paper on muon pairs at 5 and 7 GeV \cite{p14} can: they were calculated with \ensuremath{-}1/9, and two of them would be 0.003 \% larger with 2/9.
+\item \textbf{Muon pairs.} The published corrections by \ensuremath{\mu}\ensuremath{^{+}}\ensuremath{\mu}\ensuremath{^{-}} pairs are those by e\ensuremath{^{+}}e\ensuremath{^{-}} pairs times L(\ensuremath{\mu})/L(e), with L(\ensuremath{\mu}) = log(s/m²) for the muon's mass; this is how the table above is calculated. We expect another logarithm. The mass of the pair cuts off the collinear radiation of the heavy photon as well, which gives L(\ensuremath{\mu})² instead of L(e)·L(\ensuremath{\mu}), and an incoming electron cannot turn into a muon that annihilates with the other beam's positron, so the term R should be absent. The next table shows the effect.
+\end{itemize}
+{\small\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.120\textwidth}>{\raggedright\arraybackslash}p{0.360\textwidth}>{\raggedright\arraybackslash}p{0.320\textwidth}@{}}
+\caption{The correction by muon pairs in the second order, per cent.}\\\toprule
+\textbf{\ensuremath{\surd}s, GeV} & \textbf{with L(e)·L(\ensuremath{\mu}) and the singlet term, as published} & \textbf{with L(\ensuremath{\mu})² and without it} \\\midrule
+\endfirsthead\toprule
+\textbf{\ensuremath{\surd}s, GeV} & \textbf{with L(e)·L(\ensuremath{\mu}) and the singlet term, as published} & \textbf{with L(\ensuremath{\mu})² and without it} \\\midrule
+\endhead\bottomrule\endfoot
+{}240 & \ensuremath{-}0.0966 & \ensuremath{-}0.0576 \\
+{}250 & \ensuremath{-}0.0703 & \ensuremath{-}0.0425 \\
+\end{longtable}}
+
+\section{How the calculation is checked}
+\begin{itemize}
+\item On powers of the energy the operators P and R have known eigenvalues, which PQCF reproduces to 10\ensuremath{^{-}}\ensuremath{^{5}}.
+\item The first order agrees to 10\ensuremath{^{-}}\ensuremath{^{8}} with a direct integration over the photon's energy.
+\item Lean 4, a proof assistant, checks the expansion of the evolution equations up to the third order, the product form of the kernel R and the conservation of momentum \cite{p13}. It does not certify the numbers in the tables, which are double-precision results.
+\end{itemize}
+
+\section{Limitations}
+\begin{itemize}
+\item This is a comparison of numbers. Agreement shows that two calculations made separately give the same result for the same input; it does not show that the input or the model describes nature.
+\item The differences and questions raised here have not yet been discussed with the authors.
+\item The text was written by an AI system from the calculations and has not been reviewed by a specialist.
+\item Only leading logarithms are treated here. The part of the first order without a logarithm is in the one-loop calculation; from the second order on it is neglected, as in the paper.
+\end{itemize}
+
+\section{How to reproduce the results}
+\subsection{What you need}
+
+A Linux machine with git, Erlang/OTP 27 and rebar3. Nothing else is needed for the numbers: no SANC program, no Python and no Rust. The commands below were run in a new clone at the commit given.
+
+
+{\footnotesize\begin{verbatim}
+git clone https://github.com/quanterall/pqcf.git
+cd pqcf
+git checkout 4af9dd6
+rebar3 compile
+\end{verbatim}}
+
+
+All further commands are run in this folder. Without the checkout the newest version is used, which should give the same numbers.
+
+
+\subsection{Input parameters}
+{\small\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.420\textwidth}>{\raggedright\arraybackslash}p{0.420\textwidth}@{}}
+\caption{The input of the calculation.}\\\toprule
+\textbf{quantity} & \textbf{value} \\\midrule
+\endfirsthead\toprule
+\textbf{quantity} & \textbf{value} \\\midrule
+\endhead\bottomrule\endfoot
+{}fine structure constant \ensuremath{\alpha}(0) & 1/137.03599976 \\
+{}G\ensuremath{\mu}; \ensuremath{\alpha}(MZ) & 1.16637·10\ensuremath{^{-}}\ensuremath{^{5}} GeV\ensuremath{^{-}}²; 1/129.02 \\
+{}W mass & 80.4514958 GeV \\
+{}Z mass; Z width & 91.1876 GeV; 2.49977 GeV \\
+{}Higgs mass & 125 GeV \\
+{}electron; muon mass & 0.51099907 MeV; 105.658389 MeV \\
+{}light quarks u, d, s & 0.062, 0.083, 0.215 GeV \\
+{}c, b, t quarks; \ensuremath{\tau} lepton & 1.5, 4.7, 173.8 GeV; 1.77705 GeV \\
+{}cuts & none \\
+\end{longtable}}
+The paper refers for its input to the one-loop paper \cite{p2}.
+
+
+\subsection{The commands}
+
+\textbf{All tables}
+
+
+{\footnotesize\begin{verbatim}
+escript comparison/sanc/zh.escript
+\end{verbatim}}
+
+
+The script has no parameters and takes about a second. It prints the five tables of this report in the same order as here, with the published values beside PQCF's. Its output is stored in comparison/sanc/results/zh.md.
+
+
+\subsection{Another energy, polarisation or parameter}
+
+The logarithms at 365 GeV, for example, need the energy in the third line. P holds the constants, and the option order =\ensuremath{>} N of pq\_qed\_ll:moments the number of photon orders.
+
+
+{\footnotesize\begin{verbatim}
+erl -noshell -pa _build/default/lib/pq/ebin -eval '
+P = #{alpha => 1 / 137.03599976, mw => 80.4514958, mz => 91.1876,
+      gz => 2.49977, mh => 125.0},
+E = 365.0, Me = 0.51099907e-3, Y0 = math:pow((91.1876 + 125.0) / E, 2),
+S = fun(X) -> pq_ee_born:total(higgs_z, X, {0, 0}, #{parameters => P}) end,
+F = fun(Y) -> S(E * math:sqrt(max(Y, Y0 * (1 + 1.0e-13)))) / S(E) end,
+L = fun(Shift) -> pq_qed_ll:log_factor(1 / 137.03599976, E * E / (Me * Me), Shift) end,
+C = pq_qed_ll:corrections(pq_qed_ll:moments(F, Y0, #{}), #{photon => L(1), pair => L(0)}),
+[io:format("~p: ~s~n", [K, [io_lib:format("~9.4f", [100 * X]) || X <- V]])
+ || {K, V} <- lists:sort(maps:to_list(C))],
+halt().'
+\end{verbatim}}
+
+
+This prints the pairs' second and third order and the photons' first to fourth order in per cent:
+
+
+{\footnotesize\begin{verbatim}
+pairs:    0.1176  -0.0238
+photons:    6.0918  -0.8919   0.0034   0.0023
+\end{verbatim}}
+
+
+The coefficient c is 2/9 here; the option singlet =\ensuremath{>} -1/9 of pq\_qed\_ll:corrections takes the paper's.
+
+
+\subsection{The Lean 4 certificates}
+
+This part needs Docker, about 12 GB of disk and 16 GB of memory; the image takes 15 to 30 minutes to build the first time.
+
+
+{\footnotesize\begin{verbatim}
+git clone https://github.com/quanterall/erlang-lean4.git ../erlang-lean4
+docker build -t lean-check ../erlang-lean4/docker
+LEAN_CHECK_SRC=../erlang-lean4 sh examples/lean/certify_all.sh \
+    ee_ll.lean ee_weak_zh.lean
+\end{verbatim}}
+
+
+Every theorem must be reported as valid, and the last line must be \textquotedbl{}summary: 2 of 2 certificates valid\textquotedbl{}.
+
+
+The scripts and the published values are in the folder comparison/sanc \cite{p15}.
+
+
+\section{Conclusion}
+The higher-order corrections of the paper are confirmed by a different method, as are its weak corrections in three schemes. For the precision of 0.1 \% planned at Higgs factories the muon pairs' logarithm should be settled: it changes the cross section by up to 0.04 \%.
+
+
+\begin{thebibliography}{99}\small
+\bibitem{p1} A. Arbuzov, S. Bondarenko, L. Kalinovskaya, R. Sadykov, V. Yermolchyk. Electroweak effects in e\ensuremath{^{+}} e\ensuremath{^{-}} \ensuremath{\rightarrow} Z H process. arXiv preprint (2021). \href{https://arxiv.org/abs/2105.11708}{arXiv:2105.11708}.
+\bibitem{p2} S. Bondarenko, Ya. Dydyshka, L. Kalinovskaya, L. Rumyantsev, R. Sadykov, V. Yermolchyk. One-loop electroweak radiative corrections to polarized e\ensuremath{^{+}}e\ensuremath{^{-}} \ensuremath{\rightarrow} ZH. Phys. Rev. D 100, 073002 (2019). \href{https://arxiv.org/abs/1812.10965}{arXiv:1812.10965}.
+\bibitem{p3} A. Andonov, A. Arbuzov, D. Bardin and others. SANCscope -- v.1.00. Comput.Phys.Commun.174:481-517 (2006); Erratum-ibid.177:623-624,2007. \href{https://arxiv.org/abs/hep-ph/0411186}{arXiv:hep-ph/0411186}.
+\bibitem{p4} R. Sadykov, V. Yermolchyk. Polarized NLO EW e\ensuremath{^{+}}e\ensuremath{^{-}} cross section calculations with ReneSANCe-v1.0.0. arXiv preprint (2020). \href{https://arxiv.org/abs/2001.10755}{arXiv:2001.10755}.
+\bibitem{p5} A. B. Arbuzov. Non-singlet splitting functions in QED. Phys.Lett.B470:252-258 (1999). \href{https://arxiv.org/abs/hep-ph/9908361}{arXiv:hep-ph/9908361}.
+\bibitem{p6} J. Blümlein, A. De Freitas, C. Raab, K. Schönwald. The O(\ensuremath{\alpha}²) Initial State QED Corrections to e\ensuremath{^{+}}e\ensuremath{^{-}} \ensuremath{\rightarrow} \ensuremath{\gamma}*/Z\ensuremath{_{0}}*. arXiv preprint (2020). \href{https://arxiv.org/abs/2003.14289}{arXiv:2003.14289}.
+\bibitem{p7} A. Denner, S. Dittmaier. Electroweak Radiative Corrections for Collider Physics. arXiv preprint (2019). \href{https://arxiv.org/abs/1912.06823}{arXiv:1912.06823}.
+\bibitem{p8} Y. Gong, Z. Li, X. Xu, L. L. Yang, X. Zhao. Mixed QCD-EW corrections for Higgs boson production at e\ensuremath{^{+}}e\ensuremath{^{-}} colliders. Phys. Rev. D 95, 093003 (2017). \href{https://arxiv.org/abs/1609.03955}{arXiv:1609.03955}.
+\bibitem{p9} Q.-F. Sun, F. Feng, Y. Jia, W.-L. Sang. Mixed electroweak-QCD corrections to e\ensuremath{^{+}}e\ensuremath{^{-}}\ensuremath{\rightarrow} HZ at Higgs factory. Phys. Rev. D 96, 051301 (2017). \href{https://arxiv.org/abs/1609.03995}{arXiv:1609.03995}.
+\bibitem{p10} The CEPC Study Group. CEPC Conceptual Design Report: Volume 2 - Physics \& Detector. arXiv preprint (2018). \href{https://arxiv.org/abs/1811.10545}{arXiv:1811.10545}.
+\bibitem{p11} A. Blondel, J. Gluza, S. Jadach and others. Theory for the FCC-ee: Report on the 11th FCC-ee Workshop. CERN Yellow Reports: Monographs, CERN-2020-003 (2019). \href{https://arxiv.org/abs/1905.05078}{arXiv:1905.05078}.
+\bibitem{p12} H. Baer, T. Barklow, K. Fujii and others. The International Linear Collider Technical Design Report - Volume 2: Physics. arXiv preprint (2013). \href{https://arxiv.org/abs/1306.6352}{arXiv:1306.6352}.
+\bibitem{p13} Quanterall. The Lean 4 certificates of PQCF, with what each one covers. \href{https://github.com/quanterall/pqcf/blob/main/examples/lean/certificates/MANIFEST.md}{certificates/MANIFEST.md}.
+\bibitem{p14} A. Arbuzov, S. Bondarenko, Y. Dydyshka and others. Effects of electroweak radiative corrections in polarized low-energy electron-positron annihilation into lepton pairs. arXiv preprint (2022). \href{https://arxiv.org/abs/2206.09469}{arXiv:2206.09469}.
+\bibitem{p15} Quanterall. PQCF's comparison with further SANC papers: scripts, published values and output. \href{https://github.com/quanterall/pqcf/blob/main/comparison/sanc/README.md}{comparison/sanc}.
+\end{thebibliography}
+\end{document}

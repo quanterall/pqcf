@@ -8,6 +8,8 @@ abstract: We recalculate the two-loop QED and QCD corrections to γγ → γγ a
 
 At one loop, light scatters on light through W bosons and charged fermions. At two loops a photon or a gluon is exchanged inside the fermion loop. These amplitudes are known for massless fermions [@bern]. The SANC group has added them to its program SANCphot and published the corrections to the total cross sections [@2409.09640].
 
+Light-by-light scattering itself has been seen in collisions of lead nuclei at the LHC, by ATLAS [@1904.03536] and CMS [@1810.04602]. The photon collider was worked out in detail for the TESLA project [@hep-ex/0108012], and the scattering of photons at such a machine was calculated early on by Jikia and Tkabladze [@hep-ph/9312228]. The SANC system [@hep-ph/0411186] has its own amplitudes for this family of processes [@hep-ph/0611188, @0911.5634]. The loop integrals are treated in [@hep-ph/9307323] and [@1005.2076], numerical programs for them in [@hep-ph/9807565], and electroweak corrections in general in [@1912.06823].
+
 # What is compared
 
 - **Compared**: the QED and QCD corrections to the total cross section at 250, 500 and 1000 GeV for three polarisation setups, 18 values. The one-loop totals beside them are those of an earlier paper [@2201.04350] and are confirmed in our report on it.

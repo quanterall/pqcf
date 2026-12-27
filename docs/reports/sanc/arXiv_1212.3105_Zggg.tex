@@ -16,6 +16,9 @@ We recalculate the cross sections of \ensuremath{\gamma}\ensuremath{\gamma} \ens
 A photon pair can turn into a photon and a Z boson only through a loop of charged particles. The SANC group has implemented this process and the related decay Z \ensuremath{\rightarrow} \ensuremath{\gamma}\ensuremath{\gamma}\ensuremath{\gamma} \cite{p1}. Unlike the later results for photon colliders, the paper shows the cross sections separately for the two helicity states and for the kinds of particle in the loop. This makes it a more detailed test of the amplitudes.
 
 
+Light-by-light scattering itself has been seen in collisions of lead nuclei at the LHC, by ATLAS \cite{p2} and CMS \cite{p3}. The photon collider was worked out in detail for the TESLA project \cite{p4}, and the scattering of photons at such a machine was calculated early on by Jikia and Tkabladze \cite{p5}. The SANC system \cite{p6} has its own amplitudes for this family of processes \cite{p7,p8}. The loop integrals are treated in \cite{p9} and \cite{p10}, numerical programs for them in \cite{p11}, and electroweak corrections in general in \cite{p12}.
+
+
 \section{What is compared}
 \begin{itemize}
 \item \textbf{Compared}: the cross sections in figures 4 and 5 for photon helicities ++ and +\ensuremath{-}, at a fixed photon-photon energy and for angles from 30° to 150°.
@@ -23,7 +26,7 @@ A photon pair can turn into a photon and a Z boson only through a loop of charge
 \end{itemize}
 
 \section{Method}
-\textbf{The amplitudes} (pq\_lbl\_z) are those of Gounaris, Layssac, Porfyriadis and Renard \cite{p2}, with one sign corrected: in the W boson's part for a longitudinal Z, C\ensuremath{_{0}}(t) + C\ensuremath{_{0}}(u) must read C\ensuremath{_{0}}(t) \ensuremath{-} C\ensuremath{_{0}}(u), since otherwise a heavy particle in the loop would not decouple.
+\textbf{The amplitudes} (pq\_lbl\_z) are those of Gounaris, Layssac, Porfyriadis and Renard \cite{p13}, with one sign corrected: in the W boson's part for a longitudinal Z, C\ensuremath{_{0}}(t) + C\ensuremath{_{0}}(u) must read C\ensuremath{_{0}}(t) \ensuremath{-} C\ensuremath{_{0}}(u), since otherwise a heavy particle in the loop would not decouple.
 
 
 \textbf{The loop integrals} (pq\_loop64) are closed forms in double precision, written so that they stay accurate for light particles in the loop, and tested against PQCF's integration at arbitrary precision.
@@ -68,7 +71,7 @@ The older paper's own curves for the longitudinal Z are lower: 0.54 fb for the u
 \begin{itemize}
 \item The loop integrals agree with PQCF's arbitrary-precision ones.
 \item For a massless Z the transverse amplitudes are those of \ensuremath{\gamma}\ensuremath{\gamma} \ensuremath{\rightarrow} \ensuremath{\gamma}\ensuremath{\gamma}, and all amplitudes of a heavy loop fall like 1/m\ensuremath{^{4}}.
-\item Lean 4, a proof assistant, proves that the leading term of a heavy loop vanishes with the corrected sign and not with the printed one, and that a pole in the fermion part, which cannot be physical, cancels \cite{p3}. It does not certify the numbers in the table.
+\item Lean 4, a proof assistant, proves that the leading term of a heavy loop vanishes with the corrected sign and not with the printed one, and that a pole in the fermion part, which cannot be physical, cancels \cite{p14}. It does not certify the numbers in the table.
 \end{itemize}
 
 \section{Limitations}
@@ -159,7 +162,7 @@ LEAN_CHECK_SRC=../erlang-lean4 sh examples/lean/certify_all.sh \
 Every theorem must be reported as valid, and the last line must be \textquotedbl{}summary: 1 of 1 certificates valid\textquotedbl{}.
 
 
-The published values are in the same folder \cite{p4}.
+The published values are in the same folder \cite{p15}.
 
 
 \section{Conclusion}
@@ -168,8 +171,19 @@ SANC's cross sections of \ensuremath{\gamma}\ensuremath{\gamma} \ensuremath{\rig
 
 \begin{thebibliography}{99}\small
 \bibitem{p1} D. Bardin, L. Kalinovskaya, E. Uglov. Z\ensuremath{\gamma}\ensuremath{\gamma}\ensuremath{\gamma} \ensuremath{\rightarrow} 0 processes in SANC (2012). \href{https://arxiv.org/abs/1212.3105}{arXiv:1212.3105}.
-\bibitem{p2} G. J. Gounaris, J. Layssac, P. I. Porfyriadis, F. M. Renard. The \ensuremath{\gamma}\ensuremath{\gamma} \ensuremath{\rightarrow} \ensuremath{\gamma}Z process at high energies and the search for virtual SUSY effects. Eur. Phys. J. C 10, 499 (1999). \href{https://arxiv.org/abs/hep-ph/9904450}{arXiv:hep-ph/9904450}.
-\bibitem{p3} Quanterall. The Lean 4 certificates of PQCF, with what each one covers. \href{https://github.com/quanterall/pqcf/blob/main/examples/lean/certificates/MANIFEST.md}{certificates/MANIFEST.md}.
-\bibitem{p4} Quanterall. PQCF's comparison with SANCphot and earlier papers on light-by-light scattering: all tables, scripts and input. \href{https://github.com/quanterall/pqcf/blob/main/comparison/lbl/README.md}{comparison/lbl}.
+\bibitem{p2} ATLAS Collaboration. Observation of light-by-light scattering in ultraperipheral Pb+Pb collisions with the ATLAS detector. Phys. Rev. Lett. 123, 052001 (2019). \href{https://arxiv.org/abs/1904.03536}{arXiv:1904.03536}.
+\bibitem{p3} CMS Collaboration. Evidence for light-by-light scattering and searches for axion-like particles in ultraperipheral PbPb collisions at 5.02 TeV. Phys. Lett. B 797 134826 (2019). \href{https://arxiv.org/abs/1810.04602}{arXiv:1810.04602}.
+\bibitem{p4} B. Badelek, C. Blochinger, J. Blumlein and others. TESLA Technical Design Report, Part VI, Chapter 1: The Photon Collider at TESLA. Int.J.Mod.Phys.A19:5097-5186 (2004). \href{https://arxiv.org/abs/hep-ex/0108012}{arXiv:hep-ex/0108012}.
+\bibitem{p5} G. Jikia, A. Tkabladze. Photon-Photon Scattering at the Photon Linear Collider. Phys.Lett. B323 453-458 (1994). \href{https://arxiv.org/abs/hep-ph/9312228}{arXiv:hep-ph/9312228}.
+\bibitem{p6} A. Andonov, A. Arbuzov, D. Bardin and others. SANCscope -- v.1.00. Comput.Phys.Commun.174:481-517 (2006); Erratum-ibid.177:623-624,2007. \href{https://arxiv.org/abs/hep-ph/0411186}{arXiv:hep-ph/0411186}.
+\bibitem{p7} D. Bardin, L. Kalinovskaya, V. Kolesnikov, E. Uglov. Light-by-light scattering in SANC. arXiv preprint (2006). \href{https://arxiv.org/abs/hep-ph/0611188}{arXiv:hep-ph/0611188}.
+\bibitem{p8} D. Bardin, L. Kalinovskaya, E. Uglov. Standard Model light-by-light scattering in SANC: analytic and numeric evaluation. Phys.Atom.Nucl.73:1878-1888 (2010). \href{https://arxiv.org/abs/0911.5634}{arXiv:0911.5634}.
+\bibitem{p9} A. I. Davydychev. Standard and hypergeometric representations for loop diagrams and the photon-photon scattering. arXiv preprint (1993). \href{https://arxiv.org/abs/hep-ph/9307323}{arXiv:hep-ph/9307323}.
+\bibitem{p10} A. Denner, S. Dittmaier. Scalar one-loop 4-point integrals. Nucl.Phys.B844:199-242 (2011). \href{https://arxiv.org/abs/1005.2076}{arXiv:1005.2076}.
+\bibitem{p11} T. Hahn, M. Perez-Victoria. Automatized One-Loop Calculations in 4 and D dimensions. Comput.Phys.Commun.118:153-165 (1999). \href{https://arxiv.org/abs/hep-ph/9807565}{arXiv:hep-ph/9807565}.
+\bibitem{p12} A. Denner, S. Dittmaier. Electroweak Radiative Corrections for Collider Physics. arXiv preprint (2019). \href{https://arxiv.org/abs/1912.06823}{arXiv:1912.06823}.
+\bibitem{p13} G. J. Gounaris, J. Layssac, P. I. Porfyriadis, F. M. Renard. The \ensuremath{\gamma}\ensuremath{\gamma} \ensuremath{\rightarrow} \ensuremath{\gamma}Z process at high energies and the search for virtual SUSY effects. Eur. Phys. J. C 10, 499 (1999). \href{https://arxiv.org/abs/hep-ph/9904450}{arXiv:hep-ph/9904450}.
+\bibitem{p14} Quanterall. The Lean 4 certificates of PQCF, with what each one covers. \href{https://github.com/quanterall/pqcf/blob/main/examples/lean/certificates/MANIFEST.md}{certificates/MANIFEST.md}.
+\bibitem{p15} Quanterall. PQCF's comparison with SANCphot and earlier papers on light-by-light scattering: all tables, scripts and input. \href{https://github.com/quanterall/pqcf/blob/main/comparison/lbl/README.md}{comparison/lbl}.
 \end{thebibliography}
 \end{document}

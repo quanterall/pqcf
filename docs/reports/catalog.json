@@ -61,7 +61,7 @@
       "url": "https://arxiv.org/abs/1801.00125"
     },
     "file": "sanc/arXiv_1801.00125_bhabha.pdf",
-    "pages": 4,
+    "pages": 5,
     "abstract": "We recalculate the lowest-order and hard-photon cross sections of polarised Bhabha scattering, e⁺e⁻ → e⁺e⁻, published by the SANC group, with PQCF, a separate program. All 12 lowest-order values at 250, 500 and 1000 GeV agree within two units of the last printed digit, and all 12 hard-photon values agree within the errors. The comparison shows that the published tables were computed with a Z mass of 91.1867 GeV, not with the printed 91.1876 GeV. The virtual corrections, and with them the complete one-loop cross sections, are not recalculated here.",
     "keywords": [
       "electroweak corrections",
@@ -85,8 +85,8 @@
       "url": "https://arxiv.org/abs/1812.10965"
     },
     "file": "sanc/arXiv_1812.10965_ZH.pdf",
-    "pages": 5,
-    "abstract": "We recalculate the cross sections of e⁺e⁻ → ZH with polarised beams published by the SANC group: the lowest order, the hard photons and the complete correction of order α, all derived anew in PQCF. All 12 lowest-order values agree. The complete correction agrees within the printed error at 250 GeV, and within 0.03 % of the lowest-order cross section at 500 GeV. At 1 TeV PQCF is 0.15 to 0.18 % lower, a difference that we have not been able to explain. One hard-photon value at 250 GeV, 47.6 fb, contradicts the others in its own table and should be about 96.7 fb.",
+    "pages": 6,
+    "abstract": "We recalculate the cross sections of e⁺e⁻ → ZH with polarised beams published by the SANC group: the lowest order, the hard photons and the complete correction of order α, all derived anew in PQCF. All 12 lowest-order values agree. The complete correction agrees within the printed error at 250 GeV, and within 0.03 % of the lowest-order cross section at 500 GeV. At 1 TeV PQCF is 0.15 to 0.18 % lower. A later paper of the same group has values that agree with PQCF there, so the published 1 TeV corrections are the ones in doubt. One hard-photon value at 250 GeV, 47.6 fb, contradicts the others in its own table and should be about 96.7 fb.",
     "keywords": [
       "electroweak corrections",
       "polarised beams",
@@ -95,6 +95,33 @@
       "PQCF",
       "reproduction",
       "Higgs boson"
+    ],
+    "note": "Preprint. Calculated with PQCF; the text was written by an AI system from the calculations and is not yet reviewed by a specialist"
+  },
+  {
+    "id": "arXiv_2001.10755_ReneSANCe",
+    "title": "The generator ReneSANCe recalculated: polarised e⁺e⁻ → ZH and Bhabha scattering of arXiv:2001.10755",
+    "authors": "Quanterall",
+    "date": "2026-12-27",
+    "kind": "Reproduction",
+    "source": {
+      "cite": "R. Sadykov, V. Yermolchyk. Polarized NLO EW e⁺e⁻ cross section calculations with ReneSANCe-v1.0.0. arXiv preprint (2020).",
+      "url": "https://arxiv.org/abs/2001.10755"
+    },
+    "file": "sanc/arXiv_2001.10755_ReneSANCe.pdf",
+    "pages": 6,
+    "abstract": "We recalculate the reference cross sections of the Monte Carlo generator ReneSANCe for fully polarised beams at 250, 500 and 1000 GeV. For e⁺e⁻ → ZH every published value is compared: the lowest order, the hard photons, the sum of lowest order, virtual and soft corrections, and the complete one-loop cross section. All agree within the printed errors, one unit or two of the last digit, for both choices of the photon energy that separates soft and hard. This includes 1 TeV, where an earlier paper of the group differs from PQCF by 0.15 to 0.18 %; the present values settle that question. For Bhabha scattering the lowest-order and hard-photon cross sections agree, the 24 hard-photon values within 1.5 combined errors. One lowest-order value, 55.253 pb, is a misprint of 55.263 pb.",
+    "keywords": [
+      "electroweak corrections",
+      "polarised beams",
+      "electron-positron collider",
+      "Monte Carlo generator",
+      "SANC",
+      "ReneSANCe",
+      "PQCF",
+      "reproduction",
+      "Higgs boson",
+      "Bhabha scattering"
     ],
     "note": "Preprint. Calculated with PQCF; the text was written by an AI system from the calculations and is not yet reviewed by a specialist"
   },
@@ -109,7 +136,7 @@
       "url": "https://arxiv.org/abs/2005.04748"
     },
     "file": "sanc/arXiv_2005.04748_lepton_pairs.pdf",
-    "pages": 4,
+    "pages": 5,
     "abstract": "We recalculate the lowest-order and hard-photon cross sections of muon pair production with polarised beams published by the SANC group. All 30 lowest-order values, in the α(0) and the Gμ scheme, agree within two printed errors, 29 of them within one. For the hard photons the paper compares SANC, CalcHEP and WHIZARD, which differ from each other by up to 1.5 % for equal beam helicities; there PQCF agrees with SANC. The weak and the complete one-loop corrections are not recalculated here.",
     "keywords": [
       "electroweak corrections",
@@ -119,6 +146,32 @@
       "PQCF",
       "reproduction",
       "muon pairs"
+    ],
+    "note": "Preprint. Calculated with PQCF; the text was written by an AI system from the calculations and is not yet reviewed by a specialist"
+  },
+  {
+    "id": "arXiv_2105.11708_ZH_ISR",
+    "title": "e⁺e⁻ → ZH beyond one loop recalculated: radiation logarithms to the fourth order and three electroweak schemes of arXiv:2105.11708",
+    "authors": "Quanterall",
+    "date": "2026-12-27",
+    "kind": "Reproduction",
+    "source": {
+      "cite": "A. Arbuzov, S. Bondarenko, L. Kalinovskaya, R. Sadykov, V. Yermolchyk. Electroweak effects in e⁺ e⁻ → Z H process. arXiv preprint (2021).",
+      "url": "https://arxiv.org/abs/2105.11708"
+    },
+    "file": "sanc/arXiv_2105.11708_ZH_ISR.pdf",
+    "pages": 5,
+    "abstract": "We recalculate the higher-order corrections to e⁺e⁻ → ZH published by the SANC group: the leading logarithms of photon and lepton-pair radiation from the second to the fourth order at 240 and 250 GeV, and the weak corrections in three electroweak schemes. PQCF uses its own method for the logarithms, without a cut between soft and hard photons. All 14 published logarithmic corrections agree within 0.0015 % of the cross section, that is 1.5 units of the last printed digit, and all 18 values of the scheme comparison agree within two units. Two points in the formulas are questioned: the coefficient of one third-order term, which has no visible effect on the numbers, and the logarithm used for muon pairs, which changes the correction by 0.03 to 0.04 %.",
+    "keywords": [
+      "electroweak corrections",
+      "initial-state radiation",
+      "leading logarithms",
+      "structure functions",
+      "electron-positron collider",
+      "SANC",
+      "PQCF",
+      "reproduction",
+      "Higgs boson"
     ],
     "note": "Preprint. Calculated with PQCF; the text was written by an AI system from the calculations and is not yet reviewed by a specialist"
   },
@@ -133,7 +186,7 @@
       "url": "https://arxiv.org/abs/2111.11490"
     },
     "file": "sanc/arXiv_2111.11490_gammaZ.pdf",
-    "pages": 5,
+    "pages": 6,
     "abstract": "We recalculate the cross sections of e⁺e⁻ → γZ with polarised beams published by the SANC group, with all parts of the one-loop correction derived anew in PQCF. All 21 lowest-order values and all 21 weak corrections agree within the printed error, for energies of 250, 500 and 1000 GeV and seven combinations of beam polarisations. The 21 QED corrections agree to 0.04 % of the lowest-order cross section, 18 of them within two errors. The results in the Gμ scheme agree as well. Only one value is in doubt: a small hard-photon cross section at 1 TeV, 0.202 pb, which by symmetry must equal another in the same table, 0.206 pb.",
     "keywords": [
       "electroweak corrections",
@@ -143,6 +196,31 @@
       "PQCF",
       "reproduction",
       "photon and Z production"
+    ],
+    "note": "Preprint. Calculated with PQCF; the text was written by an AI system from the calculations and is not yet reviewed by a specialist"
+  },
+  {
+    "id": "arXiv_2112.09361_muon_electron",
+    "title": "Polarised muon-electron scattering recalculated: hard photons, lowest order and vacuum polarisation of arXiv:2112.09361",
+    "authors": "Quanterall",
+    "date": "2026-12-27",
+    "kind": "Reproduction",
+    "source": {
+      "cite": "A. B. Arbuzov, S. G. Bondarenko, L. V. Kalinovskaya, L. A. Rumyantsev, V. L. Yermolchyk. Electroweak effects in polarized muon-electron scattering. arXiv preprint (2021).",
+      "url": "https://arxiv.org/abs/2112.09361"
+    },
+    "file": "sanc/arXiv_2112.09361_muon_electron.pdf",
+    "pages": 5,
+    "abstract": "We recalculate three parts of the electroweak corrections to polarised μ⁻e⁻ and μ⁺e⁻ scattering at 250 GeV published by the SANC group: the cross sections with a hard photon, the lowest order in two electroweak schemes, and the correction by vacuum polarisation. The hard-photon cross sections agree with the published ones of SANC, WHIZARD and CalcHEP within 1.6 combined errors for all polarisations. The 20 lowest-order values agree within 2.5 units of the last printed digit, and the ten vacuum-polarisation corrections in the α(0) scheme within 0.002 %. The other corrections, for which PQCF has no virtual amplitudes of this process yet, are not recalculated.",
+    "keywords": [
+      "electroweak corrections",
+      "polarised beams",
+      "muon-electron scattering",
+      "muon-electron collider",
+      "SANC",
+      "PQCF",
+      "reproduction",
+      "vacuum polarisation"
     ],
     "note": "Preprint. Calculated with PQCF; the text was written by an AI system from the calculations and is not yet reviewed by a specialist"
   },
@@ -157,7 +235,7 @@
       "url": "https://arxiv.org/abs/2201.04350"
     },
     "file": "sanc/arXiv_2201.04350_SANCphot.pdf",
-    "pages": 5,
+    "pages": 6,
     "abstract": "We recalculate all 33 total cross sections of γγ → γγ, γγ → γZ and γγ → ZZ at a photon collider published with the Monte Carlo program SANCphot. For γγ → γγ all 12 agree within two published errors. For γγ → ZZ eight of 9 agree within about one error and the ninth to 2·10⁻⁴. For γγ → γZ the six values with circular and mixed polarisation at 500 GeV and above agree to 10⁻⁴, those at 250 GeV to 0.15 %, but the four with linear polarisation are 3 to 20 % above ours. We give arguments that the latter are inconsistent with the other published values. We also report a sign misprint in the older amplitudes for γγ → γZ on which PQCF's calculation rests.",
     "keywords": [
       "light-by-light scattering",
@@ -181,7 +259,7 @@
       "url": "https://arxiv.org/abs/2203.10538"
     },
     "file": "sanc/arXiv_2203.10538_moller.pdf",
-    "pages": 4,
+    "pages": 5,
     "abstract": "We recalculate the lowest-order cross sections of polarised e⁻e⁻ → e⁻e⁻ and μ⁺μ⁺ → μ⁺μ⁺ scattering published by the SANC group, from 250 GeV to 3 TeV, and the hard-photon cross sections at 250 GeV. All 27 lowest-order values and all 5 hard-photon values agree. For antimuons the agreement requires that the polarisation in the table's head is read as that of the corresponding μ⁻: with the definition in the paper's text the columns (0.8, 0.8) and (−0.8, −0.8) are exchanged. The one-loop corrections are not recalculated here.",
     "keywords": [
       "electroweak corrections",
@@ -196,6 +274,33 @@
     "note": "Preprint. Calculated with PQCF; the text was written by an AI system from the calculations and is not yet reviewed by a specialist"
   },
   {
+    "id": "arXiv_2206.09469_tau_factory",
+    "title": "e⁺e⁻ → μ⁺μ⁻ and τ⁺τ⁻ at 5 and 7 GeV recalculated: lowest order, vacuum polarisation and radiation logarithms of arXiv:2206.09469",
+    "authors": "Quanterall",
+    "date": "2026-12-27",
+    "kind": "Reproduction",
+    "source": {
+      "cite": "A. Arbuzov, S. Bondarenko, Y. Dydyshka and others. Effects of electroweak radiative corrections in polarized low-energy electron-positron annihilation into lepton pairs. arXiv preprint (2022).",
+      "url": "https://arxiv.org/abs/2206.09469"
+    },
+    "file": "sanc/arXiv_2206.09469_tau_factory.pdf",
+    "pages": 5,
+    "abstract": "We recalculate three parts of the cross sections of muon and τ pairs at 5 and 7 GeV published by the SANC group: the lowest order with polarised electrons, the vacuum polarisation, and the leading logarithms of initial-state radiation in the second and third order, with the paper's cuts on angles and mass. All 12 polarised lowest-order values, the more precise values for muons, and all 12 logarithmic corrections with their two sums agree; the largest difference is two units of the last printed digit. The third-order corrections show that they were calculated with the coefficient −1/9 of one term, for which the evolution equations give 2/9; the effect is 0.003 % of the cross section. The logarithm used for muon pairs is questioned as well, with an effect of 0.09 %. The complete one-loop corrections are not recalculated.",
+    "keywords": [
+      "electroweak corrections",
+      "polarised beams",
+      "tau-charm factory",
+      "initial-state radiation",
+      "leading logarithms",
+      "vacuum polarisation",
+      "SANC",
+      "PQCF",
+      "reproduction",
+      "lepton pairs"
+    ],
+    "note": "Preprint. Calculated with PQCF; the text was written by an AI system from the calculations and is not yet reviewed by a specialist"
+  },
+  {
     "id": "arXiv_2211.11467_photon_pairs",
     "title": "Polarised e⁺e⁻ → γγ recalculated: lowest order, hard photons, QED and weak corrections of arXiv:2211.11467",
     "authors": "Quanterall",
@@ -206,7 +311,7 @@
       "url": "https://arxiv.org/abs/2211.11467"
     },
     "file": "sanc/arXiv_2211.11467_photon_pairs.pdf",
-    "pages": 5,
+    "pages": 6,
     "abstract": "We recalculate the cross sections of photon-pair production in polarised e⁺e⁻ annihilation published by the SANC group, with the QED and weak corrections derived anew in PQCF. Thirteen of the 15 lowest-order values agree; the other two, at 160 and 365 GeV, differ in the last digits from both PQCF and BabaYaga. The weak corrections agree for unpolarised beams, but not for polarised ones, where the published values are inconsistent with the paper's own figure of the Z boson's contribution. Six of the nine QED corrections agree; three are 0.07 to 0.08 % higher in PQCF. Both differences are open.",
     "keywords": [
       "electroweak corrections",

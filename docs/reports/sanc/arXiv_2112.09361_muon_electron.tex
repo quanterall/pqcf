@@ -1,0 +1,225 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[utf8]{inputenc}\usepackage[T1]{fontenc}\usepackage{lmodern}\usepackage{mathptmx}\usepackage{textcomp}\makeatletter\begingroup\catcode39=13 \gdef\straight{\catcode39=13 \def'{\textquotesingle}}\endgroup\g@addto@macro\@noligs{\straight}\makeatother\usepackage[margin=2.2cm]{geometry}
+\usepackage{amsmath,amssymb,booktabs,longtable,array,xcolor}\usepackage[font=small,labelfont=bf]{caption}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\setlength{\emergencystretch}{3em}
+\title{\textbf{Polarised muon-electron scattering recalculated: hard photons, lowest order and vacuum polarisation of arXiv:2112.09361}}
+\author{Quanterall}
+\date{2026-12-27\\ \small Preprint. Calculated with PQCF; the text was written by an AI system from the calculations and is not yet reviewed by a specialist}
+\begin{document}\maketitle
+\begin{abstract}
+We recalculate three parts of the electroweak corrections to polarised \ensuremath{\mu}\ensuremath{^{-}}e\ensuremath{^{-}} and \ensuremath{\mu}\ensuremath{^{+}}e\ensuremath{^{-}} scattering at 250 GeV published by the SANC group \cite{p1}: the cross sections with a hard photon, the lowest order in two electroweak schemes, and the correction by vacuum polarisation. The hard-photon cross sections agree with the published ones of SANC, WHIZARD and CalcHEP within 1.6 combined errors for all polarisations. The 20 lowest-order values agree within 2.5 units of the last printed digit, and the ten vacuum-polarisation corrections in the \ensuremath{\alpha}(0) scheme within 0.002 \%. The other corrections, for which PQCF has no virtual amplitudes of this process yet, are not recalculated.
+\end{abstract}
+\noindent\textbf{Keywords:} electroweak corrections, polarised beams, muon-electron scattering, muon-electron collider, SANC, PQCF, reproduction, vacuum polarisation
+
+\section{Introduction}
+Elastic scattering of muons on electrons proceeds by the exchange of a photon or a Z boson only, which makes it a clean process for precise measurements. At low energy it is to determine the hadronic part of the vacuum polarisation for the muon's magnetic moment \cite{p2,p3}, and at high energy it occurs at proposed colliders such as \ensuremath{\mu}TRISTAN \cite{p4}. The electroweak corrections of the first order were calculated for low energies in \cite{p5}, with parts of the second order in \cite{p6}. The SANC group has published them with polarised beams and with the exact dependence on the muon's mass \cite{p1}.
+
+
+The corrections come from the group's system SANC \cite{p7}, as do those for the related scattering of two electrons \cite{p8}. The paper compares the photon radiation with CalcHEP \cite{p9} and WHIZARD \cite{p10}. The methods for electroweak corrections are reviewed in \cite{p11}, and the uses of polarised beams in \cite{p12}.
+
+
+\section{What is compared}
+\begin{itemize}
+\item \textbf{Compared}: at 250 GeV, for unpolarised beams and the four combinations of fully polarised ones, the hard-photon cross sections of three programs, the lowest order in the schemes \ensuremath{\alpha}(0) and G\ensuremath{\mu}, and the correction by vacuum polarisation in the scheme \ensuremath{\alpha}(0).
+\item \textbf{Not compared}: the photonic, weak and higher-order corrections, the split into vacuum polarisation and weak part in the scheme G\ensuremath{\mu}, the values at 3 TeV, and the distributions. PQCF has no virtual corrections for this process yet.
+\end{itemize}
+
+\section{Method}
+The lowest order is the exchange of a photon and a Z boson in t; at this energy the masses can be neglected in it. For the hard photons PQCF calculates the complete tree-level amplitudes with both masses, eight diagrams, for each helicity, and integrates over the phase space by a quasi-Monte Carlo method. The sampling follows the peaks along the electrons and the poles of the exchange. The inner loop is written in Rust; an Erlang version of the same formulas gives the same digits.
+
+
+The vacuum polarisation is the sum of the loops of leptons and quarks in the photon's self-energy. With \ensuremath{\Delta}\ensuremath{\alpha}(t) for this sum at the momentum transfer t, the photon part of the amplitude is multiplied by 1 + \ensuremath{\Delta}\ensuremath{\alpha}(t), and the correction is linear in \ensuremath{\Delta}\ensuremath{\alpha}.
+
+
+Both final leptons must have \ensuremath{|}cos \ensuremath{\theta}\ensuremath{|} \ensuremath{<} 0.9, and a hard photon has at least 10\ensuremath{^{-}}\ensuremath{^{4}} of the beam energy, 12.5 MeV. The head of the tables gives the polarisations of the muon and the electron.
+
+
+\section{\ensuremath{\mu}\ensuremath{^{-}}e\ensuremath{^{-}} scattering}
+{\small\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.200\textwidth}>{\raggedright\arraybackslash}p{0.115\textwidth}>{\raggedright\arraybackslash}p{0.115\textwidth}>{\raggedright\arraybackslash}p{0.115\textwidth}>{\raggedright\arraybackslash}p{0.115\textwidth}>{\raggedright\arraybackslash}p{0.115\textwidth}@{}}
+\caption{\ensuremath{\mu}\ensuremath{^{-}}e\ensuremath{^{-}} \ensuremath{\rightarrow} \ensuremath{\mu}\ensuremath{^{-}}e\ensuremath{^{-}}\ensuremath{\gamma} at 250 GeV, pb.}\\\toprule
+\textbf{} & \textbf{0, 0} & \textbf{\ensuremath{-}1, \ensuremath{-}1} & \textbf{\ensuremath{-}1, 1} & \textbf{1, \ensuremath{-}1} & \textbf{1, 1} \\\midrule
+\endfirsthead\toprule
+\textbf{} & \textbf{0, 0} & \textbf{\ensuremath{-}1, \ensuremath{-}1} & \textbf{\ensuremath{-}1, 1} & \textbf{1, \ensuremath{-}1} & \textbf{1, 1} \\\midrule
+\endhead\bottomrule\endfoot
+{}SANC & 102.42(1) & 157.64(1) & 56.53(1) & 56.52(1) & 139.05(1) \\
+{}WHIZARD & 102.43(1) & 157.62(1) & 56.53(1) & 56.54(1) & 139.05(1) \\
+{}CalcHEP & 102.43(1) & 157.63(1) & 56.53(1) & 56.52(1) & 139.06(2) \\
+{}PQCF & 102.446(15) & 157.656(20) & 56.537(12) & 56.537(12) & 139.055(18) \\
+\end{longtable}}
+{\small\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.200\textwidth}>{\raggedright\arraybackslash}p{0.115\textwidth}>{\raggedright\arraybackslash}p{0.115\textwidth}>{\raggedright\arraybackslash}p{0.115\textwidth}>{\raggedright\arraybackslash}p{0.115\textwidth}>{\raggedright\arraybackslash}p{0.115\textwidth}@{}}
+\caption{\ensuremath{\mu}\ensuremath{^{-}}e\ensuremath{^{-}} \ensuremath{\rightarrow} \ensuremath{\mu}\ensuremath{^{-}}e\ensuremath{^{-}} at 250 GeV: the lowest order in two schemes and the correction by vacuum polarisation.}\\\toprule
+\textbf{} & \textbf{0, 0} & \textbf{\ensuremath{-}1, \ensuremath{-}1} & \textbf{\ensuremath{-}1, 1} & \textbf{1, \ensuremath{-}1} & \textbf{1, 1} \\\midrule
+\endfirsthead\toprule
+\textbf{} & \textbf{0, 0} & \textbf{\ensuremath{-}1, \ensuremath{-}1} & \textbf{\ensuremath{-}1, 1} & \textbf{1, \ensuremath{-}1} & \textbf{1, 1} \\\midrule
+\endhead\bottomrule\endfoot
+{}\ensuremath{\alpha}(0), pb & 75.231(1) & 115.076(1) & 42.157(1) & 42.157(1) & 101.538(1) \\
+{}PQCF & 75.2307 & 115.0750 & 42.1555 & 42.1555 & 101.5367 \\
+{}G\ensuremath{\mu}, pb & 80.855(1) & 123.679(1) & 45.309(1) & 45.309(1) & 109.128(1) \\
+{}PQCF & 80.8547 & 123.6777 & 45.3069 & 45.3069 & 109.1273 \\
+{}vacuum polarisation, \% & 10.849(1) & 9.602(1) & 13.305(1) & 13.305(1) & 10.220(1) \\
+{}PQCF & 10.8489 & 9.6027 & 13.3070 & 13.3070 & 10.2203 \\
+\end{longtable}}
+
+\section{\ensuremath{\mu}\ensuremath{^{+}}e\ensuremath{^{-}} scattering}
+{\small\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.200\textwidth}>{\raggedright\arraybackslash}p{0.115\textwidth}>{\raggedright\arraybackslash}p{0.115\textwidth}>{\raggedright\arraybackslash}p{0.115\textwidth}>{\raggedright\arraybackslash}p{0.115\textwidth}>{\raggedright\arraybackslash}p{0.115\textwidth}@{}}
+\caption{\ensuremath{\mu}\ensuremath{^{+}}e\ensuremath{^{-}} \ensuremath{\rightarrow} \ensuremath{\mu}\ensuremath{^{+}}e\ensuremath{^{-}}\ensuremath{\gamma} at 250 GeV, pb.}\\\toprule
+\textbf{} & \textbf{0, 0} & \textbf{\ensuremath{-}1, \ensuremath{-}1} & \textbf{\ensuremath{-}1, 1} & \textbf{1, \ensuremath{-}1} & \textbf{1, 1} \\\midrule
+\endfirsthead\toprule
+\textbf{} & \textbf{0, 0} & \textbf{\ensuremath{-}1, \ensuremath{-}1} & \textbf{\ensuremath{-}1, 1} & \textbf{1, \ensuremath{-}1} & \textbf{1, 1} \\\midrule
+\endhead\bottomrule\endfoot
+{}SANC & 91.63(1) & 77.27(1) & 99.88(1) & 112.12(1) & 77.28(1) \\
+{}WHIZARD & 91.63(1) & 77.28(1) & 99.90(1) & 112.12(1) & 77.28(1) \\
+{}CalcHEP & 91.63(1) & 77.27(1) & 99.89(1) & 112.11(1) & 77.27(1) \\
+{}PQCF & 91.652(15) & 77.287(13) & 99.903(17) & 112.131(18) & 77.287(13) \\
+\end{longtable}}
+{\small\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.200\textwidth}>{\raggedright\arraybackslash}p{0.115\textwidth}>{\raggedright\arraybackslash}p{0.115\textwidth}>{\raggedright\arraybackslash}p{0.115\textwidth}>{\raggedright\arraybackslash}p{0.115\textwidth}>{\raggedright\arraybackslash}p{0.115\textwidth}@{}}
+\caption{\ensuremath{\mu}\ensuremath{^{+}}e\ensuremath{^{-}} \ensuremath{\rightarrow} \ensuremath{\mu}\ensuremath{^{+}}e\ensuremath{^{-}} at 250 GeV: the lowest order in two schemes and the correction by vacuum polarisation.}\\\toprule
+\textbf{} & \textbf{0, 0} & \textbf{\ensuremath{-}1, \ensuremath{-}1} & \textbf{\ensuremath{-}1, 1} & \textbf{1, \ensuremath{-}1} & \textbf{1, 1} \\\midrule
+\endfirsthead\toprule
+\textbf{} & \textbf{0, 0} & \textbf{\ensuremath{-}1, \ensuremath{-}1} & \textbf{\ensuremath{-}1, 1} & \textbf{1, \ensuremath{-}1} & \textbf{1, 1} \\\midrule
+\endhead\bottomrule\endfoot
+{}\ensuremath{\alpha}(0), pb & 66.487(1) & 55.333(1) & 73.186(1) & 82.097(1) & 55.333(1) \\
+{}PQCF & 66.4862 & 55.3326 & 73.1845 & 82.0950 & 55.3326 \\
+{}G\ensuremath{\mu}, pb & 71.458(1) & 59.470(1) & 78.658(1) & 88.234(1) & 59.470(1) \\
+{}PQCF & 71.4565 & 59.4691 & 78.6555 & 88.2322 & 59.4691 \\
+{}vacuum polarisation, \% & 11.466(1) & 13.729(2) & 10.151(1) & 9.586(1) & 13.729(2) \\
+{}PQCF & 11.4659 & 13.7294 & 10.1516 & 9.5863 & 13.7294 \\
+\end{longtable}}
+The polarisation of the antimuon is its own here. In the group's paper on Møller scattering the table for antimuons had to be read with the opposite sign \cite{p8}; in this paper there is no such question.
+
+
+The published lowest-order values are higher than PQCF's by up to 0.005 \%. The difference is at most 2.5 units of the last printed digit, and we have not looked for its cause.
+
+
+\section{How the calculation is checked}
+\begin{itemize}
+\item The amplitudes with a photon vanish when the photon's polarisation is replaced by its momentum.
+\item The Rust and the Erlang version agree to 10\ensuremath{^{-}}\ensuremath{^{9}} or better at the same points.
+\item For equal helicities the lowest order of \ensuremath{\mu}\ensuremath{^{+}}e\ensuremath{^{-}} is that of Bhabha scattering, and in the forward direction that of \ensuremath{\mu}\ensuremath{^{-}}e\ensuremath{^{-}} becomes that of Møller scattering.
+\item \ensuremath{\Delta}\ensuremath{\alpha} has the known limits for small and large momentum transfer, and the known value at a threshold.
+\item Lean 4, a proof assistant, checks the algebra on which the programs rely, for all values of the variables: the energies and the denominators for unequal masses, the collinear variables and the norm of the sampling densities \cite{p13}. It does not certify the numbers in the tables, which are double-precision or Monte Carlo results.
+\end{itemize}
+
+\section{Limitations}
+\begin{itemize}
+\item This is a comparison of numbers. Agreement shows that two calculations made separately give the same result for the same input; it does not show that the input or the model describes nature.
+\item The differences and questions raised here have not yet been discussed with the authors.
+\item The text was written by an AI system from the calculations and has not been reviewed by a specialist.
+\item The errors of the hard-photon values are estimated from eight shifted copies of the sampling lattice. The values for different polarisations use the same points, so their errors are correlated.
+\item The vacuum polarisation depends on effective light-quark masses, which stand for the hadronic part.
+\end{itemize}
+
+\section{How to reproduce the results}
+\subsection{What you need}
+
+A Linux machine with git, Erlang/OTP 27 and rebar3. Rust (cargo) is optional: if it is installed, rebar3 compile also builds the fast library, and the Monte Carlo runs are 12 to 40 times faster. Without it a warning is printed and the digits are the same. No SANC, CalcHEP or WHIZARD is needed. The commands below were run in a new clone at the commit given.
+
+
+{\footnotesize\begin{verbatim}
+git clone https://github.com/quanterall/pqcf.git
+cd pqcf
+git checkout 717b422
+rebar3 compile
+\end{verbatim}}
+
+
+All further commands are run in this folder. Without the checkout the newest version is used, which should give the same numbers.
+
+
+\subsection{Input parameters}
+{\small\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.420\textwidth}>{\raggedright\arraybackslash}p{0.420\textwidth}@{}}
+\caption{The input of the calculation, from the paper.}\\\toprule
+\textbf{quantity} & \textbf{value} \\\midrule
+\endfirsthead\toprule
+\textbf{quantity} & \textbf{value} \\\midrule
+\endhead\bottomrule\endfoot
+{}fine structure constant \ensuremath{\alpha}(0) & 1/137.035999084 \\
+{}G\ensuremath{\mu} & 1.1663787·10\ensuremath{^{-}}\ensuremath{^{5}} GeV\ensuremath{^{-}}² \\
+{}W mass & 80.379 GeV \\
+{}Z mass; Z width & 91.1876 GeV; 2.4952 GeV \\
+{}electron; muon mass & 0.51099895 MeV; 105.6583745 MeV \\
+{}\ensuremath{\tau} lepton & 1.77686 GeV \\
+{}quarks u, d, s & 0.062, 0.083, 0.215 GeV \\
+{}quarks c, b, t & 1.5, 4.7, 172.76 GeV \\
+{}cuts & abs(cos \ensuremath{\theta}) \ensuremath{<} 0.9 for both leptons; photon above 12.5 MeV \\
+\end{longtable}}
+\subsection{The commands}
+
+\textbf{All tables}
+
+
+{\footnotesize\begin{verbatim}
+escript comparison/sanc/mue.escript 8
+\end{verbatim}}
+
+
+The argument is the number of points in millions for each of 8 copies of the sampling lattice. The tables of this report were made with 8, which takes about a minute with Rust on 8 processors. The same command gives the same digits. The output is stored in comparison/sanc/results/mue.md. Without Rust 0.05 is a reasonable number: it takes about a minute and has errors of about 0.3 \%.
+
+
+\subsection{Another energy, polarisation or parameter}
+
+\ensuremath{\mu}\ensuremath{^{+}}e\ensuremath{^{-}} scattering at 346 GeV, the energy of \ensuremath{\mu}TRISTAN, with 70 \% left-handed electrons and 80 \% right-handed antimuons. Pol has the electron first; exchange, muon is \ensuremath{\mu}\ensuremath{^{-}}e\ensuremath{^{-}}.
+
+
+{\footnotesize\begin{verbatim}
+erl -noshell -pa _build/default/lib/pq/ebin -eval '
+P = maps:merge(pq_ee_hard:parameters(), #{alpha => 1 / 137.035999084, mz => 91.1876,
+      mw => 80.379, gz => 2.4952, me => 0.51099895e-3, mmu => 0.1056583745}),
+E = 346.0, X = {exchange, antimuon}, Pol = {-0.7, 0.8},
+B = pq_ee_born:total(X, E, Pol, #{cos_max => 0.9, parameters => P}),
+{H, D} = pq_ee_hard:total(X, E, Pol, #{omega => 1.0e-4 * E / 2, cos_max => 0.9,
+      points => 100000, parameters => P}),
+io:format("lowest order ~.4f pb, hard photon ~.2f(~b) pb~n", [B, H, ceil(100 * D)]),
+halt().'
+\end{verbatim}}
+
+
+This prints:
+
+
+{\footnotesize\begin{verbatim}
+lowest order 42.7789 pb, hard photon 60.84(18) pb
+\end{verbatim}}
+
+
+\subsection{The Lean 4 certificates}
+
+This part needs Docker, about 12 GB of disk and 16 GB of memory; the image takes 15 to 30 minutes to build the first time.
+
+
+{\footnotesize\begin{verbatim}
+git clone https://github.com/quanterall/erlang-lean4.git ../erlang-lean4
+docker build -t lean-check ../erlang-lean4/docker
+LEAN_CHECK_SRC=../erlang-lean4 sh examples/lean/certify_all.sh \
+    ee_born.lean ee_hard.lean
+\end{verbatim}}
+
+
+Every theorem must be reported as valid, and the last line must be \textquotedbl{}summary: 2 of 2 certificates valid\textquotedbl{}.
+
+
+The scripts, the published values and the stored output are in the folder comparison/sanc \cite{p14}.
+
+
+\section{Conclusion}
+The photon radiation, the lowest order and the vacuum polarisation of the paper are confirmed for both charges of the muon and all polarisations. The photonic and weak corrections remain to be compared.
+
+
+\begin{thebibliography}{99}\small
+\bibitem{p1} A. B. Arbuzov, S. G. Bondarenko, L. V. Kalinovskaya, L. A. Rumyantsev, V. L. Yermolchyk. Electroweak effects in polarized muon-electron scattering. arXiv preprint (2021). \href{https://arxiv.org/abs/2112.09361}{arXiv:2112.09361}.
+\bibitem{p2} C. M. Carloni Calame, M. Passera, L. Trentadue, G. Venanzoni. A new approach to evaluate the leading hadronic corrections to the muon g-2. Phys. Lett. B 746, 325 (2015). \href{https://arxiv.org/abs/1504.02228}{arXiv:1504.02228}.
+\bibitem{p3} P. Banerjee, C. M. Carloni Calame, M. Chiesa and others. Theory for muon-electron scattering @ 10ppm: A report of the MUonE theory initiative. Eur. Phys. J. C 80, 591 (2020). \href{https://arxiv.org/abs/2004.13663}{arXiv:2004.13663}.
+\bibitem{p4} Y. Hamada, R. Kitano, R. Matsudo, H. Takaura, M. Yoshida. \ensuremath{\mu}TRISTAN. Prog. Theor. Exp. Phys. (2022). \href{https://arxiv.org/abs/2201.06664}{arXiv:2201.06664}.
+\bibitem{p5} M. Alacevich, C. M. Carloni Calame, M. Chiesa, G. Montagna, O. Nicrosini, F. Piccinini. Muon-electron scattering at NLO. JHEP 1902, 155 (2019). \href{https://arxiv.org/abs/1811.06743}{arXiv:1811.06743}.
+\bibitem{p6} C. M. Carloni Calame, M. Chiesa, S. M. Hasan, G. Montagna, O. Nicrosini, F. Piccinini. Towards muon-electron scattering at NNLO. arXiv preprint (2020). \href{https://arxiv.org/abs/2007.01586}{arXiv:2007.01586}.
+\bibitem{p7} A. Andonov, A. Arbuzov, D. Bardin and others. SANCscope -- v.1.00. Comput.Phys.Commun.174:481-517 (2006); Erratum-ibid.177:623-624,2007. \href{https://arxiv.org/abs/hep-ph/0411186}{arXiv:hep-ph/0411186}.
+\bibitem{p8} S. G. Bondarenko, L. V. Kalinovskaya, L. A. Rumyantsev, V. L. Yermolchyk. One-loop electroweak radiative corrections to polarized Møller scattering (2022). \href{https://arxiv.org/abs/2203.10538}{arXiv:2203.10538}.
+\bibitem{p9} A. Belyaev, N. D. Christensen, A. Pukhov. CalcHEP 3.4 for collider physics within and beyond the Standard Model. arXiv preprint (2012). \href{https://arxiv.org/abs/1207.6082}{arXiv:1207.6082}.
+\bibitem{p10} W. Kilian, T. Ohl, J. Reuter. WHIZARD: Simulating Multi-Particle Processes at LHC and ILC. Eur.Phys.J.C71:1742 (2011). \href{https://arxiv.org/abs/0708.4233}{arXiv:0708.4233}.
+\bibitem{p11} A. Denner, S. Dittmaier. Electroweak Radiative Corrections for Collider Physics. arXiv preprint (2019). \href{https://arxiv.org/abs/1912.06823}{arXiv:1912.06823}.
+\bibitem{p12} G. Moortgat-Pick, T. Abe, G. Alexander and others. The role of polarized positrons and electrons in revealing fundamental interactions at the Linear Collider. Phys.Rept.460:131-243 (2008). \href{https://arxiv.org/abs/hep-ph/0507011}{arXiv:hep-ph/0507011}.
+\bibitem{p13} Quanterall. The Lean 4 certificates of PQCF, with what each one covers. \href{https://github.com/quanterall/pqcf/blob/main/examples/lean/certificates/MANIFEST.md}{certificates/MANIFEST.md}.
+\bibitem{p14} Quanterall. PQCF's comparison with further SANC papers: scripts, published values and output. \href{https://github.com/quanterall/pqcf/blob/main/comparison/sanc/README.md}{comparison/sanc}.
+\end{thebibliography}
+\end{document}

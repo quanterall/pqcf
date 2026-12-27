@@ -12,11 +12,15 @@ the input and what is printed; all these commands were run in a new clone. All r
 | [1212.3105](sanc/arXiv_1212.3105_Zggg.pdf) | γγ → γZ | 11 curves agree to about 1 % or better |
 | [1709.05978](sanc/arXiv_1709.05978_ggZZ.pdf) | γγ → ZZ | 4 curves agree to about 1 % or better; the printed flux factors are those of γZ |
 | [1801.00125](sanc/arXiv_1801.00125_bhabha.pdf) | e⁺e⁻ → e⁺e⁻ | lowest order and hard photons agree, with M_Z = 91.1867 GeV instead of the printed 91.1876 |
-| [1812.10965](sanc/arXiv_1812.10965_ZH.pdf) | e⁺e⁻ → ZH | agrees at 250 GeV; 0.15 to 0.18 % lower at 1 TeV, open; one misprint |
+| [1812.10965](sanc/arXiv_1812.10965_ZH.pdf) | e⁺e⁻ → ZH | agrees at 250 GeV; at 1 TeV 0.15 to 0.18 % lower, where the group's later paper agrees with PQCF; one misprint |
+| [2001.10755](sanc/arXiv_2001.10755_ReneSANCe.pdf) | e⁺e⁻ → e⁺e⁻, ZH, polarised | all ZH values agree at all energies; Bhabha lowest order and hard photons agree; one misprint |
 | [2005.04748](sanc/arXiv_2005.04748_lepton_pairs.pdf) | e⁺e⁻ → μ⁺μ⁻ | lowest order and hard photons agree; supports SANC where three programs differ |
+| [2105.11708](sanc/arXiv_2105.11708_ZH_ISR.pdf) | e⁺e⁻ → ZH beyond one loop | photon and pair logarithms and three schemes agree; one coefficient and the muon pairs' logarithm are questioned |
 | [2111.11490](sanc/arXiv_2111.11490_gammaZ.pdf) | e⁺e⁻ → γZ | lowest order, QED and weak corrections agree; one small hard-photon value in doubt |
 | [2201.04350](sanc/arXiv_2201.04350_SANCphot.pdf) | γγ → γγ, γZ, ZZ | 29 of 33 totals agree to 0.15 % or better; the 4 for γZ with linear polarisation do not |
+| [2112.09361](sanc/arXiv_2112.09361_muon_electron.pdf) | μ⁻e⁻, μ⁺e⁻ | hard photons, lowest order and vacuum polarisation agree |
 | [2203.10538](sanc/arXiv_2203.10538_moller.pdf) | e⁻e⁻, μ⁺μ⁺ | lowest order and hard photons agree; the sign of the μ⁺ polarisation needs a definition |
+| [2206.09469](sanc/arXiv_2206.09469_tau_factory.pdf) | e⁺e⁻ → μ⁺μ⁻, τ⁺τ⁻ at 5 and 7 GeV | lowest order, vacuum polarisation and radiation logarithms agree; they were calculated with the coefficient −1/9 questioned in 2105.11708 |
 | [2211.11467](sanc/arXiv_2211.11467_photon_pairs.pdf) | e⁺e⁻ → γγ | agrees without polarisation, except one QED value by 0.08 %; the polarised weak corrections differ, open |
 | [2401.13402](sanc/arXiv_2401.13402_ZZ.pdf) | e⁺e⁻ → ZZ | all parts agree; one misplaced decimal point |
 | [2409.09640](sanc/arXiv_2409.09640_two_loop.pdf) | γγ → γγ, two loops | all 18 corrections agree in size and are opposite in sign |

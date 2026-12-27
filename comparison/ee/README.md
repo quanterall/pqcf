@@ -245,7 +245,9 @@ All angles, δ in per cent of the Born cross section, P(e⁻), P(e⁺); the prin
 
 - **250 GeV agrees** within the printed error for all four polarisations.
 - **500 GeV**: unpolarised beams agree; the polarised values are 0.02 to 0.03 lower in PQCF, two printed errors.
-- **1 TeV is an open difference**: PQCF is 0.15 to 0.18 lower, nearly the same for all polarisations. Both parts of PQCF's
+- **1 TeV**: PQCF is 0.15 to 0.18 lower, nearly the same for all polarisations. The group's later paper
+  [arXiv:2001.10755](https://arxiv.org/abs/2001.10755) agrees with PQCF: its values give 20.80, 11.14, 16.69 and 9.39
+  ([`comparison/sanc`](../sanc/README.md)), so the 2018 values are the ones in doubt. Both parts of PQCF's
   correction have a second check there. The hard photons, 96.79 % of the Born cross section, are 96.79 % also from a
   one-dimensional integral of the initial-state radiator over the Born cross section, and the weak part's energy dependence agrees
   with three other programs, as follows.

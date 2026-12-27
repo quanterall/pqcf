@@ -4,6 +4,7 @@
 %%   bhabha       e- e+ -> e- e+ (also the exchange in t)          moller       e- e- -> e- e-
 %%   higgs_z      e- e+ -> H Z                                    gamma_gamma  e- e+ -> gamma gamma
 %%   gamma_z      e- e+ -> gamma Z                                z_z          e- e+ -> Z Z
+%%   {exchange, muon | antimuon}   e- mu- and e- mu+ scattering, photon and Z in t only, massless
 %%
 %% The electron is massless, so only its chiral couplings appear: to the photon -1, to the Z (in units of e)
 %%   gL = (-1/2 + sw2) / (sw cw),   gR = sw2 / (sw cw),   sw2 = 1 - mw^2 / mz^2,
@@ -14,6 +15,7 @@
 %%   pair     (-+)  pi alpha^2 s beta / 2 ((1 + beta c)^2 |G_LL|^2 + (1 - beta c)^2 |G_LR|^2 + 2 (1 - beta^2) Re G_LL G_LR*)
 %%   bhabha   (-+)  2 pi alpha^2 / s (u^2 |G_LL(s) + G_LL(t)|^2 + t^2 |G_LR(s)|^2),    (--)  2 pi alpha^2 / s s^2 |G_LR(t)|^2
 %%   moller   (--)  pi alpha^2 / s s^2 |G_LL(t) + G_LL(u)|^2,    (-+)  pi alpha^2 / s (u^2 |G_LR(t)|^2 + t^2 |G_LR(u)|^2)
+%%   exchange, e- mu-  (--)  2 pi alpha^2 / s s^2 |G_LL(t)|^2,   (-+)  2 pi alpha^2 / s u^2 |G_LR(t)|^2; for mu+ the helicity of mu is reversed
 %%   V V'     (-+)  S 4 pi alpha^2 / s^2 gL^2 gL'^2 (t/u + u/t + 2 s (m^2 + m'^2)/(t u) - m^2 m'^2 (1/t^2 + 1/u^2)) d t / d c
 %% (S = 1/2 for two equal bosons, (+-) with R for L); the first three are the textbook photon and Z exchange, the last is
 %% R. W. Brown and K. O. Mikaelian, Phys. Rev. D 19, 922 (1979), https://doi.org/10.1103/PhysRevD.19.922; H Z is
@@ -24,7 +26,7 @@
 -export([total/3, total/4, helicity_totals/3, distribution/4, polarised/2, couplings/1, parameters/0, alpha_gmu/2]).
 
 -type fermion() :: muon | tau | #{q := number(), t3 := number(), colours := pos_integer(), mass := number()}.
--type process() :: {pair, fermion()} | bhabha | moller | higgs_z | gamma_gamma | gamma_z | z_z.
+-type process() :: {pair, fermion()} | {exchange, muon | antimuon} | bhabha | moller | higgs_z | gamma_gamma | gamma_z | z_z.
 -type helicities() :: #{'--' := float(), '-+' := float(), '+-' := float(), '++' := float()}.
 %% masses and widths in GeV
 -type parameters() :: #{alpha := float(), mw := float(), mz := float(), gz := float(), mh := float()}.
@@ -116,6 +118,15 @@ d(moller, S, C, #{alpha := Al} = P) ->
     A = fun(G) -> {X, _} = g(T, 1, G * G, P), {Y, _} = g(U, 1, G * G, P), K * sq(S * (X + Y)) end,
     D = K * (U * U * abs2(g(T, 1, L * R, P)) + T * T * abs2(g(U, 1, L * R, P))),
     (chirals(D, D))#{'--' := A(L), '++' := A(R)};
+d({exchange, Mu}, S, C, #{alpha := Al} = P) ->
+    {L, R, _} = couplings(P), T = -S * (1 - C) / 2, U = -S * (1 + C) / 2, K = 2 * ?PI * Al * Al / S,
+    % the muon line crossed, as in the exchange of Bhabha scattering: s and u change places
+    {X, Y} = case Mu of muon -> {S * S, U * U}; antimuon -> {U * U, S * S} end,
+    [A, B, D] = [K * abs2(g(T, 1, G, P)) || G <- [L * L, L * R, R * R]],
+    case Mu of
+        muon -> #{'--' => X * A, '-+' => Y * B, '+-' => Y * B, '++' => X * D};
+        antimuon -> #{'--' => Y * B, '-+' => X * A, '+-' => X * D, '++' => Y * B}
+    end;
 d(higgs_z, S, C, #{alpha := Al, mz := M, mh := H, gz := W} = P) ->
     % d sigma / d c of e-L e+R is proportional to lambda (1 - c^2) + 8 mz^2 / s
     {L, R, Sw} = couplings(P), M2 = M * M, La = (1 - sq(H + M) / S) * (1 - sq(H - M) / S),

@@ -16,6 +16,9 @@ We recalculate the lowest-order and hard-photon cross sections of polarised Bhab
 Bhabha scattering measures the luminosity of electron-positron colliders, so its cross section must be known precisely, also for polarised beams. The SANC group has published it with complete one-loop electroweak corrections \cite{p1}, together with a comparison with WHIZARD for the parts that WHIZARD can compute. This report repeats two of these parts with a third program, PQCF \cite{p2}.
 
 
+The corrections come from the group's system SANC \cite{p3}, and its generator ReneSANCe uses them for simulated events \cite{p4}; the methods for such corrections are reviewed in \cite{p5}. Polarised beams are planned for the linear colliders ILC \cite{p6} and CLIC \cite{p7}, and \cite{p8} describes what they are good for. The circular colliders CEPC \cite{p9} and FCC-ee \cite{p10} need the same cross sections with still higher precision. For the lowest order and the hard photons there are other programs to compare with, among them CalcHEP \cite{p11} and WHIZARD \cite{p12}, which takes its amplitudes from O'Mega \cite{p13}.
+
+
 \section{What is compared}
 \begin{itemize}
 \item \textbf{Compared}: the lowest-order cross sections (12 values of the paper's table with the one-loop results) and the cross sections with a hard photon above 1 GeV (12 values of the comparison with WHIZARD).
@@ -75,14 +78,14 @@ With the Z mass discussed below, 10 of the 12 values agree within one printed er
 \end{longtable}}
 
 \section{A Z mass that differs from the printed one}
-The paper prints a Z mass of 91.1876 GeV. With it, PQCF's lowest-order values at 1 TeV differ from the table by up to 19 printed errors. With 91.1867 GeV all twelve agree. That is the value printed in the group's later paper on lepton pairs \cite{p3}, so the tables were most likely made with it. The effect is below 10\ensuremath{^{-}}\ensuremath{^{4}} of the cross section; it matters only to somebody who reproduces the numbers.
+The paper prints a Z mass of 91.1876 GeV. With it, PQCF's lowest-order values at 1 TeV differ from the table by up to 19 printed errors. With 91.1867 GeV all twelve agree. That is the value printed in the group's later paper on lepton pairs \cite{p14}, so the tables were most likely made with it. The effect is below 10\ensuremath{^{-}}\ensuremath{^{4}} of the cross section; it matters only to somebody who reproduces the numbers.
 
 
 \section{How the calculation is checked}
 \begin{itemize}
 \item Photon exchange alone is compared with its closed form at four angles.
 \item The hard-photon amplitudes vanish when the photon's polarisation is replaced by its momentum, and for a small \ensuremath{\omega} the cross section depends on it as the soft-photon factor says.
-\item Lean 4, a proof assistant, checks the algebra on which the programs rely, for all values of the variables: for this process the dependence on the polarisations, the couplings, the propagators and the sampling densities \cite{p4}. It does not certify the numbers in the tables, which are double-precision or Monte Carlo results.
+\item Lean 4, a proof assistant, checks the algebra on which the programs rely, for all values of the variables: for this process the dependence on the polarisations, the couplings, the propagators and the sampling densities \cite{p15}. It does not certify the numbers in the tables, which are double-precision or Monte Carlo results.
 \end{itemize}
 
 \section{Limitations}
@@ -183,7 +186,7 @@ LEAN_CHECK_SRC=../erlang-lean4 sh examples/lean/certify_all.sh \
 Every theorem must be reported as valid, and the last line must be \textquotedbl{}summary: 2 of 2 certificates valid\textquotedbl{}.
 
 
-The published values with their inputs, and the points and seeds of the Monte Carlo runs, are in the same folder \cite{p5}.
+The published values with their inputs, and the points and seeds of the Monte Carlo runs, are in the same folder \cite{p16}.
 
 
 \section{Conclusion}
@@ -193,8 +196,19 @@ The lowest-order and the hard-photon parts of the paper are confirmed by a separ
 \begin{thebibliography}{99}\small
 \bibitem{p1} D. Bardin, Ya. Dydyshka, L. Kalinovskaya, L. Rumyantsev, A. Arbuzov, R. Sadykov, S. Bondarenko. One-loop electroweak radiative corrections to polarized Bhabha scattering. Phys. Rev. D 98, 013001 (2018). \href{https://arxiv.org/abs/1801.00125}{arXiv:1801.00125}.
 \bibitem{p2} Quanterall. PQCF, exact and numerical calculation in Erlang and Rust. \href{https://github.com/quanterall/pqcf}{github.com/quanterall/pqcf}.
-\bibitem{p3} S. Bondarenko, Ya. Dydyshka, L. Kalinovskaya, R. Sadykov, V. Yermolchyk. One-loop electroweak radiative corrections to lepton pair production in polarized electron-positron collisions. Phys. Rev. D 102, 033004 (2020). \href{https://arxiv.org/abs/2005.04748}{arXiv:2005.04748}.
-\bibitem{p4} Quanterall. The Lean 4 certificates of PQCF, with what each one covers. \href{https://github.com/quanterall/pqcf/blob/main/examples/lean/certificates/MANIFEST.md}{certificates/MANIFEST.md}.
-\bibitem{p5} Quanterall. PQCF's comparison with seven SANC papers on e\ensuremath{^{+}}e\ensuremath{^{-}} and e\ensuremath{^{-}}e\ensuremath{^{-}} processes: all tables, scripts and input. \href{https://github.com/quanterall/pqcf/blob/main/comparison/ee/README.md}{comparison/ee}.
+\bibitem{p3} A. Andonov, A. Arbuzov, D. Bardin and others. SANCscope -- v.1.00. Comput.Phys.Commun.174:481-517 (2006); Erratum-ibid.177:623-624,2007. \href{https://arxiv.org/abs/hep-ph/0411186}{arXiv:hep-ph/0411186}.
+\bibitem{p4} R. Sadykov, V. Yermolchyk. Polarized NLO EW e\ensuremath{^{+}}e\ensuremath{^{-}} cross section calculations with ReneSANCe-v1.0.0. arXiv preprint (2020). \href{https://arxiv.org/abs/2001.10755}{arXiv:2001.10755}.
+\bibitem{p5} A. Denner, S. Dittmaier. Electroweak Radiative Corrections for Collider Physics. arXiv preprint (2019). \href{https://arxiv.org/abs/1912.06823}{arXiv:1912.06823}.
+\bibitem{p6} H. Baer, T. Barklow, K. Fujii and others. The International Linear Collider Technical Design Report - Volume 2: Physics. arXiv preprint (2013). \href{https://arxiv.org/abs/1306.6352}{arXiv:1306.6352}.
+\bibitem{p7} L. Linssen, A. Miyamoto, M. Stanitzki, H. Weerts. Physics and Detectors at CLIC: CLIC Conceptual Design Report. arXiv preprint (2012). \href{https://arxiv.org/abs/1202.5940}{arXiv:1202.5940}.
+\bibitem{p8} G. Moortgat-Pick, T. Abe, G. Alexander and others. The role of polarized positrons and electrons in revealing fundamental interactions at the Linear Collider. Phys.Rept.460:131-243 (2008). \href{https://arxiv.org/abs/hep-ph/0507011}{arXiv:hep-ph/0507011}.
+\bibitem{p9} The CEPC Study Group. CEPC Conceptual Design Report: Volume 2 - Physics \& Detector. arXiv preprint (2018). \href{https://arxiv.org/abs/1811.10545}{arXiv:1811.10545}.
+\bibitem{p10} A. Blondel, J. Gluza, S. Jadach and others. Theory for the FCC-ee: Report on the 11th FCC-ee Workshop. CERN Yellow Reports: Monographs, CERN-2020-003 (2019). \href{https://arxiv.org/abs/1905.05078}{arXiv:1905.05078}.
+\bibitem{p11} A. Belyaev, N. D. Christensen, A. Pukhov. CalcHEP 3.4 for collider physics within and beyond the Standard Model. arXiv preprint (2012). \href{https://arxiv.org/abs/1207.6082}{arXiv:1207.6082}.
+\bibitem{p12} W. Kilian, T. Ohl, J. Reuter. WHIZARD: Simulating Multi-Particle Processes at LHC and ILC. Eur.Phys.J.C71:1742 (2011). \href{https://arxiv.org/abs/0708.4233}{arXiv:0708.4233}.
+\bibitem{p13} M. Moretti, T. Ohl, J. Reuter. O'Mega: An Optimizing Matrix Element Generator. arXiv preprint (2001). \href{https://arxiv.org/abs/hep-ph/0102195}{arXiv:hep-ph/0102195}.
+\bibitem{p14} S. Bondarenko, Ya. Dydyshka, L. Kalinovskaya, R. Sadykov, V. Yermolchyk. One-loop electroweak radiative corrections to lepton pair production in polarized electron-positron collisions. Phys. Rev. D 102, 033004 (2020). \href{https://arxiv.org/abs/2005.04748}{arXiv:2005.04748}.
+\bibitem{p15} Quanterall. The Lean 4 certificates of PQCF, with what each one covers. \href{https://github.com/quanterall/pqcf/blob/main/examples/lean/certificates/MANIFEST.md}{certificates/MANIFEST.md}.
+\bibitem{p16} Quanterall. PQCF's comparison with seven SANC papers on e\ensuremath{^{+}}e\ensuremath{^{-}} and e\ensuremath{^{-}}e\ensuremath{^{-}} processes: all tables, scripts and input. \href{https://github.com/quanterall/pqcf/blob/main/comparison/ee/README.md}{comparison/ee}.
 \end{thebibliography}
 \end{document}

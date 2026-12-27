@@ -16,6 +16,9 @@ We recalculate the cross sections of e\ensuremath{^{+}}e\ensuremath{^{-}} \ensur
 The production of a photon with a Z boson tests the couplings among the neutral gauge bosons, which are absent in the Standard Model at lowest order. The SANC group has published its cross section with complete one-loop electroweak corrections and polarised beams \cite{p1}, and gives the QED and the weak corrections separately. This makes the paper a strong test: each part can be compared on its own.
 
 
+The corrections come from the group's system SANC \cite{p2}, and its generator ReneSANCe uses them for simulated events \cite{p3}; the methods for such corrections are reviewed in \cite{p4}. Polarised beams are planned for the linear colliders ILC \cite{p5} and CLIC \cite{p6}, and \cite{p7} describes what they are good for. The circular colliders CEPC \cite{p8} and FCC-ee \cite{p9} need the same cross sections with still higher precision. For the lowest order and the hard photons there are other programs to compare with, among them CalcHEP \cite{p10} and WHIZARD \cite{p11}, which takes its amplitudes from O'Mega \cite{p12}.
+
+
 \section{What is compared}
 \begin{itemize}
 \item \textbf{Compared}: the lowest order, the QED and the weak corrections (21 values each), the hard-photon cross sections of SANC, CalcHEP and WHIZARD (12 values each), and the weak corrections in the G\ensuremath{\mu} scheme (3 values).
@@ -26,16 +29,16 @@ The production of a photon with a Z boson tests the couplings among the neutral 
 The calculation is written in Erlang and does not use SANC, CalcHEP or WHIZARD. The input parameters are those the paper prints, unless stated otherwise below. The Z and at least one photon have \ensuremath{|}cos \ensuremath{\theta}\ensuremath{|} \ensuremath{<} 0.9; the hard-photon table is calculated without such a cut.
 
 
-\textbf{Lowest order} (module pq\_ee\_born). The electron is massless, so only its left- and right-handed couplings appear, and each polarised cross section is a sum over the beams' helicities weighted with (1 ± P(1))(1 ± P(2))/4. The remaining integral over the scattering angle is done numerically in double precision. The amplitude is that of Brown and Mikaelian \cite{p2}.
+\textbf{Lowest order} (module pq\_ee\_born). The electron is massless, so only its left- and right-handed couplings appear, and each polarised cross section is a sum over the beams' helicities weighted with (1 ± P(1))(1 ± P(2))/4. The remaining integral over the scattering angle is done numerically in double precision. The amplitude is that of Brown and Mikaelian \cite{p13}.
 
 
 \textbf{Hard photons} (pq\_ee\_hard). The amplitudes with one more photon are computed at tree level with the electron's mass kept everywhere: in the spinors, the propagators and the phase space. Photons along a beam therefore need no special treatment, and cross sections for equal helicities, which exist by the mass alone, come out with the others. The phase space is sampled with lattices in five variables; each has 8 copies with independent random shifts, and their spread is the error in brackets. Here \ensuremath{\omega} is 10\ensuremath{^{-}}\ensuremath{^{4}} of the beam energy.
 
 
-\textbf{QED corrections} (pq\_ee\_qed). The virtual photon on the electron line, soft photons below an energy \ensuremath{\omega} and the hard photons above it. The virtual part is derived in PQCF: traces in d dimensions, then reduction to master integrals. The collinear logarithms are fixed by the known result for a neutral current \cite{p3}. The poles in d \ensuremath{-} 4 cancel.
+\textbf{QED corrections} (pq\_ee\_qed). The virtual photon on the electron line, soft photons below an energy \ensuremath{\omega} and the hard photons above it. The virtual part is derived in PQCF: traces in d dimensions, then reduction to master integrals. The collinear logarithms are fixed by the known result for a neutral current \cite{p14}. The poles in d \ensuremath{-} 4 cancel.
 
 
-\textbf{Weak corrections} (pq\_ee\_weak\_gz) use the on-shell scheme with \ensuremath{\alpha}(0) and the conventions of Denner \cite{p4}. The Z and W between the electron's lines and on the outer Z are derived in PQCF. The self-energies have all fermions, and the fermion triangles \ensuremath{\gamma}*, Z* \ensuremath{\rightarrow} \ensuremath{\gamma}Z are included; they are 0.1 \% at 250 and 500 GeV.
+\textbf{Weak corrections} (pq\_ee\_weak\_gz) use the on-shell scheme with \ensuremath{\alpha}(0) and the conventions of Denner \cite{p15}. The Z and W between the electron's lines and on the outer Z are derived in PQCF. The self-energies have all fermions, and the fermion triangles \ensuremath{\gamma}*, Z* \ensuremath{\rightarrow} \ensuremath{\gamma}Z are included; they are 0.1 \% at 250 and 500 GeV.
 
 
 \section{Results}
@@ -124,7 +127,7 @@ Exchanging particles with antiparticles together with a reflection (CP) turns an
 \item The poles in d \ensuremath{-} 4 cancel for both helicities, for any masses of the W, the top quark and the Higgs boson.
 \item Far above the Z mass, \ensuremath{\gamma}Z with a photon's couplings goes over to \ensuremath{\gamma}\ensuremath{\gamma}, for which the QED correction is known in closed form and comes out to 10\ensuremath{^{-}}\ensuremath{^{9}}.
 \item The QED correction does not depend on \ensuremath{\omega}.
-\item Lean 4, a proof assistant, checks the algebra on which the programs rely, for all values of the variables: the dependence on the polarisations, the couplings, and the statements that the evaluation of the QED and weak corrections uses \cite{p5}. It does not certify the numbers in the tables, which are double-precision or Monte Carlo results.
+\item Lean 4, a proof assistant, checks the algebra on which the programs rely, for all values of the variables: the dependence on the polarisations, the couplings, and the statements that the evaluation of the QED and weak corrections uses \cite{p16}. It does not certify the numbers in the tables, which are double-precision or Monte Carlo results.
 \end{itemize}
 
 \section{Limitations}
@@ -254,7 +257,7 @@ LEAN_CHECK_SRC=../erlang-lean4 sh examples/lean/certify_all.sh \
 Every theorem must be reported as valid, and the last line must be \textquotedbl{}summary: 4 of 4 certificates valid\textquotedbl{}.
 
 
-The published values with their inputs, and the points and seeds of the Monte Carlo runs, are in the same folder \cite{p6}.
+The published values with their inputs, and the points and seeds of the Monte Carlo runs, are in the same folder \cite{p17}.
 
 
 \section{Conclusion}
@@ -263,10 +266,21 @@ Two calculations made separately agree for every table of the paper, polarised b
 
 \begin{thebibliography}{99}\small
 \bibitem{p1} S. Bondarenko, Ya. Dydyshka, L. Kalinovskaya, L. Rumyantsev, R. Sadykov, V. Yermolchyk. One-loop electroweak radiative corrections to polarized e\ensuremath{^{+}}e\ensuremath{^{-}} \ensuremath{\rightarrow} \ensuremath{\gamma}Z process (2021). \href{https://arxiv.org/abs/2111.11490}{arXiv:2111.11490}.
-\bibitem{p2} R. W. Brown, K. O. Mikaelian. Phys. Rev. D 19, 922 (1979). \href{https://doi.org/10.1103/PhysRevD.19.922}{doi:10.1103/PhysRevD.19.922}.
-\bibitem{p3} F. A. Berends, W. L. van Neerven, G. J. H. Burgers. Nucl. Phys. B 297, 429 (1988). \href{https://doi.org/10.1016/0550-3213(88)90313-6}{doi:10.1016/0550-3213(88)90313-6}.
-\bibitem{p4} A. Denner. Techniques for the calculation of electroweak radiative corrections at the one-loop level and results for W-physics at LEP200. Fortschr. Phys. 41, 307 (1993). \href{https://arxiv.org/abs/0709.1075}{arXiv:0709.1075}.
-\bibitem{p5} Quanterall. The Lean 4 certificates of PQCF, with what each one covers. \href{https://github.com/quanterall/pqcf/blob/main/examples/lean/certificates/MANIFEST.md}{certificates/MANIFEST.md}.
-\bibitem{p6} Quanterall. PQCF's comparison with seven SANC papers on e\ensuremath{^{+}}e\ensuremath{^{-}} and e\ensuremath{^{-}}e\ensuremath{^{-}} processes: all tables, scripts and input. \href{https://github.com/quanterall/pqcf/blob/main/comparison/ee/README.md}{comparison/ee}.
+\bibitem{p2} A. Andonov, A. Arbuzov, D. Bardin and others. SANCscope -- v.1.00. Comput.Phys.Commun.174:481-517 (2006); Erratum-ibid.177:623-624,2007. \href{https://arxiv.org/abs/hep-ph/0411186}{arXiv:hep-ph/0411186}.
+\bibitem{p3} R. Sadykov, V. Yermolchyk. Polarized NLO EW e\ensuremath{^{+}}e\ensuremath{^{-}} cross section calculations with ReneSANCe-v1.0.0. arXiv preprint (2020). \href{https://arxiv.org/abs/2001.10755}{arXiv:2001.10755}.
+\bibitem{p4} A. Denner, S. Dittmaier. Electroweak Radiative Corrections for Collider Physics. arXiv preprint (2019). \href{https://arxiv.org/abs/1912.06823}{arXiv:1912.06823}.
+\bibitem{p5} H. Baer, T. Barklow, K. Fujii and others. The International Linear Collider Technical Design Report - Volume 2: Physics. arXiv preprint (2013). \href{https://arxiv.org/abs/1306.6352}{arXiv:1306.6352}.
+\bibitem{p6} L. Linssen, A. Miyamoto, M. Stanitzki, H. Weerts. Physics and Detectors at CLIC: CLIC Conceptual Design Report. arXiv preprint (2012). \href{https://arxiv.org/abs/1202.5940}{arXiv:1202.5940}.
+\bibitem{p7} G. Moortgat-Pick, T. Abe, G. Alexander and others. The role of polarized positrons and electrons in revealing fundamental interactions at the Linear Collider. Phys.Rept.460:131-243 (2008). \href{https://arxiv.org/abs/hep-ph/0507011}{arXiv:hep-ph/0507011}.
+\bibitem{p8} The CEPC Study Group. CEPC Conceptual Design Report: Volume 2 - Physics \& Detector. arXiv preprint (2018). \href{https://arxiv.org/abs/1811.10545}{arXiv:1811.10545}.
+\bibitem{p9} A. Blondel, J. Gluza, S. Jadach and others. Theory for the FCC-ee: Report on the 11th FCC-ee Workshop. CERN Yellow Reports: Monographs, CERN-2020-003 (2019). \href{https://arxiv.org/abs/1905.05078}{arXiv:1905.05078}.
+\bibitem{p10} A. Belyaev, N. D. Christensen, A. Pukhov. CalcHEP 3.4 for collider physics within and beyond the Standard Model. arXiv preprint (2012). \href{https://arxiv.org/abs/1207.6082}{arXiv:1207.6082}.
+\bibitem{p11} W. Kilian, T. Ohl, J. Reuter. WHIZARD: Simulating Multi-Particle Processes at LHC and ILC. Eur.Phys.J.C71:1742 (2011). \href{https://arxiv.org/abs/0708.4233}{arXiv:0708.4233}.
+\bibitem{p12} M. Moretti, T. Ohl, J. Reuter. O'Mega: An Optimizing Matrix Element Generator. arXiv preprint (2001). \href{https://arxiv.org/abs/hep-ph/0102195}{arXiv:hep-ph/0102195}.
+\bibitem{p13} R. W. Brown, K. O. Mikaelian. Phys. Rev. D 19, 922 (1979). \href{https://doi.org/10.1103/PhysRevD.19.922}{doi:10.1103/PhysRevD.19.922}.
+\bibitem{p14} F. A. Berends, W. L. van Neerven, G. J. H. Burgers. Nucl. Phys. B 297, 429 (1988). \href{https://doi.org/10.1016/0550-3213(88)90313-6}{doi:10.1016/0550-3213(88)90313-6}.
+\bibitem{p15} A. Denner. Techniques for the calculation of electroweak radiative corrections at the one-loop level and results for W-physics at LEP200. Fortschr. Phys. 41, 307 (1993). \href{https://arxiv.org/abs/0709.1075}{arXiv:0709.1075}.
+\bibitem{p16} Quanterall. The Lean 4 certificates of PQCF, with what each one covers. \href{https://github.com/quanterall/pqcf/blob/main/examples/lean/certificates/MANIFEST.md}{certificates/MANIFEST.md}.
+\bibitem{p17} Quanterall. PQCF's comparison with seven SANC papers on e\ensuremath{^{+}}e\ensuremath{^{-}} and e\ensuremath{^{-}}e\ensuremath{^{-}} processes: all tables, scripts and input. \href{https://github.com/quanterall/pqcf/blob/main/comparison/ee/README.md}{comparison/ee}.
 \end{thebibliography}
 \end{document}

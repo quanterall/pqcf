@@ -16,6 +16,9 @@ We examine the SANCphot results for photon colliders with realistic photon spect
 The usual calculation of a photon collider assumes that each electron scatters once on one laser photon. In a strong, focused laser an electron scatters several times and can absorb several laser photons at once. The SANC group has extended SANCphot to photon spectra from the program CAIN, which simulates this \cite{p1}, and finds large effects on the cross sections. We recalculate the results with the analytic spectrum, and simulate the photon beams with a program of our own.
 
 
+Light-by-light scattering itself has been seen in collisions of lead nuclei at the LHC, by ATLAS \cite{p2} and CMS \cite{p3}. The photon collider was worked out in detail for the TESLA project \cite{p4}, and the scattering of photons at such a machine was calculated early on by Jikia and Tkabladze \cite{p5}. The SANC system \cite{p6} has its own amplitudes for this family of processes \cite{p7,p8}. The loop integrals are treated in \cite{p9} and \cite{p10}, numerical programs for them in \cite{p11}, and electroweak corrections in general in \cite{p12}.
+
+
 \section{What is compared}
 \begin{itemize}
 \item \textbf{Compared}: the 12 SANCphot values with the analytic spectrum in the paper's tables 2 and 3, its table 1, and those rows with CAIN's spectra for which the laser's treatment is known. The photon beam itself is compared with CAIN 2.4.2.
@@ -23,10 +26,10 @@ The usual calculation of a photon collider assumes that each electron scatters o
 \end{itemize}
 
 \section{Method}
-\textbf{The cross sections} are PQCF's for \ensuremath{\gamma}\ensuremath{\gamma} \ensuremath{\rightarrow} \ensuremath{\gamma}\ensuremath{\gamma}, \ensuremath{\gamma}Z and ZZ, described in our report on the group's earlier paper \cite{p2}: published amplitudes, closed forms for the loop integrals, and integration without Monte Carlo methods.
+\textbf{The cross sections} are PQCF's for \ensuremath{\gamma}\ensuremath{\gamma} \ensuremath{\rightarrow} \ensuremath{\gamma}\ensuremath{\gamma}, \ensuremath{\gamma}Z and ZZ, described in our report on the group's earlier paper \cite{p13}: published amplitudes, closed forms for the loop integrals, and integration without Monte Carlo methods.
 
 
-\textbf{The photon beam} (pq\_photon\_collider) is simulated electron by electron: a bunch crosses a focused laser pulse, and each electron may scatter several times and absorb several laser photons, with the rates of Tsai \cite{p3}. There are no time steps. The photons, weighted with the density of the other beam where they arrive, become a table over which the cross section is integrated. No parameter is fitted.
+\textbf{The photon beam} (pq\_photon\_collider) is simulated electron by electron: a bunch crosses a focused laser pulse, and each electron may scatter several times and absorb several laser photons, with the rates of Tsai \cite{p14}. There are no time steps. The photons, weighted with the density of the other beam where they arrive, become a table over which the cross section is integrated. No parameter is fitted.
 
 
 \section{Results with the analytic spectrum}
@@ -83,20 +86,20 @@ The paper gives 4.1 and 5.6 photons per electron at 500 GeV and 1 TeV. Compton s
 
 
 \section{Two errors in CAIN's linear mode}
-CAIN \cite{p4} is used here as published by its maintainers. Its nonlinear mode agrees with PQCF. Its linear mode (NPH = 0) does not, for two reasons:
+CAIN \cite{p15} is used here as published by its maintainers. Its nonlinear mode agrees with PQCF. Its linear mode (NPH = 0) does not, for two reasons:
 
 
 \begin{itemize}
-\item \textbf{The helicity part of the total cross section} (routine WINT1, equation 5.103 of the manual) is not the integral of the program's own spectrum. The number of photons is wrong by 10 to 15 \% when electrons and laser are both polarised. Lean 4 proves that the correct form is the integral, and that the two forms are equal at a single energy only \cite{p5}.
+\item \textbf{The helicity part of the total cross section} (routine WINT1, equation 5.103 of the manual) is not the integral of the program's own spectrum. The number of photons is wrong by 10 to 15 \% when electrons and laser are both polarised. Lean 4 proves that the correct form is the integral, and that the two forms are equal at a single energy only \cite{p16}.
 \item \textbf{A sum is used without being set to zero} (file lsrgeo.f). What happens depends on the compiler; with gfortran the electrons lose energy that nobody receives.
 \end{itemize}
-With both corrected, the two programs agree in the number of photons, their energies and helicities \cite{p6}. Whether these errors are in the paper's rows with n = 0 cannot be told from its tables.
+With both corrected, the two programs agree in the number of photons, their energies and helicities \cite{p17}. Whether these errors are in the paper's rows with n = 0 cannot be told from its tables.
 
 
 \section{How the calculation is checked}
 \begin{itemize}
 \item The simulated beam reproduces the closed formula for a weak laser and single scattering, and CAIN's photon energies in 13 focused-laser cases.
-\item Lean 4 checks the limit of the nonlinear rates for a weak laser and the two statements on CAIN's formula \cite{p5}. It does not certify the numbers in the tables.
+\item Lean 4 checks the limit of the nonlinear rates for a weak laser and the two statements on CAIN's formula \cite{p16}. It does not certify the numbers in the tables.
 \end{itemize}
 
 \section{Limitations}
@@ -157,7 +160,7 @@ escript comparison/lbl/totals.escript zz
 \end{verbatim}}
 
 
-The argument is the process: aa for \ensuremath{\gamma}\ensuremath{\gamma} \ensuremath{\rightarrow} \ensuremath{\gamma}\ensuremath{\gamma}, az for \ensuremath{\gamma}\ensuremath{\gamma} \ensuremath{\rightarrow} \ensuremath{\gamma}Z, zz for \ensuremath{\gamma}\ensuremath{\gamma} \ensuremath{\rightarrow} ZZ. The rows for 500 and 1000 GeV, circular and linear, are those of Table 1. There are no random numbers. (The published column printed is that of the earlier paper \cite{p2}, which differs in the last digit only.)
+The argument is the process: aa for \ensuremath{\gamma}\ensuremath{\gamma} \ensuremath{\rightarrow} \ensuremath{\gamma}\ensuremath{\gamma}, az for \ensuremath{\gamma}\ensuremath{\gamma} \ensuremath{\rightarrow} \ensuremath{\gamma}Z, zz for \ensuremath{\gamma}\ensuremath{\gamma} \ensuremath{\rightarrow} ZZ. The rows for 500 and 1000 GeV, circular and linear, are those of Table 1. There are no random numbers. (The published column printed is that of the earlier paper \cite{p13}, which differs in the last digit only.)
 
 
 \textbf{Table 2, simulated beams}
@@ -179,7 +182,7 @@ escript comparison/cain/compare.escript 400000
 \end{verbatim}}
 
 
-The argument is the number of simulated electrons per case; \textquotedbl{}bins\textquotedbl{} after it prints every energy bin. CAIN's numbers are stored in comparison/cain/results.config, so CAIN itself is not needed. How they were made, with CAIN's input files, is described beside them \cite{p6}.
+The argument is the number of simulated electrons per case; \textquotedbl{}bins\textquotedbl{} after it prints every energy bin. CAIN's numbers are stored in comparison/cain/results.config, so CAIN itself is not needed. How they were made, with CAIN's input files, is described beside them \cite{p17}.
 
 
 \subsection{Another energy, polarisation or parameter}
@@ -215,7 +218,7 @@ LEAN_CHECK_SRC=../erlang-lean4 sh examples/lean/certify_all.sh \
 Every theorem must be reported as valid, and the last line must be \textquotedbl{}summary: 2 of 2 certificates valid\textquotedbl{}.
 
 
-The published values with their inputs, and the points and seeds of the Monte Carlo runs, are in the same folder \cite{p6}.
+The published values with their inputs, and the points and seeds of the Monte Carlo runs, are in the same folder \cite{p17}.
 
 
 \section{Conclusion}
@@ -224,10 +227,21 @@ The analytic results are confirmed apart from the linear \ensuremath{\gamma}\ens
 
 \begin{thebibliography}{99}\small
 \bibitem{p1} S. G. Bondarenko, A. Issadykov, L. V. Kalinovskaya, A. A. Sapronov. A realistic photon spectra in polarized \ensuremath{\gamma}\ensuremath{\gamma} processes in SANCphot. Eur. Phys. J. C 85, 1165 (2025). \href{https://arxiv.org/abs/2507.06791}{arXiv:2507.06791}.
-\bibitem{p2} S. Bondarenko, L. Kalinovskaya, A. Sapronov. Monte-Carlo tool SANCphot for polarized \ensuremath{\gamma}\ensuremath{\gamma} collision simulation (2022). \href{https://arxiv.org/abs/2201.04350}{arXiv:2201.04350}.
-\bibitem{p3} Y. S. Tsai. Phys. Rev. D 48, 96 (1993). \href{https://doi.org/10.1103/PhysRevD.48.96}{doi:10.1103/PhysRevD.48.96}.
-\bibitem{p4} K. Yokoya and others. CAIN, a Monte Carlo program for beam-beam interactions; source, version 2.4.2. \href{https://github.com/slaclab/cain}{github.com/slaclab/cain}.
-\bibitem{p5} Quanterall. The Lean 4 certificates of PQCF, with what each one covers. \href{https://github.com/quanterall/pqcf/blob/main/examples/lean/certificates/MANIFEST.md}{certificates/MANIFEST.md}.
-\bibitem{p6} Quanterall. PQCF's comparison with CAIN: all tables, scripts and input. \href{https://github.com/quanterall/pqcf/blob/main/comparison/cain/README.md}{comparison/cain}.
+\bibitem{p2} ATLAS Collaboration. Observation of light-by-light scattering in ultraperipheral Pb+Pb collisions with the ATLAS detector. Phys. Rev. Lett. 123, 052001 (2019). \href{https://arxiv.org/abs/1904.03536}{arXiv:1904.03536}.
+\bibitem{p3} CMS Collaboration. Evidence for light-by-light scattering and searches for axion-like particles in ultraperipheral PbPb collisions at 5.02 TeV. Phys. Lett. B 797 134826 (2019). \href{https://arxiv.org/abs/1810.04602}{arXiv:1810.04602}.
+\bibitem{p4} B. Badelek, C. Blochinger, J. Blumlein and others. TESLA Technical Design Report, Part VI, Chapter 1: The Photon Collider at TESLA. Int.J.Mod.Phys.A19:5097-5186 (2004). \href{https://arxiv.org/abs/hep-ex/0108012}{arXiv:hep-ex/0108012}.
+\bibitem{p5} G. Jikia, A. Tkabladze. Photon-Photon Scattering at the Photon Linear Collider. Phys.Lett. B323 453-458 (1994). \href{https://arxiv.org/abs/hep-ph/9312228}{arXiv:hep-ph/9312228}.
+\bibitem{p6} A. Andonov, A. Arbuzov, D. Bardin and others. SANCscope -- v.1.00. Comput.Phys.Commun.174:481-517 (2006); Erratum-ibid.177:623-624,2007. \href{https://arxiv.org/abs/hep-ph/0411186}{arXiv:hep-ph/0411186}.
+\bibitem{p7} D. Bardin, L. Kalinovskaya, V. Kolesnikov, E. Uglov. Light-by-light scattering in SANC. arXiv preprint (2006). \href{https://arxiv.org/abs/hep-ph/0611188}{arXiv:hep-ph/0611188}.
+\bibitem{p8} D. Bardin, L. Kalinovskaya, E. Uglov. Standard Model light-by-light scattering in SANC: analytic and numeric evaluation. Phys.Atom.Nucl.73:1878-1888 (2010). \href{https://arxiv.org/abs/0911.5634}{arXiv:0911.5634}.
+\bibitem{p9} A. I. Davydychev. Standard and hypergeometric representations for loop diagrams and the photon-photon scattering. arXiv preprint (1993). \href{https://arxiv.org/abs/hep-ph/9307323}{arXiv:hep-ph/9307323}.
+\bibitem{p10} A. Denner, S. Dittmaier. Scalar one-loop 4-point integrals. Nucl.Phys.B844:199-242 (2011). \href{https://arxiv.org/abs/1005.2076}{arXiv:1005.2076}.
+\bibitem{p11} T. Hahn, M. Perez-Victoria. Automatized One-Loop Calculations in 4 and D dimensions. Comput.Phys.Commun.118:153-165 (1999). \href{https://arxiv.org/abs/hep-ph/9807565}{arXiv:hep-ph/9807565}.
+\bibitem{p12} A. Denner, S. Dittmaier. Electroweak Radiative Corrections for Collider Physics. arXiv preprint (2019). \href{https://arxiv.org/abs/1912.06823}{arXiv:1912.06823}.
+\bibitem{p13} S. Bondarenko, L. Kalinovskaya, A. Sapronov. Monte-Carlo tool SANCphot for polarized \ensuremath{\gamma}\ensuremath{\gamma} collision simulation (2022). \href{https://arxiv.org/abs/2201.04350}{arXiv:2201.04350}.
+\bibitem{p14} Y. S. Tsai. Phys. Rev. D 48, 96 (1993). \href{https://doi.org/10.1103/PhysRevD.48.96}{doi:10.1103/PhysRevD.48.96}.
+\bibitem{p15} K. Yokoya and others. CAIN, a Monte Carlo program for beam-beam interactions; source, version 2.4.2. \href{https://github.com/slaclab/cain}{github.com/slaclab/cain}.
+\bibitem{p16} Quanterall. The Lean 4 certificates of PQCF, with what each one covers. \href{https://github.com/quanterall/pqcf/blob/main/examples/lean/certificates/MANIFEST.md}{certificates/MANIFEST.md}.
+\bibitem{p17} Quanterall. PQCF's comparison with CAIN: all tables, scripts and input. \href{https://github.com/quanterall/pqcf/blob/main/comparison/cain/README.md}{comparison/cain}.
 \end{thebibliography}
 \end{document}

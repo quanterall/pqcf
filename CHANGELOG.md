@@ -43,6 +43,19 @@ the public API is additive.
   - **Result**: 55 values agree with mpmath to 48 digits. Needed to check the giant-magnon structure constants of
     [arXiv:1712.04816](https://arxiv.org/abs/1712.04816), whose appendix has three misprints in the reductions of F1.
   - **Certificate**: `elliptic.lean`, the corrected reductions.
+- **`pq_qed_ll`: leading logarithms of initial-state radiation to any order**, photons and lepton pairs, as operators on the
+  cross section, without a cut between soft and hard photons.
+  - **Result**: the higher-order corrections to e⁺e⁻ → ZH of [arXiv:2105.11708](https://arxiv.org/abs/2105.11708), 14 of 14 within 0.0015 %.
+  - **Certificate**: `ee_ll.lean`; the third-order singlet term has the coefficient 2/9, where the paper prints −1/9.
+- **The hard-photon Monte Carlo loop in Rust** (`eehard.rs`, `pq_nif:ee_hard_sum/4`, NIF 1.4.0 with one more function), used by `pq_ee_hard`
+  when the library is there; `backend => erlang` takes the Erlang version.
+  - **Same numbers**: same points, same formulas; the seven processes agree to the last digits; 12 to 40 times faster.
+- **Muon-electron scattering**: `{exchange, muon}` and `{exchange, antimuon}` in `pq_ee_born` and `pq_ee_hard`, with both masses, and
+  `pq_ew:delta_alpha/2`, the vacuum polarisation at one loop.
+  - **Result**: hard photons, lowest order and vacuum polarisation of [arXiv:2112.09361](https://arxiv.org/abs/2112.09361) agree.
+- **Lepton pairs at 5 and 7 GeV** ([arXiv:2206.09469](https://arxiv.org/abs/2206.09469)): `pq_qed_ll` with cuts in the laboratory, 12 of 12 radiation logarithms agree.
+- **`comparison/sanc`**: the generator ReneSANCe ([arXiv:2001.10755](https://arxiv.org/abs/2001.10755)) and ZH beyond one loop. The former
+  settles PQCF's difference at 1 TeV with the group's 2018 paper: the newer values agree with PQCF.
 - **`comparison/decoding/union_find.escript`** checks another decoder's corrections against the syndrome and the proved least weight. The
   union-find decoder of quantum_computing_simulations: 240,000 corrections, all explain their syndrome, at most 4.8 % heavier on average.
 - **`pq_matching`: minimum-weight decoding with a proof of optimality** (decision record
