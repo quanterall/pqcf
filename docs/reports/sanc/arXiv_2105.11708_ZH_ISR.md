@@ -82,7 +82,7 @@ The lowest order and the correction agree in all schemes. The spread of the sums
 
 ## 6. Two open points
 
-- **The coefficient c.** The paper prints −1/9 for the term R in the third order of D. Expanding the evolution equations of electrons and photons, with the same running coupling everywhere, gives 2/9: −1/9 from the vacuum polarisation of the exchanged photon and +1/3 from the running of the coupling. The other coefficients of the paper follow from the same expansion. Lean 4 checks it [13]. The term changes the ZH cross section by less than 0.0001 %, so the published numbers cannot decide between the two.
+- **The coefficient c.** The paper prints −1/9 for the term R in the third order of D. Expanding the evolution equations of electrons and photons, with the same running coupling everywhere, gives 2/9: −1/9 from the vacuum polarisation of the exchanged photon and +1/3 from the running of the coupling. The other coefficients of the paper follow from the same expansion. Lean 4 checks it [13]. The term changes the ZH cross section by less than 0.0001 %, so the published numbers of this paper cannot decide between the two. Those of the group's later paper on muon pairs at 5 and 7 GeV [14] can: they were calculated with −1/9, and two of them would be 0.003 % larger with 2/9.
 - **Muon pairs.** The published corrections by μ⁺μ⁻ pairs are those by e⁺e⁻ pairs times L(μ)/L(e), with L(μ) = log(s/m²) for the muon's mass; this is how the table above is calculated. We expect another logarithm. The mass of the pair cuts off the collinear radiation of the heavy photon as well, which gives L(μ)² instead of L(e)·L(μ), and an incoming electron cannot turn into a muon that annihilates with the other beam's positron, so the term R should be absent. The next table shows the effect.
 
 **The correction by muon pairs in the second order, per cent.**
@@ -188,7 +188,7 @@ LEAN_CHECK_SRC=../erlang-lean4 sh examples/lean/certify_all.sh \
 
 Every theorem must be reported as valid, and the last line must be "summary: 2 of 2 certificates valid".
 
-The scripts and the published values are in the folder comparison/sanc [14].
+The scripts and the published values are in the folder comparison/sanc [15].
 
 ## 10. Conclusion
 
@@ -222,5 +222,7 @@ The higher-order corrections of the paper are confirmed by a different method, a
 
 [13] Quanterall. The Lean 4 certificates of PQCF, with what each one covers. <https://github.com/quanterall/pqcf/blob/main/examples/lean/certificates/MANIFEST.md>
 
-[14] Quanterall. PQCF's comparison with further SANC papers: scripts, published values and output. <https://github.com/quanterall/pqcf/blob/main/comparison/sanc/README.md>
+[14] A. Arbuzov, S. Bondarenko, Y. Dydyshka and others. Effects of electroweak radiative corrections in polarized low-energy electron-positron annihilation into lepton pairs. arXiv preprint (2022). <https://arxiv.org/abs/2206.09469>
+
+[15] Quanterall. PQCF's comparison with further SANC papers: scripts, published values and output. <https://github.com/quanterall/pqcf/blob/main/comparison/sanc/README.md>
 

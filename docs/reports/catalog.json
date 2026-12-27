@@ -200,6 +200,31 @@
     "note": "Preprint. Calculated with PQCF; the text was written by an AI system from the calculations and is not yet reviewed by a specialist"
   },
   {
+    "id": "arXiv_2112.09361_muon_electron",
+    "title": "Polarised muon-electron scattering recalculated: hard photons, lowest order and vacuum polarisation of arXiv:2112.09361",
+    "authors": "Quanterall",
+    "date": "2026-12-27",
+    "kind": "Reproduction",
+    "source": {
+      "cite": "A. B. Arbuzov, S. G. Bondarenko, L. V. Kalinovskaya, L. A. Rumyantsev, V. L. Yermolchyk. Electroweak effects in polarized muon-electron scattering. arXiv preprint (2021).",
+      "url": "https://arxiv.org/abs/2112.09361"
+    },
+    "file": "sanc/arXiv_2112.09361_muon_electron.pdf",
+    "pages": 5,
+    "abstract": "We recalculate three parts of the electroweak corrections to polarised μ⁻e⁻ and μ⁺e⁻ scattering at 250 GeV published by the SANC group: the cross sections with a hard photon, the lowest order in two electroweak schemes, and the correction by vacuum polarisation. The hard-photon cross sections agree with the published ones of SANC, WHIZARD and CalcHEP within 1.6 combined errors for all polarisations. The 20 lowest-order values agree within 2.5 units of the last printed digit, and the ten vacuum-polarisation corrections in the α(0) scheme within 0.002 %. The other corrections, for which PQCF has no virtual amplitudes of this process yet, are not recalculated.",
+    "keywords": [
+      "electroweak corrections",
+      "polarised beams",
+      "muon-electron scattering",
+      "muon-electron collider",
+      "SANC",
+      "PQCF",
+      "reproduction",
+      "vacuum polarisation"
+    ],
+    "note": "Preprint. Calculated with PQCF; the text was written by an AI system from the calculations and is not yet reviewed by a specialist"
+  },
+  {
     "id": "arXiv_2201.04350_SANCphot",
     "title": "Light-by-light scattering at a photon collider recalculated: the total cross sections of arXiv:2201.04350",
     "authors": "Quanterall",
@@ -245,6 +270,33 @@
       "reproduction",
       "Møller scattering",
       "muon collider"
+    ],
+    "note": "Preprint. Calculated with PQCF; the text was written by an AI system from the calculations and is not yet reviewed by a specialist"
+  },
+  {
+    "id": "arXiv_2206.09469_tau_factory",
+    "title": "e⁺e⁻ → μ⁺μ⁻ and τ⁺τ⁻ at 5 and 7 GeV recalculated: lowest order, vacuum polarisation and radiation logarithms of arXiv:2206.09469",
+    "authors": "Quanterall",
+    "date": "2026-12-27",
+    "kind": "Reproduction",
+    "source": {
+      "cite": "A. Arbuzov, S. Bondarenko, Y. Dydyshka and others. Effects of electroweak radiative corrections in polarized low-energy electron-positron annihilation into lepton pairs. arXiv preprint (2022).",
+      "url": "https://arxiv.org/abs/2206.09469"
+    },
+    "file": "sanc/arXiv_2206.09469_tau_factory.pdf",
+    "pages": 5,
+    "abstract": "We recalculate three parts of the cross sections of muon and τ pairs at 5 and 7 GeV published by the SANC group: the lowest order with polarised electrons, the vacuum polarisation, and the leading logarithms of initial-state radiation in the second and third order, with the paper's cuts on angles and mass. All 12 polarised lowest-order values, the more precise values for muons, and all 12 logarithmic corrections with their two sums agree; the largest difference is two units of the last printed digit. The third-order corrections show that they were calculated with the coefficient −1/9 of one term, for which the evolution equations give 2/9; the effect is 0.003 % of the cross section. The logarithm used for muon pairs is questioned as well, with an effect of 0.09 %. The complete one-loop corrections are not recalculated.",
+    "keywords": [
+      "electroweak corrections",
+      "polarised beams",
+      "tau-charm factory",
+      "initial-state radiation",
+      "leading logarithms",
+      "vacuum polarisation",
+      "SANC",
+      "PQCF",
+      "reproduction",
+      "lepton pairs"
     ],
     "note": "Preprint. Calculated with PQCF; the text was written by an AI system from the calculations and is not yet reviewed by a specialist"
   },

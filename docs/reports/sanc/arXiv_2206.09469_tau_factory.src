@@ -1,0 +1,132 @@
+title: e⁺e⁻ → μ⁺μ⁻ and τ⁺τ⁻ at 5 and 7 GeV recalculated: lowest order, vacuum polarisation and radiation logarithms of arXiv:2206.09469
+date: 2026-12-27
+source: 2206.09469
+keywords: electroweak corrections, polarised beams, tau-charm factory, initial-state radiation, leading logarithms, vacuum polarisation, SANC, PQCF, reproduction, lepton pairs
+abstract: We recalculate three parts of the cross sections of muon and τ pairs at 5 and 7 GeV published by the SANC group [@2206.09469]: the lowest order with polarised electrons, the vacuum polarisation, and the leading logarithms of initial-state radiation in the second and third order, with the paper's cuts on angles and mass. All 12 polarised lowest-order values, the more precise values for muons, and all 12 logarithmic corrections with their two sums agree; the largest difference is two units of the last printed digit. The third-order corrections show that they were calculated with the coefficient −1/9 of one term, for which the evolution equations give 2/9; the effect is 0.003 % of the cross section. The logarithm used for muon pairs is questioned as well, with an effect of 0.09 %. The complete one-loop corrections are not recalculated.
+
+# Introduction
+
+Pairs of muons and τ leptons are produced in great number at electron-positron colliders of a few GeV: at Belle II [@1011.0352, @1808.10567] and at a planned τ-charm factory with polarised electrons [@2303.15790]. Their cross section must be known to about 0.1 %, which needs radiative corrections beyond the first order. The situation of the programs for this purpose is reviewed in [@0912.0749]; among them are MCGPJ [@hep-ph/0504233], which goes back to [@hep-ph/9702262], BabaYaga [@hep-ph/0607181] and KKMC [@hep-ph/9912214].
+
+The SANC group [@hep-ph/0411186] has extended its calculation of lepton pairs with polarised beams [@2005.04748] to low energies, and has compared it with BabaYaga [@2206.09469]. The higher orders are treated by structure functions of the electron [@hep-ph/9908361], as in the group's paper on ZH production [@2105.11708], which we have recalculated in another report.
+
+# What is compared
+
+- **Compared**: the lowest-order cross sections of muon and τ pairs for three polarisations of the electron (12 values), those of muon pairs with and without the Z boson (4), the correction by vacuum polarisation with effective quark masses (2), and the logarithms of initial-state radiation by photons and pairs (12 and 2 sums).
+- **Not compared**: the one-loop corrections by photons and by weak interactions, the vacuum polarisation in Jegerlehner's parametrisation [@0807.4206], final-state logarithms, and the distributions.
+
+# Method
+
+The lowest order is the exchange of a photon and a Z boson with the exact mass of the final leptons. The vacuum polarisation is the sum of the loops of leptons and quarks in the photon's self-energy, and the correction is twice its real part, since at these energies the Z boson does not count.
+
+For the radiation, each beam electron keeps a fraction x of its energy with the density D(x), whose orders are built from the splitting functions P and R; the formulas are in our report on [@2105.11708]. PQCF lets P and R act on the cross section instead of on D, so there is no cut between soft and hard photons. Because of the cuts the cross section depends on the two fractions separately: the pair moves along the beam with the velocity (x₁ − x₂)/(x₁ + x₂), and both muons must have |cos θ| < 0.9 in the laboratory. The operators therefore act on each beam's fraction in turn. The range of angles that passes the cuts is calculated with the muon's mass, and the cross section is integrated over it exactly.
+
+# Lowest order and vacuum polarisation
+
+@md comparison/sanc/results/tau_factory.md | ## Lowest order with | * | * | 0.09,0.09,0.12,0.1,0.11,0.1,0.11,0.1 | The lowest order for three polarisations of the electron beam, pb.
+
+@md comparison/sanc/results/tau_factory.md | ## Lowest order and | * | * | 0.12,0.14,0.18,0.18,0.2 | Muon pairs without polarisation.
+
+# Radiation in higher orders
+
+@md comparison/sanc/results/tau_factory.md | ## Leading log | * | * | 0.09,0.105,0.08,0.085,0.085,0.085,0.085,0.085,0.08 | The leading logarithms of initial-state radiation in per cent of the lowest order.
+
+The table is calculated with the paper's formulas: the coefficient c = −1/9 for the term R in the third order of the structure function, and muon pairs as electron pairs times L(μ)/L(e), with L = log(s/m²).
+
+# The coefficient of the singlet term
+
+Our report on [@2105.11708] found that the evolution equations of electrons and photons with one running coupling give c = 2/9 where the paper has −1/9; Lean 4 checks the expansion [@lean]. For ZH production near its threshold the difference is not visible. Here it is.
+
+@md comparison/sanc/results/tau_factory.md | ## The third order | * | * | 0.14,0.18,0.18,0.18 | The third-order correction by electron pairs in per cent.
+
+The published values are those with −1/9. With 2/9 the correction would be 0.003 % of the cross section larger, which is well below the precision needed today.
+
+The logarithm used for the muon pairs, also questioned there, has a larger effect at these energies. We expect L(μ)² instead of L(e)·L(μ), and no term R, since an electron cannot turn into a muon that annihilates with the other beam's positron. The second-order correction by muon pairs would then be 0.01 % instead of 0.10 % at 5 GeV, and 0.01 % instead of 0.11 % at 7 GeV. That is comparable with the precision wanted.
+
+# How the calculation is checked
+
+- On powers of the energy the operators P and R have known eigenvalues, which PQCF reproduces to 10⁻⁵.
+- With 32 and 48 points per variable the logarithms differ by less than 0.0007 %.
+- Δα, the vacuum polarisation, has the known limits for small and large energies and the known value at a threshold.
+- Lean 4, a proof assistant, checks the expansion of the evolution equations up to the third order and the algebra of the lowest order [@lean]. It does not certify the numbers in the tables, which are double-precision results.
+
+# Limitations
+
+- This is a comparison of numbers. Agreement shows that two calculations made separately give the same result for the same input; it does not show that the input or the model describes nature.
+- The differences and questions raised here have not yet been discussed with the authors.
+- The text was written by an AI system from the calculations and has not been reviewed by a specialist.
+- Only leading logarithms are treated here, for radiation from the beams.
+- The vacuum polarisation depends on effective light-quark masses. Near hadronic resonances this is a rough model, as the paper says itself.
+
+# How to reproduce the results
+
+## What you need
+
+A Linux machine with git, Erlang/OTP 27 and rebar3. Nothing else is needed for the numbers: no SANC program, no BabaYaga, no Python and no Rust. The commands below were run in a new clone at the commit given.
+
+@code
+git clone https://github.com/quanterall/pqcf.git
+cd pqcf
+git checkout 072097c
+rebar3 compile
+
+All further commands are run in this folder. Without the checkout the newest version is used, which should give the same numbers.
+
+## Input parameters
+
+@inline 0.42,0.42 | The input of the calculation, from the paper.
+quantity | value
+fine structure constant α(0) | 1/137.035999084
+W mass | 80.379 GeV
+Z mass; Z width | 91.1876 GeV; 2.4952 GeV
+electron; muon mass | 0.51099895 MeV; 105.6583745 MeV
+τ lepton | 1.77686 GeV
+quarks u, d, s | 0.062, 0.083, 0.215 GeV
+quarks c, b, t | 1.5, 4.7, 172.76 GeV
+cuts | abs(cos θ) < 0.9 for both leptons; mass of the pair above 1 GeV
+
+## The commands
+
+**All tables**
+
+@code
+escript comparison/sanc/tau_factory.escript
+
+The script has no parameters and takes about a second. It prints the four tables of this report in the same order as here, with the published values beside PQCF's. Its output is stored in comparison/sanc/results/tau_factory.md.
+
+## Another energy, polarisation or parameter
+
+Muon pairs at the energy of Belle II, 10.58 GeV, with 70 % left-handed electrons. The energy and the polarisations {P(e⁻), P(e⁺)} are in the last lines; {pair, tau} gives τ pairs.
+
+@code
+erl -noshell -pa _build/default/lib/pq/ebin -eval '
+P = #{alpha => 1 / 137.035999084, mz => 91.1876, mw => 80.379, gz => 2.4952,
+      mh => 125.25, me => 0.51099895e-3, mmu => 0.1056583745, mtau => 1.77686,
+      mt => 172.76},
+E = 10.58, B = pq_ee_born:total({pair, muon}, E, {-0.7, 0}, #{cos_max => 0.9, parameters => P}),
+io:format("lowest order ~.3f pb, vacuum polarisation ~.4f %~n",
+          [B, 200 * pq_ew:delta_alpha(E * E, P)]),
+halt().'
+
+This prints:
+
+@code
+lowest order 664.632 pb, vacuum polarisation 7.1034 %
+
+## The Lean 4 certificates
+
+This part needs Docker, about 12 GB of disk and 16 GB of memory; the image takes 15 to 30 minutes to build the first time.
+
+@code
+git clone https://github.com/quanterall/erlang-lean4.git ../erlang-lean4
+docker build -t lean-check ../erlang-lean4/docker
+LEAN_CHECK_SRC=../erlang-lean4 sh examples/lean/certify_all.sh \
+    ee_born.lean ee_ll.lean
+
+Every theorem must be reported as valid, and the last line must be "summary: 2 of 2 certificates valid".
+
+The scripts, the published values and the stored output are in the folder comparison/sanc [@sanc].
+
+# Conclusion
+
+The lowest order, the vacuum polarisation and the higher-order radiation logarithms of the paper are confirmed. Two points of the higher-order formulas, one coefficient and the logarithm of the muon pairs, should be discussed with the authors; they change the cross section by 0.003 and about 0.09 %.

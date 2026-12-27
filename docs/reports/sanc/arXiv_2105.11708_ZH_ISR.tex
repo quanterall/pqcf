@@ -98,7 +98,7 @@ The lowest order and the correction agree in all schemes. The spread of the sums
 
 \section{Two open points}
 \begin{itemize}
-\item \textbf{The coefficient c.} The paper prints \ensuremath{-}1/9 for the term R in the third order of D. Expanding the evolution equations of electrons and photons, with the same running coupling everywhere, gives 2/9: \ensuremath{-}1/9 from the vacuum polarisation of the exchanged photon and +1/3 from the running of the coupling. The other coefficients of the paper follow from the same expansion. Lean 4 checks it \cite{p13}. The term changes the ZH cross section by less than 0.0001 \%, so the published numbers cannot decide between the two.
+\item \textbf{The coefficient c.} The paper prints \ensuremath{-}1/9 for the term R in the third order of D. Expanding the evolution equations of electrons and photons, with the same running coupling everywhere, gives 2/9: \ensuremath{-}1/9 from the vacuum polarisation of the exchanged photon and +1/3 from the running of the coupling. The other coefficients of the paper follow from the same expansion. Lean 4 checks it \cite{p13}. The term changes the ZH cross section by less than 0.0001 \%, so the published numbers of this paper cannot decide between the two. Those of the group's later paper on muon pairs at 5 and 7 GeV \cite{p14} can: they were calculated with \ensuremath{-}1/9, and two of them would be 0.003 \% larger with 2/9.
 \item \textbf{Muon pairs.} The published corrections by \ensuremath{\mu}\ensuremath{^{+}}\ensuremath{\mu}\ensuremath{^{-}} pairs are those by e\ensuremath{^{+}}e\ensuremath{^{-}} pairs times L(\ensuremath{\mu})/L(e), with L(\ensuremath{\mu}) = log(s/m²) for the muon's mass; this is how the table above is calculated. We expect another logarithm. The mass of the pair cuts off the collinear radiation of the heavy photon as well, which gives L(\ensuremath{\mu})² instead of L(e)·L(\ensuremath{\mu}), and an incoming electron cannot turn into a muon that annihilates with the other beam's positron, so the term R should be absent. The next table shows the effect.
 \end{itemize}
 {\small\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.120\textwidth}>{\raggedright\arraybackslash}p{0.360\textwidth}>{\raggedright\arraybackslash}p{0.320\textwidth}@{}}
@@ -224,7 +224,7 @@ LEAN_CHECK_SRC=../erlang-lean4 sh examples/lean/certify_all.sh \
 Every theorem must be reported as valid, and the last line must be \textquotedbl{}summary: 2 of 2 certificates valid\textquotedbl{}.
 
 
-The scripts and the published values are in the folder comparison/sanc \cite{p14}.
+The scripts and the published values are in the folder comparison/sanc \cite{p15}.
 
 
 \section{Conclusion}
@@ -245,6 +245,7 @@ The higher-order corrections of the paper are confirmed by a different method, a
 \bibitem{p11} A. Blondel, J. Gluza, S. Jadach and others. Theory for the FCC-ee: Report on the 11th FCC-ee Workshop. CERN Yellow Reports: Monographs, CERN-2020-003 (2019). \href{https://arxiv.org/abs/1905.05078}{arXiv:1905.05078}.
 \bibitem{p12} H. Baer, T. Barklow, K. Fujii and others. The International Linear Collider Technical Design Report - Volume 2: Physics. arXiv preprint (2013). \href{https://arxiv.org/abs/1306.6352}{arXiv:1306.6352}.
 \bibitem{p13} Quanterall. The Lean 4 certificates of PQCF, with what each one covers. \href{https://github.com/quanterall/pqcf/blob/main/examples/lean/certificates/MANIFEST.md}{certificates/MANIFEST.md}.
-\bibitem{p14} Quanterall. PQCF's comparison with further SANC papers: scripts, published values and output. \href{https://github.com/quanterall/pqcf/blob/main/comparison/sanc/README.md}{comparison/sanc}.
+\bibitem{p14} A. Arbuzov, S. Bondarenko, Y. Dydyshka and others. Effects of electroweak radiative corrections in polarized low-energy electron-positron annihilation into lepton pairs. arXiv preprint (2022). \href{https://arxiv.org/abs/2206.09469}{arXiv:2206.09469}.
+\bibitem{p15} Quanterall. PQCF's comparison with further SANC papers: scripts, published values and output. \href{https://github.com/quanterall/pqcf/blob/main/comparison/sanc/README.md}{comparison/sanc}.
 \end{thebibliography}
 \end{document}

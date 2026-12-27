@@ -34,4 +34,5 @@ slower without it, with the same digits.
   with −1/9; with 2/9 two of them would be 0.003 % larger.
 - **Muon pairs in 2105.11708**: the printed values are those of electron pairs times L_μ/L_e, L = log(s/m²). The leading logarithm of
   a pair heavier than the radiating electron is L_μ², since the photon's collinear logarithm is cut at the pair's mass, and an incoming
-  electron has no singlet partner among muons. This would make the correction 0.04 (240 GeV) and 0.03 % (250 GeV) of the cross section smaller in size.
+  electron has no singlet partner among muons. This would make the correction 0.04 (240 GeV) and 0.03 % (250 GeV) of the cross section smaller in size
+  for ZH, and 0.09 % for muon pairs at 5 and 7 GeV (2206.09469 uses the same logarithm).
