@@ -9,6 +9,7 @@ the input and what is printed; all these commands were run in a new clone. All r
 
 | paper | process | result |
 | --- | --- | --- |
+| [1411.6845](sanc/arXiv_1411.6845_J_functions.pdf) | box functions of quarks → Wγ | all 30 numbers confirmed, SANC to 10 digits or better; one sign and the row labels of one table corrected |
 | [1212.3105](sanc/arXiv_1212.3105_Zggg.pdf) | γγ → γZ | 11 curves agree to about 1 % or better |
 | [1709.05978](sanc/arXiv_1709.05978_ggZZ.pdf) | γγ → ZZ | 4 curves agree to about 1 % or better; the printed flux factors are those of γZ |
 | [1801.00125](sanc/arXiv_1801.00125_bhabha.pdf) | e⁺e⁻ → e⁺e⁻ | lowest order and hard photons agree, with M_Z = 91.1867 GeV instead of the printed 91.1876 |
