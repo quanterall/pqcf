@@ -9,6 +9,7 @@ the input and what is printed; all these commands were run in a new clone. All r
 
 | paper | process | result |
 | --- | --- | --- |
+| [1110.3622](sanc/arXiv_1110.3622_top_quarks.pdf) | top quark decays, single-top production | corrections agree, except t → b u d̄: −5.0 % instead of −19.9 %; hard gluons: SANC confirmed against CompHEP |
 | [1411.6845](sanc/arXiv_1411.6845_J_functions.pdf) | box functions of quarks → Wγ | all 30 numbers confirmed, SANC to 10 digits or better; one sign and the row labels of one table corrected |
 | [1212.3105](sanc/arXiv_1212.3105_Zggg.pdf) | γγ → γZ | 11 curves agree to about 1 % or better |
 | [1709.05978](sanc/arXiv_1709.05978_ggZZ.pdf) | γγ → ZZ | 4 curves agree to about 1 % or better; the printed flux factors are those of γZ |

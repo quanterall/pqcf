@@ -18,7 +18,7 @@
          rpoly_new/4, rpoly_mul/5, rpoly_add/5, rpoly_pow/2, rpoly_scale/4, rpoly_info/1, rpoly_to_map/2, rpoly_to_ast/2,
          rpoly_nodes/2, rpoly_permanent/3, mgcd_mod/4, mfactor_lift/6, factor_mod/3,
          horner_prepare/2, horner_count/2, ff_prepare/3, ff_eval/3, ff_tvandermonde/3, ff_column/6, ff_line_column/10, ff_linsys/8, ff_linsys_all/3, ff_pivots/4,
-         ee_hard_sum/4, ee_sabs_sum/4, qq_prompt_sum/3, mp_eval/3, mp_integrate/6]).
+         ee_hard_sum/4, ee_sabs_sum/4, qq_prompt_sum/3, top_gluon_sum/4, mp_eval/3, mp_integrate/6]).
 -on_load(load/0).
 
 %% The NIF {Major, Minor} this code was written against (FS 8.1).
@@ -445,6 +445,10 @@ ee_sabs_sum(_Parameters, _Selections, _Lattice, _N) -> erlang:nif_error(nif_not_
 %% N points of pq_qq_prompt's Monte Carlo loop: [sqrt(s), alpha, alpha_s, charge, mass, omega, cos_max, Mgg], lattice state
 -spec qq_prompt_sum([float()], [float()], non_neg_integer()) -> {ok, {[float()], [float()]}} | {error, term()}.
 qq_prompt_sum(_Parameters, _Lattice, _N) -> erlang:nif_error(nif_not_loaded).
+
+%% N points of pq_top_gluon's Monte Carlo loop: {0 (decay) | 1 (s channel) | 2, 3 (t channel), heavy, compound}, [sqrt(s), mt, mb, mu, md, Gt, MW, GW, C, cut], lattice state
+-spec top_gluon_sum({0..3, boolean(), boolean()}, [float()], [float()], non_neg_integer()) -> {ok, {float(), [float()]}} | {error, term()}.
+top_gluon_sum(_Kind, _Parameters, _Lattice, _N) -> erlang:nif_error(nif_not_loaded).
 
 %% Arbitrary-precision reals (MP1; pq_mpk makes the programs): a postfix program {Code, Integer, Integer}, the values of its
 %% slots as {Mantissa, Exponent}, P bits; the value, and the integral over slot 0 through the points in Points.

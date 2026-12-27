@@ -10,6 +10,7 @@ published values and the input; their output is in `results`. A report on each p
 | [arXiv:2112.09361](https://arxiv.org/abs/2112.09361), polarised μ⁻e⁻ and μ⁺e⁻ scattering | `mue.escript` | [mue.md](results/mue.md) |
 | [arXiv:2206.09469](https://arxiv.org/abs/2206.09469), lepton pairs at 5 and 7 GeV | `tau_factory.escript` | [tau_factory.md](results/tau_factory.md) |
 | [arXiv:2312.14766](https://arxiv.org/abs/2312.14766), small-angle Bhabha scattering | `sabs.escript` | [sabs.md](results/sabs.md) |
+| [arXiv:1110.3622](https://arxiv.org/abs/1110.3622), top quark decays and single-top production | `top_gluon.escript` | [top_gluon.md](results/top_gluon.md) |
 | [arXiv:1411.6845](https://arxiv.org/abs/1411.6845), J functions of u d̄ → Wγ | `jfun.escript` | [jfun.md](results/jfun.md) |
 | [arXiv:2506.09700](https://arxiv.org/abs/2506.09700), c̄c → gγg | `prompt.escript` | [prompt.md](results/prompt.md) |
 
@@ -21,6 +22,7 @@ escript comparison/sanc/tau_factory.escript
 escript comparison/sanc/sabs.escript
 escript comparison/sanc/prompt.escript
 escript comparison/sanc/jfun.escript
+escript comparison/sanc/top_gluon.escript                 # 8 minutes; 0.2 as argument: one minute with larger errors
 escript comparison/sanc/renesance.escript zh 8            # millions of points per copy of the lattice
 escript comparison/sanc/renesance.escript bhabha 8        # 5 minutes; "bhabha 2 1000" is one energy with fewer points
 ```
@@ -30,6 +32,18 @@ slower without it, with the same digits.
 
 ## Findings
 
+- **1110.3622, decay to quarks**: the paper has −19.9 % for the correction to t → b u d̄, PQCF −5.0 %. The two quark lines' corrections add up:
+  that of top and bottom is the one of the decay to leptons, −8.44 %, on which both agree, and that of a pair of massless quarks from a W is
+  αs/π = 3.41 %. The paper's difference, −11.50 %, is αs/π without the term C_F αs/π · π²/3 = 14.94 %. The sister paper
+  [0903.1533](https://arxiv.org/abs/0903.1533) has the same value.
+- **1110.3622, CompHEP at 1 and 7 TeV**: for hard gluons in the t channel with quarks of 66 MeV PQCF confirms SANC's values; CompHEP's are 0.3 %
+  lower.
+- **1110.3622, the derivative with a width**: the paper gives ln(Γt/mt)/mt² for the derivative of the two-point function. The integral is
+  (ln(Γt/mt) + 1)/mt² (`top_gluon.lean`, `field_constant`). With the 1 the correction for Γt → 0 would be lower than that for Γt = 0 by
+  C_F αs/π = 4.5 %; without it the limit is right, and PQCF follows the paper.
+- **1110.3622, input of the tables with hard gluons**: the paper names CompHEP's default constants without listing them. The production tables fit
+  e = 0.31333, sin θ_W = 0.48076 and mt = 174.3 GeV; the decay tables are 1.6 to 2.8 % above PQCF's values for them, with the same ratios
+  of the widths with and without Γt.
 - **1411.6845, an inverted relation**: where the paper solves the definition of J_sub for topology T2 for the box, J_sub must enter with a plus sign;
   a minus is printed (`jfun.lean`, `inverted`). The definition, the closed forms and the triangles' formulas checked are right as printed.
 - **1411.6845, table 2**: its rows for cos θ = ±0.999 belong to T6′ if those of tables 1 and 3 belong to T2 and T1, or the other way round.

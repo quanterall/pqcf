@@ -43,6 +43,13 @@ the public API is additive.
   - **Result**: 55 values agree with mpmath to 48 digits. Needed to check the giant-magnon structure constants of
     [arXiv:1712.04816](https://arxiv.org/abs/1712.04816), whose appendix has three misprints in the reductions of F1.
   - **Certificate**: `elliptic.lean`, the corrected reductions.
+- **`pq_top_gluon`: top quark decays and single-top production with first-order QCD corrections**, with all quark masses and with or without a
+  width in the top quark's propagator next to the gluon: `width/1` (t → b f f̄'), `cross/1` (u d̄ → t b̄), `exchange/1` (b u → t d, b d̄ → t ū),
+  `hard/2` (gluons above a cut; Rust loop `top_gluon_sum`, the same in Erlang), `light_line/1` (the light quarks' line from the coefficient
+  functions of deep inelastic scattering, a check without Monte Carlo).
+  - **Result**: the corrections of [arXiv:1110.3622](https://arxiv.org/abs/1110.3622) agree except that of t → b u d̄, where the paper appears
+    to lack a term with π² (`comparison/sanc/README.md`).
+  - **Certificate**: `top_gluon.lean`.
 - **`pq_oneloop:soft_box/8` and `pq_jfun`: boxes with a photon between two lines on their mass shells**, without the infrared divergence, at
   arbitrary precision, integrated in Rust through `pq_mpk` (which gets `atan`); and the subtracted J functions of u d̄ → Wγ in closed form.
   - **Result**: the 30 values of [arXiv:1411.6845](https://arxiv.org/abs/1411.6845) agree (`comparison/sanc/jfun.escript`).

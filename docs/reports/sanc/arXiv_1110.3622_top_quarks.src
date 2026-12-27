@@ -1,0 +1,202 @@
+title: Top quark decays and single-top production with one gluon recalculated: the tables of arXiv:1110.3622
+date: 2026-12-27
+source: 1110.3622
+keywords: top quark, single top, QCD corrections, top quark width, SANC, CompHEP, PQCF, reproduction
+abstract: We recalculate the first-order QCD corrections to the decays of the top quark and to its single production, published in [@1110.3622] for the SANC system. PQCF agrees with SANC for all lowest orders, for the decay to leptons, for the s channel and for both t-channel processes, with and without a width of the top quark in its propagator. One result differs: for the decay to a pair of quarks the paper has −19.9 %, PQCF −5.0 %. The difference is a term with π² in the correction of the light pair, whose value αs/π is well known. For hard gluons in the t channel at 1 and 7 TeV, where SANC and CompHEP differ by 0.3 %, PQCF confirms SANC. A formula of the paper for the regularisation by the width lacks a constant, which compensates a mismatch in the limit of zero width.
+
+# Introduction
+
+Single top quarks are produced by the weak interaction [@hep-ph/9807340]. The rate measures the coupling of top and bottom quark to the W boson directly. Calculations with first-order QCD corrections exist for production and decay [@hep-ph/0207055, @hep-ph/0408158], and corrections beyond that order for the width [@hep-ph/9806244] and for the t channel [@1103.2792].
+
+The paper [@1110.3622] describes the QCD part of these processes in the SANC system [@hep-ph/0411186, @0812.4207]; the electroweak part is in [@0903.1533, @1008.1859]. It gives numbers for the decays, for the s channel and for the two processes of the t channel, and compares hard gluons with CompHEP [@hep-ph/0403113]. Its special topic is the width of the top quark. In the propagator next to a gluon it takes the place of the infrared regularisation for that quark.
+
+# What is compared
+
+- **Compared**: the lowest orders; the corrections to the decays to leptons and to quarks, for three masses of the b quark and four widths; the corrections in the s channel at three energies, for four masses and three widths; the corrections in the t channel for two processes at three energies, with and without subtraction of the light quarks' masses; and the cross sections and widths with a hard gluon.
+- **Not compared**: electroweak corrections, which are in the sister papers; the t channel at 200 GeV for intermediate widths; and the independence of the soft cut, which has its own check here. For the three charged leptons the paper gives equal values for hard gluons; only the muon is calculated here.
+
+# Method
+
+Colour forbids an interference between gluons from the two quark lines. Each line has its own correction, and they add up.
+
+**Virtual gluons**: the vertex with two massive quarks is an integral over two Feynman parameters. One is done in closed form, the other numerically. Above the threshold the path of integration is moved into the complex plane. The quarks are on their mass shells and the infrared divergence is regulated by a small gluon mass, which cancels against soft gluons.
+
+**Hard gluons**: the amplitudes are evaluated numerically for all helicities and quark masses, and integrated by a quasi-Monte Carlo method over the full phase space. The inner loop is written in Rust; an Erlang version gives the same digits.
+
+**The width**: the top quark's propagator next to the gluon has the width, and its emission amplitude the factor z/(z − i mΓ), with z = 2 p·k, as in [@1008.1859]. The current is then no longer conserved, and the result depends on the gauge of the gluon. The published values are reproduced with the sum −g over the gluon's polarisations. With two transverse polarisations in the top quark's rest frame the width would have nearly no effect on the decay with hard gluons. The complex-mass scheme [@hep-ph/0605312] is a method without this problem.
+
+**The light quarks** have small masses, whose logarithms remain in the cross sections. The columns "MS-bar" have them subtracted at the scale of the W mass, for both incoming quarks.
+
+# Results
+
+## Lowest order
+
+@md comparison/sanc/results/top_gluon.md | ## Lowest order | * | * | 0.35,0.2,0.2 | Lowest orders. The input is that of the paper.
+
+All 15 values agree within about one unit of the last published digit.
+
+## Decay to leptons
+
+@md comparison/sanc/results/top_gluon.md | ## Decay to leptons | * | * | 0.07,0.09,0.09,0.09,0.09,0.09,0.09,0.09,0.09 | t → b μ ν: correction in per cent of the lowest order.
+
+All twelve values agree within 1.3 of PQCF's errors.
+
+## Decay to quarks
+
+@md comparison/sanc/results/top_gluon.md | ## Decay to quarks | * | * | 0.07,0.09,0.09,0.09,0.09,0.09,0.09,0.09,0.09 | t → b u anti-d: correction in per cent of the lowest order.
+
+Here PQCF differs from the paper by 14.9 for every mass and width. The line of top and bottom gives the same correction as in the decay to leptons. The rest comes from the light pair alone:
+
+@md comparison/sanc/results/top_gluon.md | ## The correction of the pair | * | * | 0.55,0.15 | The correction of the pair of quarks from the W, in per cent.
+
+For massless quarks the correction to the decay of a W into quarks is αs/π, 3.41 % here. It holds for all masses of the W and all energies, and is the same as in the annihilation of electrons and positrons into quarks. PQCF finds it also as the sum of virtual, soft and hard parts. The paper has −11.50 %. This is what remains when the term C_F αs/π · π²/3 = 14.94 % is left out of the virtual part. That term comes from the logarithm of a negative argument for a pair from a decaying W, as opposed to the exchange of one. The same term is present in the paper's s channel, whose values agree.
+
+We therefore think that the published values for t → b u anti-d are wrong, and that the correction is −5.0 %. The first paper of the group on this decay [@0903.1533] also has about −20 %. The cause of the difference in SANC is not known to us; a missing term is an inference from the numbers.
+
+## s channel
+
+@md comparison/sanc/results/top_gluon.md | ## s channel: corrections | * | * | 0.08,0.1,0.15,0.13,0.15,0.13 | u anti-d → t anti-b: corrections in per cent, energies in GeV.
+
+@md comparison/sanc/results/top_gluon.md | ## s channel at 200 GeV | * | * | 0.09,0.12,0.11,0.12,0.11,0.12,0.11 | u anti-d → t anti-b at 200 GeV: correction in per cent after the subtraction.
+
+All 24 values agree within 1.5 of PQCF's errors. For Γt = 0 at 200 GeV and a light b quark the closed formula of the paper gives the same without Monte Carlo.
+
+## t channel
+
+@md comparison/sanc/results/top_gluon.md | ## t channel, b u → t d: corrections | * | * | 0.08,0.09,0.13,0.13,0.12,0.12,0.12 | b u → t d: corrections in per cent, energies in GeV.
+
+@md comparison/sanc/results/top_gluon.md | ## t channel, b anti-d → t anti-u: corrections | * | * | 0.08,0.09,0.13,0.13,0.12,0.12,0.12 | b anti-d → t anti-u: corrections in per cent, energies in GeV.
+
+All values agree within PQCF's errors. The subtracted corrections do not depend on the light quarks' masses. The size of the corrections before the subtraction, up to −178 %, only reflects the logarithms of these masses.
+
+## Hard gluons in the t channel
+
+@md comparison/sanc/results/top_gluon.md | ## t channel, b u → t d: hard | * | * | 0.08,0.09,0.1,0.15,0.15,0.17 | b u → t d with a gluon above 2 GeV, in pb.
+
+@md comparison/sanc/results/top_gluon.md | ## t channel, b anti-d → t anti-u: hard | * | * | 0.08,0.09,0.1,0.15,0.15,0.17 | b anti-d → t anti-u with a gluon above 2 GeV, in pb.
+
+SANC and CompHEP differ by up to 0.3 % at 1000 and 7000 GeV for quarks of 66 MeV. The paper leaves the reason open and mentions poor statistical convergence. PQCF agrees with SANC there within 0.05 %, and lies above CompHEP by about 20 times its own error. For quarks of 660 MeV all three are close to each other.
+
+The paper does not list the constants for this comparison, but names CompHEP's default setup and "the α(0) scheme". The values do not fit with α(0). They fit with a coupling e = 0.31333, sin θ_W = 0.48076, a W mass of 79.96 GeV that follows from it, and a top quark mass of 174.3 GeV. PQCF used these values. They are our inference, and limit the comparison with SANC to about 0.1 %.
+
+## Hard gluons in the s channel and in decays
+
+@md comparison/sanc/results/top_gluon.md | ## s channel: hard | * | * | 0.08,0.18,0.18,0.18,0.15 | u anti-d → t anti-b with a gluon above 2 GeV, in fb.
+
+@md comparison/sanc/results/top_gluon.md | ## Decays: hard gluons | * | * | 0.27,0.14,0.14,0.13,0.1 | Decay widths with a gluon above a cut, in MeV. The cut holds in the top quark's rest frame, or in that of the gluon and the pair.
+
+The ratios of the widths with and without Γt agree within about 0.0001. The absolute decay widths of the paper are 1.6 to 2.8 % larger than PQCF's. They were made with an older version of CompHEP, whose constants we do not know; the small difference in the s channel at 200 GeV, close to the threshold, corresponds to 0.03 GeV in the masses. So these tables confirm the effect of the width, not the absolute values.
+
+# A constant in the regularisation by the width
+
+With the width as a regulator, the correction for Γt → 0 should tend to that for Γt = 0. The paper proves this for the s channel, and shows it numerically for the others. The proof uses the derivative of a two-point function, printed as ln(Γt/mt)/mt². The integral that defines it is
+
+@code
+derivative x mt^2 = - integral from 0 to 1 of (1 - x) x / (x^2 + (Gt/mt)^2) dx
+                  = ln(Gt/mt) + 1 + terms that vanish with Gt
+
+With the constant 1 the correction would be smaller by C_F αs/π = 4.5 % for all processes, and it would not have the right limit. Without it the limit is right. So the printed form works, but as a prescription: soft emission near the top quark's pole is cut off by the width differently in real and in virtual gluons, and the difference is just this constant. PQCF follows the paper here. We recommend to state this choice explicitly.
+
+# How the calculation is checked
+
+- The sum of virtual, soft and hard parts does not depend on the cut between soft and hard gluons.
+- In the limit of a light b quark the massive calculation for the s channel reproduces the closed formula of the paper.
+- The light quarks' line in the t channel was calculated a second time without Monte Carlo and without quark masses, from the coefficient functions of deep inelastic scattering [@hep-ph/0504242]. This check found an error in our own first version: the integral over the scattering angle was 0.35 % off at 7 TeV, because its integrand has a squared logarithm at one end. Both now agree within the errors, and the check is part of the tests.
+- The Rust and the Erlang version agree to 10⁻⁹ or better at the same points.
+- Lean 4, a proof assistant [@1910.09336], checks the algebra on which the program relies: the trace of the lowest order, the sign of the imaginary part along the complex path, the width's factor in the amplitude, the split of the integral for the constant above, and the sampling density [@lean]. It does not certify the numbers in the tables.
+
+# Limitations
+
+- This is a comparison of numbers. Agreement shows that two calculations made separately give the same result for the same input; it does not show that the input or the model describes nature.
+- The differences and questions raised here have not yet been discussed with the authors.
+- The text was written by an AI system from the calculations and has not been reviewed by a specialist.
+- PQCF's values with a hard gluon have statistical errors, estimated from eight shifted copies of the sampling lattice. For the total corrections in the t channel they are up to 0.2 %, larger than SANC's.
+- All cross sections are for quarks, not for protons.
+
+# How to reproduce the results
+
+## What you need
+
+A Linux machine with git, Erlang/OTP 27 and rebar3. Rust (cargo) is recommended: if it is installed, rebar3 compile also builds the fast library. Without it a warning is printed, the digits are the same, and the Monte Carlo parts are much slower. No SANC program and no CompHEP is needed.
+
+@code
+git clone https://github.com/quanterall/pqcf.git
+cd pqcf
+git checkout f45f0ad
+rebar3 compile
+
+All further commands are run in this folder. Without the checkout the newest version is used, which should give the same numbers.
+
+## Input parameters
+
+@inline 0.4,0.4 | The input for the corrections, from the paper.
+quantity | value
+fine structure constant α(0) | 1/137.035999
+strong coupling | 0.107
+W boson | mass 80.403 GeV, width 2.141 GeV
+Z boson | mass 91.1876 GeV
+top quark | mass 174.2 GeV, width 0 or 1.5517 GeV
+b quark | mass 4.7 GeV, or as given in the tables
+u and d quark | 62 and 83 MeV
+scale of the subtraction | mass of the W boson
+
+@inline 0.4,0.4 | The input for the tables with hard gluons, inferred.
+quantity | value
+electromagnetic coupling e | 0.31333
+sin θ_W | 0.48076
+strong coupling | 0.12201 (from the paper)
+Z boson | mass 91.1876 GeV
+W boson | mass 91.1876 · cos θ_W = 79.958 GeV, width 2.08895 GeV
+top and b quark | mass 174.3 and 4.7 GeV
+u and d quark | 66 or 660 MeV (from the paper)
+
+## The commands
+
+**All tables**
+
+@code
+escript comparison/sanc/top_gluon.escript
+
+This takes about eight minutes with Rust on 20 processors. The optional argument is the number of points in millions for each of 8 copies of the sampling lattice; the tables were made with the default, 1. With 0.2 it takes about one minute, with larger errors. The same command gives the same digits. The output is stored in comparison/sanc/results/top_gluon.md.
+
+## Another mass, energy or coupling
+
+A top quark of 172.5 GeV, its decay to leptons with another strong coupling, and the t channel at 500 GeV:
+
+@code
+erl -noshell -pa _build/default/lib/pq/ebin -eval '
+  Show = fun(N, X, D) -> io:format("~s ~.3f(~.3f) %~n", [N, 100 * X, 100 * D]) end,
+  #{delta := {A, DA}} = pq_top_gluon:width(#{mt => 172.5, alpha_s => 0.1078}),
+  Show("t -> b mu nu, 172.5 GeV  ", A, DA),
+  #{delta := B, error := DB, born := X} = pq_top_gluon:exchange(#{process => bu,
+      rs => 500.0, m1 => 0.062, m2 => 0.083, cut => 0.005, mt => 172.5}),
+  Show("b u -> t d, 500 GeV      ", B, DB),
+  io:format("its lowest order          ~.4f pb~n", [X]),
+  halt().'
+
+This prints:
+
+@code
+t -> b mu nu, 172.5 GeV   -8.490(0.024) %
+b u -> t d, 500 GeV       -30.934(0.200) %
+its lowest order          43.5345 pb
+
+The module's functions are width (decays), cross (s channel), exchange (t channel) and hard (gluons above a cut). Further options are mb, gt (the top quark's width), mw, gw, alpha, sw2, mu_f, points and cut, in GeV.
+
+## The Lean 4 certificates
+
+This part needs Docker, about 12 GB of disk and 16 GB of memory; the image takes 15 to 30 minutes to build the first time.
+
+@code
+git clone https://github.com/quanterall/erlang-lean4.git ../erlang-lean4
+docker build -t lean-check ../erlang-lean4/docker
+LEAN_CHECK_SRC=../erlang-lean4 sh examples/lean/certify_all.sh \
+    top_gluon.lean
+
+Every theorem must be reported as valid, and the last line must be "summary: 1 of 1 certificates valid".
+
+The script, the published values and the stored output are in the folder comparison/sanc [@sanc].
+
+# Conclusion
+
+The QCD corrections of the paper are confirmed for the decay to leptons and for all three production processes. For the decay to quarks a correction of −5.0 % should replace −19.9 %. The authors can test this quickly: the correction of the light pair alone must be αs/π.

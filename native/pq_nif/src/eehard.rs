@@ -6,12 +6,12 @@
 use std::f64::consts::PI;
 
 pub type V4 = [f64; 4];
-type Sp = [f64; 8];
+pub(crate) type Sp = [f64; 8];
 pub(crate) type Cx = (f64, f64);
 /// a complex four-vector, {re, im} of t, x, y, z
-type Cur = [f64; 8];
+pub(crate) type Cur = [f64; 8];
 /// left- and right-handed current
-type Cur2 = [Cur; 2];
+pub(crate) type Cur2 = [Cur; 2];
 
 const GEV2_PB: f64 = 3.8937937e8;
 
@@ -586,7 +586,7 @@ struct Lep {
 }
 
 #[derive(Clone, Copy, PartialEq)]
-enum Leg {
+pub(crate) enum Leg {
     In,
     Out,
     AntiIn,
@@ -701,7 +701,7 @@ fn line(t1: Leg, l1: &Lep, t2: Leg, l2: &Lep, k: &V4, es: &Pols) -> Line {
 }
 
 /// u or v of the momentum p; h = 0, 1 for helicity -1, 1
-fn spinor(t: Leg, q: &V4, m: f64, h: usize) -> Sp {
+pub(crate) fn spinor(t: Leg, q: &V4, m: f64, h: usize) -> Sp {
     let [e, x, y, z] = *q;
     let p = (x * x + y * y + z * z).sqrt();
     let a = (e + p).sqrt();
@@ -728,7 +728,7 @@ fn spinor(t: Leg, q: &V4, m: f64, h: usize) -> Sp {
 }
 
 #[inline]
-fn current(a: &Sp, c: &Sp) -> Cur2 {
+pub(crate) fn current(a: &Sp, c: &Sp) -> Cur2 {
     [pauli(-1.0, &a[0..4], &c[0..4]), pauli(1.0, &a[4..8], &c[4..8])]
 }
 
@@ -762,7 +762,7 @@ fn ex(a: &Cur2, b: &Cur2, g: &G) -> Cx {
 }
 
 #[inline]
-fn mink(a: &Cur, c: &Cur) -> Cx {
+pub(crate) fn mink(a: &Cur, c: &Cur) -> Cx {
     (
         a[0] * c[0] - a[1] * c[1] - a[2] * c[2] + a[3] * c[3] - a[4] * c[4] + a[5] * c[5] - a[6] * c[6] + a[7] * c[7],
         a[0] * c[1] + a[1] * c[0] - a[2] * c[3] - a[3] * c[2] - a[4] * c[5] - a[5] * c[4] - a[6] * c[7] - a[7] * c[6],
