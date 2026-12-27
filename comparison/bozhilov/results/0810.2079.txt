@@ -1,0 +1,21 @@
+
+## arXiv:0810.2079  Finite-size effect of the dyonic giant magnons in N=6 super Chern-Simons theory
+p.4          z_+^2                                                          0.8970568535       0.8970568535  agrees  (1.0e-99)
+p.4          z_-^2                                                         0.06068124177      0.06068124177  agrees  (1.0e-99)
+(2.15)       E                                                               11.29424814        5.647124071  DIFFERS  corrected 5.647124071 agrees  (3.4e-47)
+(2.15)       J1                                                              3.596523617        3.596523617  agrees  (4.0e-46)
+(2.15)       J2                                                             0.8903816896       0.8903816896  agrees  (3.3e-47)
+(2.17)       p                                                               2.440295092        2.440295092  agrees  (6.4e-46)
+(2.18)       E - J1, leading term, p=1.3                                     1.398213983        1.398213983  agrees  (6.0e-20)
+(2.18)       E - J1, coefficient of eps, p=1.3                            -0.09593631099     -0.09593631099  agrees  (1.5e-16)
+(2.18)       E - J1, leading term, p=2.1                                     2.360019536        2.360019536  agrees  (8.8e-20)
+(2.18)       E - J1, coefficient of eps, p=2.1                             -0.2398880353      -0.2398880353  agrees  (1.2e-16)
+p.7          E - J1, one spin, coefficient of eps, p=1.3                   -0.1108249378      -0.1108249378  agrees  (1.4e-16)
+p.11         Luescher term: exponent of the second form                     -3.080471045       -2.068484158  DIFFERS  corrected -2.068484158 agrees  (1.0e-99)
+p.11         Luescher term: exponent of the third form                      -2.827474323       -2.068484158  DIFFERS  corrected -2.068484158 agrees  (1.0e-99)
+p.11         Luescher term: factor of the second form                        5.920735115        1.480183779  DIFFERS  corrected 1.480183779 agrees  (1.0e-99)
+p.11         Luescher term: factor of the third form                         1.480183779        1.480183779  agrees  (1.0e-99)
+p.11         Luescher term: product of the three factors                     5.920735115        1.480183779  DIFFERS  corrected 1.480183779 agrees  (1.0e-99)
+summary 0810.2079: 16 comparisons; printed form agrees in 11, differs in 5; of 5 corrected forms 5 agree
+
+time: 0.1 s

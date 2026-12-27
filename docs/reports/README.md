@@ -32,12 +32,31 @@ the input and what is printed; all these commands were run in a new clone. All r
 
 | paper | subject | result |
 | --- | --- | --- |
+| [hep-th/0607116](strings/arXiv_hep-th_0607116_magnon_M_theory.pdf) | a membrane with the dispersion relation of a giant magnon | the main result agrees; the energy-charge relation in the appendix has the wrong sign and coefficient, and the second solution there is not a solution |
+| [hep-th/0612175](strings/arXiv_hep-th_0612175_two_spin_membranes.pdf) | membranes with two-spin magnon-like relations | everything agrees |
+| [0704.3082](strings/arXiv_0704.3082_Neumann_Rosochatius.pdf) | Neumann and Neumann-Rosochatius systems from membranes on AdS₄ × S⁷ | everything agrees except one general Lagrangian, which lacks the time derivatives |
+| [0708.0325](strings/arXiv_0708.0325_membrane_spikes.pdf) | membranes that behave like single spikes and giant magnons | the dispersion relations agree; factors are missing in the review of strings and in the summary |
+| [0806.1085](strings/arXiv_0806.1085_single_spike.pdf) | finite-size single spikes and giant magnons on R × S³ | the dispersion relations agree; the phases have a factor 2 too much and mixed sign conventions; a square is missing in the energy of the magnon |
+| [0807.0566](strings/arXiv_0807.0566_membranes_S7.pdf) | finite-size membranes on AdS₄ × S⁷ | the dispersion relations agree; four expansion coefficients of the magnon are replaced; a factor 2 in the phases |
+| [0807.3134](strings/arXiv_0807.3134_strings_CP3.pdf) | giant magnons and single spikes on R × CP³ | the dispersion relations agree; a factor 2 in the energy of the magnon and in the phase |
+| [0810.2079](strings/arXiv_0810.2079_magnon_CP3.pdf) | dispersion relation of dyonic giant magnons, AdS₄ × CP³ | the string result agrees; a factor 2 in the energy (2.15); numerical factors and the length in the Lüscher forms on p. 11 |
+| [0810.2171](strings/arXiv_0810.2171_membranes_level_k.pdf) | membranes on AdS₄ × S⁷/Z_k | the dispersion relations agree; a factor 2 in the phases |
+| [1005.2508](strings/arXiv_1005.2508_magnon_twisted.pdf) | dispersion relation of dyonic giant magnons, TsT-transformed AdS₅ × S⁵ | agrees; the constant Λ is 1/2; three misprints corrected |
+| [1010.5465](strings/arXiv_1010.5465_close_to_magnons.pdf) | finite-size strings on R × S³ to the subleading order | the leading correction agrees; the subleading one (5.3) is replaced, and agrees with Arutyunov, Frolov and Zamaklar for the ordinary giant magnon |
 | [1105.3084](strings/arXiv_1105.3084_magnon_dilaton.pdf) | finite-size giant magnons and the dilaton, AdS₅ × S⁵ | agrees; one sign corrected in (3.6); the relation to the dimension also holds for dyonic magnons at finite size |
-| [1106.5656](strings/arXiv_1106.5656_magnon_LM.pdf) | the same in the Lunin-Maldacena background | agrees; one square root removed from (2.12) |
+| [1106.3686](strings/arXiv_1106.3686_magnon_CP3_gamma.pdf) | dispersion relation of dyonic giant magnons, γ-deformed AdS₄ × CP³ | agrees; one factor in (3.4) |
+| [1106.5656](strings/arXiv_1106.5656_magnon_LM.pdf) | finite-size giant magnons and the dilaton, Lunin-Maldacena background | agrees; one square root removed from (2.12) |
 | [1107.2645](strings/arXiv_1107.2645_magnon_momentum.pdf) | dilatons and primary scalars of momentum j | agrees; an exact form for the primary scalar with j = 1 is added |
 | [1108.3812](strings/arXiv_1108.3812_magnon_levels.pdf) | singlet scalars on higher string levels | agrees |
 | [1212.3485](strings/arXiv_1212.3485_magnon_finite_size.pdf) | leading finite-size corrections, AdS₅ × S⁵ | agrees for primary scalars and dilatons, with one coefficient corrected; the coefficients for ten string levels are corrected and proved |
 | [1304.2139](strings/arXiv_1304.2139_magnon_TsT_finite_size.pdf) | leading finite-size corrections, TsT-deformed | primary scalars agree; the dilaton formula, five string levels, (A.3) and (A.4) are corrected |
+| [1404.7644](strings/arXiv_1404.7644_AdS3_S3_T4.pdf) | strings and dyonic giant magnons in AdS₃ × S³ × T⁴ with NS-NS flux | the dispersion relation agrees; five misprints, and the contribution of T⁴ is added to a Virasoro constraint |
+| [1406.0628](strings/arXiv_1406.0628_magnon_eta.pdf) | finite-size giant magnons, η-deformed AdS₅ × S⁵ | agrees |
+| [1412.6668](strings/arXiv_1412.6668_eta_dilaton.pdf) | the dilaton, η-deformed | agrees; the sign of the momentum in (2.17) |
+| [1502.00610](strings/arXiv_1502.00610_eta_structure_constants.pdf) | dilatons, primary scalars and string levels, η-deformed | agrees; the undeformed limit of the primary scalar is corrected |
+| [1601.00127](strings/arXiv_1601.00127_eta_finite_size.pdf) | leading finite-size corrections, η-deformed | the dilaton agrees, with a factor 4 removed for j = 1; a term counted twice in the primary scalar |
+| [1611.00041](strings/arXiv_1611.00041_AdS3_S3_S3_S1.pdf) | strings in AdS₃ × S³ × S³ × S¹ with a B-field | AdS₃ agrees; seven formulas corrected; the B-field has a misprint taken from the literature, and with the right one the solutions are elliptic |
+| [1711.09252](strings/arXiv_1711.09252_magnon_Schrodinger.pdf) | giant magnon-like string in Sch₅ × S⁵ | agrees at infinite size and for β = 0; for β ≠ 0 the leading finite-size correction is a power of 1/J, not exponential |
 | [1712.04816](strings/arXiv_1712.04816_HHL.pdf) | structure constants of giant magnons in AdS₄ × CP³ | the dilaton formulas agree; primary scalars, CP¹ singlets, five finite-size expansions and three appendix coefficients need corrections, given there; Lean 4 certificates |
 
 ## Build them

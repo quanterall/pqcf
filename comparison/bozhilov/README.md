@@ -8,7 +8,7 @@ at 400 bits. The reports, with the corrected formulas, are in [docs/reports/stri
 docker build -t pqcf-dev . && sh comparison/bozhilov/run.sh > out.txt               # all papers, under a minute after the build
 sh comparison/bozhilov/run.sh 1212.3485                                             # one paper
 rebar3 compile && escript comparison/bozhilov/check.escript 1212.3485               # without Docker; needs Rust
-LEAN_CHECK_SRC=../erlang-lean4 sh examples/lean/certify_all.sh magnon_algebra.lean magnon_primary1.lean magnon_levels.lean
+LEAN_CHECK_SRC=../erlang-lean4 sh examples/lean/certify_all.sh magnon_algebra.lean magnon_primary1.lean magnon_levels.lean magnon_eta.lean magnon_dispersion.lean string_reductions.lean magnon_spikes.lean membranes.lean
 ```
 
 | paper | comparisons | agree as printed | corrected |
@@ -19,11 +19,31 @@ LEAN_CHECK_SRC=../erlang-lean4 sh examples/lean/certify_all.sh magnon_algebra.le
 | [1108.3812](https://arxiv.org/abs/1108.3812) | 21 | 21 | none |
 | [1212.3485](https://arxiv.org/abs/1212.3485) | 59 | 37 | a coefficient for the dilaton with j = 1; the ε terms of (3.14) |
 | [1304.2139](https://arxiv.org/abs/1304.2139) | 51 | 32 | the dilaton formula after (3.18); the ε terms for five string levels; (A.3); a bracket in (A.4) |
+| [1406.0628](https://arxiv.org/abs/1406.0628) | 28 | 28 | none |
+| [1412.6668](https://arxiv.org/abs/1412.6668) | 25 | 24 | the sign of p in (2.17) |
+| [1502.00610](https://arxiv.org/abs/1502.00610) | 31 | 28 | the undeformed limit of the primary scalar, p. 8 |
+| [1601.00127](https://arxiv.org/abs/1601.00127) | 61 | 51 | a factor 4 in (3.11); the terms with f in (4.3) and (4.4), counted twice; a new form for j = 2 |
+| [0810.2079](https://arxiv.org/abs/0810.2079) | 16 | 11 | a factor 2 in the energy (2.15); factors and exponents of the Lüscher forms, p. 11 |
+| [1005.2508](https://arxiv.org/abs/1005.2508) | 36 | 30 | u²j² in the cubic, p. 6; a factor 2 in δ, (4.1) and (4.5); sin³p in App. A |
+| [1106.3686](https://arxiv.org/abs/1106.3686) | 47 | 45 | the prefactor of χp₁ in (3.4) |
+| [1711.09252](https://arxiv.org/abs/1711.09252) | 27 | 23 | a factor 2 in (3.8); the finite-size correction (4.20) for β ≠ 0 |
+| [1010.5465](https://arxiv.org/abs/1010.5465) | 154 | 138 | the subleading correction (5.3); terms ε² log²ε and ε² log³ε in App. A |
+| [1404.7644](https://arxiv.org/abs/1404.7644) | 67 | 60 | a factor 2 in (4.9), (4.10); u₁ in (4.22); a sum of roots in (A.4); (A.16); T⁴ in the Virasoro constraint (A.23) |
+| [1611.00041](https://arxiv.org/abs/1611.00041) | 36 | 27 | the B-field (2.7); U₄ in (4.7); (5.2); (5.9); (5.10); a₄, a₆, a₇ in the appendix |
+| [0806.1085](https://arxiv.org/abs/0806.1085) | 136 | 126 | a factor 2 in f₁, f₂; the sign of the argument of Π and the prefactor for one spin; ω₁² in ℰ − 𝒥 |
+| [0807.3134](https://arxiv.org/abs/0807.3134) | 37 | 32 | a factor 2 in the energy of the magnon and in f₁; κ/2 for κ in (A.5) |
+| [0810.2171](https://arxiv.org/abs/0810.2171) | 41 | 37 | a factor 2 in μ₁, μ₂ |
+| [0807.0566](https://arxiv.org/abs/0807.0566) | 114 | 98 | v₁, v₂, u₁, u₂ of the magnon; a factor 2 in μ₁, μ₂; the signs of K₁₁ and of n |
+| [hep-th/0607116](https://arxiv.org/abs/hep-th/0607116) | 56 | 39 | a factor 2 in the charges (A.9), (A.10); the relation (A.11); the solutions of App. A.2 do not satisfy r₁² − r₂² = 1 |
+| [hep-th/0612175](https://arxiv.org/abs/hep-th/0612175) | 19 | 19 | none |
+| [0704.3082](https://arxiv.org/abs/0704.3082) | 35 | 34 | the terms with time derivatives in (3.26) |
+| [0708.0325](https://arxiv.org/abs/0708.0325) | 33 | 28 | a square root in ū; the prefactor of an arccos; 1/cos γ in J₁; √(1 − a²) in two formulas of Section 4 |
 
-- `check.escript` runs the program of each family of papers: `hhl_ads5.erl` for these six; `bz.erl` has the shared parts.
+- `check.escript` runs the program of each family of papers: `hhl_ads5.erl` for the first six, `eta_magnons.erl` for the next four,
+  `magnons_fs.erl` for the four after them, `nr_strings.erl` for the three after them, `magnons_spikes.erl` for the four after them, `membranes.erl` for the last four; `bz.erl` has the shared parts.
 - `formulas/ID.config`: the formulas, as LaTeX and as `pq_mpk` trees. `extract.py` makes them from the sources with `rules/`,
   which names the place of each formula and the small changes made to read it. `labels.config` has the printed equation numbers.
-- `results/ID.txt`: the output; `results/lean.txt`: lean-check's verdicts.
+- `results/ID.txt`: the output, with `_` for the `/` in old identifiers; `results/lean.txt`: lean-check's verdicts.
 - `tools/levels_lean.py` writes `magnon_levels.lean`.
 
 `pq_mpk` gives numbers, not proofs. What the certificates prove is written at the head of each file.
