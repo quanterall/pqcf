@@ -1,0 +1,66 @@
+"""Rules for 0704.3082, 0708.0325, hep-th/0607116, hep-th/0612175: membranes that reduce to the Neumann-Rosochatius system or have the charges of
+giant magnons. Names: Lz, Lb, Lc, Le = Lambda_0^0, _0^2, _0^3, _0^5; Lw = the winding Lambda_1; lz = lambda^0; Ab, Cb, ya = |A|, |C|, |y_1|.
+Derivatives of the coordinates are variables: rd = dr/dtau, rx, re = the derivatives by the first and the second argument, mx, me those of the phases."""
+E = '.\\ea'; C = ',\\ea'
+G = [('~\\nl', ''), ('~y^3_{min}', 'y_{min}^3'), ('~\\ln', '\\log '), ('~\\La_0^0', '\\Lz '), ('~\\La_1^4', '\\Lw '), ('~\\Lambda_0^0', '\\Lz '), ('~\\Lambda_0^2', '\\Lb '), ('~\\Lambda_0^3', '\\Lc '), ('~\\Lambda_0^5', '\\Le ')] + \
+    [('~\\Lambda_1^%d' % k, '\\Lw ') for k in (1, 2, 3, 4)] + [('~\\lambda^0', '\\lz '), ('~\\mathcal{R}', 'R'), ('~\\mbox{}_2F_{1}', '{}_2F_1 '), ('~\\mbox{}_2F_1', '{}_2F_1 '), ('~\\psi_1^0', '\\pa '), ('~\\psi_2^0', '\\pb '),
+     ('~\\mid C_{r_{2}}\\mid', '\\Crb '), ('~\\mid y_1\\mid', '\\ya '), ('~\\mid A\\mid', '\\Ab '), ('~\\mid C\\mid', '\\Cb '), ('~C_{r_2}', '\\Crr '), ('~C_{r_1}', '\\Cra '), ('~C_\\alpha', '\\Cal '), ('~\\Delta y_{m}', '\\Dm '), ('~\\Delta y_m', '\\Dm '), ('~\\Delta y', '\\Dy ')]
+def r(name, after, start, end, *more): return (name, after, start, end, list(more) + G)
+DR = [('~\\mathcal{R}', 'R'), ('~\\tilde{A}', 'A'), ('~\\tilde{K}', '\\Kt '), ('~\\ds', ''), ('~\\a^2', '\\alpha^2'), ('~\\b^2', '\\beta^2'), ('~\\b\\omega', '\\beta\\omega'), ('~\\m_a', '\\mu_a'), ('~\\lb', '\\left'), ('~\\rb', '\\right'),
+      ('~\\dot{r}_a', '\\rd_a'), ('~\\dot{\\alpha}_a', '\\md_a'), ("~r_a'", '\\rx_a'), ("~{r_a'}", '\\rx_a'), ("~\\mu'_a", '\\mx_a'), ("~\\mu_a'", '\\mx_a'), ("~\\alpha_a'", '\\mx_a'),
+      ('~\\p_\\xi g_a', '\\mx_a')] + [('~\\p_%s%s_%s' % (d, v, i), '\\%s%s_%s' % (w, e, i)) for d, e in (('\\xi ', 'x'), ('\\eta ', 'e'), ('1', 'x'), ('2', 'e')) for v, w in (('r', 'r'), ('\\mu', 'm'), ('\\alpha', 'm')) for i in 'ab'] + [('#sums', '')]
+def l(name, after, start, end, *more): return (name, after, start, end, list(more) + G[:1] + DR + G[1:])
+RULES = {
+'hep-th/0612175': [
+ r('K1', '\\label{ecp}', '&&K=', ',\n'), r('V1', '\\label{ecp}', '&&V(\\theta)=', E), r('M2', '\\label{M^2}', 'M^2=', E), r('xi1', '\\label{s1}', '=', C),
+ r('E1', '\\label{1E}', '} =', ',\n\\\\'), r('J11', '\\label{1J1}', '} =', ',\n\\\\'), r('J12', '\\label{1J2}', '} =', C), r('d1', '\\label{2sgm}', '=', ' \\ea'),
+ r('K2', '\\label{ecp1}', '&&\\tilde{K}=', '\n=K'), r('xi2', '\\label{s2}', '=', C), r('E2', '\\label{2E}', '} =', ',\n\\\\'), r('J21', '\\label{2J1}', '} =', ',\n\\\\'), r('J22', '\\label{2J2}', '} =', E), r('d2', "\\label{2sgm'}", '=', C),
+ r('ds', '\\label{sml}', '=', E), r('x0', 'The obtained two-spin', '=', C), r('x1', 'conform to $f=1$', '\\cos\\theta_0}=', E), r('x2', 'The explicit expressions for', '=', '\\ea'), r('x3', '\\cos\\theta_0\\right]^2}\\ea and', '=', E)],
+'hep-th/0607116': [
+ r('K1', '\\label{ecp}', '&&K(\\psi)=', ',\n'), r('V1', '\\label{ecp}', '&&V(\\psi)=', E), r('M2', '\\label{M^2}', 'M^2=', E),
+ r('E2', '\\label{CE}', '}=', ', \\\\'), r('J21', '\\label{CJ1}', '}=', ', \\\\'), r('J22', '\\label{CJ2}', '}=', E), r('d2', '\\label{2sgm}', '=', C),
+ r('s1', 'configuration is characterized by', '=', E), r('s2', 'In the above mentioned limit', '=', E), r('s3', 'relation given by', '=', E), r('s4', 'reduce to one single formula', '=', C),
+ # appendix A.1
+ r('Kr', '\\label{a1}', '&&K^2(\\rho)=', ', \\\\'), r('Vr', '\\label{a1}', '&&V(\\rho,\\alpha)=', ' .\\ea'), r('rhop', '\\label{ras}', "\\rho'=", ',\n\\h', ('~K^2(\\rho)', '\\Kq '), ('~V(\\rho)', '\\Vq ')), r('alp', '\\label{ras}', "\\alpha'=", ',\\h', ('~K^2(\\rho)', '\\Kq ')),
+ r('xp', 'one\nobtains', '\\rho_\\pm\n=', '\\ge', ('1\\pm\\sqrt', '1+\\sqrt')), r('xm', 'one\nobtains', '\\rho_\\pm\n=', '\\ge', ('1\\pm\\sqrt', '1-\\sqrt')),
+ r('qa', '\\label{abc}', '&&a^2=', ',\\h'), r('qb', '\\label{abc}', 'b^2=', ',\n\\\\'), r('qc', '\\label{abc}', '&&c^2=', '\n.\\ea'),
+ r('orb', 'The solution for the orbit', '\\rho(\\alpha)=', ',\\ea', ('sn^2\\left(\\frac{c}{4A}\\sqrt{(b^2-a^2)(x_+-1)(x_-+1)}\\alpha\\right)', '\\sn ')), r('orbc', 'The solution for the orbit', 'sn^2\\left(', '\\alpha\\right)'),
+ r('xip', 'solutions of the equations (\\ref{ras})', '&&\\xi^2(x)=', '\n\\Pi'), r('xia', 'solutions of the equations (\\ref{ras})', '&&\\xi^2(\\alpha)=', '\n\\Pi'),
+ r('sph', 'one of the elliptic integrals and', '\\arcsin\\sqrt{', '},\n\\h'), r('nu', '\\varphi_2=am', '&&\\nu=', ', \\h'), r('kk', '\\varphi_2=am', 'k=', E),
+ r('nA', '\\label{cct}', 'dx=\n\\\\ \\nl &&', '= \\\\ \\nl'), r('nB', '\\label{cct}', '= \\\\ \\nl\n&&', '= 1,', ('\\times \\\\ \\nl &&', '')), r('eA', '\\label{cE}', '=\\\\ \\nl\n&&', '= \\\\ \\nl'), r('eB', '\\label{cE}', '= \\\\ \\nl\n&&', C, ('\\times \\\\ \\nl &&', '')),
+ r('sA', '\\label{cS}', '=\\\\ \\nl\n&&', '= \\\\ \\nl'), r('sB', '\\label{cS}', '= \\\\ \\nl\n&&', E, ('\\times \\\\ \\nl &&', '')),
+ r('le', '(\\ref{cct}), (\\ref{cE}) and (\\ref{cS}) simplify', '\\frac{E}{\\Lambda_0^0}=', ',\\h'), r('ls', '(\\ref{cct}), (\\ref{cE}) and (\\ref{cS}) simplify', '\\frac{S_2}{\\Lambda_0^3}=', '.\\ea'),
+ r('ec', '\\label{ecr1}', '-\n', '=0'), r('es', 'drops out from the embedding', 'E=', C),
+ # appendix A.2
+ r('r2p', "\\label{r2'}", "r'_2=", C), r('r1p', "\\label{r1'}", "r'_1=", ',\n\\h'), r('Cl', 'integration constants must be related', '\\nl\n', '='), r('Cr', 'integration constants must be related', '=', '.\\ea'), r('Clc', 'integration constants must be related', '\\nl\n', '=', ('+C_{r_1}', '+(a^2+4\\lambda^0\\Lambda)C_{r_1}')),
+ r('y1a', '\\paragraph{First case', '&&y_1=', '<0'), r('y2a', '\\paragraph{First case', '=y_2\n=', ',\\h'), r('y1b', '\\paragraph{Second case', '=y_1=', '>0'), r('y2b', '\\paragraph{Second case', '=y_2 =', '>y_'),
+ r('nA_', 'introduced here the notations', 'A=', '<0'), r('nB2', 'introduced here the notations', 'B^2=', ',\\h'), r('nC', 'introduced here the notations', 'C=', E),
+ r('xy1', 'We begin with considering the first case', '\\xi^2(y)=', E), r('n1', '\\label{ncc1}', '\\label{ncc1}', '=1'), r('cE1', 'conjugated to the coordinates', '\\frac{E}{\\Lambda_0^0}=', ',\n\\h', ('?(I+', '(I_i+')), r('cS1', 'conjugated to the coordinates', '\\frac{S_2}{\\Lambda_0^3}=', ', \\\\', ('~I', 'I_i')), r('I1', '\\label{ccc1}', 'I=', E),
+ r('l1', '(\\ref{ccc1}) simplify to', '\\nl', '=1'), r('l2', '(\\ref{ccc1}) simplify to', 'I=', C), r('t1', '\\label{ecrc1}', '-', '\n\\\\'), r('t2', '\\label{ecrc1}', '&&+', E),
+ r('xy2', 'Let us turn to the second case', '\\xi^2(y)=', E), r('n2', '\\label{ncc2}', '\\label{ncc2}\n', '=1'), r('J2', '\\label{ccc2}', '\\label{ccc2}', E), r('q1', '\\label{ecrc2l}', '&&', 'E^2'), r('q2', '\\label{ecrc2l}', '&&-', '-4(S')],
+'0704.3082': [
+ l('sL', '\\label{NRSM}\n', 'L=', ' +\n\\Lambda', ('r_i', 'r_a'), ('C_i', 'C_a'), ('\\omega_i', '\\omega_a'), ('i=1', 'a=1')), l('sH', 'corresponding\nHamiltonian is', 'H=\n', E, ('r_i', 'r_a'), ('C_i', 'C_a'), ('\\omega_i', '\\omega_a'), ('i=1', 'a=1')),
+ l('sEJ', 'in conformal gauge is \\cite{NR2}', '\\nl\n', '\\frac{E}{\\kappa}', ('\\sum_{a}', '\\sum_{a=1}^{3}')),
+ l('L1', '\\label{NmL1}', '&=&', '\\\\ \\nl\n&+&\\Lambda'), l('L1c', 'This reduces the membrane Lagrangian to', '&=&', '\\\\\n\\nl &+&\\Lambda'), l('H1', 'corresponding to $L$', 'H\\sim', '=('), l('H1r', 'corresponding to $L$', ']=', ',\\ea'),
+ l('L2', 'reduces to \\ba\\nl\n\\mathcal{L}&=&-', '\\mathcal{L}&=&', '\\\\ \\label{NmL2}'), l('L2c', '\\label{nl2}', 'L=', ' +\n\\Lambda'), l('H2', 'already of the Neumann type', 'H\\sim', '=('), l('H2r', 'already of the Neumann type', ']=', '.\\ea'),
+ l('L3', 'following membrane Lagrangian', '&=&', '\\\\ \\label{NRam}'), l('L3r', 'four real coordinates $r_a(\\tau)$', '&=&', '\\\\ \\label{NRamr}'), l('L3c', '\\label{NRml1}', 'L=', '+\\Lambda'), l('H3', 'The other two read', 'H\\sim', '=('), l('H3r', 'The other two read', ']=', ',\\\\'), l('G3', 'The other two read', ',\\\\\n\\nl &&', '=0'),
+ l('L4', '\\label{NRmL1}', '&=&', '\\\\ \\nl\n&+&\\Lambda'), l('L4c', '\\label{ml4}', '&=&', '\n.\\ea'), l('L4r', '\\label{nrl2}', 'L&=&', '\n\\\\ \\nl'), l('H4', 'for the case under consideration are given by', 'H\\sim', '\n=('), l('H4r', 'for the case under consideration are given by', '\n=', ', \\\\'),
+ l('L5', '\\label{NRmL2}', '&=&', '\\\\ \\nl\n&+&\\Lambda'), l('L5c', 'and receive (prime is used', '&=&', ' +\n\\Lambda'), l('A2', '\\label{nrml2}', 'A^2\\equiv', E), l('mu', "\\label{mu'}", '=', E), l('L5r', 'effective Lagrangian for the coordinates', 'L&=&', ' \\\\\n\\label{nrl5}'),
+ l('H5', 'the first two\nconstraints give', 'H\\sim', '=\\frac{A^2+'), l('H5r', 'the first two\nconstraints give', 'r_a^2\\right]=', ',\n\\\\'), l('G5', 'the first two\nconstraints give', '\\\\ \\nl &&', '=0'),
+ r('E', '\\label{E}', 'E=', E), r('J2', 'For the second embedding (\\ref{2})', 'J_a=', '\\int', ('~\\omega_a', '\\omega ')), r('J2b', 'which leads to \\ba', 'J_a=', '\\int', ('~\\omega_a', '\\omega ')), r('EJ2', 'one arrives at the energy-charge\nrelation', '\\frac{E}{\\kappa}=', E), r('J34', 'one obtains \\ba\\nl J_3', '\\pm J_4=', E),
+ r('J3', 'For the third embedding', 'J_a=', ',\\h', ('~C_a', 'C_1')), r('EJ3', 'For the third embedding', '\\frac{E}{\\kappa}=', E), l('J5', 'The other two angular momenta are', 'J_a=', ',\\h a', ('\\int\nd\\xi', '')), r('E5', 'Rewriting (\\ref{E})', 'E=', '\\int'), l('EJ5', 'For the limits of the integrals', 'energy-charge relation \\ba\\nl\n', '\\frac{E}{\\kappa}')],
+'0708.0325': [
+ l('sL', 'one can find the Lagrangian', '\\L=', '\\\\\n+\\Lambda', ('\\sum\\limits_a', '\\sum_{a=1}^{3}')), l('smu', 'the equations of motion for $\\m_a$', '\\m_a\'=', '\n\\label{eq-mu}'),
+ l('sH', 'the corresponding Hamiltonian', '\\mathcal H=', '. \\label{hamil-1}', ('\\sum\\limits_a', '\\sum_{a=1}^{3}')), l('sHr', '\\label{period-x}', '& H=', '\\label{vir1-fin'),
+ r('su', 'We\nhave to solve', "u'=", '} where', ('\\bar\nu', '\\ub ')), r('sub', 'We\nhave to solve', '\\bar\nu=', ', \\quad'), r('subc', 'We\nhave to solve', '\\bar\nu=', ', \\quad', ('\\sqrt{\\Delta\\omega^2}', '\\Delta\\omega^2')),
+ r('sE', 'consider the following difference', 'E-T\\hat\\m_1=', '=\\frac{\\sqrt', ('\\bar\nu', '\\ub ')), r('sEc', 'consider the following difference', 'E-T\\hat\\m_1=', '=\\frac{\\sqrt', ('\\bar\nu', '\\ub '), ('\\frac{2C_1T}{\\sqrt{\\Delta\\omega^2}}', '2T')), r('sE2', 'consider the following difference', 'u}=', '} where', ('\\bar\\theta', '\\tb ')),
+ r('sJ1', 'For the spin $J_1$ we get', 'J_1=', '=\\frac'), r('sJ2', 'for $J_2$ we find', 'J_2=', '=-'), r('sJ1g', '$J_i$ as', 'J_1=', '\\notag', ('\\bar\\theta', '\\tb ')), r('sJ1gc', '$J_i$ as', 'J_1=', '\\notag', ('\\bar\\theta', '\\tb '), ('\\frac{1}{\\sin\\gamma}', '\\frac{1}{\\cos\\gamma}')), r('sJ2g', '$J_i$ as', 'J_2=', '} Note', ('\\bar\\theta', '\\tb ')),
+ r('ssj', 'following dispersion relations', 'J_1=', '.\n\\label{sssj}', ('\\bar\\theta', '\\tb ')),
+ l('mL', 'reduces the membrane Lagrangian $\\mathcal{L}$', '&=&', ' +\n\\Lambda_S'), l('mA', 'where \\ba\\nl\n\\tilde{A}^2\\equiv', '\\equiv', E), l('mLr', 'Neumann-Rosochatius type Lagrangian', '&=&', ' \\\\\n\\nl &+&'), l('mH', 'can be written in the\nform', '&\\sim &', '\\\\\n\\label{MNR00}'), l('mHr', '\\label{MNR00}', '&&=', ',\n\\\\'), l('mG', '\\label{MNR01}', '&&', '=0'),
+ l('pps', '\\label{pps}', '&=&', E), l('p1', '\\label{1sc}', "=\\pm", C, ('~\\sin^2\\psi_0', '\\szz '), ('~\\sin^2\\psi_1', '\\soo ')), l('s0', '\\label{1sc}', '\\sin^2\\psi_0=', ',\\hs'), l('s1', '\\label{1sc}', '\\sin^2\\psi_1=', '.\\ea', ('~\\sin^2\\psi_0', '\\szz '), ('~\\sin^2\\psi_1', '\\soo ')), l('ppt', 'taking into\naccount (\\ref{MNR01}), we receive', '&=&', E),
+ l('g1', '\\label{2sgm}', "\\psi'=", C, ('~\\sin^2\\psi_0', '\\soo '), ('~\\sin^2\\psi_1', '\\soo ')), l('gs0', '\\label{2sgm}', '\\sin^2\\psi_0=', E), l('k1', '\\label{2sss}', "\\psi'=", C, ('~\\sin^2\\psi_0', '\\soo '), ('~\\sin^2\\psi_1', '\\soo ')), l('ks1', '\\label{2sss}', '\\sin^2\\psi_1=', E),
+ l('cE', 'can be computed by', '&&E=', '\\int\nd\\xi'), l('cJ', 'can be computed by', '&&J_a=', ',\\hs\na', ('\\int\nd\\xi', '')), l('eE', 'take the form', '&&E=', '\\int_'), l('eJ1', 'take the form', '&&J_1=', '\n\\int_'), l('eJ2p', 'take the form', '&&J_2=', '\n\\left\\{'), l('eJ2a', 'take the form', '\n\\left\\{\\left[', '\\right]\\int_'), l('eJ2b', 'take the form', '\\nl &&-\\left.', '\\int_'),
+ l('dg', 'for the giant magnon case, one obtains the\nenergy-charge relation', '=\n', E), l('dk', '\\label{ssj}', 'J_2=', E), l('Tt', '\\tilde{T}\\hat{g}_2$. It turns out', '\\tilde{T}=', '\\ea'), l('dk2', '\\label{sse}', '=', E, ('~\\tilde{T}', '\\Tt ')),
+ l('gl', 'dispersion relations are found to be', '\\frac{J_2}{2}=', ',\\\\', ('~\\tilde{\\lambda}', '\\lt '), ('~\\frac{p}{2}', '\\ph ')), l('lt', 'dispersion relations are found to be', '&&\\tilde{\\lambda}=', ',\\hs'), l('kl', 'magnon solution, and', '\\hat{g}_2=', ',\n\\\\', ('~\\tilde{\\lambda}', '\\lt '), ('~\\bar{\\psi}', '\\ps ')),
+ l('kj', 'magnon solution, and', '\\frac{J_2}{2}=', ',\\\\', ('~\\tilde{\\lambda}', '\\lt '), ('~\\bar{\\psi}', '\\ps ')), l('kT', 'magnon solution, and', '\\tilde{T}=', ',\\hs', ('~\\tilde{\\lambda}', '\\lt '))]
+}

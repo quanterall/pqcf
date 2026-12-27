@@ -23,6 +23,8 @@ ex(X) -> pq_mp:exp(f(X), ?W).
 sn(X) -> pq_mp:sin(f(X), ?W).
 cs(X) -> pq_mp:cos(f(X), ?W).
 g(X) -> pq_mp:gamma(f(X), ?W).
+at(X) -> pq_mp:atan(f(X), ?W).
+as(X) -> at(d(X, r(s(1, sq(X))))).
 sq(X) -> m(X, X).
 fl({mp, M, E}) when M =/= 0, E > 900 -> 1.0e300 * (M / abs(M));          % beyond a float
 fl(X) -> pq_mp:to_float(X).
@@ -53,20 +55,26 @@ q(T, X, Env, Lo, Hi, Br) -> pq_mpk:integrate(T, X, Env, f(Lo), f(Hi), Br, ?P, ?R
 load(Dir, Id) ->
     {ok, L} = file:consult(filename:join([Dir, "formulas", Id ++ ".config"])),
     maps:from_list([{N, A} || {N, _Tex, A} <- L]).
-%% in Rust (pq_mpk); Gamma, Legendre's polynomials and Appell's F1, which the kernel does not have, first, as numbers
+%% in Rust (pq_mpk); Gamma, Legendre's polynomials, Appell's F1 and inverse sines, which the kernel does not have, first, as numbers
 ev(T, E) -> pq_mpk:eval(prep(T, E), E, ?W, ?RUST).
-prep({f, F, L}, E) when F =:= 'Gamma'; F =:= legendre; F =:= appell -> fn(F, [ev(X, E) || X <- L]);
+prep({f, F, L}, E) when F =:= 'Gamma'; F =:= legendre; F =:= appell; F =:= arctan; F =:= arcsin; F =:= arccos -> fn(F, [ev(X, E) || X <- L]);
+prep({f, hyp2f1, [A, B, C, 1]}, E) -> [X, Y, Z] = [ev(Q, E) || Q <- [A, B, C]], d(m(g(Z), g(s(s(Z, X), Y))), m(g(s(Z, X)), g(s(Z, Y))));   % Gauss
+prep({f, hyp2f1, [A, B, C, Z]}, E) ->                                                                    % z < -0.9: Euler's integral
+    case [ev(Q, E) || Q <- [A, B, C, Z]] of [A1, B1, C1, Z1] -> case fl(Z1) < -0.9 of true -> appell(A1, B1, f(0), C1, Z1, f(0)); false -> {f, hyp2f1, [A1, B1, C1, Z1]} end end;
 prep({f, F, L}, E) -> {f, F, [prep(X, E) || X <- L]};
 prep({O, X, Y}, E) when O =:= '+'; O =:= '-'; O =:= '*'; O =:= '/'; O =:= '^' -> {O, prep(X, E), prep(Y, E)};
 prep(X, _) -> X.
 fn('Gamma', [X]) -> g(X);
+fn(arctan, [X]) -> at(X);
+fn(arcsin, [X]) -> as(X);
+fn(arccos, [X]) -> s(d(pi(), 2), as(X));
 fn(legendre, [N, X]) -> legendre(round(fl(N)), X);
 fn(appell, [A, B1, B2, C, X, Y]) -> appell(A, B1, B2, C, X, Y).
-%% F1 by Euler's integral, a >= 1/2, c - a >= 1/2, x, y in [0, 1)
+%% F1 by Euler's integral, a >= 1/2, c - a >= 1/2, x, y < 1
 appell(A, B1, B2, C, X, Y) ->
     P = fun(Q, Z) -> {'^', Q, Z} end, Tt = {v, t}, U = {v, u}, One = fun(Z, Zc) -> {'+', Zc, {'*', Z, U}} end,
     T = {'let', u, {'-', 1, Tt}, mul([P(Tt, s(A, 1)), P(U, s(s(C, A), 1)), P(One(f(X), s(1, X)), n(B1)), P(One(f(Y), s(1, Y)), n(B2))])},
-    m(d(g(C), m(g(A), g(s(C, A)))), q(T, t, #{}, 0, 1, [{1, 2}, X, Y])).
+    m(d(g(C), m(g(A), g(s(C, A)))), q(T, t, #{}, 0, 1, [{1, 2} | [Z || Z <- [X, Y], fl(Z) > 0]])).
 mul([T]) -> T;
 mul([A | L]) -> {'*', A, mul(L)}.
 add([T]) -> T;

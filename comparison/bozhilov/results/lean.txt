@@ -1,4 +1,4 @@
-magnon_algebra.lean: valid in 6799 ms
+magnon_algebra.lean: valid in 6625 ms
   MagnonAlgebra.first_integral valid
   MagnonAlgebra.chirel valid
   MagnonAlgebra.chirel_printed_false valid
@@ -12,18 +12,33 @@ magnon_algebra.lean: valid in 6799 ms
   MagnonAlgebra.dilaton_deformed_printed_false valid
   MagnonAlgebra.infinite_size valid
   MagnonAlgebra.levels valid
-magnon_primary1.lean: valid in 5323 ms
-  MagnonPrimary.R_pos valid
-  MagnonPrimary.deriv_arcsin valid
-  MagnonPrimary.deriv_sqrt valid
-  MagnonPrimary.int0 valid
-  MagnonPrimary.moment0 valid
-  MagnonPrimary.intc valid
-  MagnonPrimary.moment1 valid
-  MagnonPrimary.primary1 valid
-  MagnonPrimary.primary1_one_spin valid
-  MagnonPrimary.pr1u_bracket_pos valid
-magnon_levels.lean: valid in 53664 ms
+magnon_dispersion.lean: valid in 8234 ms
+  MagnonDispersion.cubic_1005 valid
+  MagnonDispersion.vt1_bracket valid
+  MagnonDispersion.virasoro01 valid
+  MagnonDispersion.chi_p1_factor valid
+  MagnonDispersion.chi_p_derivative valid
+  MagnonDispersion.pole_real_part valid
+  MagnonDispersion.luescher_exponents valid
+  MagnonDispersion.luescher_prefactor valid
+  MagnonDispersion.square_identity valid
+  MagnonDispersion.power_correction valid
+magnon_eta.lean: valid in 8972 ms
+  MagnonEta.quartic valid
+  MagnonEta.one_spin_roots valid
+  MagnonEta.chi_m_of_eps valid
+  MagnonEta.leading_solution valid
+  MagnonEta.dilaton_density valid
+  MagnonEta.angle_density_nonneg valid
+  MagnonEta.primary_density valid
+  MagnonEta.fcd_at_one valid
+  MagnonEta.fcd1_differs valid
+  MagnonEta.appj_f_twice valid
+  MagnonEta.gamma_step valid
+  MagnonEta.upr_at_one valid
+  MagnonEta.moment_relation valid
+  MagnonEta.primary_two valid
+magnon_levels.lean: valid in 56742 ms
   MagnonLevels.moment_step valid
   MagnonLevels.roots valid
   MagnonLevels.charge valid
@@ -64,5 +79,47 @@ magnon_levels.lean: valid in 53664 ms
   MagnonLevels.table valid
   MagnonLevels.delta_step valid
   MagnonLevels.twisted valid
+magnon_primary1.lean: valid in 6785 ms
+  MagnonPrimary.R_pos valid
+  MagnonPrimary.deriv_arcsin valid
+  MagnonPrimary.deriv_sqrt valid
+  MagnonPrimary.int0 valid
+  MagnonPrimary.moment0 valid
+  MagnonPrimary.intc valid
+  MagnonPrimary.moment1 valid
+  MagnonPrimary.primary1 valid
+  MagnonPrimary.primary1_one_spin valid
+  MagnonPrimary.pr1u_bracket_pos valid
+magnon_spikes.lean: valid in 8093 ms
+  MagnonSpikes.first_integral valid
+  MagnonSpikes.discriminant valid
+  MagnonSpikes.phase valid
+  MagnonSpikes.phase_one_spin valid
+  MagnonSpikes.sine_gordon_map valid
+  MagnonSpikes.spike_angle valid
+  MagnonSpikes.spike_exponent valid
+  MagnonSpikes.u2_differs valid
+  MagnonSpikes.j2_fixed valid
+membranes.lean: valid in 6891 ms
+  Membranes.dispersion valid
+  Membranes.constant_multiplier valid
+  Membranes.constants valid
+  Membranes.next_order valid
+  Membranes.energy_charge valid
+  Membranes.hamiltonian valid
+  Membranes.second_constraint valid
+  Membranes.spike_turning_point valid
+  Membranes.spike_charges valid
+string_reductions.lean: valid in 26406 ms
+  StringReductions.subleading_ordinary valid
+  StringReductions.printed_differs valid
+  StringReductions.cubic_1404 valid
+  StringReductions.infinite_size valid
+  StringReductions.virasoro_torus valid
+  StringReductions.cubic_ads valid
+  StringReductions.flux_constant valid
+  StringReductions.flux_printed valid
+  StringReductions.sphere_cubic valid
+  StringReductions.polynomial_1611 valid
 
-summary: 3 of 3 certificates valid
+summary: 8 of 8 certificates valid

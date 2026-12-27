@@ -1,0 +1,32 @@
+
+## arXiv:1711.09252  Giant magnon-like solution in Sch5 x S5
+(2.16)       Virasoro constraint G00 + G11, chi=3/10 (= 0)                1.51751003e-46                  0  agrees  (1.5e-46)
+(2.17)       Virasoro constraint G01, chi=3/10 (= 0)                      7.96356857e-48                  0  agrees  (8.0e-48)
+(2.18)       theta'^2, chi=3/10                                             0.1190004658       0.1190004658  agrees  (1.0e-99)
+(4.2)        chi'^2, chi=3/10                                              0.09996039126      0.09996039126  agrees  (1.4e-45)
+(2.13)       Lagrangian, chi=3/10                                          -0.1208791209      -0.1208791209  agrees  (6.2e-46)
+(4.5)        E                                                               4.461145389        4.461145389  agrees  (1.5e-46)
+(4.6)        M                                                               2.971941197        2.971941197  agrees  (1.5e-46)
+(4.7)        J1                                                              2.122815141        2.122815141  agrees  (1.5e-46)
+(4.8)        J                                                               2.049577827        2.049577827  agrees  (3.3e-46)
+(4.9)        angle                                                           2.427724186        2.427724186  agrees  (4.5e-46)
+(4.11)       E - sqrt(mu^2 M^2 + J1^2 + J^2)                                 1.378608691        1.378608691  agrees  (1.0e-99)
+(3.8)        angle at infinite size, p=1.3                                  0.6500000000        1.300000000  DIFFERS  corrected 1.300000000 agrees  (7.0e-18)
+(4.15)       v: coefficient of eps, p=1.3                                   -3.160680621       -3.160680621  agrees  (5.9e-18)
+(4.15)       W_1, p=1.3                                                    -0.3662505857      -0.3662505857  agrees  (1.2e-17)
+(4.19)       eps/eps(J,p), p=1.3                                            1.0000000000        1.000000000  agrees  (2.5e-16)
+(4.17)       beta = 0: coefficient of eps, p=1.3                           -0.1108249378      -0.1108249378  agrees  (1.2e-16)
+(4.20)       beta = 0: coefficient of eps, p=1.3                           -0.1108249378      -0.1108249378  agrees  (1.4e-16)
+(4.17)       beta^2 = 0.2941: coefficient of eps from (4.12), p=1.3        0.05582154893      0.05582154893  agrees  (2.1e-16)
+(4.20)       beta^2 = 0.2941: E - sqrt(..) at eps = 2^-60, p=1.3             1.063984352        1.058337385  DIFFERS  corrected 1.058337385 agrees  (1.2e-19)
+(3.8)        angle at infinite size, p=2.1                                   1.050000000        2.100000000  DIFFERS  corrected 2.100000000 agrees  (3.9e-18)
+(4.15)       v: coefficient of eps, p=2.1                                   -4.058454629       -4.058454629  agrees  (3.2e-18)
+(4.15)       W_1, p=2.1                                                    -0.7524230523      -0.7524230523  agrees  (4.9e-18)
+(4.19)       eps/eps(J,p), p=2.1                                            1.0000000000        1.000000000  agrees  (9.4e-17)
+(4.17)       beta = 0: coefficient of eps, p=2.1                           -0.3263346155      -0.3263346155  agrees  (4.3e-17)
+(4.20)       beta = 0: coefficient of eps, p=2.1                           -0.3263346155      -0.3263346155  agrees  (5.1e-17)
+(4.17)       beta^2 = 0.2941: coefficient of eps from (4.12), p=2.1        -0.2010607179      -0.2010607179  agrees  (6.2e-17)
+(4.20)       beta^2 = 0.2941: E - sqrt(..) at eps = 2^-60, p=2.1             1.525025563        1.516931675  DIFFERS  corrected 1.516931675 agrees  (2.4e-19)
+summary 1711.09252: 27 comparisons; printed form agrees in 23, differs in 4; of 4 corrected forms 4 agree
+
+time: 0.2 s
