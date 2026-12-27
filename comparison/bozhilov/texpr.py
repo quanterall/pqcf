@@ -5,13 +5,15 @@ try:
     FN={'sin':sin,'cos':cos,'tan':tan,'cot':cot,'csc':csc,'sec':sec,'log':log,'ln':log,'exp':exp,'sinh':sinh,'cosh':cosh,'tanh':tanh,'Gamma':gamma,'arcsin':asin,'arccos':acos,'arctan':atan}
 except ImportError:                       # parsing needs no mpmath
     FN=dict.fromkeys('sin cos tan cot csc sec log ln exp sinh cosh tanh Gamma arcsin arccos arctan'.split())
+for _f in ('arcsinh', 'arctanh'): FN.setdefault(_f)          # extract.py writes them with log
 def clean(t):
     t=t.replace('\\left.','').replace('\\right.','')
     t=re.sub(r'\\(left|right|bigg|Bigg|big|Big|h|nonumber|displaystyle|textstyle)(?![a-zA-Z])','',t)
     t=re.sub(r'\\(tilde|hat)\{\\(\w+)\}',r' \\\2T ',t); t=re.sub(r'\\tilde\s*\\(\w+)',r' \\\1T ',t)
     t=re.sub(r'\\mathcal\{(\w)\}|\{\\cal (\w)\}',lambda m:' \\cal'+(m[1] or m[2])+' ',t)
     t=re.sub(r'\\mathbf\{([KE])\}|\{\\bf ([KE])\}',lambda m:' \\ell'+(m[1] or m[2])+' ',t)
-    t=re.sub(r'\{\}_2F_1','\\\\hyp ',t); t=t.replace('\\times','*').replace('\\cdot','*').replace('\\vert','|').replace('\\Big|','|')
+    t=re.sub(r'\\mbox\{(arcsinh|arctanh)\}',r' \\\1 ',t); t=re.sub(r'\\mathbf\{\\Pi\}',r' \\Pi ',t)
+    t=re.sub(r'\{\}_2 ?F_1','\\\\hyp ',t); t=t.replace('\\times','*').replace('\\cdot','*').replace('\\vert','|').replace('\\Big|','|')
     t=re.sub(r'\\label\{[^}]*\}','',t); t=re.sub(r'\\\\|&|\\[ ,;!]|~|\\\s','  ',t); return t
 TOK=re.compile(r'\s*(\\[a-zA-Z]+|\\[{}|]|\d+(?:\.\d+)?|[A-Za-z]|[()\[\]{}^_+\-*/=,;|])')
 def lex(t):

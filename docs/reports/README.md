@@ -36,6 +36,10 @@ the input and what is printed; all these commands were run in a new clone. All r
 | [1108.3812](strings/arXiv_1108.3812_magnon_levels.pdf) | singlet scalars on higher string levels | agrees |
 | [1212.3485](strings/arXiv_1212.3485_magnon_finite_size.pdf) | leading finite-size corrections, AdS₅ × S⁵ | agrees for primary scalars and dilatons, with one coefficient corrected; the coefficients for ten string levels are corrected and proved |
 | [1304.2139](strings/arXiv_1304.2139_magnon_TsT_finite_size.pdf) | leading finite-size corrections, TsT-deformed | primary scalars agree; the dilaton formula, five string levels, (A.3) and (A.4) are corrected |
+| [1406.0628](strings/arXiv_1406.0628_magnon_eta.pdf) | finite-size giant magnons, η-deformed AdS₅ × S⁵ | agrees |
+| [1412.6668](strings/arXiv_1412.6668_eta_dilaton.pdf) | the dilaton, η-deformed | agrees; the sign of the momentum in (2.17) |
+| [1502.00610](strings/arXiv_1502.00610_eta_structure_constants.pdf) | dilatons, primary scalars and string levels, η-deformed | agrees; the undeformed limit of the primary scalar is corrected |
+| [1601.00127](strings/arXiv_1601.00127_eta_finite_size.pdf) | leading finite-size corrections, η-deformed | the dilaton agrees, with a factor 4 removed for j = 1; a term counted twice in the primary scalar |
 | [1712.04816](strings/arXiv_1712.04816_HHL.pdf) | structure constants of giant magnons in AdS₄ × CP³ | the dilaton formulas agree; primary scalars, CP¹ singlets, five finite-size expansions and three appendix coefficients need corrections, given there; Lean 4 certificates |
 
 ## Build them

@@ -557,6 +557,114 @@
     "note": "Preprint. Calculated with PQCF; the text was written by an AI system from the calculations and is not yet reviewed by a specialist"
   },
   {
+    "id": "arXiv_1406.0628_magnon_eta",
+    "title": "Finite-size giant magnons on η-deformed AdS₅ × S⁵, recalculated and checked with Lean 4: the formulas of arXiv:1406.0628",
+    "authors": "Quanterall",
+    "date": "2026-12-27",
+    "kind": "Reproduction",
+    "source": {
+      "cite": "C. Ahn, P. Bozhilov. Finite-size giant magnons on η-deformed AdS₅ × S⁵ (2014).",
+      "url": "https://arxiv.org/abs/1406.0628"
+    },
+    "file": "strings/arXiv_1406.0628_magnon_eta.pdf",
+    "pages": 5,
+    "abstract": "We recalculate the finite-size giant magnons with one and two angular momenta on the η-deformed AdS₅ × S⁵ background, published by Ahn and Bozhilov. The reference values are integrals of the conserved densities on the solution, computed in PQCF at more than 390 bits. All 28 comparisons agree with the paper: the four roots of the first integral, the energy, both angular momenta and the angle of the dyonic solution, the small-ε expansions, and the dispersion relation with its leading finite-size correction. Lean 4 proves that the printed symmetric functions of the roots follow from the energy constraint, for all parameters, and the algebra of the leading solution.",
+    "keywords": [
+      "AdS/CFT",
+      "giant magnons",
+      "dispersion relation",
+      "finite-size corrections",
+      "PQCF",
+      "Rust",
+      "Lean 4",
+      "reproduction",
+      "η-deformation",
+      "elliptic integrals"
+    ],
+    "note": "Preprint. Calculated with PQCF; the text was written by an AI system from the calculations and is not yet reviewed by a specialist"
+  },
+  {
+    "id": "arXiv_1412.6668_eta_dilaton",
+    "title": "A three-point function of two giant magnons and the dilaton in η-deformed AdS₅ × S⁵, recalculated and checked with Lean 4: the formulas of arXiv:1412.6668",
+    "authors": "Quanterall",
+    "date": "2026-12-27",
+    "kind": "Reproduction",
+    "source": {
+      "cite": "C. Ahn, P. Bozhilov. A HHL 3-point correlation function in the η-deformed AdS₅ × S⁵ (2014).",
+      "url": "https://arxiv.org/abs/1412.6668"
+    },
+    "file": "strings/arXiv_1412.6668_eta_dilaton.pdf",
+    "pages": 5,
+    "abstract": "We recalculate the structure constant of two finite-size giant magnons and the dilaton with zero momentum in η-deformed AdS₅ × S⁵, published by Ahn and Bozhilov. The reference values are worldsheet integrals computed in PQCF at more than 390 bits. The exact structure constant, its relation to the derivative of the dimension by the coupling, and all expansions for large angular momentum agree with the paper. The only difference is the overall sign of the momentum in (2.17), which has no effect on the other results. Lean 4 proves the algebra of the dilaton’s density and the sign of the angle’s density.",
+    "keywords": [
+      "AdS/CFT",
+      "giant magnons",
+      "three-point functions",
+      "finite-size corrections",
+      "PQCF",
+      "Rust",
+      "Lean 4",
+      "reproduction",
+      "η-deformation",
+      "elliptic integrals"
+    ],
+    "note": "Preprint. Calculated with PQCF; the text was written by an AI system from the calculations and is not yet reviewed by a specialist"
+  },
+  {
+    "id": "arXiv_1502.00610_eta_structure_constants",
+    "title": "Three-point correlation functions in η-deformed AdS₅ × S⁵, recalculated and checked with Lean 4: the formulas of arXiv:1502.00610",
+    "authors": "Quanterall",
+    "date": "2026-12-27",
+    "kind": "Reproduction",
+    "source": {
+      "cite": "P. Bozhilov. Some three-point correlation functions in the η-deformed AdS₅ × S⁵. Int. J. Mod. Phys. A30, 1550224 (2016).",
+      "url": "https://arxiv.org/abs/1502.00610"
+    },
+    "file": "strings/arXiv_1502.00610_eta_structure_constants.pdf",
+    "pages": 5,
+    "abstract": "We recalculate the structure constants of two finite-size giant magnons with a primary scalar, a dilaton of momentum j, or a singlet scalar on the string level n = q − 1, in η-deformed AdS₅ × S⁵, published by Bozhilov. The reference values are worldsheet integrals computed in PQCF at more than 390 bits. All formulas with deformation, given by Appell’s function F₁ of two variables, agree with the paper for j = 1, 2, 3 and q = 1 to 4, and so do the special cases. One formula is wrong: the limit of the primary scalar without deformation, on page 8, is printed as the formula for the dilaton. The limit of the paper’s own general formula is correct, and we give it.",
+    "keywords": [
+      "AdS/CFT",
+      "giant magnons",
+      "three-point functions",
+      "finite-size corrections",
+      "PQCF",
+      "Rust",
+      "Lean 4",
+      "reproduction",
+      "η-deformation",
+      "Appell functions"
+    ],
+    "note": "Preprint. Calculated with PQCF; the text was written by an AI system from the calculations and is not yet reviewed by a specialist"
+  },
+  {
+    "id": "arXiv_1601.00127_eta_finite_size",
+    "title": "Leading finite-size corrections to structure constants in η-deformed AdS₅ × S⁵, recalculated and checked with Lean 4: the formulas of arXiv:1601.00127",
+    "authors": "Quanterall",
+    "date": "2026-12-27",
+    "kind": "Reproduction",
+    "source": {
+      "cite": "P. Bozhilov. Semiclassical structure constants in the η-deformed AdS₅ × S⁵: Leading finite-size corrections (2016).",
+      "url": "https://arxiv.org/abs/1601.00127"
+    },
+    "file": "strings/arXiv_1601.00127_eta_finite_size.pdf",
+    "pages": 6,
+    "abstract": "We recalculate the leading finite-size corrections to the structure constants of two giant magnons with a dilaton of momentum j or a primary scalar in η-deformed AdS₅ × S⁵, published by Bozhilov. The reference values are worldsheet integrals computed in PQCF. The exact forms, the parameters of the solution, the general formula for the dilaton, its case j = 2 and its limit without deformation agree with the paper. Two things need correction: a factor 4 in the dilaton formula for j = 1, and the part of the primary scalar’s correction that is proportional to f, which is counted twice, in the general formula and for j = 1. The corrected forms agree with the integrals. Lean 4 proves that the two terms with f are equal. For primary scalars with j = 2, where the printed formulas have a pole, we give the result without deformation.",
+    "keywords": [
+      "AdS/CFT",
+      "giant magnons",
+      "three-point functions",
+      "finite-size corrections",
+      "PQCF",
+      "Rust",
+      "Lean 4",
+      "reproduction",
+      "η-deformation",
+      "hypergeometric functions"
+    ],
+    "note": "Preprint. Calculated with PQCF; the text was written by an AI system from the calculations and is not yet reviewed by a specialist"
+  },
+  {
     "id": "arXiv_1712.04816_HHL",
     "title": "Semiclassical structure constants for AdS₄ × CP³ recalculated and checked with Lean 4: the formulas of arXiv:1712.04816",
     "authors": "Quanterall",
