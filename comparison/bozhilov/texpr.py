@@ -13,6 +13,7 @@ def clean(t):
     t=re.sub(r'\\mathcal\{(\w)\}|\{\\cal (\w)\}',lambda m:' \\cal'+(m[1] or m[2])+' ',t)
     t=re.sub(r'\\mathbf\{([KE])\}|\{\\bf ([KE])\}',lambda m:' \\ell'+(m[1] or m[2])+' ',t)
     t=re.sub(r'\\mbox\{(arcsinh|arctanh)\}',r' \\\1 ',t); t=re.sub(r'\\mathbf\{\\Pi\}',r' \\Pi ',t)
+    t=re.sub(r'F_D\^\{\(\d\)\}',r'\\FD ',t); t=re.sub(r',\s*;',';',t)
     t=re.sub(r'\{\}_2 ?F_1','\\\\hyp ',t); t=t.replace('\\times','*').replace('\\cdot','*').replace('\\vert','|').replace('\\Big|','|')
     t=re.sub(r'([A-Za-z])\^2_0',r'\1_0^2',t)
     t=re.sub(r'\\label\{[^}]*\}','',t); t=re.sub(r'\\\\|&|\\[ ,;!]|~|\\\s','  ',t); return t
@@ -79,6 +80,7 @@ class P:
         n=c.strip('\\')
         if n in('frac','dfrac','tfrac'): a=s.brace(); return ('/',a,s.brace())
         if n=='sqrt': return ('f','sqrt',[s.brace()])
+        if n=='FD': return ('f','lauricella',s.args())          # a, b_1 .. b_n, c, z_1 .. z_n
         if n=='hyp': return ('f','hyp2f1',s.args())
         if n in('ellK','ellE'): return ('f',n,s.args())
         if n=='F' and s.pk()=='_' : s.sub(); return ('f','appellf1',s.args())
