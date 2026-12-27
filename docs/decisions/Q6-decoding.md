@@ -40,8 +40,8 @@ allowed, weighs at least W. The instance is decided by Lean's kernel.
   within k/2000 of the integer one over 1000; Lean proves nothing about the logarithms.
 - **The least weight is not the most probable logical outcome.** Matching ignores the correlations of a decomposed error's parts and the number of
   equally light corrections. Where several corrections are equally light, PQCF and PyMatching can choose different ones.
-- **The union-find decoder of `quantum_computing_simulations`** returns only the predicted observable, not its correction, so its answers cannot be
-  certified as they are. Given the edges, `pq_matching:syndrome/2` and `weight/2` check them, and the cuts say how far from minimal they are.
+- **The union-find decoder of `quantum_computing_simulations`** does not promise the least weight. It returns its corrections, and
+  `comparison/decoding/union_find.escript` checks them: all explain their syndrome, and the excess over the least weight is known for each.
 - `pq_matching` is written to be checked, not to be fast: a few milliseconds for a syndrome at distance 7, where PyMatching takes about 10 µs.
 - **The Lean check grows quickly with the instance**: 17 s for 502 edges and 9 cuts (distance 5, 8 fired detectors); 1,558 edges and 25 cuts
   (distance 7, 23 fired) had not finished after 14 minutes. The sets as bit masks instead of lists would be the next step. `check/3` has no such limit.
