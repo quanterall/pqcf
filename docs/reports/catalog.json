@@ -476,6 +476,33 @@
     "note": "Preprint. Calculated with PQCF; the text was written by an AI system from the calculations and is not yet reviewed by a specialist"
   },
   {
+    "id": "arXiv_0706.1443_spin_chain_membrane",
+    "title": "Spin chain from membrane, recalculated and checked with Lean 4: the formulas of arXiv:0706.1443",
+    "authors": "Quanterall",
+    "date": "2026-12-27",
+    "kind": "Reproduction",
+    "source": {
+      "cite": "P. Bozhilov. Spin chain from membrane and the Neumann-Rosochatius integrable system. Phys. Rev. D76, 106003 (2007).",
+      "url": "https://arxiv.org/abs/0706.1443"
+    },
+    "file": "strings/arXiv_0706.1443_spin_chain_membrane.pdf",
+    "pages": 5,
+    "abstract": "We recalculate the limit in which a rotating membrane on AdS₄ × S⁷ has the action of the continuous SU(2) spin chain, published by Bozhilov. The reference values are computed in PQCF from the membrane and string actions, with all derivatives as independent numbers. Of 47 formulas compared, 46 agree with the paper: the induced metrics, the fast-rotation limits, the spin chain actions, the coupling and the comparison with the Neumann-Rosochatius system. In (2.8), a derivative by τ must be one by t. The central steps are also proved in Lean 4.",
+    "keywords": [
+      "AdS/CFT",
+      "membranes",
+      "M-theory",
+      "strings",
+      "PQCF",
+      "Rust",
+      "Lean 4",
+      "reproduction",
+      "spin chains",
+      "integrable systems"
+    ],
+    "note": "Preprint. Calculated with PQCF; the text was written by an AI system from the calculations and is not yet reviewed by a specialist"
+  },
+  {
     "id": "arXiv_0708.0325_membrane_spikes",
     "title": "Multi-spin magnons and single spikes from membranes, recalculated and checked with Lean 4: the formulas of arXiv:0708.0325",
     "authors": "Quanterall",
@@ -499,6 +526,33 @@
       "reproduction",
       "giant magnons",
       "single spikes"
+    ],
+    "note": "Preprint. Calculated with PQCF; the text was written by an AI system from the calculations and is not yet reviewed by a specialist"
+  },
+  {
+    "id": "arXiv_0711.1524_integrable_membranes",
+    "title": "Integrable systems from membranes on AdS₄ × S⁷, recalculated and checked with Lean 4: the formulas of arXiv:0711.1524",
+    "authors": "Quanterall",
+    "date": "2026-12-27",
+    "kind": "Reproduction",
+    "source": {
+      "cite": "P. Bozhilov. Integrable systems from membranes on AdS₄ × S⁷. Fortsch. Phys. 56, 373 (2008).",
+      "url": "https://arxiv.org/abs/0711.1524"
+    },
+    "file": "strings/arXiv_0711.1524_integrable_membranes.pdf",
+    "pages": 5,
+    "abstract": "We recalculate the reductions of membranes on AdS₄ × S⁷ to the Neumann-Rosochatius system and to the continuous SU(2) spin chain, as summarised by Bozhilov. The reference values are computed in PQCF from the membrane action, its constraints and its momenta. All 15 formulas compared agree with the paper. Among them is the general Lagrangian, in which an earlier paper lacked the terms with time derivatives. The energy-charge relation and the central steps of the spin chain limit are also proved in Lean 4.",
+    "keywords": [
+      "AdS/CFT",
+      "membranes",
+      "M-theory",
+      "strings",
+      "PQCF",
+      "Rust",
+      "Lean 4",
+      "reproduction",
+      "spin chains",
+      "integrable systems"
     ],
     "note": "Preprint. Calculated with PQCF; the text was written by an AI system from the calculations and is not yet reviewed by a specialist"
   },
