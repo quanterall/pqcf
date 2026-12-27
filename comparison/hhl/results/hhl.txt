@@ -1,0 +1,67 @@
+PQCF check of arXiv:1712.04816. CP1: v=4/5 kappa^2=9/10. RP3: also u=1/5. Expansions: eps=1e-10.
+exact rows agree when |printed/reference - 1| < 1e-30; series rows when the coefficient agrees to 1e-6.
+
+eq      check                                          printed   printed value            reference value          corrected
+3.7     dilaton, CP1, j=0                              AGREES    1.257946711503242e0      1.257946711503242e0      -
+3.7     dilaton, CP1, j=1                              AGREES    4.538831909134270e-1     4.538831909134270e-1     -
+3.7     dilaton, CP1, j=2                              AGREES    1.685077809357848e-1     1.685077809357848e-1     -
+3.7     dilaton, CP1, j=3                              AGREES    6.386566611745615e-2     6.386566611745615e-2     -
+3.7     dilaton, CP1, j=5                              AGREES    9.602106272168220e-3     9.602106272168220e-3     -
+3.16    dilaton, CP1, j=0, elliptic form               DIFFERS   2.229652493037851e0      1.257946711503242e0      AGREES (rel. err. 9.0e-46)
+3.18    dilaton, CP1, j=2, elliptic form               AGREES    1.685077809357848e-1     1.685077809357848e-1     -
+3.24    dilaton 13, RP3, j=0                           AGREES    2.334906480164265e0      2.334906480164265e0      -
+3.24    dilaton 13, RP3, j=1                           AGREES    3.160994807608907e-1     3.160994807608907e-1     -
+3.24    dilaton 13, RP3, j=2                           AGREES    4.677881037100357e-2     4.677881037100357e-2     -
+3.24    dilaton 13, RP3, j=3                           AGREES    7.339494077913508e-3     7.339494077913508e-3     -
+3.25    dilaton 24, RP3, j=1                           AGREES    7.154306036786296e-1     7.154306036786296e-1     -
+3.25    dilaton 24, RP3, j=2                           AGREES    2.275589622438438e-1     2.275589622438438e-1     -
+3.25    dilaton 24, RP3, j=3                           AGREES    7.458244812176841e-2     7.458244812176841e-2     -
+4.4     primary scalar 13, CP1, j=1                    DIFFERS   2.933676292576535e-1     3.594975928549406e-1     AGREES (rel. err. 2.7e-42)
+4.4     primary scalar 13, CP1, j=2                    DIFFERS   2.384239407843081e-1     2.690326077178274e-1     AGREES (rel. err. 9.2e-46)
+4.4     primary scalar 13, CP1, j=3                    DIFFERS   1.389703290116740e-1     1.259630504533959e-1     AGREES (rel. err. 1.0e-42)
+4.4     primary scalar 13, CP1, j=4                    DIFFERS   8.366095247802782e-2     5.577396831868521e-2     AGREES (rel. err. 3.6e-46)
+4.6     primary scalar 13, RP3, j=1                    DIFFERS   2.345650457207089e-3     2.874399248406647e-3     AGREES (rel. err. 7.2e-46)
+4.6     primary scalar 13, RP3, j=2                    DIFFERS   8.909358679987239e-3     1.005313472667918e-2     AGREES (rel. err. 3.2e-45)
+4.6     primary scalar 13, RP3, j=3                    DIFFERS   1.626647418465257e-3     1.474397249392806e-3     AGREES (rel. err. 4.8e-46)
+4.7     primary scalar 24, RP3, j=1                    DIFFERS   7.425308326279382e-1     9.099096843976508e-1     AGREES (rel. err. 1.0e-45)
+4.7     primary scalar 24, RP3, j=2                    DIFFERS   4.502019140683542e-1     5.079984608212550e-1     AGREES (rel. err. 1.4e-46)
+4.7     primary scalar 24, RP3, j=3                    DIFFERS   2.296641221233745e-1     2.081681291833982e-1     AGREES (rel. err. 9.4e-47)
+5.3     singlet, CP1, q=1                              AGREES    -2.371948800350351e-1    -2.371948800350351e-1    AGREES (rel. err. 9.9e-46)
+5.3     singlet, CP1, q=2                              DIFFERS   1.586929118856272e-1     6.347716475425088e-1     AGREES (rel. err. 6.6e-46)
+5.3     singlet, CP1, q=3                              DIFFERS   -9.232710987349056e-3    -1.477233757975849e-1    AGREES (rel. err. 1.5e-48)
+5.3     singlet, CP1, q=4                              DIFFERS   6.121275893454263e-3     3.917616571810728e-1     AGREES (rel. err. 6.2e-46)
+5.4     singlet, RP3, q=1                              AGREES    -6.845880627345431e-1    -6.845880627345431e-1    -
+5.4     singlet, RP3, q=2                              AGREES    9.849583609866528e-1     9.849583609866528e-1     -
+5.4     singlet, RP3, q=3                              AGREES    -4.526522203393962e-1    -4.526522203393962e-1    -
+3.9     J1/T, CP1                                      AGREES    1.277055381956732e0      1.277055381956732e0      -
+3.10    worldsheet momentum p, CP1                     AGREES    1.086156135186747e0      1.086156135186747e0      -
+sec.3.2 'J1' of RP3 = half the charge of phi_2         AGREES    6.594345737408982e-1     6.594345737408982e-1     -
+sec.3.2 'J2' of RP3 = half the charge of phi_1         AGREES    1.576621003148183e-1     1.576621003148183e-1     -
+sec.3.2 worldsheet momentum p, RP3                     AGREES    1.040371125069808e0      1.040371125069808e0      -
+App.    F1(1/2; 1/2,-1; 1; x,y)                        AGREES    1.624500162454971e0      1.624500162454971e0      -
+App.    F1(1/2;-1/2,-1; 1; x,y)                        DIFFERS   1.347781686103826e0      9.261966011325221e-1     AGREES (rel. err. 3.2e-46)
+App.    F1(1/2; 1/2,-2; 1; x,y)                        DIFFERS   -3.261338058154905e0     2.023530768924942e0      AGREES (rel. err. 6.9e-47)
+App.    F1(1/2;-1/2,-2; 1; x,y)                        DIFFERS   8.116213723875903e-1     1.100239923025665e0      AGREES (rel. err. 5.8e-47)
+3.14    (v - v0)/eps, p=1.3                            AGREES    -1.807596440190998e0     -1.807596440938528e0     -
+3.15    eps(J1, p)/eps, p=1.3                          AGREES    9.999999905404438e-1     1.000000000000000e0      -
+3.17    dilaton j=0, coefficient, p=1.3                AGREES    -5.863009135853855e1     -5.863009195281928e1     -
+3.18    dilaton j=2, coefficient, p=1.3                AGREES    -2.707261826310172e1     -2.707261852877832e1     -
+3.21    dilaton j=1, coefficient, p=1.3                DIFFERS   8.260645357971298e1      -4.561570411889213e1     AGREES (rel. err. 9.9e-9)
+3.21    dilaton j=3, coefficient, p=1.3                DIFFERS   1.306371964161959e1      -1.454714803976025e1     AGREES (rel. err. 9.7e-9)
+4.5     primary scalar j=2, coefficient, p=1.3         DIFFERS   3.126511547110889e2      7.328761494231206e0      AGREES (rel. err. 1.0e-8)
+5.5     singlet q=1, coefficient, p=1.3                DIFFERS   -5.010695589536070e2     -4.308596945764550e1     AGREES (rel. err. 1.0e-8)
+5.6     singlet q=2, coefficient, p=1.3                DIFFERS   -2.696201508575946e0     1.281271502742521e2      AGREES (rel. err. 9.5e-9)
+5.7     singlet q=3, coefficient, p=1.3                DIFFERS   1.390772102792895e4      -1.653725072748509e2     AGREES (rel. err. 9.5e-9)
+3.14    (v - v0)/eps, p=1.0                            AGREES    -1.250531623382719e0     -1.250531624168427e0     -
+3.15    eps(J1, p)/eps, p=1.0                          AGREES    9.999999883656509e-1     1.000000000000000e0      -
+3.17    dilaton j=0, coefficient, p=1.0                AGREES    -2.914852436492329e1     -2.914852472747116e1     -
+3.18    dilaton j=2, coefficient, p=1.0                AGREES    -1.513528999021808e1     -1.513529017413093e1     -
+3.21    dilaton j=1, coefficient, p=1.0                DIFFERS   7.780411025444830e1      -2.409427708448325e1     AGREES (rel. err. 1.2e-8)
+3.21    dilaton j=3, coefficient, p=1.0                DIFFERS   1.365055195702520e1      -8.577369669275653e0     AGREES (rel. err. 1.2e-8)
+4.5     primary scalar j=2, coefficient, p=1.0         DIFFERS   3.011264524617096e2      3.643565590974080e0      AGREES (rel. err. 1.2e-8)
+5.5     singlet q=1, coefficient, p=1.0                DIFFERS   -4.676449420186252e2     -2.142061191348852e1     AGREES (rel. err. 1.3e-8)
+5.6     singlet q=2, coefficient, p=1.0                DIFFERS   1.795966474812851e1      1.052157998216389e2      AGREES (rel. err. 1.2e-8)
+5.7     singlet q=3, coefficient, p=1.0                DIFFERS   1.305284559303711e4      -1.388155098286225e2     AGREES (rel. err. 1.2e-8)
+
+summary: 60 checks; printed form agrees in 31, differs in 29; of 30 proposed corrections 30 agree
+time: 7.0 s

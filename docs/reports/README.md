@@ -22,6 +22,12 @@ the input and what is printed; all these commands were run in a new clone. All r
 | [2409.09640](sanc/arXiv_2409.09640_two_loop.pdf) | γγ → γγ, two loops | all 18 corrections agree in size and are opposite in sign |
 | [2507.06791](sanc/arXiv_2507.06791_realistic_spectra.pdf) | realistic photon beams | analytic spectrum: 10 of 12 agree; simulated beams: 11 % rms |
 
+## String theory
+
+| paper | subject | result |
+| --- | --- | --- |
+| [1712.04816](strings/arXiv_1712.04816_HHL.pdf) | structure constants of giant magnons in AdS₄ × CP³ | the dilaton formulas agree; primary scalars, CP¹ singlets, five finite-size expansions and three appendix coefficients need corrections, given there; Lean 4 certificates |
+
 ## Build them
 
 ```sh
