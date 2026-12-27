@@ -43,6 +43,13 @@ the public API is additive.
   - **Result**: 55 values agree with mpmath to 48 digits. Needed to check the giant-magnon structure constants of
     [arXiv:1712.04816](https://arxiv.org/abs/1712.04816), whose appendix has three misprints in the reductions of F1.
   - **Certificate**: `elliptic.lean`, the corrected reductions.
+- **`pq_top_weak`: the top quark's decay t → b f f′ with the complete one-loop electroweak correction**, and its approximations by the decays t → W b
+  and W → f f′. `width/1`, `decay/2`, `cascade/1`, `resonance/2` (the factor of ln|s − M_W²| from the classical photon currents), `log_shift/2`,
+  `pole_born/2`. The photon loop is in Rust (`top_photon_sum`), the same in Erlang.
+  - **`pq_cc_oneloop`**: the diagrams of charged-current processes of a top quark (vertices, fields, W self-energy, photon and Z boxes), traces and
+    reduction by `pq_dirac` and `pq_ibp`. **`pq_triangle`**: triangles and a box in floats, microseconds to a millisecond each.
+  - **Comparison**: arXiv:0903.1533, `comparison/sanc/top_weak.escript`. The decay to leptons agrees, that to quarks differs by a constant.
+  - **Certificate**: `top_weak.lean`.
 - **`pq_top_gluon`: top quark decays and single-top production with first-order QCD corrections**, with all quark masses and with or without a
   width in the top quark's propagator next to the gluon: `width/1` (t → b f f̄'), `cross/1` (u d̄ → t b̄), `exchange/1` (b u → t d, b d̄ → t ū),
   `hard/2` (gluons above a cut; Rust loop `top_gluon_sum`, the same in Erlang), `light_line/1` (the light quarks' line from the coefficient

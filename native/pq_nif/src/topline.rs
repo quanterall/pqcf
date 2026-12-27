@@ -1,6 +1,6 @@
 //! t -> b W* -> b f f', q q' -> W* -> t b and b q -> t q' by exchange of a W, with a hard gluon: the Monte Carlo loop of pq_top_gluon.erl, which has the formulas.
 //! Same lattice and same order of operations. The gluon couples to one of the two fermion lines; they do not interfere.
-use crate::eehard::{boost, current, mink, propagate, slash, spinor, Cur, Leg, V4};
+use crate::eehard::{boost, current, mink, propagate, slash, spinor, Cur, Cx, Leg, V4};
 use std::f64::consts::PI;
 
 const GEV2_PB: f64 = 3.8937937e8;
@@ -22,6 +22,8 @@ pub struct Par {
     /// the product of couplings and colour factors
     pub c: f64,
     pub cut: f64,
+    /// a photon in the decay: the charges of the four fermions; the W radiates as well
+    pub charges: Option<[f64; 4]>,
 }
 
 struct Fermion {
@@ -149,7 +151,96 @@ fn decay(p: &Par, u: &[f64; 5]) -> f64 {
     ];
     // 1/(2 mt) 1/2 sum |M|^2; two-body phase spaces kallen/(8 pi M^2) dcos/2, each mass^2 with 1/(2 pi)
     let w = kt / (8.0 * PI * t2) * (d / (8.0 * PI * s) * wc / 2.0) * (kp / (8.0 * PI * s1) * wu / 2.0) / (4.0 * PI * PI) * ws * d * l;
-    w * p.c / (4.0 * mt) * squared(p, &l4, &k)
+    let m = match p.charges {
+        None => squared(p, &l4, &k),
+        Some(q) => {
+            // the share of this set of variables: heavy for the photon along b, the other for that along the pair
+            let (z, z1) = (denominator(p, s), denominator(p, s1));
+            let (n, n1) = (z.0 * z.0 + z.1 * z.1, z1.0 * z1.0 + z1.1 * z1.1);
+            let h = 1.0 / (dot(&l4[1].p, &k) * n1);
+            let pair = [(q[3], &l4[2]), (q[2], &l4[3])].iter().map(|(c, f)| if *c == 0.0 { 0.0 } else { 1.0 / dot(&f.p, &k) }).sum::<f64>() / n;
+            let (share, sampled) = if p.heavy { (h / (h + pair), n1) } else { (pair / (h + pair), n) };
+            share * sampled * photon(p, &q, &l4, &k, pols(&k).as_slice())
+        }
+    };
+    w * p.c / (4.0 * mt) * m
+}
+
+/// s - M^2 + i M G
+fn denominator(p: &Par, s: f64) -> Cx {
+    (s - p.mw * p.mw, p.mw * p.gw)
+}
+
+fn mul(a: Cx, b: Cx) -> Cx {
+    (a.0 * b.0 - a.1 * b.1, a.0 * b.1 + a.1 * b.0)
+}
+
+fn inv(a: Cx) -> Cx {
+    let n = a.0 * a.0 + a.1 * a.1;
+    (a.0 / n, -a.1 / n)
+}
+
+fn real(v: &V4) -> Cur {
+    std::array::from_fn(|j| if j % 2 == 0 { v[j / 2] } else { 0.0 })
+}
+
+/// x + z y
+fn plus(x: &Cur, z: Cx, y: &Cur) -> Cur {
+    std::array::from_fn(|j| {
+        let (r, m) = (y[j & !1], y[j | 1]);
+        x[j] + if j % 2 == 0 { z.0 * r - z.1 * m } else { z.0 * m + z.1 * r }
+    })
+}
+
+/// t -> b f f' photon in the unitary gauge, with M^2 - i M G in every propagator of the W, so that the current is conserved with a width:
+/// the sum of |A|^2 over helicities and the polarisations e, without e^2 and the W's couplings
+fn photon(p: &Par, q: &[f64; 4], l: &[Fermion; 4], k: &V4, es: &[V4]) -> f64 {
+    let sum = |a: &V4, b: &V4| -> V4 { std::array::from_fn(|i| a[i] + b[i]) };
+    let q1 = sum(&l[2].p, &l[3].p);
+    let q0 = sum(&q1, k);
+    let (d0, d1) = (inv(denominator(p, dot(&q0, &q0))), inv(denominator(p, dot(&q1, &q1))));
+    let mc = inv((p.mw * p.mw, -p.mw * p.gw));
+    let project = |j: &Cur, v: &V4| -> Cur {
+        let v = real(v);
+        let z = mul(mc, mink(&v, j));
+        plus(j, (-z.0, -z.1), &v)
+    };
+    let (top, pair) = (line(&l[0], &l[1]).map(|j| project(&j, &q0)), line(&l[2], &l[3]).map(|j| project(&j, &q1)));
+    let twice = sum(&q0, &q1);
+    let mut o = 0.0;
+    for e in es {
+        let a = emitting(&l[0], &l[1], k, e, (q[0], q[1]));
+        let b = emitting(&l[2], &l[3], k, e, (q[3], q[2]));
+        // e.(Q + q), and the vectors k - q = 2 k - Q and - k - Q that the vertex contracts with the two currents
+        let ec = real(e);
+        let eq = dot(e, &twice);
+        let (kq, kp): (V4, V4) = (std::array::from_fn(|i| k[i] - q1[i]), std::array::from_fn(|i| -k[i] - q0[i]));
+        let (kq, kp) = (real(&kq), real(&kp));
+        for (x, xe) in top.iter().zip(&a) {
+            for (y, ye) in pair.iter().zip(&b) {
+                let v = [mink(x, y), mul(mink(&ec, y), mink(&kq, x)), mul(mink(&ec, x), mink(&kp, y))];
+                let v = (eq * v[0].0 + v[1].0 + v[2].0, eq * v[0].1 + v[1].1 + v[2].1);
+                let t = [mul(d1, mink(xe, y)), mul(d0, mink(x, ye)), mul(mul(d0, d1), v)];
+                let (re, im) = (t[0].0 + t[1].0 + t[2].0, t[0].1 + t[1].1 + t[2].1);
+                o += re * re + im * im;
+            }
+        }
+    }
+    o
+}
+
+/// a line's currents with a photon, charges of the incoming and of the outgoing fermion
+fn emitting(a: &Fermion, b: &Fermion, k: &V4, e: &V4, q: (f64, f64)) -> [Cur; 4] {
+    let s1 = if a.leg == Leg::In { -1.0 } else { 1.0 };
+    let comb = |x: f64, p: &V4, y: f64| -> V4 { std::array::from_fn(|i| x * p[i] + y * k[i]) };
+    let (qa, da) = (comb(-s1, &a.p, -1.0), 2.0 * s1 * dot(&a.p, k));
+    let (qb, db) = (comb(1.0, &b.p, 1.0), 2.0 * dot(&b.p, k));
+    std::array::from_fn(|i| {
+        let (ua, ub) = (spinor(a.leg, &a.p, a.m, i % 2), spinor(b.leg, &b.p, b.m, i / 2));
+        let xa = current(&ub, &propagate(&qa, a.m, da, &slash(e, 1.0, 1.0, &ua)))[0];
+        let xb = current(&propagate(&qb, b.m, db, &slash(e, 1.0, 1.0, &ub)), &ua)[0];
+        std::array::from_fn(|j| q.0 * xa[j] + q.1 * xb[j])
+    })
 }
 
 fn production(p: &Par, u: &[f64; 5]) -> f64 {
@@ -326,5 +417,35 @@ fn pols(k: &V4) -> [V4; 2] {
         [[0.0, x * z / (e * t), y * z / (e * t), -t / e], [0.0, -y / t, x / t, 0.0]]
     } else {
         [[0.0, 1.0, 0.0, 0.0], [0.0, 0.0, 1.0, 0.0]]
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    /// with k in the place of the polarisation the amplitude vanishes, also next to the resonance and with a width
+    #[test]
+    fn photon_current_is_conserved() {
+        let m = [174.2, 4.7, 0.062, 0.083];
+        for (q, u) in [([2.0 / 3.0, -1.0 / 3.0, 2.0 / 3.0, -1.0 / 3.0], 0.3), ([2.0 / 3.0, -1.0 / 3.0, 0.0, -1.0], 0.7)] {
+            let p = Par { kind: 0, heavy: true, compound: false, rs: 0.0, m, gt: 0.0, mw: 80.403, gw: 2.141, c: 1.0, cut: 0.1, charges: Some(q) };
+            let (s, s1) = (90.0f64 * 90.0, 80.0f64 * 80.0);
+            let (rs, kt) = (s.sqrt(), kallen(m[0] * m[0], m[1] * m[1], s));
+            let pz = kt / (2.0 * m[0]);
+            let w = [(pz * pz + s).sqrt(), 0.0, 0.0, pz];
+            let e = (s - s1) / (2.0 * rs);
+            let k = boost(&w, rs, &[e, e * 0.8, 0.0, e * 0.6]);
+            let pq = std::array::from_fn(|i| w[i] - k[i]);
+            let (pu, pd) = split(&pq, s1, &k, (m[2], m[3]), u, 1.1);
+            let l = [
+                Fermion { leg: Leg::In, p: [m[0], 0.0, 0.0, 1.0e-30], m: m[0] },
+                Fermion { leg: Leg::Out, p: [(pz * pz + m[1] * m[1]).sqrt(), 0.0, 0.0, -pz], m: m[1] },
+                Fermion { leg: Leg::AntiOut, p: pd, m: m[3] },
+                Fermion { leg: Leg::Out, p: pu, m: m[2] },
+            ];
+            let (x, y) = (photon(&p, &q, &l, &k, &[k]), photon(&p, &q, &l, &k, &pols(&k)));
+            assert!(x < 1.0e-18 * y * k[0] * k[0], "{x} {y}");
+        }
     }
 }

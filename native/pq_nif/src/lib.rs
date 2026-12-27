@@ -2007,7 +2007,23 @@ fn qq_prompt_sum<'a>(env: Env<'a>, v: Vec<f64>, lattice: Vec<f64>, n: u64) -> Ni
 #[rustler::nif(schedule = "DirtyCpu")]
 fn top_gluon_sum<'a>(env: Env<'a>, kind: (i64, bool, bool), v: Vec<f64>, lattice: Vec<f64>, n: u64) -> NifResult<Term<'a>> {
     let v: [f64; 10] = v.try_into().map_err(|_| rustler::Error::BadArg)?;
-    let p = topline::Par { kind: kind.0, heavy: kind.1, compound: kind.2, rs: v[0], m: [v[1], v[2], v[3], v[4]], gt: v[5], mw: v[6], gw: v[7], c: v[8], cut: v[9] };
+    let p = topline::Par { kind: kind.0, heavy: kind.1, compound: kind.2, rs: v[0], m: [v[1], v[2], v[3], v[4]], gt: v[5], mw: v[6], gw: v[7], c: v[8], cut: v[9], charges: None };
+    let mut x: [f64; 5] = lattice.try_into().map_err(|_| rustler::Error::BadArg)?;
+    if n > 10_000_000 || !x.iter().all(|y| (0.0..1.0).contains(y)) {
+        return Err(rustler::Error::BadArg);
+    }
+    Ok(guarded(env, || {
+        let s = topline::sum(&p, &mut x, n);
+        if s.is_finite() { (atoms::ok(), (s, x.to_vec())).encode(env) } else { error(env, atoms::non_finite()) }
+    }))
+}
+
+/// top_photon_sum(Heavy, [mt, mb, mu, md, MW, GW, C, cut, Qt, Qb, Qu, Qd], Lattice, N) -> {ok, {Sum, Lattice1}}: N points of the loop for
+/// t -> b f f' with a photon (topline.rs), Heavy: the share of the variables for a photon along the b quark
+#[rustler::nif(schedule = "DirtyCpu")]
+fn top_photon_sum<'a>(env: Env<'a>, heavy: bool, v: Vec<f64>, lattice: Vec<f64>, n: u64) -> NifResult<Term<'a>> {
+    let v: [f64; 12] = v.try_into().map_err(|_| rustler::Error::BadArg)?;
+    let p = topline::Par { kind: 0, heavy, compound: false, rs: 0.0, m: [v[0], v[1], v[2], v[3]], gt: 0.0, mw: v[4], gw: v[5], c: v[6], cut: v[7], charges: Some([v[8], v[9], v[10], v[11]]) };
     let mut x: [f64; 5] = lattice.try_into().map_err(|_| rustler::Error::BadArg)?;
     if n > 10_000_000 || !x.iter().all(|y| (0.0..1.0).contains(y)) {
         return Err(rustler::Error::BadArg);

@@ -17,7 +17,7 @@
 %% hard: a Monte Carlo loop with the squared helicity amplitudes, in Rust (native/pq_nif/src/topline.rs). With a width the sum over the
 %% gluon's polarisations is - g_mu nu, since the current is not conserved then and the result depends on the gauge.
 -module(pq_top_gluon).
--export([width/1, born/1, fold/2, delta_top/3, delta_light/3, hard/2, cross/1, born_cross/1, exchange/1, exchange_parts/1, light_line/1, delta_final/1, delta_final/3]).
+-export([width/1, born/1, fold/2, delta_top/3, delta_light/3, hard/2, nodes_u/0, legendre/1, decay/5, radiating/6, plain/2, mink8/2, pols/1, dot/2, stat/1, step/1, cross/1, born_cross/1, exchange/1, exchange_parts/1, light_line/1, delta_final/1, delta_final/3]).
 
 -define(PI, 3.141592653589793).
 -define(GEV2_PB, 3.8937937e8).
@@ -357,7 +357,7 @@ hard(Line, O) ->
 
 stat(L) -> N = length(L), M = lists:sum(L) / N, {M, math:sqrt(lists:sum([(X - M) * (X - M) || X <- L]) / N / max(1, N - 1))}.
 
-copy(erlang, Kind, Par, U, N, S) -> loop(N, U, [math:pow(1.1347241384015194, -J) || J <- [1, 2, 3, 4, 5]], Kind, Par, S);
+copy(erlang, Kind, Par, U, N, S) -> loop(N, U, step(5), Kind, Par, S);
 copy(Backend, Kind, Par, U, N, S) ->
     try native(Kind, Par, U, N, S)
     catch error:nif_not_loaded when Backend =:= auto -> copy(erlang, Kind, Par, U, N, S)
@@ -365,15 +365,18 @@ copy(Backend, Kind, Par, U, N, S) ->
 native(_, _, _, 0, S) -> S;
 native(Kind, Par, U, N, S) -> K = min(N, 1000000), {ok, {X, U1}} = pq_nif:top_gluon_sum(Kind, Par, U, K), native(Kind, Par, U1, N - K, S + X).
 
+%% the lattice of additive recurrence in K dimensions
+step(K) -> [math:pow(1.1347241384015194, -J) || J <- lists:seq(1, K)].
+
 %%% The loop in Erlang: the same points and formulas as topline.rs
 
 loop(0, _, _, _, _, S) -> S;
 loop(J, U, A, {Process, Heavy, Cm} = Kind, Par, S) ->
     X = lists:zipwith(fun(P, Q) -> Y = P + Q, if Y >= 1 -> Y - 1; true -> Y end end, U, A),
-    loop(J - 1, X, A, Kind, Par, S + case Process of 0 -> decay(Heavy, Cm, Par, X); 1 -> production(Heavy, Par, X); _ -> exchange(Process, Heavy, Par, X) end).
+    loop(J - 1, X, A, Kind, Par, S + case Process of 0 -> decay(Heavy, Cm, Par, X, fun(_, _, [T, B, D, Q], K) -> squared(Heavy, lists:nth(2, Par) * lists:nth(6, Par), T, B, D, Q, K) end); 1 -> production(Heavy, Par, X); _ -> exchange(Process, Heavy, Par, X) end).
 
-%% t -> b S, S -> gluon + pair Q, Q -> f f'; the W is S or Q. log(S - Q) even, and the angle to the radiating quarks in the logarithm
-decay(Heavy, Cm, [_, Mt, Mb, Mu, Md, Gt, Mw, Gw, C, Cut], [U1, U2, U3, U4, U5]) ->
+%% t -> b S, S -> gluon + pair Q, Q -> f f'; Matrix(S, Q^2, Legs, K) without the resonance. The W is S or Q. log(S - Q) even, and the angle to the radiating quarks in the logarithm
+decay(Heavy, Cm, [_, Mt, Mb, Mu, Md, _, Mw, Gw, C, Cut], [U1, U2, U3, U4, U5], Matrix) ->
     T2 = Mt * Mt, B2 = Mb * Mb, Lo = (Mu + Md) * (Mu + Md), Hi = (Mt - Mb) * (Mt - Mb), W2 = Mw * Mw, Mg = Mw * Gw,
     A = math:atan((Lo - W2) / Mg), B = math:atan((Hi - W2) / Mg), Sw = W2 + Mg * math:tan(A + (B - A) * U1),
     D0 = case {Cm, Heavy} of
@@ -399,7 +402,7 @@ decay(Heavy, Cm, [_, Mt, Mb, Mu, Md, Gt, Mw, Gw, C, Cut], [U1, U2, U3, U4, U5]) 
                             {Cu, Wu} = case Heavy of true -> {1 - 2 * U4, 2.0}; false -> two_sides(Kp / (S1 - abs(Mu * Mu - Md * Md)), U4) end,
                             {Pu, Pd} = split({Q0 - K0, -K1, 0.0, Pb - K3}, S1, K, {Mu, Md}, Cu, 2 * ?PI * U5),
                             Kt / (8 * ?PI * T2) * (D / (8 * ?PI * S) * Wg / 2) * (Kp / (8 * ?PI * S1) * Wu / 2) / (4 * ?PI * ?PI) * (B - A) / Mg * D * L * C / (4 * Mt)
-                                * squared(Heavy, Mt * Gt, {in, {Mt, 0.0, 0.0, 1.0e-30}, Mt}, {out, {Mt - Q0, 0.0, 0.0, -Pb}, Mb}, {antiout, Pd, Md}, {out, Pu, Mu}, K)
+                                * Matrix(S, S1, [{in, {Mt, 0.0, 0.0, 1.0e-30}, Mt}, {out, {Mt - Q0, 0.0, 0.0, -Pb}, Mb}, {antiout, Pd, Md}, {out, Pu, Mu}], K)
                     end
             end
     end.
@@ -484,15 +487,17 @@ squared(Heavy, Mg, A, B, C, D, K) ->
              true -> [{-1, {1.0, 0.0, 0.0, 0.0}}, {1, {0.0, 1.0, 0.0, 0.0}}, {1, {0.0, 0.0, 1.0, 0.0}}, {1, {0.0, 0.0, 0.0, 1.0}}];
              false -> [{1, X} || X <- pols(K)]
          end,
-    Plain = [element(1, pq_ee_four:current(sp(Y2, H2), sp(Y1, H1))) || H2 <- [-1, 1], H1 <- [-1, 1]],
-    lists:sum([begin {R, I} = mink8(J, Y), Sg * (R * R + I * I) end || {Sg, E} <- Es, J <- radiating(X1, X2, K, E, {Top(X1), Top(X2)}), Y <- Plain]).
+    Plain = plain(Y1, Y2),
+    lists:sum([begin {R, I} = mink8(J, Y), Sg * (R * R + I * I) end || {Sg, E} <- Es, J <- radiating(X1, X2, K, E, {Top(X1), Top(X2)}, {1, 1}), Y <- Plain]).
 
+%% a line's left-handed currents for the four helicities, in the order of radiating/6
+plain(A, B) -> [element(1, pq_ee_four:current(sp(B, H2), sp(A, H1))) || H2 <- [-1, 1], H1 <- [-1, 1]].
 sp({Leg, P, M}, H) -> pq_ee_four:spinor(Leg, P, M, H).
 
-%% the left-handed currents with a gluon; next to a top quark with a width the factor z / (z - i g), z = 2 p.k with the propagator's sign
-radiating({La, Pa, Ma} = A, {Lb, Pb, Mb} = B, K, E, {Ga, Gb}) ->
+%% the left-handed currents with a gluon, or a photon that couples to the two fermions with the charges Ca and Cb; next to a top quark with a width the factor z / (z - i g), z = 2 p.k with the propagator's sign
+radiating({La, Pa, Ma} = A, {Lb, Pb, Mb} = B, K, E, {Ga, Gb}, {Ca, Cb}) ->
     S1 = case La of in -> -1; _ -> 1 end, S2 = case Lb of out -> 1; _ -> -1 end, Da = 2 * S1 * dot(Pa, K), Db = 2 * S2 * dot(Pb, K),
-    Qa = lin(-S1, Pa, -1, K), Qb = lin(S2, Pb, 1, K), F = fun(D, G) -> N = D * D + G * G, {D * D / N, -D * G / N} end, Fa = F(Da, Ga), Fb = F(Db, Gb),
+    Qa = lin(-S1, Pa, -1, K), Qb = lin(S2, Pb, 1, K), F = fun(C, D, G) -> N = D * D + G * G, {C * D * D / N, -C * D * G / N} end, Fa = F(Ca, Da, Ga), Fb = F(Cb, Db, Gb),
     [begin
          Ua = sp(A, H1), Ub = sp(B, H2),
          {Ja, _} = pq_ee_four:current(Ub, prop(Qa, Ma, Da, pq_ee_line:slash(E, 1.0, 1.0, Ua))), {Jb, _} = pq_ee_four:current(prop(Qb, Mb, Db, pq_ee_line:slash(E, 1.0, 1.0, Ub)), Ua),

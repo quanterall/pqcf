@@ -1,0 +1,336 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[utf8]{inputenc}\usepackage[T1]{fontenc}\usepackage{lmodern}\usepackage{mathptmx}\usepackage{textcomp}\makeatletter\begingroup\catcode39=13 \gdef\straight{\catcode39=13 \def'{\textquotesingle}}\endgroup\g@addto@macro\@noligs{\straight}\makeatother\usepackage[margin=2.2cm]{geometry}
+\usepackage{amsmath,amssymb,booktabs,longtable,array,xcolor}\usepackage[font=small,labelfont=bf]{caption}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\setlength{\emergencystretch}{3em}
+\title{\textbf{Electroweak corrections to the decays of the top quark recalculated: the tables of arXiv:0903.1533}}
+\author{Quanterall}
+\date{2026-12-27\\ \small Preprint. Calculated with PQCF; the text was written by an AI system from the calculations and is not yet reviewed by a specialist}
+\begin{document}\maketitle
+\begin{abstract}
+We recalculate the complete one-loop electroweak corrections to t \ensuremath{\rightarrow} b l \ensuremath{\nu} and t \ensuremath{\rightarrow} b u anti-d, and their approximations by the decays t \ensuremath{\rightarrow} W b and W \ensuremath{\rightarrow} f f', published in \cite{p1} for the SANC system. For the decay to leptons PQCF finds 6.997 \%, the paper 6.993 \%. For the decay to quarks PQCF finds 7.012 \%, the paper 7.182 \%. The difference equals a term with \ensuremath{\pi}² in the correction of the light pair, the same that is missing in the paper's QCD correction. An independent check supports PQCF: for a very narrow W the complete correction becomes the sum of those of the two decays, for leptons and for quarks. The separate decays agree. We explain why the cascade with a complex W mass does not tend to them for a small width, and show that most of the published dependence on the width follows from classical photon currents.
+\end{abstract}
+\noindent\textbf{Keywords:} top quark, electroweak corrections, W boson, narrow width, complex mass, pole approximation, SANC, PQCF, reproduction
+
+\section{Introduction}
+A top quark decays to a b quark and a W boson, which decays to a pair of light fermions. The paper \cite{p1} calculates the first-order electroweak corrections to the complete process in the SANC system \cite{p2,p3}, and compares them with three approximations that treat the two decays one after the other. Such approximations are the usual building blocks of event generators. Electroweak corrections to the first decay alone are also known from other work \cite{p4}; the QCD corrections are larger \cite{p5}.
+
+
+The complete calculation has a difficulty: diagrams with a photon coupled to the W contain logarithms that diverge when the W is on its mass shell. The paper puts the W's width into these logarithms, as was done before for the production of single W bosons \cite{p6}. It uses special functions for the box diagrams \cite{p7}, which were the subject of a separate report on \cite{p8}.
+
+
+\section{What is compared}
+\begin{itemize}
+\item \textbf{Compared}: the complete electroweak corrections without a width in the logarithms (table 2 of the paper) for a b quark of 1 GeV; the effect of the width in them (tables 1 and 4); the narrow width cascade (table 5); the limit of a small width in the cascade with a complex mass (table 6); and the lowest order of the pole approximation (table 7).
+\item \textbf{Not compared}: the one-loop column of table 7, whose split into weak and photon parts at a W off its shell the paper does not give in full; the rows of table 6 for a finite width, except for their limit; and the dependence of the correction on the b quark's mass, which is 0.004 \% in the paper. PQCF works with a massless b quark.
+\item \textbf{QCD corrections} (table 3) are the subject of the report on \cite{p9}. The results are summarised below.
+\end{itemize}
+
+\section{Method}
+\textbf{Diagrams}: the vertices, the boxes with a photon or a Z boson, the self-energies and the counterterms are calculated in the on-shell scheme \cite{p10}, with the coupling \ensuremath{\alpha}(0). Every diagram times the lowest order is one trace in d dimensions, reduced exactly to scalar integrals by integration by parts at rational kinematics. The scalar integrals are evaluated in closed form or as fast one-dimensional integrals, which were compared with a slower version of any precision. The b quark and the light fermions have small masses that regulate the photon's collinear logarithms. The photon has a small mass.
+
+
+\textbf{Average}: the corrections are averaged over the W's mass and the angle of the light pair, with the weight of the lowest order, by Gaussian quadrature in variables that resolve the resonance.
+
+
+\textbf{Hard photons}: the amplitudes with a real photon from all four fermions and from the W are evaluated numerically, with the complex W mass in every propagator so that the photon's current is conserved. The integral over the phase space is a quasi-Monte Carlo sum. This inner loop is written in Rust; an Erlang version of it gives the same digits.
+
+
+\textbf{The two decays}: the same diagrams on the W's mass shell, and photon emission by Gaussian quadrature.
+
+
+\section{Results}
+\subsection{The two decays and their product}
+{\small\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.400\textwidth}>{\raggedright\arraybackslash}p{0.150\textwidth}>{\raggedright\arraybackslash}p{0.150\textwidth}@{}}
+\caption{The two decays with a W on its mass shell, and the narrow width cascade.}\\\toprule
+\textbf{} & \textbf{PQCF} & \textbf{published} \\\midrule
+\endfirsthead\toprule
+\textbf{} & \textbf{PQCF} & \textbf{published} \\\midrule
+\endhead\bottomrule\endfoot
+{}\ensuremath{\Gamma}(t \ensuremath{\rightarrow} W b), lowest order, MeV & 1480.03 & 1480.0 \\
+{}correction, \% & 4.495 & 4.495 \\
+{}\ensuremath{\Gamma}(W \ensuremath{\rightarrow} e \ensuremath{\nu}), lowest order, MeV & 219.700 & 219.70 \\
+{}correction, \% & 2.538 & 2.538 \\
+{}product over \ensuremath{\Gamma}W, lowest order, MeV & 151.875 & 151.87 \\
+{}corrections multiplied, \% & 7.147 & 7.155 \\
+{}corrections added, \% & 7.033 & 7.033 \\
+{}correction of W \ensuremath{\rightarrow} u anti-d, \% & 2.492 & --- \\
+\end{longtable}}
+Both decays agree in all digits. The printed 7.155 \% for the multiplied corrections does not follow from the paper's own numbers: 1.04495 · 1.02538 \ensuremath{-} 1 is 7.147 \%.
+
+
+\subsection{The complete corrections}
+{\small\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.430\textwidth}>{\raggedright\arraybackslash}p{0.160\textwidth}>{\raggedright\arraybackslash}p{0.190\textwidth}@{}}
+\caption{Complete one-loop electroweak corrections, without a width in the logarithms.}\\\toprule
+\textbf{} & \textbf{PQCF} & \textbf{published, m\_b = 1 GeV} \\\midrule
+\endfirsthead\toprule
+\textbf{} & \textbf{PQCF} & \textbf{published, m\_b = 1 GeV} \\\midrule
+\endhead\bottomrule\endfoot
+{}\ensuremath{\Gamma}(t \ensuremath{\rightarrow} b l \ensuremath{\nu}), lowest order, MeV & 149.484 & 149.484(1) \\
+{}with the correction, MeV & 159.94317(25) & 159.938(3) \\
+{}correction, \% & 6.99675(17) & 6.993(2) \\
+{}\ensuremath{\Gamma}(t \ensuremath{\rightarrow} b u anti-d), lowest order, MeV & 448.452 & 448.451(1) \\
+{}with the correction, MeV & 479.89869(35) & 480.658(6) \\
+{}correction, \% & 7.012171(78) & 7.182(1) \\
+{}correction of t \ensuremath{\rightarrow} b u anti-d with 8\ensuremath{\pi}²/27 \ensuremath{\alpha}/4\ensuremath{\pi} added, \% & 7.181988(78) & 7.182(1) \\
+\end{longtable}}
+For leptons the two calculations differ by 0.004 \%, about twice the paper's error. This is well below any practical need, but we do not know its origin. PQCF's quadrature over the diagrams contributes about 0.001 \%.
+
+
+For quarks the difference is 0.170 \%, far above all errors. The table's last line shows that it is 8\ensuremath{\pi}²/27 · \ensuremath{\alpha}/4\ensuremath{\pi} within them. This is \ensuremath{\pi}²/3 times the photon exchanged between u and anti-d:
+
+
+{\footnotesize\begin{verbatim}
+4 * Q_u * |Q_d| * pi^2 / 3 = 4 * (2/3) * (1/3) * pi^2 / 3 = 8 pi^2 / 27
+\end{verbatim}}
+
+{\small\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.430\textwidth}>{\raggedright\arraybackslash}p{0.170\textwidth}>{\raggedright\arraybackslash}p{0.170\textwidth}@{}}
+\caption{The parts of PQCF's correction. Only the sum has a meaning; the first and third depend on the cut and on the regulating masses.}\\\toprule
+\textbf{} & \textbf{t \ensuremath{\rightarrow} b l \ensuremath{\nu}} & \textbf{t \ensuremath{\rightarrow} b u anti-d} \\\midrule
+\endfirsthead\toprule
+\textbf{} & \textbf{t \ensuremath{\rightarrow} b l \ensuremath{\nu}} & \textbf{t \ensuremath{\rightarrow} b u anti-d} \\\midrule
+\endhead\bottomrule\endfoot
+{}diagrams without Z boxes, photons below 10\ensuremath{^{-}}\ensuremath{^{5}} M\_W & \ensuremath{-}441.898 & \ensuremath{-}227.833 \\
+{}boxes with a Z & \ensuremath{-}0.013 & \ensuremath{-}0.011 \\
+{}photons above & 562.3985(29) & 348.5967(14) \\
+\end{longtable}}
+\subsection{The same constant in the QCD correction}
+
+In the paper's table 3 the QCD correction is \ensuremath{-}8.55 \% for leptons and about \ensuremath{-}20 \% for quarks. PQCF agrees for leptons and has \ensuremath{-}5.0 \% for quarks. The difference is C\_F \ensuremath{\alpha}s/\ensuremath{\pi} · \ensuremath{\pi}²/3 = 14.9 \%, the same term with a gluon in the place of the photon \cite{p9}. For the gluon the right value is certain: the correction of a massless pair must be \ensuremath{\alpha}s/\ensuremath{\pi}.
+
+
+The sign differs because u and anti-d have electric charges of the same sign and repel each other, while their colours attract. In both cases the correction with the term follows the known decay of a W to a pair. That SANC lacks the term is our inference from the numbers. It would arise if the logarithm of a negative argument, for a pair produced by a decaying W, were replaced by that for a positive one.
+
+
+\section{An independent check: a very narrow W}
+If the W is long-lived, photons can no longer connect its production and its decay: their contributions cancel in total widths \cite{p11,p12}. The complete correction must then be the sum of the corrections of the two decays. This tests boxes, vertices and photon emission together, and knows nothing about SANC.
+
+
+The limit needs the width in the logarithms, because ln\ensuremath{|}s \ensuremath{-} M²\ensuremath{|} averaged over a resonance of width \ensuremath{\Gamma} differs from the average of ln\ensuremath{|}s \ensuremath{-} M² + iM\ensuremath{\Gamma}\ensuremath{|} by the constant ln 2, however small \ensuremath{\Gamma} is.
+
+{\small\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.120\textwidth}>{\raggedright\arraybackslash}p{0.160\textwidth}>{\raggedright\arraybackslash}p{0.270\textwidth}>{\raggedright\arraybackslash}p{0.200\textwidth}@{}}
+\caption{Corrections in per cent for a W with a hundredth of its width.}\\\toprule
+\textbf{} & \textbf{complete} & \textbf{with the width in the logarithm} & \textbf{sum of the decays} \\\midrule
+\endfirsthead\toprule
+\textbf{} & \textbf{complete} & \textbf{with the width in the logarithm} & \textbf{sum of the decays} \\\midrule
+\endhead\bottomrule\endfoot
+{}leptons & 7.00138(34) & 7.03360(34) & 7.0327 \\
+{}quarks & 7.01691(27) & 6.98693(27) & 6.9868 \\
+\end{longtable}}
+Both channels pass within 0.001 \%. A decay to quarks with the published 7.182 \% would miss the sum by the 0.17 \% found above.
+
+
+\section{The width in the logarithms}
+The factor of ln\ensuremath{|}s \ensuremath{-} M²\ensuremath{|} can be obtained without diagrams. A photon exchanged or interfering between the two stages has a long wavelength next to the resonance, and only sees classical currents. The factor is the integral of their product over the photon's direction n:
+
+
+{\footnotesize\begin{verbatim}
+C = (2 / pi) * integral over n of  w^2 J1(n).J2(n)
+J1: current of t -> W b,   J2: current of W -> f f',   w: the photon's energy
+\end{verbatim}}
+
+
+At the four angles compared for leptons, PQCF's diagrams have the same factor within 0.2 \%. This is the structure of the corrections called non-factorizable \cite{p13}. With a width \ensuremath{\Gamma}/N in the logarithm, the average over the Breit-Wigner distribution changes by C · ln(1 + 1/N) · \ensuremath{\alpha}/4\ensuremath{\pi}.
+
+{\small\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.080\textwidth}>{\raggedright\arraybackslash}p{0.140\textwidth}>{\raggedright\arraybackslash}p{0.140\textwidth}>{\raggedright\arraybackslash}p{0.160\textwidth}>{\raggedright\arraybackslash}p{0.140\textwidth}@{}}
+\caption{Change of the correction by a width \ensuremath{\Gamma}/N in the logarithms, in per cent. The published values are differences of rows of the paper's table 4, with errors of about 0.003 for leptons and 0.0015 for quarks.}\\\toprule
+\textbf{N} & \textbf{t \ensuremath{\rightarrow} b l \ensuremath{\nu}} & \textbf{published} & \textbf{t \ensuremath{\rightarrow} b u anti-d} & \textbf{published} \\\midrule
+\endfirsthead\toprule
+\textbf{N} & \textbf{t \ensuremath{\rightarrow} b l \ensuremath{\nu}} & \textbf{published} & \textbf{t \ensuremath{\rightarrow} b u anti-d} & \textbf{published} \\\midrule
+\endhead\bottomrule\endfoot
+{}1 & +0.0322 & \ensuremath{-}0.044 & \ensuremath{-}0.0300 & \ensuremath{-}0.071 \\
+{}10 & +0.0044 & +0.004 & \ensuremath{-}0.0041 & \ensuremath{-}0.005 \\
+{}100 & +0.0005 & +0.001 & \ensuremath{-}0.0004 & 0.000 \\
+{}1000 & +0.0000 & 0.000 & \ensuremath{-}0.0000 & 0.000 \\
+\end{longtable}}
+For N = 10 and above the paper agrees with this simple rule, for both channels and including the different signs. For the real width, N = 1, it does not: the paper's corrections go down by 0.044 and 0.071 \%, while the rule gives +0.032 and \ensuremath{-}0.030 \%. A smooth dependence on the width would not jump in this way between N = 10 and N = 1. The paper prints the modified logarithms, but not how they enter all functions, so we cannot say where the change comes from. With the rule the corrections are 7.03 \% for leptons and 6.98 \% for quarks.
+
+
+\section{The cascade with a complex W mass}
+Here the W's width takes the place of the photon's mass as a regulator in each decay. The paper observes that the agreement with the complete calculation gets worse for a smaller width. The numbers show why.
+
+{\small\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.140\textwidth}>{\raggedright\arraybackslash}p{0.180\textwidth}>{\raggedright\arraybackslash}p{0.200\textwidth}>{\raggedright\arraybackslash}p{0.180\textwidth}@{}}
+\caption{Corrections in per cent. PQCF: those of table 5 less \ensuremath{\alpha}/\ensuremath{\pi} for each decay.}\\\toprule
+\textbf{} & \textbf{PQCF, \ensuremath{\Gamma}W \ensuremath{\rightarrow} 0} & \textbf{published, \ensuremath{\Gamma}W / 1000} & \textbf{published, \ensuremath{\Gamma}W} \\\midrule
+\endfirsthead\toprule
+\textbf{} & \textbf{PQCF, \ensuremath{\Gamma}W \ensuremath{\rightarrow} 0} & \textbf{published, \ensuremath{\Gamma}W / 1000} & \textbf{published, \ensuremath{\Gamma}W} \\\midrule
+\endhead\bottomrule\endfoot
+{}t \ensuremath{\rightarrow} W b & 4.263 & 4.26 & 4.29 \\
+{}W \ensuremath{\rightarrow} e \ensuremath{\nu} & 2.305 & 2.31 & 2.43 \\
+{}multiplied & 6.666 & 6.67 & 6.83 \\
+\end{longtable}}
+The published values do not tend to those with a stable W. Each is lower by \ensuremath{\alpha}/\ensuremath{\pi} = 0.232 \%. This is the same effect as for the width of the top quark in the report on \cite{p9}: the width cuts off soft photons differently in the virtual and in the real part. The difference is a constant that does not vanish with the width. It is contained in the \textquotedbl{}1\textquotedbl{} of the paper's formula for the derivative of the two-point function,
+
+
+{\footnotesize\begin{verbatim}
+B0' = (1 / M^2) * [1 + ln((M~^2 - M^2) / M^2)],   M~^2 = M^2 - i M G
+\end{verbatim}}
+
+
+For the top quark the later paper omits the 1, and the limit is right there. PQCF did not calculate this cascade separately: its column in the table is the statement \textquotedbl{}lower by \ensuremath{\alpha}/\ensuremath{\pi}\textquotedbl{}, which the published numbers fulfil in all three rows. For real applications the complex-mass scheme \cite{p14}, applied to all parts, avoids such mismatches.
+
+
+\section{The pole approximation}
+{\small\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.100\textwidth}>{\raggedright\arraybackslash}p{0.180\textwidth}>{\raggedright\arraybackslash}p{0.180\textwidth}@{}}
+\caption{Lowest order of the pole approximation, in MeV.}\\\toprule
+\textbf{N} & \textbf{PQCF} & \textbf{published} \\\midrule
+\endfirsthead\toprule
+\textbf{N} & \textbf{PQCF} & \textbf{published} \\\midrule
+\endhead\bottomrule\endfoot
+{}1 & 153.256 & 153.244(1) \\
+{}10 & 152.015 & 152.007(1) \\
+{}100 & 151.888 & 151.880(1) \\
+{}1000 & 151.876 & 151.868(1) \\
+\end{longtable}}
+PQCF is higher by 0.005 to 0.008 \%. The paper uses a b quark of 1 GeV here, PQCF a massless one; this mass lowers t \ensuremath{\rightarrow} W b by 0.012 \%, so the difference has the sign and the size of such mass effects. The increase for N = 1, about 1 \%, is no property of the decay: it comes from the factor M in the paper's formula, where the exact decay has the W's virtual mass. The complete lowest order is 149.484 MeV.
+
+
+\section{How the calculation is checked}
+\begin{itemize}
+\item The ultraviolet poles cancel. The result does not depend on the photon's mass, on the cut between soft and hard photons, or on the regulating masses.
+\item The amplitude with a real photon vanishes when the photon's momentum takes the place of its polarisation, also with a width.
+\item The hard photons of the two decays were also calculated by Monte Carlo with separate programs in C.
+\item The scalar integrals agree with those of any precision to 11 digits or more, the box with a heavy boson and the b quark to 8.
+\item The logarithm at the resonance and the limit of a narrow W agree with calculations that use no box diagram, as shown above.
+\item The Rust and the Erlang version agree to 10\ensuremath{^{-}}\ensuremath{^{9}} or better at the same points.
+\item Lean 4, a proof assistant \cite{p15}, checks the algebra: the lowest order over the pair's angle, the interference of the second form factor, the charges, the propagator with a width, the steps to ln(1 + 1/N), and the constants of the comparison \cite{p16}. It does not certify the diagrams or the numbers in the tables.
+\end{itemize}
+
+\section{Limitations}
+\begin{itemize}
+\item This is a comparison of numbers. Agreement shows that two calculations made separately give the same result for the same input; it does not show that the input or the model describes nature.
+\item The differences and questions raised here have not yet been discussed with the authors.
+\item The text was written by an AI system from the calculations and has not been reviewed by a specialist.
+\item The numbers in brackets are statistical errors of the photon loop, from eight shifted copies of the sampling lattice. The quadrature over the diagrams adds about 0.001 \%.
+\item The results are for free quarks and total widths. Distributions were not compared; the paper has none.
+\end{itemize}
+
+\section{How to reproduce the results}
+\subsection{What you need}
+
+A Linux machine with git, Erlang/OTP 27, rebar3 and Rust (cargo). Rust is required here: rebar3 compile builds PQCF's library with it, and the reduction of the diagrams uses this library. If cargo is missing, a warning is printed and the commands below stop with the error nif\_not\_loaded. No SANC program is needed.
+
+
+{\footnotesize\begin{verbatim}
+git clone https://github.com/quanterall/pqcf.git
+cd pqcf
+git checkout 630493f
+rebar3 compile
+\end{verbatim}}
+
+
+All further commands are run in this folder. Without the checkout the newest version is used, which should give the same numbers.
+
+
+\subsection{Input parameters}
+{\small\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.400\textwidth}>{\raggedright\arraybackslash}p{0.400\textwidth}@{}}
+\caption{The input, from the paper.}\\\toprule
+\textbf{quantity} & \textbf{value} \\\midrule
+\endfirsthead\toprule
+\textbf{quantity} & \textbf{value} \\\midrule
+\endhead\bottomrule\endfoot
+{}fine structure constant \ensuremath{\alpha}(0) & 1/137.03599911 \\
+{}W boson & mass 80.403 GeV, width 2.141 GeV \\
+{}Z boson & mass 91.1876 GeV \\
+{}Higgs boson & mass 120 GeV \\
+{}top quark & mass 174.2 GeV \\
+{}other quarks, in self-energies only & b 4.7, c 1.5, s 0.215, u 0.062, d 0.083 GeV \\
+{}leptons, in self-energies only & 0.51099892 MeV, 0.105658369 and 1.77699 GeV \\
+\end{longtable}}
+{\small\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.400\textwidth}>{\raggedright\arraybackslash}p{0.400\textwidth}@{}}
+\caption{Numerical parameters; the result does not depend on the first three.}\\\toprule
+\textbf{quantity} & \textbf{value} \\\midrule
+\endfirsthead\toprule
+\textbf{quantity} & \textbf{value} \\\midrule
+\endhead\bottomrule\endfoot
+{}mass of b, f and f' as regulators & 10\ensuremath{^{-}}³ of the W mass \\
+{}photon mass squared & 10\ensuremath{^{-}}¹\ensuremath{^{4}} of the W mass squared \\
+{}cut between soft and hard photons & 10\ensuremath{^{-}}\ensuremath{^{5}} of the W mass (10\ensuremath{^{-}}\ensuremath{^{7}} for the narrow W) \\
+{}quadrature nodes & 5 on each side of the resonance, 4 in each tail, 6 in the angle \\
+{}points of the photon loop & 10 million for each of 8 copies and 2 sets of variables \\
+\end{longtable}}
+\subsection{The commands}
+
+\textbf{All tables}
+
+
+{\footnotesize\begin{verbatim}
+escript comparison/sanc/top_weak.escript
+\end{verbatim}}
+
+
+This takes about four minutes with Rust on 20 processors. The optional argument is the number of points in millions; the tables were made with the default, 10. The same command gives the same digits. The output is stored in comparison/sanc/results/top\_weak.md.
+
+
+\subsection{Another mass}
+
+The two decays, their sum and the factor of the logarithm, for a top quark of 172.5 GeV and a Higgs boson of 125 GeV. This takes seconds:
+
+
+{\footnotesize\begin{verbatim}
+erl -noshell -pa _build/default/lib/pq/ebin -eval '
+  O = #{mt => 172.5, mh => 125.0},
+  #{top := {T, A}, w := {W, B}, sum := S} = pq_top_weak:cascade(O),
+  io:format("t -> W b:  ~.2f MeV, ~.3f %~n", [1000 * T, 100 * A]),
+  io:format("W -> e nu: ~.2f MeV, ~.3f %~n", [1000 * W, 100 * B]),
+  io:format("sum: ~.3f %, C = ~.2f~n", [100 * S, pq_top_weak:log_coefficient(O)]),
+  halt().'
+\end{verbatim}}
+
+
+This prints:
+
+
+{\footnotesize\begin{verbatim}
+t -> W b:  1430.17 MeV, 4.569 %
+W -> e nu: 219.70 MeV, 2.622 %
+sum: 7.191 %, C = 0.82
+\end{verbatim}}
+
+
+The complete correction for the same input is pq\_top\_weak:width(O), or width(O\#\{pair =\ensuremath{>} quarks\}) for quarks. Further options are mw, mz, gw, alpha, mass, cut, nodes and points; masses are in GeV, cut and mass in units of the W mass.
+
+
+\subsection{The Lean 4 certificates}
+
+This part needs Docker, about 12 GB of disk and 16 GB of memory; the image takes 15 to 30 minutes to build the first time.
+
+
+{\footnotesize\begin{verbatim}
+git clone https://github.com/quanterall/erlang-lean4.git ../erlang-lean4
+docker build -t lean-check ../erlang-lean4/docker
+LEAN_CHECK_SRC=../erlang-lean4 sh examples/lean/certify_all.sh \
+    top_weak.lean
+\end{verbatim}}
+
+
+Every theorem must be reported as valid, and the last line must be \textquotedbl{}summary: 1 of 1 certificates valid\textquotedbl{}.
+
+
+The script, the published values and the stored output are in the folder comparison/sanc \cite{p17}.
+
+
+\section{Conclusion}
+The electroweak corrections of the paper are confirmed for t \ensuremath{\rightarrow} W b, for W \ensuremath{\rightarrow} e \ensuremath{\nu} and for the complete decay to leptons. For the decay to quarks a correction of 7.012 \% should replace 7.182 \%. The authors can test this with their own programs: with a very narrow W, the complete correction must be the sum of the corrections of t \ensuremath{\rightarrow} W b and W \ensuremath{\rightarrow} u anti-d.
+
+
+\begin{thebibliography}{99}\small
+\bibitem{p1} D. Bardin, S. Bondarenko, P. Christova, L. Kalinovskaya, V. Kolesnikov, W. von Schlippe. SANCnews: top decays in QCD and EW sectors. Phys. Part. Nucl. Lett. 7, 72 (2010). \href{https://arxiv.org/abs/0903.1533}{arXiv:0903.1533}.
+\bibitem{p2} A. Andonov, A. Arbuzov, D. Bardin and others. SANCscope -- v.1.00. Comput.Phys.Commun.174:481-517 (2006); Erratum-ibid.177:623-624,2007. \href{https://arxiv.org/abs/hep-ph/0411186}{arXiv:hep-ph/0411186}.
+\bibitem{p3} A. Andonov, A. Arbuzov, D. Bardin and others. Standard SANC Modules. Comput. Phys. Commun. 181, 305 (2010). \href{https://arxiv.org/abs/0812.4207}{arXiv:0812.4207}.
+\bibitem{p4} H. S. Do, S. Groote, J. G. Körner, M. C. Mauser. Electroweak and finite width corrections to top quark decays into transverse and longitudinal W-bosons. Phys.Rev.D67:091501,2003 (2002). \href{https://arxiv.org/abs/hep-ph/0209185}{arXiv:hep-ph/0209185}.
+\bibitem{p5} A. Czarnecki, K. Melnikov. Two-loop QCD corrections to top quark width. Nucl. Phys. B 544, 520 (1999). \href{https://arxiv.org/abs/hep-ph/9806244}{arXiv:hep-ph/9806244}.
+\bibitem{p6} D. Wackeroth, W. Hollik. Electroweak Radiative Corrections to Resonant Charged Gauge Boson Production. Phys.Rev.D55:6788-6818,1997 (1996). \href{https://arxiv.org/abs/hep-ph/9606398}{arXiv:hep-ph/9606398}.
+\bibitem{p7} D. Bardin, L. Kalinovskaya, V. Kolesnikov, W. von Schlippe. J\_AW,WA functions in Passarino-Veltman reduction. Phys. Atom. Nucl. 73, 2048 (2010). \href{https://arxiv.org/abs/0912.3893}{arXiv:0912.3893}.
+\bibitem{p8} D. Bardin, L. Kalinovskaya, E. Uglov, W. von Schlippe. J functions for the process ud\ensuremath{\rightarrow}WA. arXiv preprint (2014). \href{https://arxiv.org/abs/1411.6845}{arXiv:1411.6845}.
+\bibitem{p9} D. Bardin, S. Bondarenko, P. Christova and others. Standard SANC modules for NLO QCD Radiative Corrections to Single-top Production. arXiv preprint (2011). \href{https://arxiv.org/abs/1110.3622}{arXiv:1110.3622}.
+\bibitem{p10} A. Denner. Techniques for the calculation of electroweak radiative corrections at the one-loop level and results for W-physics at LEP200. Fortschr. Phys. 41, 307 (1993). \href{https://arxiv.org/abs/0709.1075}{arXiv:0709.1075}.
+\bibitem{p11} V. S. Fadin, V. A. Khoze, A. D. Martin. How suppressed are the radiative interference effects in heavy unstable particle production? Phys.Lett. B320 (1994) 141-144 (1993). \href{https://arxiv.org/abs/hep-ph/9309234}{arXiv:hep-ph/9309234}.
+\bibitem{p12} K. Melnikov, O. Yakovlev. Final state interaction in the production of heavy unstable particles. Nucl.Phys. B471 (1996) 90-120 (1995). \href{https://arxiv.org/abs/hep-ph/9501358}{arXiv:hep-ph/9501358}.
+\bibitem{p13} A. Denner, S. Dittmaier, M. Roth. Non-factorizable photonic corrections to ee-\ensuremath{>}WW-\ensuremath{>}4fermions. Nucl.Phys.B519:39-84,1998 (1997). \href{https://arxiv.org/abs/hep-ph/9710521}{arXiv:hep-ph/9710521}.
+\bibitem{p14} A. Denner, S. Dittmaier. The complex-mass scheme for perturbative calculations with unstable particles. Nucl. Phys. B Proc. Suppl. 160, 22 (2006). \href{https://arxiv.org/abs/hep-ph/0605312}{arXiv:hep-ph/0605312}.
+\bibitem{p15} The mathlib Community. The Lean mathematical library. arXiv preprint (2019). \href{https://arxiv.org/abs/1910.09336}{arXiv:1910.09336}.
+\bibitem{p16} Quanterall. The Lean 4 certificates of PQCF, with what each one covers. \href{https://github.com/quanterall/pqcf/blob/main/examples/lean/certificates/MANIFEST.md}{certificates/MANIFEST.md}.
+\bibitem{p17} Quanterall. PQCF's comparison with further SANC papers: scripts, published values and output. \href{https://github.com/quanterall/pqcf/blob/main/comparison/sanc/README.md}{comparison/sanc}.
+\end{thebibliography}
+\end{document}

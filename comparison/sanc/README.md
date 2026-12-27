@@ -10,6 +10,7 @@ published values and the input; their output is in `results`. A report on each p
 | [arXiv:2112.09361](https://arxiv.org/abs/2112.09361), polarised μ⁻e⁻ and μ⁺e⁻ scattering | `mue.escript` | [mue.md](results/mue.md) |
 | [arXiv:2206.09469](https://arxiv.org/abs/2206.09469), lepton pairs at 5 and 7 GeV | `tau_factory.escript` | [tau_factory.md](results/tau_factory.md) |
 | [arXiv:2312.14766](https://arxiv.org/abs/2312.14766), small-angle Bhabha scattering | `sabs.escript` | [sabs.md](results/sabs.md) |
+| [arXiv:0903.1533](https://arxiv.org/abs/0903.1533), top quark decays with electroweak corrections | `top_weak.escript` | [top_weak.md](results/top_weak.md) |
 | [arXiv:1110.3622](https://arxiv.org/abs/1110.3622), top quark decays and single-top production | `top_gluon.escript` | [top_gluon.md](results/top_gluon.md) |
 | [arXiv:1411.6845](https://arxiv.org/abs/1411.6845), J functions of u d̄ → Wγ | `jfun.escript` | [jfun.md](results/jfun.md) |
 | [arXiv:2506.09700](https://arxiv.org/abs/2506.09700), c̄c → gγg | `prompt.escript` | [prompt.md](results/prompt.md) |
@@ -22,16 +23,25 @@ escript comparison/sanc/tau_factory.escript
 escript comparison/sanc/sabs.escript
 escript comparison/sanc/prompt.escript
 escript comparison/sanc/jfun.escript
+escript comparison/sanc/top_weak.escript                  # 4 minutes; 1 as argument: 2 minutes with larger errors
 escript comparison/sanc/top_gluon.escript                 # 8 minutes; 0.2 as argument: one minute with larger errors
 escript comparison/sanc/renesance.escript zh 8            # millions of points per copy of the lattice
 escript comparison/sanc/renesance.escript bhabha 8        # 5 minutes; "bhabha 2 1000" is one energy with fewer points
 ```
 
 Monte Carlo runs use the Rust library when it is built (`native/build.sh`, by `rebar3 compile` where cargo is installed) and are 12 to 40 times
-slower without it, with the same digits.
+slower without it, with the same digits. `top_weak.escript` needs the library: `pq_ibp`, which reduces its diagrams, has no version in Erlang.
 
 ## Findings
 
+- **0903.1533, decay to quarks**: the electroweak correction to t → b u d̄ is 7.012 % here and 7.182 % in the paper, a difference of
+  8π²/27 · α/4π = 0.170 %: π²/3 times the photon between u and d̄, the same constant as with a gluon in the entry below. The decay to leptons, which
+  has no such photon, agrees (6.997 and 6.993 %). An independent check: for a W a hundred times narrower the complete correction must be the sum of
+  those of t → W b and W → u d̄, and it is, 6.9869(3) and 6.9868 %.
+- **0903.1533, a width in the logarithms**: the factor of ln|s − M_W²| is the interference of the classical photon currents of the two stages. With it
+  the paper's changes for ΓW/10 and below are reproduced; for ΓW itself the paper has −0.044 and −0.071 %, PQCF +0.03 and −0.03 %. The cause is not known.
+- **0903.1533, the width in the place of the photon's mass**: for ΓW → 0 the paper's corrections of t → W b and W → e ν do not go to those of the
+  decays with a stable W; they are lower by α/π = 0.232 % each. That is the constant of the derivative with a width, see 1110.3622 below.
 - **1110.3622, decay to quarks**: the paper has −19.9 % for the correction to t → b u d̄, PQCF −5.0 %. The two quark lines' corrections add up:
   that of top and bottom is the one of the decay to leptons, −8.44 %, on which both agree, and that of a pair of massless quarks from a W is
   αs/π = 3.41 %. The paper's difference, −11.50 %, is αs/π without the term C_F αs/π · π²/3 = 14.94 %. The sister paper
