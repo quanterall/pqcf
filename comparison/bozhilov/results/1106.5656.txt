@@ -1,0 +1,21 @@
+
+## arXiv:1106.5656  Three-point Correlation Function of Giant Magnons in the Lunin-Maldacena background
+(2.9)        chi_p + chi_m + chi_n                                          0.9577380952       0.9577380952  agrees  (1.0e-99)
+p.5          Lagrangian on the solution, chi=2/5                           -0.3356351648      -0.3356351648  agrees  (1.0e-99)
+(2.12)       C3 of the dilaton, dyonic, deformed                             4.387692064        4.149404869  DIFFERS  corrected 4.149404869 agrees  (6.5e-47)
+(2.14)       E                                                               5.463079534        5.463079534  agrees  (1.1e-46)
+(2.15)       J1                                                              3.435816580        3.435816580  agrees  (1.4e-47)
+(2.16)       J2                                                             0.8477176347       0.8477176347  agrees  (2.2e-46)
+(2.17)       p1                                                              2.238266841        2.238266841  agrees  (5.6e-46)
+(2.18)       p2                                                             0.7049529593       0.7049529593  agrees  (3.6e-46)
+(3.9)        K_1, p=1.3                                                    0.06257646698      0.06257646698  agrees  (2.3e-16)
+(3.9)        eps/eps(J1,p), p=1.3                                           1.0000000000        1.000000000  agrees  (2.1e-16)
+(3.10)       C3, coefficient of eps, p=1.3                                  -9.720862029       -9.720862029  agrees  (2.5e-17)
+(3.11)       C3, coefficient of eps, p=1.3                                  -9.720862029       -9.720862029  agrees  (9.2e-17)
+(3.9)        K_1, p=2.2                                                     0.3154169749       0.3154169749  agrees  (3.9e-17)
+(3.9)        eps/eps(J1,p), p=2.2                                            1.000000000        1.000000000  agrees  (3.4e-17)
+(3.10)       C3, coefficient of eps, p=2.2                                  -7.448968397       -7.448968397  agrees  (4.6e-17)
+(3.11)       C3, coefficient of eps, p=2.2                                  -7.448968397       -7.448968397  agrees  (3.5e-16)
+summary 1106.5656: 16 comparisons; printed form agrees in 15, differs in 1; of 1 corrected forms 1 agree
+
+time: 0.7 s

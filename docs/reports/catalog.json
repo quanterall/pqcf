@@ -296,6 +296,162 @@
     "note": "Preprint. Calculated with PQCF; the text was written by an AI system from the calculations and is not yet reviewed by a specialist"
   },
   {
+    "id": "arXiv_1105.3084_magnon_dilaton",
+    "title": "Three-point functions of finite-size giant magnons and the dilaton, recalculated and checked with Lean 4: the formulas of arXiv:1105.3084",
+    "authors": "Quanterall",
+    "date": "2026-12-27",
+    "kind": "Reproduction",
+    "source": {
+      "cite": "C. Ahn, P. Bozhilov. Three-point Correlation functions of Giant magnons with finite size. Phys. Lett. B702, 286 (2011).",
+      "url": "https://arxiv.org/abs/1105.3084"
+    },
+    "file": "strings/arXiv_1105.3084_magnon_dilaton.pdf",
+    "pages": 5,
+    "abstract": "We recalculate the structure constants of two finite-size giant magnons and the zero-momentum dilaton in AdS₅ × S⁵ published by Ahn and Bozhilov. All 43 comparisons, of closed forms, charges and expansions with worldsheet integrals computed in PQCF to about 45 digits, agree with the paper, except for one sign: in (3.6) the product χp χm contains +v²W², not −v²W². The error is confined to that line. The paper’s main statement, that the structure constant is (16/3) times the derivative of the dimension with respect to the coupling, holds for the dyonic magnon at every size tested, not only to leading order in ε as shown in the paper. Lean 4 certifies the corrected relation, and the reduction of the integral to (2.4) once its two moments are given.",
+    "keywords": [
+      "AdS/CFT",
+      "giant magnons",
+      "three-point functions",
+      "finite-size corrections",
+      "PQCF",
+      "Rust",
+      "Lean 4",
+      "reproduction"
+    ],
+    "note": "Preprint. Calculated with PQCF; the text was written by an AI system from the calculations and is not yet reviewed by a specialist"
+  },
+  {
+    "id": "arXiv_1106.5656_magnon_LM",
+    "title": "Three-point functions of giant magnons in the Lunin-Maldacena background, recalculated and checked with Lean 4: the formulas of arXiv:1106.5656",
+    "authors": "Quanterall",
+    "date": "2026-12-27",
+    "kind": "Reproduction",
+    "source": {
+      "cite": "C. Ahn, P. Bozhilov. Three-point Correlation Function of Giant Magnons in the Lunin-Maldacena background (2011).",
+      "url": "https://arxiv.org/abs/1106.5656"
+    },
+    "file": "strings/arXiv_1106.5656_magnon_LM.pdf",
+    "pages": 5,
+    "abstract": "We recalculate the structure constant of two finite-size giant magnons and the zero-momentum dilaton in the TsT-deformed AdS₅ × S⁵ background, published by Ahn and Bozhilov. 15 of 16 comparisons with worldsheet integrals, computed in PQCF to about 45 digits, agree with the paper: the Lagrangian, the energy, both angular momenta, both angles, and the expansions for large angular momentum. The exact result (2.12) needs a small correction: the factor in front of E(1 − ε) is χp − χn, not its square root. The expansions (3.10) and (3.11) are right, so they were not computed from the misprinted form. Lean 4 certifies the corrected form for all parameters, once the two moments of the integral are given.",
+    "keywords": [
+      "AdS/CFT",
+      "giant magnons",
+      "three-point functions",
+      "finite-size corrections",
+      "PQCF",
+      "Rust",
+      "Lean 4",
+      "reproduction",
+      "TsT transformation"
+    ],
+    "note": "Preprint. Calculated with PQCF; the text was written by an AI system from the calculations and is not yet reviewed by a specialist"
+  },
+  {
+    "id": "arXiv_1107.2645_magnon_momentum",
+    "title": "Finite-size giant magnons with dilatons and primary scalars of any momentum, recalculated and checked with Lean 4: the formulas of arXiv:1107.2645",
+    "authors": "Quanterall",
+    "date": "2026-12-27",
+    "kind": "Reproduction",
+    "source": {
+      "cite": "P. Bozhilov. More three-point correlators of giant magnons with finite size. JHEP 1108, 121 (2011).",
+      "url": "https://arxiv.org/abs/1107.2645"
+    },
+    "file": "strings/arXiv_1107.2645_magnon_momentum.pdf",
+    "pages": 5,
+    "abstract": "We recalculate the structure constants of two finite-size dyonic giant magnons with a dilaton or a primary scalar operator of momentum j, in AdS₅ × S⁵ and in its TsT deformation, published by Bozhilov. All 23 comparisons with worldsheet integrals, computed in PQCF to about 45 digits for j = 1, 2, 3, agree with the paper as printed. We add one result: for the primary scalar with j = 1 the hypergeometric form reduces to π²u²/√((1 − u²)W). It vanishes for one spin at every size. Lean 4 proves this as a theorem about the integral, and certifies the parametrisation of the infinite-size limit.",
+    "keywords": [
+      "AdS/CFT",
+      "giant magnons",
+      "three-point functions",
+      "finite-size corrections",
+      "PQCF",
+      "Rust",
+      "Lean 4",
+      "reproduction",
+      "hypergeometric functions"
+    ],
+    "note": "Preprint. Calculated with PQCF; the text was written by an AI system from the calculations and is not yet reviewed by a specialist"
+  },
+  {
+    "id": "arXiv_1108.3812_magnon_levels",
+    "title": "Finite-size giant magnons and singlet scalars on higher string levels, recalculated and checked with Lean 4: the formulas of arXiv:1108.3812",
+    "authors": "Quanterall",
+    "date": "2026-12-27",
+    "kind": "Reproduction",
+    "source": {
+      "cite": "P. Bozhilov. Three-point correlators: finite-size giant magnons and singlet scalar operators on higher string levels (2011).",
+      "url": "https://arxiv.org/abs/1108.3812"
+    },
+    "file": "strings/arXiv_1108.3812_magnon_levels.pdf",
+    "pages": 5,
+    "abstract": "We recalculate the structure constants of two finite-size giant magnons and a singlet scalar operator on a higher string level n = q − 1, in AdS₅ × S⁵ and in its TsT deformation, published by Bozhilov. All 21 comparisons with worldsheet integrals, computed in PQCF to about 45 digits, agree with the paper as printed: the explicit results for q = 1, 2, 3 with one and two spins, those for q = 1, 2 in the deformed background, and the general formulas (2.10) and (3.13) for q = 1 to 4. Lean 4 certifies the roots, the Lagrangian and the reduction of the q-th power to moments.",
+    "keywords": [
+      "AdS/CFT",
+      "giant magnons",
+      "three-point functions",
+      "finite-size corrections",
+      "PQCF",
+      "Rust",
+      "Lean 4",
+      "reproduction",
+      "string levels"
+    ],
+    "note": "Preprint. Calculated with PQCF; the text was written by an AI system from the calculations and is not yet reviewed by a specialist"
+  },
+  {
+    "id": "arXiv_1212.3485_magnon_finite_size",
+    "title": "Leading finite-size effects on three-point correlators in AdS₅ × S⁵, recalculated and checked with Lean 4: the formulas of arXiv:1212.3485",
+    "authors": "Quanterall",
+    "date": "2026-12-27",
+    "kind": "Reproduction",
+    "source": {
+      "cite": "P. Bozhilov. Leading finite-size effects on some three-point correlators in AdS₅ × S⁵ (2012).",
+      "url": "https://arxiv.org/abs/1212.3485"
+    },
+    "file": "strings/arXiv_1212.3485_magnon_finite_size.pdf",
+    "pages": 6,
+    "abstract": "We recalculate the leading finite-size corrections to the structure constants of two giant magnons with a primary scalar, a dilaton of momentum j, or a singlet scalar on the string level n = q − 1, published by Bozhilov. The reference values are worldsheet integrals computed in PQCF. The results for primary scalars and dilatons agree with the paper, except for one coefficient in the dilaton with j = 1. For the ten string levels in (3.14) and (3.15) the leading terms are right, but the coefficients of ε are not: they lack the term of order ε in the relation between ε and the angular momentum. With it, the coefficients change in a simple way and those of the squared angular momentum vanish. Lean 4 proves the corrected coefficients for all ten levels and every momentum, starting from the standard expansions of the elliptic integrals.",
+    "keywords": [
+      "AdS/CFT",
+      "giant magnons",
+      "three-point functions",
+      "finite-size corrections",
+      "PQCF",
+      "Rust",
+      "Lean 4",
+      "reproduction",
+      "Legendre polynomials"
+    ],
+    "note": "Preprint. Calculated with PQCF; the text was written by an AI system from the calculations and is not yet reviewed by a specialist"
+  },
+  {
+    "id": "arXiv_1304.2139_magnon_TsT_finite_size",
+    "title": "Leading finite-size effects on three-point correlators in TsT-deformed AdS₅ × S⁵, recalculated and checked with Lean 4: the formulas of arXiv:1304.2139",
+    "authors": "Quanterall",
+    "date": "2026-12-27",
+    "kind": "Reproduction",
+    "source": {
+      "cite": "P. Bozhilov. Leading finite-size effects on some three-point correlators in TsT-deformed AdS₅ × S⁵ (2013).",
+      "url": "https://arxiv.org/abs/1304.2139"
+    },
+    "file": "strings/arXiv_1304.2139_magnon_TsT_finite_size.pdf",
+    "pages": 6,
+    "abstract": "We recalculate the leading finite-size corrections to the structure constants of two giant magnons with a primary scalar, a dilaton of momentum j, or a singlet scalar on the string level n = q − 1, in the TsT-deformed AdS₅ × S⁵ background, published by Bozhilov. The reference values are worldsheet integrals computed in PQCF. The parameters of the solution and the results for primary scalars with j ≥ 3 agree with the paper, as do (A.2) and (A.5) for j = 1 and 2. Four things need correction: a misplaced factor in the final dilaton formula, after (3.18); the coefficients of ε for the five string levels, which lack the order-ε term of the angular momentum; (A.3), where the exact value is 0; and a bracket in (A.4). All corrected forms agree with the integrals. Lean 4 proves the vanishing in (A.3) as a theorem about an integral, and the simplified coefficients for the string levels.",
+    "keywords": [
+      "AdS/CFT",
+      "giant magnons",
+      "three-point functions",
+      "finite-size corrections",
+      "PQCF",
+      "Rust",
+      "Lean 4",
+      "reproduction",
+      "TsT transformation",
+      "Appell functions"
+    ],
+    "note": "Preprint. Calculated with PQCF; the text was written by an AI system from the calculations and is not yet reviewed by a specialist"
+  },
+  {
     "id": "arXiv_1712.04816_HHL",
     "title": "Semiclassical structure constants for AdS₄ × CP³ recalculated and checked with Lean 4: the formulas of arXiv:1712.04816",
     "authors": "Quanterall",
