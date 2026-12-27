@@ -1,5 +1,30 @@
 [
   {
+    "id": "arXiv_1110.3622_top_quarks",
+    "title": "Top quark decays and single-top production with one gluon recalculated: the tables of arXiv:1110.3622",
+    "authors": "Quanterall",
+    "date": "2026-12-27",
+    "kind": "Reproduction",
+    "source": {
+      "cite": "D. Bardin, S. Bondarenko, P. Christova and others. Standard SANC modules for NLO QCD Radiative Corrections to Single-top Production. arXiv preprint (2011).",
+      "url": "https://arxiv.org/abs/1110.3622"
+    },
+    "file": "sanc/arXiv_1110.3622_top_quarks.pdf",
+    "pages": 8,
+    "abstract": "We recalculate the first-order QCD corrections to the decays of the top quark and to its single production, published in for the SANC system. PQCF agrees with SANC for all lowest orders, for the decay to leptons, for the s channel and for both t-channel processes, with and without a width of the top quark in its propagator. One result differs: for the decay to a pair of quarks the paper has −19.9 %, PQCF −5.0 %. The difference is a term with π² in the correction of the light pair, whose value αs/π is well known. For hard gluons in the t channel at 1 and 7 TeV, where SANC and CompHEP differ by 0.3 %, PQCF confirms SANC. A formula of the paper for the regularisation by the width lacks a constant, which compensates a mismatch in the limit of zero width.",
+    "keywords": [
+      "top quark",
+      "single top",
+      "QCD corrections",
+      "top quark width",
+      "SANC",
+      "CompHEP",
+      "PQCF",
+      "reproduction"
+    ],
+    "note": "Preprint. Calculated with PQCF; the text was written by an AI system from the calculations and is not yet reviewed by a specialist"
+  },
+  {
     "id": "arXiv_1212.3105_Zggg",
     "title": "The process γγ → γZ in SANC recalculated: the helicity cross sections of arXiv:1212.3105",
     "authors": "Quanterall",
