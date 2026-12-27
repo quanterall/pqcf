@@ -1,9 +1,9 @@
 """Index notation: norm() writes the tensors of the LaTeX as variables with the indices below, \\Lambda^\\mu_i -> \\La_{\\mu i}, and expand() sums the
 repeated indices of a parsed formula over the ranges R. An index that occurs once is free; its value is given, 'a1b2' for a = 1, b = 2."""
 import re
-R = {**dict.fromkeys(('mu', 'nu', 'rho', 'lambda'), '034'), **dict.fromkeys('abc', '12'), **dict.fromkeys('ij', '12'), **dict.fromkeys('MNLK', '03412')}
-IDX = re.compile(r'mu|nu|rho|lambda|[abcijMNLK]|\d')
-TENSORS = {'La', 'la', 'g', 'gi', 'h', 'Zp', 'Zq', 'Yd', 'Yq', 'b', 'Pc', 'Pd', 'K', 'dK', 'Ae', 'dAe', 'dU', 'dh', 'dg', 'G', 'Cp', 'Am', 'Gl', 'Gu', 'Dx', 'Dq', 'Xs', 'Xq', 'Pa', 'Pb', 'Kk'}
+R = {**dict.fromkeys(('mu', 'nu', 'rho', 'lambda'), '034'), **dict.fromkeys('abc', '12'), **dict.fromkeys('ij', '12'), **dict.fromkeys('MNLK', '03412'), **dict.fromkeys('mn', '01')}
+IDX = re.compile(r'mu|nu|rho|lambda|[abcijmnMNLK]|\d')
+TENSORS = {'La', 'la', 'g', 'gi', 'h', 'Zp', 'Zq', 'Yd', 'Yq', 'b', 'Pc', 'Pd', 'K', 'dK', 'Ae', 'dAe', 'dU', 'dh', 'dg', 'G', 'Cp', 'Am', 'Gl', 'Gu', 'Dx', 'Dq', 'Xs', 'Xq', 'Pa', 'Pb', 'Kk', 'gam', 'eps', 'Gh', 'Hh', 'Pm', 'Xm', 'Dd', 'Cv'}
 X = r'(\\mu|\\nu|\\rho|\\lambda|\w)'
 def norm(t):
     t = re.sub(r'([_^])\{%s\}' % X, r'\1\2 ', t)
