@@ -13,7 +13,7 @@ We recalculate the structure constants of two heavy giant magnons and one light 
 \noindent\textbf{Keywords:} AdS/CFT, ABJM, giant magnons, three-point functions, finite-size corrections, Appell functions, PQCF, Lean 4, reproduction
 
 \section{Introduction}
-In the semiclassical limit, a three-point function of two heavy string states and one light state is the light state's vertex operator evaluated on the classical solution of the heavy ones \cite{p2}. The paper \cite{p1} does this for finite-size giant magnons on the subspaces CP¹ and RP³ of CP³, and for three kinds of light states: the dilaton with momentum j, primary scalars, and singlet scalars on higher string levels. The results are closed forms with hypergeometric functions, and expansions for a large but finite angular momentum J\ensuremath{_{1}}.
+In the semiclassical limit, a three-point function of two heavy string states and one light state is the light state's vertex operator evaluated on the classical solution of the heavy ones \cite{p2} \cite{p3} \cite{p4}. The paper \cite{p1} does this for finite-size giant magnons on the subspaces CP¹ and RP³ of CP³, and for three kinds of light states: the dilaton with momentum j, primary scalars, and singlet scalars on higher string levels. Giant magnons were found in \cite{p5}, and those of finite size in \cite{p6}. Other three-point functions in this background are studied in \cite{p7}, \cite{p8}, \cite{p9} and \cite{p10}. The results are closed forms with hypergeometric functions, and expansions for a large but finite angular momentum J\ensuremath{_{1}}.
 
 
 Such formulas can be checked completely: each one is an integral over the string worldsheet. We compute the integrals, compare, and where a formula differs we look for the correct one.
@@ -28,7 +28,7 @@ We used version 2 of the arXiv paper, of 17 December 2017. We have not compared 
 
 
 \section{Method}
-\textbf{The integrals.} On the giant magnon the vertex depends on the worldsheet time only through a power of 1/cosh and on the space coordinate only through \ensuremath{\chi}. The structure constant is a product of two integrals. PQCF computes both by tanh-sinh quadrature (pq\_quad) with 400-bit numbers (pq\_mp) \cite{p3}. This uses only the vertex and the solution (2.14) or (2.21), not the paper's closed forms.
+\textbf{The integrals.} On the giant magnon the vertex depends on the worldsheet time only through a power of 1/cosh and on the space coordinate only through \ensuremath{\chi}. The structure constant is a product of two integrals. PQCF computes both by tanh-sinh quadrature \cite{p11} (pq\_quad) with 400-bit numbers (pq\_mp) \cite{p12}. This uses only the vertex and the solution (2.14) or (2.21), not the paper's closed forms.
 
 
 \textbf{The closed forms} are computed by other methods: the Appell function by the paper's own double series (3.19), the hypergeometric function by its series, K and E by the arithmetic-geometric mean.
@@ -37,7 +37,7 @@ We used version 2 of the arXiv paper, of 17 December 2017. We have not compared 
 \textbf{The expansions.} For a given momentum p and \ensuremath{\epsilon} = 1e-10, eq. (3.10) is solved for v, and J\ensuremath{_{1}} follows from (3.9). The coefficient of the exponential is the exact value minus the leading term, divided by the exponential. The next order changes it by about 1e-8, relative to its size.
 
 
-\textbf{Lean 4} is a proof assistant: its small kernel checks every step of a proof. The certificates were checked with lean-check, a service around Lean 4.36.0 and the library Mathlib \cite{p4}.
+\textbf{Lean 4} \cite{p13} is a proof assistant: its small kernel checks every step of a proof. The certificates were checked with lean-check, a service around Lean 4.36.0 and the library Mathlib \cite{p14} \cite{p15}.
 
 
 \section{Results}
@@ -281,7 +281,7 @@ A valid verdict means that Lean accepts the proof of the statement in the file. 
 {}Lean, Mathlib & 4.36.0, commit fc4f59e of Mathlib \\
 {}machine & aarch64, 20 cores, of which 6 were used \\
 \end{longtable}}
-The files and the full output are in the folder comparison/hhl \cite{p5}.
+The files and the full output are in the folder comparison/hhl \cite{p16}.
 
 
 \section{Conclusion}
@@ -290,9 +290,20 @@ The central results of the paper, the dilaton structure constants with momentum 
 
 \begin{thebibliography}{99}\small
 \bibitem{p1} C. Ahn, P. Bozhilov. Some semiclassical structure constants for AdS\ensuremath{_{4}} × CP³ (2017). \href{https://arxiv.org/abs/1712.04816}{arXiv:1712.04816}.
-\bibitem{p2} R. Roiban, A. A. Tseytlin. On semiclassical computation of 3-point functions of closed string vertex operators in AdS\ensuremath{_{5}} × S\ensuremath{^{5}}. Phys. Rev. D 82, 106011 (2010). \href{https://arxiv.org/abs/1008.4921}{arXiv:1008.4921}.
-\bibitem{p3} Quanterall. PQCF, exact and numerical calculation in Erlang and Rust. \href{https://github.com/quanterall/pqcf}{github.com/quanterall/pqcf}.
-\bibitem{p4} Quanterall. lean-check: Lean 4 proof checking for Erlang/OTP. \href{https://github.com/quanterall/erlang-lean4}{github.com/quanterall/erlang-lean4}.
-\bibitem{p5} Quanterall. PQCF's check of the structure constants of arXiv:1712.04816: program and output. \href{https://github.com/quanterall/pqcf/blob/main/comparison/hhl/README.md}{comparison/hhl}.
+\bibitem{p2} K. Zarembo. Holographic three-point functions of semiclassical states. JHEP 1009, 030 (2010). \href{https://arxiv.org/abs/1008.1059}{arXiv:1008.1059}.
+\bibitem{p3} M. S. Costa, R. Monteiro, J. E. Santos, D. Zoakos. On three-point correlation functions in the gauge/gravity duality. JHEP 1011, 141 (2010). \href{https://arxiv.org/abs/1008.1070}{arXiv:1008.1070}.
+\bibitem{p4} R. Roiban, A. A. Tseytlin. On semiclassical computation of 3-point functions of closed string vertex operators in AdS\ensuremath{_{5}} × S\ensuremath{^{5}}. Phys. Rev. D 82, 106011 (2010). \href{https://arxiv.org/abs/1008.4921}{arXiv:1008.4921}.
+\bibitem{p5} D. M. Hofman, J. Maldacena. Giant Magnons. J. Phys. A39, 13095 (2006). \href{https://arxiv.org/abs/hep-th/0604135}{arXiv:hep-th/0604135}.
+\bibitem{p6} G. Arutyunov, S. Frolov, M. Zamaklar. Finite-size Effects from Giant Magnons. Nucl. Phys. B778, 1 (2007). \href{https://arxiv.org/abs/hep-th/0606126}{arXiv:hep-th/0606126}.
+\bibitem{p7} D. Arnaudov, R. C. Rashkov. On semiclassical calculation of three-point functions in AdS\ensuremath{_{4}} × CP³. Phys. Rev. D83, 066011 (2011). \href{https://arxiv.org/abs/1011.4669}{arXiv:1011.4669}.
+\bibitem{p8} S. Hirano, C. Kristjansen, D. Young. Giant Gravitons on AdS\ensuremath{_{4}} × CP³ and their Holographic Three-point Functions. JHEP 1207, 006 (2012). \href{https://arxiv.org/abs/1205.1959}{arXiv:1205.1959}.
+\bibitem{p9} A. Bissi, C. Kristjansen, A. Martirosyan, M. Orselli. On Three-point Functions in the AdS\ensuremath{_{4}}/CFT\ensuremath{_{3}} Correspondence. JHEP 1301, 137 (2013). \href{https://arxiv.org/abs/1211.1359}{arXiv:1211.1359}.
+\bibitem{p10} B.-H. Lee, B. Gwak, C. Park. Correlation functions of the ABJM model (2012). \href{https://arxiv.org/abs/1211.5838}{arXiv:1211.5838}.
+\bibitem{p11} H. Takahasi, M. Mori. Double exponential formulas for numerical integration. Publ. Res. Inst. Math. Sci. 9, 721 (1973). \href{https://doi.org/10.2977/prims/1195192451}{doi:10.2977/prims/1195192451}.
+\bibitem{p12} Quanterall. PQCF, exact and numerical calculation in Erlang and Rust. \href{https://github.com/quanterall/pqcf}{github.com/quanterall/pqcf}.
+\bibitem{p13} L. de Moura, S. Ullrich. The Lean 4 theorem prover and programming language. Automated Deduction, CADE 28, 625 (2021). \href{https://doi.org/10.1007/978-3-030-79876-5\_37}{doi:10.1007/978-3-030-79876-5\_37}.
+\bibitem{p14} The mathlib Community. The Lean mathematical library. Proc. 9th ACM SIGPLAN Int. Conf. on Certified Programs and Proofs, 367 (2020). \href{https://doi.org/10.1145/3372885.3373824}{doi:10.1145/3372885.3373824}.
+\bibitem{p15} Quanterall. lean-check: Lean 4 proof checking for Erlang/OTP. \href{https://github.com/quanterall/erlang-lean4}{github.com/quanterall/erlang-lean4}.
+\bibitem{p16} Quanterall. PQCF's check of the structure constants of arXiv:1712.04816: program and output. \href{https://github.com/quanterall/pqcf/blob/main/comparison/hhl/README.md}{comparison/hhl}.
 \end{thebibliography}
 \end{document}

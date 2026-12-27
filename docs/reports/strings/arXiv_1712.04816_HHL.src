@@ -6,7 +6,7 @@ abstract: We recalculate the structure constants of two heavy giant magnons and 
 
 # Introduction
 
-In the semiclassical limit, a three-point function of two heavy string states and one light state is the light state's vertex operator evaluated on the classical solution of the heavy ones [@rt2010]. The paper [@1712.04816] does this for finite-size giant magnons on the subspaces CP¹ and RP³ of CP³, and for three kinds of light states: the dilaton with momentum j, primary scalars, and singlet scalars on higher string levels. The results are closed forms with hypergeometric functions, and expansions for a large but finite angular momentum J₁.
+In the semiclassical limit, a three-point function of two heavy string states and one light state is the light state's vertex operator evaluated on the classical solution of the heavy ones [@1008.1059] [@1008.1070] [@rt2010]. The paper [@1712.04816] does this for finite-size giant magnons on the subspaces CP¹ and RP³ of CP³, and for three kinds of light states: the dilaton with momentum j, primary scalars, and singlet scalars on higher string levels. Giant magnons were found in [@hep-th/0604135], and those of finite size in [@hep-th/0606126]. Other three-point functions in this background are studied in [@1011.4669], [@1205.1959], [@1211.1359] and [@1211.5838]. The results are closed forms with hypergeometric functions, and expansions for a large but finite angular momentum J₁.
 
 Such formulas can be checked completely: each one is an integral over the string worldsheet. We compute the integrals, compare, and where a formula differs we look for the correct one.
 
@@ -19,13 +19,13 @@ We used version 2 of the arXiv paper, of 17 December 2017. We have not compared 
 
 # Method
 
-**The integrals.** On the giant magnon the vertex depends on the worldsheet time only through a power of 1/cosh and on the space coordinate only through χ. The structure constant is a product of two integrals. PQCF computes both by tanh-sinh quadrature (pq_quad) with 400-bit numbers (pq_mp) [@pqcf]. This uses only the vertex and the solution (2.14) or (2.21), not the paper's closed forms.
+**The integrals.** On the giant magnon the vertex depends on the worldsheet time only through a power of 1/cosh and on the space coordinate only through χ. The structure constant is a product of two integrals. PQCF computes both by tanh-sinh quadrature [@takahasimori] (pq_quad) with 400-bit numbers (pq_mp) [@pqcf]. This uses only the vertex and the solution (2.14) or (2.21), not the paper's closed forms.
 
 **The closed forms** are computed by other methods: the Appell function by the paper's own double series (3.19), the hypergeometric function by its series, K and E by the arithmetic-geometric mean.
 
 **The expansions.** For a given momentum p and ε = 1e-10, eq. (3.10) is solved for v, and J₁ follows from (3.9). The coefficient of the exponential is the exact value minus the leading term, divided by the exponential. The next order changes it by about 1e-8, relative to its size.
 
-**Lean 4** is a proof assistant: its small kernel checks every step of a proof. The certificates were checked with lean-check, a service around Lean 4.36.0 and the library Mathlib [@leancheck].
+**Lean 4** [@lean4] is a proof assistant: its small kernel checks every step of a proof. The certificates were checked with lean-check, a service around Lean 4.36.0 and the library Mathlib [@mathlib] [@leancheck].
 
 # Results
 
