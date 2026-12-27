@@ -51,3 +51,13 @@ ee_hard.lean: valid in 9631 ms
   PqcfEeHard.crossing valid
 
 summary: 1 of 1 certificates valid
+
+ee_sabs.lean: valid in 3150 ms
+  PqcfEeSabs.recoil valid
+  PqcfEeSabs.lower_limit valid
+  PqcfEeSabs.soft_limit valid
+  PqcfEeSabs.lowest_order valid
+  PqcfEeSabs.flux_at_minimum valid
+  PqcfEeSabs.mass_terms valid
+
+summary: 1 of 1 certificates valid

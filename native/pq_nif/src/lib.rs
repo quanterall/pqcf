@@ -6,6 +6,7 @@ use std::sync::atomic::{AtomicBool, Ordering};
 
 pub mod boson;
 pub mod eehard;
+pub mod sabs;
 pub mod fock;
 pub mod fockdmb;
 pub mod ffslp;
@@ -1966,6 +1967,21 @@ fn ee_hard_sum<'a>(env: Env<'a>, process: u8, v: Vec<f64>, lattice: Vec<f64>, n:
     Ok(guarded(env, || {
         let s = eehard::sum(&p, &mut x, n);
         if s.iter().all(|y| y.is_finite()) { (atoms::ok(), (s.to_vec(), x.to_vec())).encode(env) } else { error(env, atoms::non_finite()) }
+    }))
+}
+
+/// ee_sabs_sum([sqrt(s), alpha, m, omega, theta1, theta2, lower, upper], [{Kind, Z, Theta0}], Lattice, N) -> {ok, {Sums, Lattice1}}: N points of
+/// pq_ee_sabs's Monte Carlo loop (sabs.rs)
+#[rustler::nif(schedule = "DirtyCpu")]
+fn ee_sabs_sum<'a>(env: Env<'a>, v: Vec<f64>, sel: Vec<(u8, f64, f64)>, lattice: Vec<f64>, n: u64) -> NifResult<Term<'a>> {
+    let p = sabs::Par(v.try_into().map_err(|_| rustler::Error::BadArg)?);
+    let mut x: [f64; 5] = lattice.try_into().map_err(|_| rustler::Error::BadArg)?;
+    if n > 10_000_000 || !x.iter().all(|y| (0.0..1.0).contains(y)) || sel.iter().any(|s| s.0 > 3) {
+        return Err(rustler::Error::BadArg);
+    }
+    Ok(guarded(env, || {
+        let s = sabs::sum(&p, &sel, &mut x, n);
+        if s.iter().all(|y| y.is_finite()) { (atoms::ok(), (s, x.to_vec())).encode(env) } else { error(env, atoms::non_finite()) }
     }))
 }
 

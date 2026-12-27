@@ -43,6 +43,9 @@ the public API is additive.
   - **Result**: 55 values agree with mpmath to 48 digits. Needed to check the giant-magnon structure constants of
     [arXiv:1712.04816](https://arxiv.org/abs/1712.04816), whose appendix has three misprints in the reductions of F1.
   - **Certificate**: `elliptic.lean`, the corrected reductions.
+- **`pq_ee_sabs`: small-angle Bhabha scattering in first order** for selections of luminosity monitors, with radiation from each lepton line,
+  loop in Rust (`sabs.rs`, `pq_nif:ee_sabs_sum/4`), certificate `ee_sabs.lean`. Agrees with BHLUMI for the selections of the 1996 LEP
+  workshop and with the corrections of [arXiv:2312.14766](https://arxiv.org/abs/2312.14766) (`comparison/sanc/sabs.escript`).
 - **`pq_qed_ll`: leading logarithms of initial-state radiation to any order**, photons and lepton pairs, as operators on the
   cross section, without a cut between soft and hard photons.
   - **Result**: the higher-order corrections to e⁺e⁻ → ZH of [arXiv:2105.11708](https://arxiv.org/abs/2105.11708), 14 of 14 within 0.0015 %.
