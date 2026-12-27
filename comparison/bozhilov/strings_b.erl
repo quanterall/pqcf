@@ -4,6 +4,7 @@
 -module(strings_b).
 -export([ids/0, run/2]).
 -export([bmn/1, bb/3, bten/1, solve3/2]).                                  % also for strings_d.erl
+-export([lag/4, mom/5, dx/4, kk/4, pr0/0, par/1]).                       % and for open_strings.erl
 -export([general/1, tau0/1, tau0s/1, tau1/1, tau1s/1, sig0/1, sig0s/1, sig1/1, sig1s/1, stab/1]).    % also for duality.erl
 -import(bz, [f/1, a/2, s/2, m/2, m/1, sum/1, d/2, r/1, n/1, sq/1, ev/2, row/4, row/5]).
 -import(m2_branes, [gmn/1, tens/1, cramer/2, add/2, sc/2, e/2, df/1, half/1, pt/0, mg/1]).

@@ -3,6 +3,7 @@
 %% the string, A^2 = (2 l0 T)^2 + l2^2, F = l2 for the D-string. The examples: the velocities that follow from the first integrals and the constraint.
 -module(strings_d).
 -export([ids/0, run/2]).
+-export([two/5, sp/0, x0/2]).                                              % also for open_strings.erl
 -import(bz, [f/1, a/2, s/2, m/2, m/1, sum/1, d/2, r/1, n/1, sq/1, ip/2, pw/2, ex/1, ev/2, q/6, row/4, row/5, erow/4, erow/5]).
 -import(m2_branes, [gmn/1, tens/1, cramer/2, add/2, sc/2, e/2, df/1, half/1, pt/0, mg/1]).
 -import(probe_strings, [gg/3, gammas/1, nm/2, lift/1, ya/1, ix/0, nth/2, dv/3, cp/0, v0/0, w0/0, am/0]).
