@@ -15,12 +15,34 @@ def erl(a):
     if k == 'f' and a[1] == 'arcsinh': x = a[2][0]; return erl(('f', 'log', [('+', x, ('f', 'sqrt', [('+', ('*', x, x), ('n', '1'))]))]))
     if k == 'f' and a[1] == 'arctanh': x = a[2][0]; return erl(('/', ('f', 'log', [('/', ('+', ('n', '1'), x), ('-', ('n', '1'), x))]), ('n', '2')))
     if k == 'f' and a[1] == 'cosh': x = a[2][0]; return erl(('/', ('+', ('f', 'exp', [x]), ('f', 'exp', [('-', ('n', '0'), x)])), ('n', '2')))
+    if k == 'f' and a[1] == 'sinh': x = a[2][0]; return erl(('/', ('-', ('f', 'exp', [x]), ('f', 'exp', [('-', ('n', '0'), x)])), ('n', '2')))
     if k == 'f' and a[1] == 'tanh': x = ('f', 'exp', [('*', ('n', '2'), a[2][0])]); return erl(('/', ('-', x, ('n', '1')), ('+', x, ('n', '1'))))
     if k == 'f': return "{f,'%s',[%s]}" % ({'ellK': 'K', 'ellE': 'E', 'appellf1': 'appell'}.get(a[1], a[1]), ','.join(erl(b) for b in a[2]))
     return "{'%s',%s,%s}" % (k, erl(a[1]), erl(a[2]))
 
 def cut(t, after, start, end):
     i = t.index(after); i = t.index(start, i) + len(start); return t[i:t.index(end, i)]
+
+def sums(t):
+    """\\sum_{a=1}^{4} X_a, \\sum_{a<b=1}^{4} X_ab written out; X goes to the next + or - outside brackets"""
+    t = clean(t)
+    while True:
+        m = None
+        for m in re.finditer(r'\\sum(?:\\limits)?_\{(a|i|r|s|a<b)=(\d)\}\^\{(\d)\}', t): pass           # the last one first: it has no sum inside
+        if not m: return t
+        i, dep = m.end(), 0
+        while i < len(t):
+            c = t[i]
+            if c in '([{': dep += 1
+            elif c in ')]}':
+                if dep == 0: break
+                dep -= 1
+            elif c in '+-=,' and dep == 0 and t[m.end():i].strip(): break
+            i += 1
+        while t[i - 1] == '\\': i -= 1                                                              # \} belongs to the outside
+        x, lo, hi = t[m.end():i], int(m[2]), int(m[3]); sub = lambda x, k, n: re.sub(r'_(?:%s(?![a-zA-Z])|\{%s\})' % (k, k), '_%d' % n, re.sub(r'_\{%s(\d)\}' % k, r'_{%d\1}' % n, x))
+        L = [sub(sub(x, 'a', p), 'b', q) for p in range(lo, hi + 1) for q in range(p + 1, hi + 1)] if m[1] == 'a<b' else [sub(x, m[1], p) for p in range(lo, hi + 1)]
+        t = t[:m.start()] + '(' + '+'.join('(' + y + ')' for y in L) + ')' + t[i:]
 
 def main(d, ids):
     for f in sorted((HERE / 'rules').glob('*.py')):
@@ -32,6 +54,7 @@ def main(d, ids):
                 try:
                     s = cut(t, after, start, end)
                     for a, b in (rep[0] if rep else []):
+                        if a == '#sums': s = sums(s); continue
                         if a[0] == '~': s = re.sub(r'\s*'.join(re.escape(c) for c in a[1:] if not c.isspace()), lambda _: b, s); continue   # optional, any spacing
                         if a[0] == '?': a = a[1:]                   # optional
                         elif a not in s: raise ValueError(f'not found: {a}')

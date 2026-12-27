@@ -401,6 +401,59 @@
     "note": "Preprint. Calculated with PQCF; the text was written by an AI system from the calculations and is not yet reviewed by a specialist"
   },
   {
+    "id": "arXiv_0704.3082_Neumann_Rosochatius",
+    "title": "Neumann and Neumann-Rosochatius systems from membranes on AdS₄ × S⁷, recalculated and checked with Lean 4: the formulas of arXiv:0704.3082",
+    "authors": "Quanterall",
+    "date": "2026-12-27",
+    "kind": "Reproduction",
+    "source": {
+      "cite": "P. Bozhilov. Neumann and Neumann-Rosochatius integrable systems from membranes on AdS₄ × S⁷. JHEP 0708, 073 (2007).",
+      "url": "https://arxiv.org/abs/0704.3082"
+    },
+    "file": "strings/arXiv_0704.3082_Neumann_Rosochatius.pdf",
+    "pages": 5,
+    "abstract": "We recalculate the reduction of five types of membranes on AdS₄ × S⁷ to the Neumann and Neumann-Rosochatius integrable systems, published by Bozhilov. The reference values are computed in PQCF from the membrane action, its constraints and the embedding. All reduced Lagrangians, Hamiltonians, constraints, charges and energy-charge relations agree with the paper. One intermediate formula, the general Lagrangian (3.26), lacks the terms with the time derivatives; the reduced Lagrangian after it contains them. That the constraints give the Hamiltonian is also proved in Lean 4.",
+    "keywords": [
+      "AdS/CFT",
+      "membranes",
+      "M-theory",
+      "strings",
+      "PQCF",
+      "Rust",
+      "Lean 4",
+      "reproduction",
+      "integrable systems"
+    ],
+    "note": "Preprint. Calculated with PQCF; the text was written by an AI system from the calculations and is not yet reviewed by a specialist"
+  },
+  {
+    "id": "arXiv_0708.0325_membrane_spikes",
+    "title": "Multi-spin magnons and single spikes from membranes, recalculated and checked with Lean 4: the formulas of arXiv:0708.0325",
+    "authors": "Quanterall",
+    "date": "2026-12-27",
+    "kind": "Reproduction",
+    "source": {
+      "cite": "P. Bozhilov, R. C. Rashkov. On the multi-spin magnon and spike solutions from membranes. Nucl. Phys. B794, 429 (2008).",
+      "url": "https://arxiv.org/abs/0708.0325"
+    },
+    "file": "strings/arXiv_0708.0325_membrane_spikes.pdf",
+    "pages": 5,
+    "abstract": "We recalculate the membranes on AdS₄ × S⁷ that behave like single spikes and giant magnons, published by Bozhilov and Rashkov. The reference values are computed in PQCF at more than 390 bits from the membrane action, its constraints and integrals. The equations of motion, the charges and the dispersion relations in Section 3 agree with the paper. In the review of strings, a square root has to be removed from the turning point, a factor from one form of E − Tμ₁, and 1/sin γ must be 1/cos γ. In the summary of Section 4, two of the formulas for the spike differ from those of Section 3 by a factor √(1 − a²); Section 3 is right.",
+    "keywords": [
+      "AdS/CFT",
+      "membranes",
+      "M-theory",
+      "strings",
+      "PQCF",
+      "Rust",
+      "Lean 4",
+      "reproduction",
+      "giant magnons",
+      "single spikes"
+    ],
+    "note": "Preprint. Calculated with PQCF; the text was written by an AI system from the calculations and is not yet reviewed by a specialist"
+  },
+  {
     "id": "arXiv_0806.1085_single_spike",
     "title": "Finite-size effects for the single spike, recalculated and checked with Lean 4: the formulas of arXiv:0806.1085",
     "authors": "Quanterall",
@@ -988,6 +1041,58 @@
       "PQCF",
       "Lean 4",
       "reproduction"
+    ],
+    "note": "Preprint. Calculated with PQCF; the text was written by an AI system from the calculations and is not yet reviewed by a specialist"
+  },
+  {
+    "id": "arXiv_hep-th_0607116_magnon_M_theory",
+    "title": "Magnon-like dispersion relation from M-theory, recalculated and checked with Lean 4: the formulas of arXiv:hep-th/0607116",
+    "authors": "Quanterall",
+    "date": "2026-12-27",
+    "kind": "Reproduction",
+    "source": {
+      "cite": "P. Bozhilov, R. C. Rashkov. Magnon-Like Dispersion Relation from M-Theory. Nucl. Phys. B768, 193 (2007).",
+      "url": "https://arxiv.org/abs/hep-th/0607116"
+    },
+    "file": "strings/arXiv_hep-th_0607116_magnon_M_theory.pdf",
+    "pages": 6,
+    "abstract": "We recalculate the rotating membranes of Bozhilov and Rashkov. The reference values are computed in PQCF at more than 390 bits, from the membrane action and from integrals over the worldvolume. The main result, a membrane on AdS₄ × S⁷ with the dispersion relation of a giant magnon with two angular momenta, agrees with the paper, and so do the three relations for strings. In the appendix on AdS₇ × S⁴ the energy and spins are half of what they should be, and the energy-charge relation (A.11) has the wrong sign and coefficient. The corrected relation is of the known form E − S ~ S^(1/3), which the paper says it is not. The solutions of the second part of the appendix do not satisfy their own condition r₁² − r₂² = 1.",
+    "keywords": [
+      "AdS/CFT",
+      "membranes",
+      "M-theory",
+      "strings",
+      "PQCF",
+      "Rust",
+      "Lean 4",
+      "reproduction",
+      "giant magnons"
+    ],
+    "note": "Preprint. Calculated with PQCF; the text was written by an AI system from the calculations and is not yet reviewed by a specialist"
+  },
+  {
+    "id": "arXiv_hep-th_0612175_two_spin_membranes",
+    "title": "Two-spin magnon-like relations from M-theory, recalculated and checked with Lean 4: the formulas of arXiv:hep-th/0612175",
+    "authors": "Quanterall",
+    "date": "2026-12-27",
+    "kind": "Reproduction",
+    "source": {
+      "cite": "P. Bozhilov. A note on two-spin magnon-like energy-charge relations from M-theory viewpoint (2006).",
+      "url": "https://arxiv.org/abs/hep-th/0612175"
+    },
+    "file": "strings/arXiv_hep-th_0612175_two_spin_membranes.pdf",
+    "pages": 5,
+    "abstract": "We recalculate the membrane configurations of Bozhilov whose energy and two angular momenta satisfy relations like those of giant magnons. The reference values are computed in PQCF at more than 390 bits, from the membrane action and from integrals over the worldvolume. All 19 formulas compared agree with the paper: the equation of motion, both solutions, the charges, the three energy-charge relations and the four examples in S⁷. The energy-charge relation is also proved in Lean 4 for all parameters.",
+    "keywords": [
+      "AdS/CFT",
+      "membranes",
+      "M-theory",
+      "strings",
+      "PQCF",
+      "Rust",
+      "Lean 4",
+      "reproduction",
+      "giant magnons"
     ],
     "note": "Preprint. Calculated with PQCF; the text was written by an AI system from the calculations and is not yet reviewed by a specialist"
   }
