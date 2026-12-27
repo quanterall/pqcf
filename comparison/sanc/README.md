@@ -37,7 +37,7 @@ slower without it, with the same digits.
 - **0903.1533, decay to quarks**: the electroweak correction to t → b u d̄ is 7.012 % here and 7.182 % in the paper, a difference of
   8π²/27 · α/4π = 0.170 %: π²/3 times the photon between u and d̄, the same constant as with a gluon in the entry below. The decay to leptons, which
   has no such photon, agrees (6.997 and 6.993 %). An independent check: for a W a hundred times narrower the complete correction must be the sum of
-  those of t → W b and W → u d̄, and it is, 6.988(3) and 6.987 %.
+  those of t → W b and W → u d̄, and it is, 6.9869(3) and 6.9868 %.
 - **0903.1533, a width in the logarithms**: the factor of ln|s − M_W²| is the interference of the classical photon currents of the two stages. With it
   the paper's changes for ΓW/10 and below are reproduced; for ΓW itself the paper has −0.044 and −0.071 %, PQCF +0.03 and −0.03 %. The cause is not known.
 - **0903.1533, the width in the place of the photon's mass**: for ΓW → 0 the paper's corrections of t → W b and W → e ν do not go to those of the

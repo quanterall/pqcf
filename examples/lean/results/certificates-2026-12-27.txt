@@ -92,3 +92,15 @@ top_gluon.lean: valid in 3309 ms
   PqcfTopGluon.colour valid
 
 summary: 1 of 1 certificates valid
+
+top_weak.lean: valid in 3661 ms
+  PqcfTopWeak.weight valid
+  PqcfTopWeak.second_form valid
+  PqcfTopWeak.charges valid
+  PqcfTopWeak.longitudinal valid
+  PqcfTopWeak.partial_fractions valid
+  PqcfTopWeak.derivative valid
+  PqcfTopWeak.missing valid
+  PqcfTopWeak.product valid
+
+summary: 1 of 1 certificates valid
