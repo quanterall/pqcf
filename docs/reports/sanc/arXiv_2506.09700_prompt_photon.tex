@@ -1,0 +1,205 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[utf8]{inputenc}\usepackage[T1]{fontenc}\usepackage{lmodern}\usepackage{mathptmx}\usepackage{textcomp}\makeatletter\begingroup\catcode39=13 \gdef\straight{\catcode39=13 \def'{\textquotesingle}}\endgroup\g@addto@macro\@noligs{\straight}\makeatother\usepackage[margin=2.2cm]{geometry}
+\usepackage{amsmath,amssymb,booktabs,longtable,array,xcolor}\usepackage[font=small,labelfont=bf]{caption}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\setlength{\emergencystretch}{3em}
+\title{\textbf{Hard gluon radiation in prompt-photon production recalculated: the cross sections of arXiv:2506.09700}}
+\author{Quanterall}
+\date{2026-12-27\\ \small Preprint. Calculated with PQCF; the text was written by an AI system from the calculations and is not yet reviewed by a specialist}
+\begin{document}\maketitle
+\begin{abstract}
+We recalculate the cross sections for the annihilation of a charm quark and its antiquark into a photon and two gluons, published in \cite{p1} for the SANC system. PQCF calculates the tree-level amplitudes with massive quarks numerically, for each helicity and each colour order. All 15 cross sections, for unpolarised quarks and four helicity combinations at 24, 91 and 500 GeV, agree with ReneSANCe, CalcHEP and WHIZARD within 1.4 units of the last printed digit. PQCF's values have statistical errors of about 0.02 \%, against 0.1 to 1 \% for the published ones. The photon and rapidity distributions, which the paper shows as figures, are not compared.
+\end{abstract}
+\noindent\textbf{Keywords:} prompt photons, gluon bremsstrahlung, polarised quarks, helicity amplitudes, SANC, PQCF, reproduction
+
+\section{Introduction}
+Prompt photons come directly from the scattering of quarks and gluons. With polarised protons they give access to the polarisation of the gluons, which is a goal of the experiment SPD at the collider NICA \cite{p2,p3} and of the programme at RHIC \cite{p4}.
+
+
+For predictions beyond the lowest order the radiation of a further gluon or photon is needed. The paper derives the amplitudes for this radiation in a spinor formalism related to that of \cite{p5}, for quarks with mass and all helicities. It is meant for the generator ReneSANCe \cite{p6,p7} of the SANC system \cite{p8}. The author tests them with CalcHEP \cite{p9} and WHIZARD \cite{p10,p11} for one process, the annihilation of charm quarks into a photon and two gluons.
+
+
+\section{What is compared}
+\begin{itemize}
+\item \textbf{Compared}: the four tables of the paper, 15 cross sections.
+\item \textbf{Not compared}: the distributions in the photon's angle and rapidity, which the paper gives only as figures, and the radiation of a second photon, for which it has no numbers.
+\end{itemize}
+
+\section{Method}
+The amplitude has eight diagrams: six with the photon and the two gluons in all orders along the quark line, and two with the three-gluon vertex. PQCF groups them by the order of the two colour matrices. Each of the two groups is independent of the gauge by itself. The spinors and polarisation vectors are evaluated numerically, with the quark's mass everywhere.
+
+
+The squares of the groups have the colour factor 16/3, and their interference has \ensuremath{-}2/3 for each of the two mixed products. The average over the quarks' colours gives 1/9, and the two equal gluons 1/2. The strong coupling is kept at its value at the Z mass for all energies, as in the paper.
+
+
+The phase space is integrated by a quasi-Monte Carlo method. The sampling follows the peaks for a soft photon, for a small mass of the gluon pair and for a soft gluon. The inner loop is written in Rust; an Erlang version of the same formulas gives the same digits.
+
+
+Every photon and gluon must have at least 10\ensuremath{^{-}}\ensuremath{^{4}} of the beam energy and an angle between 20 and 160 degrees to the beams, and the two gluons together a mass above 1 GeV.
+
+
+\section{Results}
+The first helicity is that of the antiquark. The published values are written out here: 106(1)·10² in the paper is 10600(100) below.
+
+{\small\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.150\textwidth}>{\raggedright\arraybackslash}p{0.130\textwidth}>{\raggedright\arraybackslash}p{0.130\textwidth}>{\raggedright\arraybackslash}p{0.130\textwidth}>{\raggedright\arraybackslash}p{0.130\textwidth}>{\raggedright\arraybackslash}p{0.130\textwidth}@{}}
+\caption{Charm quark + antiquark \ensuremath{\rightarrow} g\ensuremath{\gamma}g at 24 GeV, cross section in pb.}\\\toprule
+\textbf{} & \textbf{0, 0} & \textbf{+ +} & \textbf{\ensuremath{-} \ensuremath{-}} & \textbf{+ \ensuremath{-}} & \textbf{\ensuremath{-} +} \\\midrule
+\endfirsthead\toprule
+\textbf{} & \textbf{0, 0} & \textbf{+ +} & \textbf{\ensuremath{-} \ensuremath{-}} & \textbf{+ \ensuremath{-}} & \textbf{\ensuremath{-} +} \\\midrule
+\endhead\bottomrule\endfoot
+{}ReneSANCe & 10600(100) & 1670(10) & 1670(10) & 19700(100) & 19700(100) \\
+{}CalcHEP & 10600(100) & 1670(10) & 1670(10) & 19700(100) & 19700(100) \\
+{}WHIZARD & 10600(100) & 1660(10) & 1660(10) & 19600(100) & 19600(100) \\
+{}PQCF & 10675.36(139) & 1669.51(40) & 1669.51(40) & 19681.22(244) & 19681.22(244) \\
+\end{longtable}}
+{\small\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.150\textwidth}>{\raggedright\arraybackslash}p{0.130\textwidth}>{\raggedright\arraybackslash}p{0.130\textwidth}>{\raggedright\arraybackslash}p{0.130\textwidth}>{\raggedright\arraybackslash}p{0.130\textwidth}>{\raggedright\arraybackslash}p{0.130\textwidth}@{}}
+\caption{Charm quark + antiquark \ensuremath{\rightarrow} g\ensuremath{\gamma}g at 91 GeV, cross section in pb.}\\\toprule
+\textbf{} & \textbf{0, 0} & \textbf{+ +} & \textbf{\ensuremath{-} \ensuremath{-}} & \textbf{+ \ensuremath{-}} & \textbf{\ensuremath{-} +} \\\midrule
+\endfirsthead\toprule
+\textbf{} & \textbf{0, 0} & \textbf{+ +} & \textbf{\ensuremath{-} \ensuremath{-}} & \textbf{+ \ensuremath{-}} & \textbf{\ensuremath{-} +} \\\midrule
+\endhead\bottomrule\endfoot
+{}ReneSANCe & 1330(10) & 15.22(1) & 15.22(1) & 2650(10) & 2650(10) \\
+{}CalcHEP & 1330(10) & 15.21(1) & 15.21(1) & 2660(10) & 2660(10) \\
+{}WHIZARD & 1330(10) & 15.21(1) & 15.21(1) & 2640(10) & 2640(10) \\
+{}PQCF & 1330.70(29) & 15.2072(50) & 15.2072(50) & 2646.19(57) & 2646.19(57) \\
+\end{longtable}}
+{\small\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.150\textwidth}>{\raggedright\arraybackslash}p{0.130\textwidth}>{\raggedright\arraybackslash}p{0.130\textwidth}>{\raggedright\arraybackslash}p{0.130\textwidth}>{\raggedright\arraybackslash}p{0.130\textwidth}>{\raggedright\arraybackslash}p{0.130\textwidth}@{}}
+\caption{Charm quark + antiquark \ensuremath{\rightarrow} g\ensuremath{\gamma}g at 500 GeV, cross section in pb.}\\\toprule
+\textbf{} & \textbf{0, 0} & \textbf{+ +} & \textbf{\ensuremath{-} \ensuremath{-}} & \textbf{+ \ensuremath{-}} & \textbf{\ensuremath{-} +} \\\midrule
+\endfirsthead\toprule
+\textbf{} & \textbf{0, 0} & \textbf{+ +} & \textbf{\ensuremath{-} \ensuremath{-}} & \textbf{+ \ensuremath{-}} & \textbf{\ensuremath{-} +} \\\midrule
+\endhead\bottomrule\endfoot
+{}ReneSANCe & 69.8(1) & 0.0259(1) & 0.0259(1) & 139(1) & 139(1) \\
+{}CalcHEP & 69.7(1) & 0.0259(1) & 0.0259(1) & 139(1) & 139(1) \\
+{}WHIZARD & 69.7(2) & 0.0259(1) & 0.0259(2) & 139(1) & 139(1) \\
+{}PQCF & 69.7558(57) & 0.0259266(18) & 0.0259266(18) & 139.486(12) & 139.486(12) \\
+\end{longtable}}
+All published values agree with PQCF's within 1.4 units of their last digit; the error given for them is one or two units.
+
+
+Quarks of equal helicity annihilate only because of their mass. The ratio of equal to opposite helicities is 1/12 at 24 GeV, 1/174 at 91 GeV and 1/5400 at 500 GeV. The paper's text describes the suppression at 91 GeV as one order of magnitude; its own table gives two.
+
+
+\section{How the calculation is checked}
+\begin{itemize}
+\item Each colour group vanishes, to 10\ensuremath{^{-}}¹² of a typical amplitude, when the polarisation of the photon or of either gluon is replaced by its momentum. Without the three-gluon vertex this fails for the gluons.
+\item Parity makes the cross sections for ++ and \ensuremath{-}\ensuremath{-}, and for +\ensuremath{-} and \ensuremath{-}+, equal. PQCF finds this to all digits.
+\item The Rust and the Erlang version agree to 10\ensuremath{^{-}}\ensuremath{^{9}} or better at the same points.
+\item Lean 4, a proof assistant \cite{p12}, checks the algebra on which the program relies, for all values of the variables: the colour factors, the current of the gluon pair under a change of gauge, the light-like momenta and the sampling density \cite{p13}. It does not certify the numbers in the tables, which are Monte Carlo results.
+\end{itemize}
+
+\section{Limitations}
+\begin{itemize}
+\item This is a comparison of numbers. Agreement shows that two calculations made separately give the same result for the same input; it does not show that the input or the model describes nature.
+\item The differences and questions raised here have not yet been discussed with the authors.
+\item The text was written by an AI system from the calculations and has not been reviewed by a specialist.
+\item This is one part of a cross section beyond the lowest order. It depends on the cuts, and is not a prediction for an experiment by itself.
+\item The errors are estimated from eight shifted copies of the sampling lattice. The values for different helicities use the same points, so their errors are correlated.
+\end{itemize}
+
+\section{How to reproduce the results}
+\subsection{What you need}
+
+A Linux machine with git, Erlang/OTP 27 and rebar3. Rust (cargo) is recommended: if it is installed, rebar3 compile also builds the fast library. Without it a warning is printed, the digits are the same, and the runs are slower. No SANC program, CalcHEP or WHIZARD is needed. The commands below were run in a new clone at the commit given.
+
+
+{\footnotesize\begin{verbatim}
+git clone https://github.com/quanterall/pqcf.git
+cd pqcf
+git checkout aa185f4
+rebar3 compile
+\end{verbatim}}
+
+
+All further commands are run in this folder. Without the checkout the newest version is used, which should give the same numbers.
+
+
+\subsection{Input parameters}
+{\small\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.420\textwidth}>{\raggedright\arraybackslash}p{0.420\textwidth}@{}}
+\caption{The input of the calculation, from the paper.}\\\toprule
+\textbf{quantity} & \textbf{value} \\\midrule
+\endfirsthead\toprule
+\textbf{quantity} & \textbf{value} \\\midrule
+\endhead\bottomrule\endfoot
+{}fine structure constant \ensuremath{\alpha}(0) & 1/137.035999084 \\
+{}strong coupling & 0.1178 at all energies \\
+{}charm quark & mass 1.67 GeV, charge 2/3 \\
+{}energy of photon and gluons & above 10\ensuremath{^{-}}\ensuremath{^{4}} of the beam energy \\
+{}angle of photon and gluons & 20 to 160 degrees \\
+{}mass of the gluon pair & above 1 GeV \\
+\end{longtable}}
+\subsection{The commands}
+
+\textbf{All tables}
+
+
+{\footnotesize\begin{verbatim}
+escript comparison/sanc/prompt.escript
+\end{verbatim}}
+
+
+This takes about ten seconds with Rust on 20 processors. The optional argument is the number of points in millions for each of 8 copies of the sampling lattice; the tables were made with the default, 1. The same command gives the same digits. The output is stored in comparison/sanc/results/prompt.md. Without Rust 0.02 is a reasonable number; its errors are about 0.2 \%, and it takes about a minute.
+
+
+\subsection{Another energy, polarisation or quark}
+
+Bottom quarks at 200 GeV, with half-polarised beams and a gluon pair above 5 GeV. The polarisations are those of the quark and the antiquark. The further options are alpha, omega (the energy cut as a part of the beam energy) and cos\_max.
+
+
+{\footnotesize\begin{verbatim}
+erl -noshell -pa _build/default/lib/pq/ebin -eval '
+O = #{charge => 1 / 3, mass => 4.7, mgg => 5.0, alpha_s => 0.118, points => 100000},
+{X, D} = pq_qq_prompt:total(200, {-0.5, 0.5}, O),
+io:format("~.3f(~.3f) pb~n", [X, D]),
+halt().'
+\end{verbatim}}
+
+
+This prints:
+
+
+{\footnotesize\begin{verbatim}
+62.941(0.035) pb
+\end{verbatim}}
+
+
+\subsection{The Lean 4 certificates}
+
+This part needs Docker, about 12 GB of disk and 16 GB of memory; the image takes 15 to 30 minutes to build the first time.
+
+
+{\footnotesize\begin{verbatim}
+git clone https://github.com/quanterall/erlang-lean4.git ../erlang-lean4
+docker build -t lean-check ../erlang-lean4/docker
+LEAN_CHECK_SRC=../erlang-lean4 sh examples/lean/certify_all.sh \
+    qq_prompt.lean
+\end{verbatim}}
+
+
+Every theorem must be reported as valid, and the last line must be \textquotedbl{}summary: 1 of 1 certificates valid\textquotedbl{}.
+
+
+The script, the published values and the stored output are in the folder comparison/sanc \cite{p14}.
+
+
+\section{Conclusion}
+The cross sections of the paper are confirmed by an independent calculation with smaller errors, for all helicities and energies. The distributions remain to be compared.
+
+
+\begin{thebibliography}{99}\small
+\bibitem{p1} A. A. Kampf. Hard bremsstrahlung for the production of prompt photons. arXiv preprint (2025). \href{https://arxiv.org/abs/2506.09700}{arXiv:2506.09700}.
+\bibitem{p2} The SPD Collaboration, V. Abazov, V. Abramov and others. Technical Design Report of the Spin Physics Detector at NICA. Natural Sci. Rev. 1, 1 (2024). \href{https://arxiv.org/abs/2404.08317}{arXiv:2404.08317}.
+\bibitem{p3} A. Arbuzov, A. Bacchetta, M. Butenschoen and others. On the physics potential to study the gluon content of proton and deuteron at NICA SPD. arXiv preprint (2020). \href{https://arxiv.org/abs/2011.15005}{arXiv:2011.15005}.
+\bibitem{p4} E.-C. Aschenauer, K. Barish, A. Bazilevsky and others. The RHIC Cold QCD Program. arXiv preprint (2023). \href{https://arxiv.org/abs/2302.00605}{arXiv:2302.00605}.
+\bibitem{p5} S. Dittmaier. Weyl-van-der-Waerden formalism for helicity amplitudes of massive particles. Phys. Rev. D 59, 016007 (1998). \href{https://arxiv.org/abs/hep-ph/9805445}{arXiv:hep-ph/9805445}.
+\bibitem{p6} R. Sadykov, V. Yermolchyk. Polarized NLO EW e\ensuremath{^{+}}e\ensuremath{^{-}} cross section calculations with ReneSANCe-v1.0.0. arXiv preprint (2020). \href{https://arxiv.org/abs/2001.10755}{arXiv:2001.10755}.
+\bibitem{p7} S. Bondarenko, Y. Dydyshka, L. Kalinovskaya, R. Sadykov, V. Yermolchyk. Hadron-hadron collision mode in ReneSANCe-v1.3.0. arXiv preprint (2022). \href{https://arxiv.org/abs/2207.04332}{arXiv:2207.04332}.
+\bibitem{p8} A. Andonov, A. Arbuzov, D. Bardin and others. SANCscope -- v.1.00. Comput.Phys.Commun.174:481-517 (2006); Erratum-ibid.177:623-624,2007. \href{https://arxiv.org/abs/hep-ph/0411186}{arXiv:hep-ph/0411186}.
+\bibitem{p9} A. Belyaev, N. D. Christensen, A. Pukhov. CalcHEP 3.4 for collider physics within and beyond the Standard Model. arXiv preprint (2012). \href{https://arxiv.org/abs/1207.6082}{arXiv:1207.6082}.
+\bibitem{p10} W. Kilian, T. Ohl, J. Reuter. WHIZARD: Simulating Multi-Particle Processes at LHC and ILC. Eur.Phys.J.C71:1742 (2011). \href{https://arxiv.org/abs/0708.4233}{arXiv:0708.4233}.
+\bibitem{p11} M. Moretti, T. Ohl, J. Reuter. O'Mega: An Optimizing Matrix Element Generator. arXiv preprint (2001). \href{https://arxiv.org/abs/hep-ph/0102195}{arXiv:hep-ph/0102195}.
+\bibitem{p12} The mathlib Community. The Lean mathematical library. arXiv preprint (2019). \href{https://arxiv.org/abs/1910.09336}{arXiv:1910.09336}.
+\bibitem{p13} Quanterall. The Lean 4 certificates of PQCF, with what each one covers. \href{https://github.com/quanterall/pqcf/blob/main/examples/lean/certificates/MANIFEST.md}{certificates/MANIFEST.md}.
+\bibitem{p14} Quanterall. PQCF's comparison with further SANC papers: scripts, published values and output. \href{https://github.com/quanterall/pqcf/blob/main/comparison/sanc/README.md}{comparison/sanc}.
+\end{thebibliography}
+\end{document}

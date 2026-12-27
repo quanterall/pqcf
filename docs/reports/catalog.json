@@ -400,6 +400,30 @@
     "note": "Preprint. Calculated with PQCF; the text was written by an AI system from the calculations and is not yet reviewed by a specialist"
   },
   {
+    "id": "arXiv_2506.09700_prompt_photon",
+    "title": "Hard gluon radiation in prompt-photon production recalculated: the cross sections of arXiv:2506.09700",
+    "authors": "Quanterall",
+    "date": "2026-12-27",
+    "kind": "Reproduction",
+    "source": {
+      "cite": "A. A. Kampf. Hard bremsstrahlung for the production of prompt photons. arXiv preprint (2025).",
+      "url": "https://arxiv.org/abs/2506.09700"
+    },
+    "file": "sanc/arXiv_2506.09700_prompt_photon.pdf",
+    "pages": 4,
+    "abstract": "We recalculate the cross sections for the annihilation of a charm quark and its antiquark into a photon and two gluons, published in for the SANC system. PQCF calculates the tree-level amplitudes with massive quarks numerically, for each helicity and each colour order. All 15 cross sections, for unpolarised quarks and four helicity combinations at 24, 91 and 500 GeV, agree with ReneSANCe, CalcHEP and WHIZARD within 1.4 units of the last printed digit. PQCF's values have statistical errors of about 0.02 %, against 0.1 to 1 % for the published ones. The photon and rapidity distributions, which the paper shows as figures, are not compared.",
+    "keywords": [
+      "prompt photons",
+      "gluon bremsstrahlung",
+      "polarised quarks",
+      "helicity amplitudes",
+      "SANC",
+      "PQCF",
+      "reproduction"
+    ],
+    "note": "Preprint. Calculated with PQCF; the text was written by an AI system from the calculations and is not yet reviewed by a specialist"
+  },
+  {
     "id": "arXiv_2507.06791_realistic_spectra",
     "title": "SANCphot with realistic photon spectra examined: the analytic totals of arXiv:2507.06791 and a separate simulation of the photon beams",
     "authors": "Quanterall",

@@ -23,6 +23,7 @@ the input and what is printed; all these commands were run in a new clone. All r
 | [2206.09469](sanc/arXiv_2206.09469_tau_factory.pdf) | e⁺e⁻ → μ⁺μ⁻, τ⁺τ⁻ at 5 and 7 GeV | lowest order, vacuum polarisation and radiation logarithms agree; they were calculated with the coefficient −1/9 questioned in 2105.11708 |
 | [2211.11467](sanc/arXiv_2211.11467_photon_pairs.pdf) | e⁺e⁻ → γγ | agrees without polarisation, except one QED value by 0.08 %; the polarised weak corrections differ, open |
 | [2312.14766](sanc/arXiv_2312.14766_small_angle_Bhabha.pdf) | small-angle Bhabha scattering | agrees with BHLUMI; ReneSANCe up to 0.05 % lower; 0.65·10⁻⁴ of the events have a lepton below 10 mrad, as published; the lowest order at the Z pole differs by 0.015 % |
+| [2506.09700](sanc/arXiv_2506.09700_prompt_photon.pdf) | charm pair → gγg | all 15 cross sections agree, for polarised and unpolarised quarks |
 | [2401.13402](sanc/arXiv_2401.13402_ZZ.pdf) | e⁺e⁻ → ZZ | all parts agree; one misplaced decimal point |
 | [2409.09640](sanc/arXiv_2409.09640_two_loop.pdf) | γγ → γγ, two loops | all 18 corrections agree in size and are opposite in sign |
 | [2507.06791](sanc/arXiv_2507.06791_realistic_spectra.pdf) | realistic photon beams | analytic spectrum: 10 of 12 agree; simulated beams: 11 % rms |
