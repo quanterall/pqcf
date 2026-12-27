@@ -1,0 +1,273 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[utf8]{inputenc}\usepackage[T1]{fontenc}\usepackage{lmodern}\usepackage{mathptmx}\usepackage{textcomp}\makeatletter\begingroup\catcode39=13 \gdef\straight{\catcode39=13 \def'{\textquotesingle}}\endgroup\g@addto@macro\@noligs{\straight}\makeatother\usepackage[margin=2.2cm]{geometry}
+\usepackage{amsmath,amssymb,booktabs,longtable,array,xcolor}\usepackage[font=small,labelfont=bf]{caption}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\setlength{\emergencystretch}{3em}
+\title{\textbf{Strings on AdS\ensuremath{_{4}} × CP³ and the Neumann-Rosochatius system, recalculated and checked with Lean 4: the formulas of arXiv:0807.3134}}
+\author{Quanterall}
+\date{2026-12-27\\ \small Preprint. Calculated with PQCF; the text was written by an AI system from the calculations and is not yet reviewed by a specialist}
+\begin{document}\maketitle
+\begin{abstract}
+We recalculate the giant magnons and single spikes with two angular momenta on R × CP³ published by Ahn, Bozhilov and Rashkov \cite{p1}. The reference values are computed in PQCF at more than 390 bits from integrals and from the exact solution at small \ensuremath{\epsilon}. The dispersion relations of both, with their leading finite-size corrections, agree with the paper. The energy of the giant magnon is printed with a factor 2 too much; the formula for the spike is right. A factor 2 has to be removed from the phase of the solutions. In the appendix, \ensuremath{\kappa} must be replaced by \ensuremath{\kappa}/2 in the parameters of the single spike.
+\end{abstract}
+\noindent\textbf{Keywords:} AdS/CFT, giant magnons, strings, finite-size corrections, PQCF, Rust, Lean 4, reproduction, single spikes, complex sine-Gordon, ABJM theory
+
+\section{Introduction}
+In the AdS/CFT correspondence \cite{p2} \cite{p3} \cite{p4}, classical strings with large charges describe operators of the dual field theory at strong coupling. Giant magnons \cite{p5}, with one or two angular momenta \cite{p6}, are dual to excitations of a spin chain. The string dual of the N = 6 Chern-Simons theory \cite{p7} is a string on AdS\ensuremath{_{4}} × CP³ \cite{p8}. The theory is believed to be integrable \cite{p9} \cite{p10} \cite{p11}. Giant magnons on CP³ with one angular momentum on each of two spheres are in \cite{p12}, with finite-size corrections in \cite{p13}; see also \cite{p14} and \cite{p15}.
+
+
+The paper \cite{p1} reduces the string on R × CP³ to the Neumann-Rosochatius system \cite{p16} \cite{p17} \cite{p18} with two more conditions. It finds giant magnons and single spikes with two angular momenta, and their finite-size corrections. They agree with those on R × S³ \cite{p19} \cite{p20} after a change of units.
+
+
+\section{What is compared}
+\begin{itemize}
+\item \textbf{Compared}: the first integral and C\ensuremath{_{1}} in Section 3.1; the solution (3.2) with z\ensuremath{_{+}} and z\ensuremath{_{-}}, and its phases; z\ensuremath{_{+}} at infinite size; the charges and angles of Sections 3.3.1 and 3.3.2; both dispersion relations with their corrections, whose leading terms are (3.4) and the relation before (3.9); the parameters of magnon and spike in the appendix, (A.4) and (A.5).
+\item \textbf{Not checked}: the rest of the appendix, on more general strings.
+\end{itemize}
+
+\section{Method}
+\textbf{The formulas} are read by a program from the LaTeX source of the paper, so that a printed coefficient cannot be mistyped here. The few changes needed to read them are listed in the file of rules.
+
+
+\textbf{The reference values} do not use the paper's closed forms. The energy, the angular momenta and the angles are integrals over \ensuremath{\chi}, the square of the cosine of the non-isometric angle, of the densities that follow from the metric and the first integrals. They are computed by tanh-sinh quadrature \cite{p21} at more than 390 bits, to a relative accuracy of about 1e-45.
+
+
+\textbf{The calculation runs in Rust}, in the kernel pq\_mpk of PQCF \cite{p22}. It evaluates the integrands and the printed formulas, with the elliptic and hypergeometric functions, at arbitrary precision. Erlang only organises the work.
+
+
+\textbf{The system.} With \ensuremath{\chi} = cos²\ensuremath{\theta} and C\ensuremath{_{2}} = 0, the coordinate \ensuremath{\chi} moves between z\ensuremath{_{-}}² and z\ensuremath{_{+}}². The energy, the angular momenta and the angle are integrals over \ensuremath{\chi} of densities that follow from the action. They are divided into those with \ensuremath{|}\ensuremath{\beta}\ensuremath{|} \ensuremath{<} \ensuremath{\alpha}, giant magnons, and those with \ensuremath{|}\ensuremath{\beta}\ensuremath{|} \ensuremath{>} \ensuremath{\alpha}, single spikes. For phases that contain incomplete elliptic integrals, the derivative with respect to C\ensuremath{\xi} is compared, which is an algebraic function.
+
+
+\textbf{The expansions.} The conditions on the charges and angles are solved for the parameters of the solution at six values of \ensuremath{\epsilon} between 2\ensuremath{^{-}}\ensuremath{^{5}}\ensuremath{^{0}} and 2\ensuremath{^{-}}\ensuremath{^{9}}\ensuremath{^{0}}. A linear system gives the coefficients of \ensuremath{\epsilon} and \ensuremath{\epsilon} log \ensuremath{\epsilon}. Its accuracy is better than 1e-15.
+
+
+\textbf{Lean 4} \cite{p23} is a proof assistant: its small kernel checks every step of a proof. The certificates use its library Mathlib \cite{p24} and were checked with lean-check \cite{p25}.
+
+
+\section{Results}
+32 of the 37 comparisons agree with the paper as printed.
+
+{\small\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.070\textwidth}>{\raggedright\arraybackslash}p{0.400\textwidth}>{\raggedright\arraybackslash}p{0.160\textwidth}>{\raggedright\arraybackslash}p{0.160\textwidth}>{\raggedright\arraybackslash}p{0.090\textwidth}@{}}
+\caption{S.: section without equation numbers. Expansions at p = 1.3, J\ensuremath{_{2}} = 0.7; at p = 0.8, J\ensuremath{_{2}} = 0.4 the verdicts are the same.}\\\toprule
+\textbf{eq.} & \textbf{quantity} & \textbf{printed form} & \textbf{reference value} & \textbf{verdict} \\\midrule
+\endfirsthead\toprule
+\textbf{eq.} & \textbf{quantity} & \textbf{printed form} & \textbf{reference value} & \textbf{verdict} \\\midrule
+\endhead\bottomrule\endfoot
+{}S.3.1 & \ensuremath{\theta}'² (magnon) & 0.6084954 & 0.6084954 & agrees \\
+{}S.3.1 & C\ensuremath{_{1}} (magnon) & 0.1197 & 0.1197 & agrees \\
+{}S.3.1 & \ensuremath{\theta}'² (spike) & 0.082764331 & 0.082764331 & agrees \\
+{}S.3.1 & C\ensuremath{_{1}} (spike) & \ensuremath{-}0.24864 & \ensuremath{-}0.24864 & agrees \\
+{}S.3.1 & z\ensuremath{_{+}}² (magnon) & 0.89705685 & 0.89705685 & agrees \\
+{}S.3.1 & z\ensuremath{_{-}}² (magnon) & 0.060681242 & 0.060681242 & agrees \\
+{}3.2 & C (magnon) & 1.6352774 & 1.6352774 & agrees \\
+{}S.3.1 & f\ensuremath{_{1}}', by C\ensuremath{\xi} (magnon) & 1.5100637 & 0.58223267 & differs \\
+{}S.3.1 & f\ensuremath{_{2}}', by C\ensuremath{\xi} (magnon) & \ensuremath{-}0.13823933 & \ensuremath{-}0.13823933 & agrees \\
+{}S.3.1 & z\ensuremath{_{+}}² (spike) & 0.55043828 & 0.55043828 & agrees \\
+{}S.3.1 & z\ensuremath{_{-}}² (spike) & 0.071942671 & 0.071942671 & agrees \\
+{}3.2 & C (spike) & \ensuremath{-}0.74722702 & \ensuremath{-}0.74722702 & agrees \\
+{}S.3.1 & f\ensuremath{_{1}}', by C\ensuremath{\xi} (spike) & \ensuremath{-}0.58274899 & 0.88513661 & differs \\
+{}S.3.1 & f\ensuremath{_{2}}', by C\ensuremath{\xi} (spike) & 0.94120888 & 0.94120888 & agrees \\
+{}3.5 & magnon: E & 11.294248 & 5.6471241 & differs \\
+{}3.5 & magnon: J\ensuremath{_{1}} & 3.5965236 & 3.5965236 & agrees \\
+{}3.5 & magnon: J\ensuremath{_{2}} & 0.89038169 & 0.89038169 & agrees \\
+{}3.7 & magnon: p & 2.4402951 & 2.4402951 & agrees \\
+{}S.3.3.2 & spike: E & 6.8458977 & 6.8458977 & agrees \\
+{}S.3.3.2 & spike: J\ensuremath{_{1}} & 1.4468926 & 1.4468926 & agrees \\
+{}S.3.3.2 & spike: J\ensuremath{_{2}} & \ensuremath{-}0.73112681 & \ensuremath{-}0.73112681 & agrees \\
+{}S.3.3.2 & spike: \ensuremath{\Delta}\ensuremath{\phi}, = \ensuremath{-}\ensuremath{\int}f\ensuremath{_{1}}'d\ensuremath{\xi} & 5.4699121 & 5.4699121 & agrees \\
+{}S.3.2 & z\ensuremath{_{+}}² at infinite size (magnon) & 0.89285714 & 0.89285714 & agrees \\
+{}S.3.2 & z\ensuremath{_{+}}² at infinite size (spike) & 0.53497024 & 0.53497024 & agrees \\
+{}App.A & magnon, \ensuremath{\kappa}/2 = \ensuremath{\omega}: first constraint, left/right & 1 & 1 & agrees \\
+{}App.A & magnon, \ensuremath{\kappa}/2 = \ensuremath{\omega}: second constraint & 1 & 1 & agrees \\
+{}App.A & spike, \ensuremath{\kappa} = 2C: first constraint, left/right & 0.25 & 1 & differs \\
+{}App.A & spike, \ensuremath{\kappa} = 2C: second constraint & 0.25 & 1 & differs \\
+{}App.A & spike: \ensuremath{\beta} = -2 \ensuremath{\omega} C/\ensuremath{\kappa}\textasciicircum{}2 & \ensuremath{-}3 & \ensuremath{-}3 & agrees \\
+{}3.9 & spike: E \ensuremath{-} \ensuremath{\Delta}\ensuremath{\phi}, leading term, p=1.3 & 1.3 & 1.3 & agrees \\
+{}3.9 & spike: E \ensuremath{-} \ensuremath{\Delta}\ensuremath{\phi}, coefficient of \ensuremath{\epsilon}, p=1.3 & 0.13921265 & 0.13921265 & agrees \\
+{}3.8 & magnon: E \ensuremath{-} J\ensuremath{_{1}}, leading term, p=1.3 & 1.398214 & 1.398214 & agrees \\
+{}3.8 & magnon: E \ensuremath{-} J\ensuremath{_{1}}, coefficient of \ensuremath{\epsilon}, p=1.3 & \ensuremath{-}0.095936311 & \ensuremath{-}0.095936311 & agrees \\
+\end{longtable}}
+The angle of the single spike is compared up to its sign: the printed form is minus the integral of the derivative of the phase over increasing \ensuremath{\xi}. This is a choice of direction.
+
+
+\section{Corrections}
+{\small\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.130\textwidth}>{\raggedright\arraybackslash}p{0.370\textwidth}>{\raggedright\arraybackslash}p{0.380\textwidth}@{}}
+\caption{Formulas that differ from the reference, and what replaces them.}\\\toprule
+\textbf{place} & \textbf{printed} & \textbf{correct} \\\midrule
+\endfirsthead\toprule
+\textbf{place} & \textbf{printed} & \textbf{correct} \\\midrule
+\endhead\bottomrule\endfoot
+{}E of the magnon, before (3.5) & 2\ensuremath{\kappa}(1 \ensuremath{-} \ensuremath{\beta}²/\ensuremath{\alpha}²) \ldots{} & \ensuremath{\kappa}(1 \ensuremath{-} \ensuremath{\beta}²/\ensuremath{\alpha}²) \ldots{} \\
+{}f\ensuremath{_{1}} in Section 3.1, before (3.3) & 2(\ensuremath{\kappa}/2)²/\ensuremath{\omega}\ensuremath{_{1}}² in front of \ensuremath{\Pi} & (\ensuremath{\kappa}/2)²/\ensuremath{\omega}\ensuremath{_{1}}² \\
+{}(A.5), the spike & \ensuremath{\kappa} = 2C, \ensuremath{\beta} = \ensuremath{-}2\ensuremath{\omega}C/\ensuremath{\kappa}² & \ensuremath{\kappa}/2 = 2C, \ensuremath{\beta} = \ensuremath{-}2\ensuremath{\omega}C/(\ensuremath{\kappa}/2)²; the last form \ensuremath{\beta} = \ensuremath{-}\ensuremath{\omega}/(2C) is right \\
+\end{longtable}}
+The definition (2.16) gives E = (\ensuremath{\kappa}/2)\ensuremath{\int}d\ensuremath{\xi}/\ensuremath{\alpha}, and the integral is 2\ensuremath{|}1 \ensuremath{-} \ensuremath{\beta}²/\ensuremath{\alpha}²\ensuremath{|} K/(\ensuremath{\omega}\ensuremath{_{1}} z\ensuremath{_{+}} \ensuremath{\surd}(1 \ensuremath{-} \ensuremath{\omega}\ensuremath{_{2}}²/\ensuremath{\omega}\ensuremath{_{1}}²)), for the magnon as for the spike. The paper's dispersion relation follows from the corrected form.
+
+
+In (A.10) the left side should be the square of d\ensuremath{\zeta}/d\ensuremath{\xi}, as for every Weierstrass function. We saw this in reading and did not check that part further.
+
+
+\section{What Lean 4 certifies}
+{\small\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.220\textwidth}>{\raggedright\arraybackslash}p{0.660\textwidth}@{}}
+\caption{The theorems of magnon\_spikes.lean that concern this paper. All are valid.}\\\toprule
+\textbf{theorem} & \textbf{content} \\\midrule
+\endfirsthead\toprule
+\textbf{theorem} & \textbf{content} \\\midrule
+\endhead\bottomrule\endfoot
+{}first\_integral & The first integral is (1 \ensuremath{-} u²)(z\ensuremath{_{+}}² \ensuremath{-} \ensuremath{\chi})(\ensuremath{\chi} \ensuremath{-} z\ensuremath{_{-}}²) \\
+{}discriminant & The square root in the formula for z\ensuremath{_{+}}² and z\ensuremath{_{-}}² \\
+{}phase & The form of the phase \ensuremath{\phi}\ensuremath{_{1}}, with the factor and the argument of \ensuremath{\Pi} \\
+{}spike\_angle & The angle in the dispersion relation as a function of J\ensuremath{_{1}} and J\ensuremath{_{2}} is p \\
+\end{longtable}}
+\textbf{What is assumed.} The elliptic integrals and the expansions in \ensuremath{\epsilon} are checked numerically and not in Lean.
+
+
+\section{Limitations}
+\begin{itemize}
+\item Agreement with the integrals shows that a formula follows from the metric and the ansatz. It does not test the dual gauge theory.
+\item The numerical comparison is made at the parameters listed below. It is strong evidence for a formula, not a proof. What is proved for all parameters is listed in the section on Lean.
+\item The differences, where there are any, have not been discussed with the authors.
+\item The text was written by an AI system from the calculations and has not been reviewed by a specialist.
+\end{itemize}
+
+\section{How to reproduce the results}
+\subsection{What you need}
+
+A Linux machine, x86\_64 or aarch64, with git and Docker. The numbers need about 3 GB of disk and 4 GB of memory. The Lean certificates need about 12 GB more disk and 8 GB of memory. No Mathematica, Maple or Python is needed.
+
+
+{\footnotesize\begin{verbatim}
+git clone https://github.com/quanterall/pqcf.git
+git clone https://github.com/quanterall/erlang-lean4.git
+cd pqcf
+ls comparison/bozhilov/magnons_spikes.erl examples/lean/certificates/magnon_spikes.lean
+\end{verbatim}}
+
+
+The last command must list both files. If it does not, the copy is older than this report. All further commands are run in the folder pqcf.
+
+
+\subsection{The numbers}
+
+{\footnotesize\begin{verbatim}
+docker build -t pqcf-dev .
+sh comparison/bozhilov/run.sh 0807.3134 > out.txt
+diff out.txt comparison/bozhilov/results/0807.3134.txt
+\end{verbatim}}
+
+
+The first command takes a few minutes, once. The second builds PQCF with its Rust library in a container without network, on a copy of the source, and runs the check: under a minute here, of which about a second is the calculation. There are no random numbers, so only the last line, the time, may differ. The line before it must be:
+
+
+{\footnotesize\begin{verbatim}
+summary 0807.3134: 37 comparisons; printed form agrees in 32,
+         differs in 5; of 6 corrected forms 6 agree
+\end{verbatim}}
+
+
+(on one line). CPUS (6), MEMORY (4g) and PQCF\_IMAGE (pqcf-dev) are environment variables that change the limits and the image; the defaults are in brackets. Without Docker, Erlang/OTP 27, rebar3 and Rust are needed:
+
+
+{\footnotesize\begin{verbatim}
+rebar3 compile
+escript comparison/bozhilov/check.escript 0807.3134
+\end{verbatim}}
+
+
+The check stops with an error if the Rust library is missing. It does not fall back to slower code.
+
+
+\subsection{Input parameters}
+{\small\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.360\textwidth}>{\raggedright\arraybackslash}p{0.520\textwidth}@{}}
+\caption{The parameters, and where they are set.}\\\toprule
+\textbf{quantity} & \textbf{value and place} \\\midrule
+\endfirsthead\toprule
+\textbf{quantity} & \textbf{value and place} \\\midrule
+\endhead\bottomrule\endfoot
+{}magnon & v = \ensuremath{-}3/10, u = 2/5, w = 19/20: magnon/0 in magnons\_spikes.erl \\
+{}spike & v = 8/5, u = 2/5, w = 37/100: spike/0 \\
+{}where & v = \ensuremath{\beta}/\ensuremath{\alpha}, u = \ensuremath{\omega}\ensuremath{_{2}}/\ensuremath{\omega}\ensuremath{_{1}}, w = (\ensuremath{\kappa}/\ensuremath{\omega}\ensuremath{_{1}})², \ensuremath{\alpha} = 7/10: al/0, \ensuremath{\omega}\ensuremath{_{1}} = 6/5: o1/0 \\
+{}expansions & (p, J\ensuremath{_{2}}) = (1.3, 0.7) and (0.8, 0.4): points/0; \ensuremath{\epsilon} = 2\ensuremath{^{-}}\ensuremath{^{5}}\ensuremath{^{0}} to 2\ensuremath{^{-}}\ensuremath{^{9}}\ensuremath{^{0}} \\
+{}spike of the appendix & \ensuremath{\omega} = 6/5, C = 1/5: spiky/0 \\
+{}precision & 150 bits for the integrals (P), 400 bits for the formulas (W), in bz.erl \\
+{}agreement & relative difference below 1e-30 for closed forms, 1e-6 for coefficients of \ensuremath{\epsilon}: row and erow in bz.erl \\
+\end{longtable}}
+Files without a folder are in comparison/bozhilov. Other values can be put in; they must be exact, for example \{3, 10\} for 3/10.
+
+
+\subsection{Reading the output}
+
+Each line has the equation, the quantity, the printed form's value, the reference value and the verdict, with the relative difference in brackets. If the printed form differs, the value of the corrected form and its verdict follow. For example (shortened):
+
+
+{\footnotesize\begin{verbatim}
+(3.5) magnon: E 11.29424814 5.647124071 DIFFERS
+       corrected 5.647124071 agrees (3.4e-47)
+\end{verbatim}}
+
+
+\subsection{The Lean 4 certificates}
+
+{\footnotesize\begin{verbatim}
+docker build -t lean-check ../erlang-lean4/docker
+LEAN_CHECK_SRC=../erlang-lean4 \
+  sh examples/lean/certify_all.sh \
+  magnon_spikes.lean
+\end{verbatim}}
+
+
+The image takes 15 to 30 minutes to build the first time. The check takes one to two minutes. LEAN\_CHECK\_SRC is the folder of erlang-lean4; LEAN\_CHECK\_MEMORY (8g) is the memory limit. Every theorem must be reported as valid, and the last line must say that all certificates are valid. The script writes the verdicts to examples/lean/results/certificates-DATE.txt and overwrites a file of that name. Our output is in comparison/bozhilov/results/lean.txt.
+
+
+A valid verdict means that Lean accepts the proof of the statement in the file. Whether the statement is the formula of the paper has to be judged by reading it; the comment before each theorem names its equation.
+
+
+\subsection{Versions}
+{\small\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.360\textwidth}>{\raggedright\arraybackslash}p{0.520\textwidth}@{}}
+\caption{What our run used.}\\\toprule
+\textbf{program} & \textbf{version} \\\midrule
+\endfirsthead\toprule
+\textbf{program} & \textbf{version} \\\midrule
+\endhead\bottomrule\endfoot
+{}PQCF & the change that adds this report, with the kernel pq\_mpk \\
+{}Erlang/OTP, Rust & 27, 1.90.0 \\
+{}erlang-lean4 & commit 43fd20e \\
+{}Lean, Mathlib & 4.36.0, commit fc4f59e of Mathlib \\
+{}machine & aarch64, 20 cores, of which at most 6 were used \\
+\end{longtable}}
+The program, the formulas and the full output are in the folder comparison/bozhilov \cite{p26}.
+
+
+\section{Conclusion}
+The dispersion relations of dyonic giant magnons and single spikes on R × CP³, with their leading finite-size corrections, are confirmed.
+
+
+\begin{thebibliography}{99}\small
+\bibitem{p1} C. Ahn, P. Bozhilov, R. C. Rashkov. Neumann-Rosochatius integrable system for strings on AdS\ensuremath{_{4}} × CP³. JHEP 0809, 017 (2008). \href{https://arxiv.org/abs/0807.3134}{arXiv:0807.3134}.
+\bibitem{p2} J. M. Maldacena. The Large N Limit of Superconformal Field Theories and Supergravity. Adv. Theor. Math. Phys. 2, 231 (1998). \href{https://arxiv.org/abs/hep-th/9711200}{arXiv:hep-th/9711200}.
+\bibitem{p3} S. S. Gubser, I. R. Klebanov, A. M. Polyakov. Gauge Theory Correlators from Non-Critical String Theory. Phys. Lett. B428, 105 (1998). \href{https://arxiv.org/abs/hep-th/9802109}{arXiv:hep-th/9802109}.
+\bibitem{p4} E. Witten. Anti De Sitter Space And Holography. Adv. Theor. Math. Phys. 2, 253 (1998). \href{https://arxiv.org/abs/hep-th/9802150}{arXiv:hep-th/9802150}.
+\bibitem{p5} D. M. Hofman, J. Maldacena. Giant Magnons. J. Phys. A39, 13095 (2006). \href{https://arxiv.org/abs/hep-th/0604135}{arXiv:hep-th/0604135}.
+\bibitem{p6} H.-Y. Chen, N. Dorey, K. Okamura. Dyonic Giant Magnons. JHEP 0609, 024 (2006). \href{https://arxiv.org/abs/hep-th/0605155}{arXiv:hep-th/0605155}.
+\bibitem{p7} O. Aharony, O. Bergman, D. L. Jafferis, J. Maldacena. N=6 superconformal Chern-Simons-matter theories, M2-branes and their gravity duals. JHEP 0810, 091 (2008). \href{https://arxiv.org/abs/0806.1218}{arXiv:0806.1218}.
+\bibitem{p8} G. Arutyunov, S. Frolov. Superstrings on AdS\ensuremath{_{4}} × CP³ as a Coset Sigma-model. JHEP 0809, 129 (2008). \href{https://arxiv.org/abs/0806.4940}{arXiv:0806.4940}.
+\bibitem{p9} J. A. Minahan, K. Zarembo. The Bethe ansatz for superconformal Chern-Simons. JHEP 0809, 040 (2008). \href{https://arxiv.org/abs/0806.3951}{arXiv:0806.3951}.
+\bibitem{p10} N. Gromov, P. Vieira. The all loop AdS\ensuremath{_{4}}/CFT\ensuremath{_{3}} Bethe ansatz. JHEP 0901, 016 (2009). \href{https://arxiv.org/abs/0807.0777}{arXiv:0807.0777}.
+\bibitem{p11} C. Ahn, R. I. Nepomechie. N=6 super Chern-Simons theory S-matrix and all-loop Bethe ansatz equations. JHEP 0809, 010 (2008). \href{https://arxiv.org/abs/0807.1924}{arXiv:0807.1924}.
+\bibitem{p12} G. Grignani, T. Harmark, M. Orselli. The SU(2) x SU(2) sector in the string dual of N=6 superconformal Chern-Simons theory. Nucl. Phys. B810, 115 (2009). \href{https://arxiv.org/abs/0806.4959}{arXiv:0806.4959}.
+\bibitem{p13} G. Grignani, T. Harmark, M. Orselli, G. W. Semenoff. Finite size Giant Magnons in the string dual of N=6 superconformal Chern-Simons theory. JHEP 0812, 008 (2008). \href{https://arxiv.org/abs/0807.0205}{arXiv:0807.0205}.
+\bibitem{p14} I. Shenderovich. Giant magnons in AdS\ensuremath{_{4}}/CFT\ensuremath{_{3}}: dispersion, quantization and finite--size corrections (2008). \href{https://arxiv.org/abs/0807.2861}{arXiv:0807.2861}.
+\bibitem{p15} T. Lukowski, O. O. Sax. Finite size giant magnons in the SU(2) x SU(2) sector of AdS\ensuremath{_{4}} × CP³. JHEP 0812, 073 (2008). \href{https://arxiv.org/abs/0810.1246}{arXiv:0810.1246}.
+\bibitem{p16} G. Arutyunov, S. Frolov, J. Russo, A. A. Tseytlin. Spinning strings in AdS\ensuremath{_{5}} × S\ensuremath{^{5}} and integrable systems. Nucl. Phys. B671, 3 (2003). \href{https://arxiv.org/abs/hep-th/0307191}{arXiv:hep-th/0307191}.
+\bibitem{p17} G. Arutyunov, J. Russo, A. A. Tseytlin. Spinning strings in AdS\ensuremath{_{5}} × S\ensuremath{^{5}}: new integrable system relations. Phys. Rev. D69, 086009 (2004). \href{https://arxiv.org/abs/hep-th/0311004}{arXiv:hep-th/0311004}.
+\bibitem{p18} M. Kruczenski, J. Russo, A. A. Tseytlin. Spiky strings and giant magnons on S\ensuremath{^{5}}. JHEP 0610, 002 (2006). \href{https://arxiv.org/abs/hep-th/0607044}{arXiv:hep-th/0607044}.
+\bibitem{p19} Y. Hatsuda, R. Suzuki. Finite-Size Effects for Dyonic Giant Magnons. Nucl. Phys. B800, 349 (2008). \href{https://arxiv.org/abs/0801.0747}{arXiv:0801.0747}.
+\bibitem{p20} C. Ahn, P. Bozhilov. Finite-size Effects for Single Spike. JHEP 0807, 105 (2008). \href{https://arxiv.org/abs/0806.1085}{arXiv:0806.1085}.
+\bibitem{p21} H. Takahasi, M. Mori. Double exponential formulas for numerical integration. Publ. Res. Inst. Math. Sci. 9, 721 (1973). \href{https://doi.org/10.2977/prims/1195192451}{doi:10.2977/prims/1195192451}.
+\bibitem{p22} Quanterall. PQCF, exact and numerical calculation in Erlang and Rust. \href{https://github.com/quanterall/pqcf}{github.com/quanterall/pqcf}.
+\bibitem{p23} L. de Moura, S. Ullrich. The Lean 4 theorem prover and programming language. Automated Deduction, CADE 28, 625 (2021). \href{https://doi.org/10.1007/978-3-030-79876-5\_37}{doi:10.1007/978-3-030-79876-5\_37}.
+\bibitem{p24} The mathlib Community. The Lean mathematical library. Proc. 9th ACM SIGPLAN Int. Conf. on Certified Programs and Proofs, 367 (2020). \href{https://doi.org/10.1145/3372885.3373824}{doi:10.1145/3372885.3373824}.
+\bibitem{p25} Quanterall. lean-check: Lean 4 proof checking for Erlang/OTP. \href{https://github.com/quanterall/erlang-lean4}{github.com/quanterall/erlang-lean4}.
+\bibitem{p26} Quanterall. PQCF's checks of P. Bozhilov's papers: programs, formulas and output. \href{https://github.com/quanterall/pqcf/blob/main/comparison/bozhilov/README.md}{comparison/bozhilov}.
+\end{thebibliography}
+\end{document}

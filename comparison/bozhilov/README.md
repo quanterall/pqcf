@@ -8,7 +8,7 @@ at 400 bits. The reports, with the corrected formulas, are in [docs/reports/stri
 docker build -t pqcf-dev . && sh comparison/bozhilov/run.sh > out.txt               # all papers, under a minute after the build
 sh comparison/bozhilov/run.sh 1212.3485                                             # one paper
 rebar3 compile && escript comparison/bozhilov/check.escript 1212.3485               # without Docker; needs Rust
-LEAN_CHECK_SRC=../erlang-lean4 sh examples/lean/certify_all.sh magnon_algebra.lean magnon_primary1.lean magnon_levels.lean magnon_eta.lean magnon_dispersion.lean string_reductions.lean
+LEAN_CHECK_SRC=../erlang-lean4 sh examples/lean/certify_all.sh magnon_algebra.lean magnon_primary1.lean magnon_levels.lean magnon_eta.lean magnon_dispersion.lean string_reductions.lean magnon_spikes.lean
 ```
 
 | paper | comparisons | agree as printed | corrected |
@@ -30,9 +30,13 @@ LEAN_CHECK_SRC=../erlang-lean4 sh examples/lean/certify_all.sh magnon_algebra.le
 | [1010.5465](https://arxiv.org/abs/1010.5465) | 154 | 138 | the subleading correction (5.3); terms ε² log²ε and ε² log³ε in App. A |
 | [1404.7644](https://arxiv.org/abs/1404.7644) | 67 | 60 | a factor 2 in (4.9), (4.10); u₁ in (4.22); a sum of roots in (A.4); (A.16); T⁴ in the Virasoro constraint (A.23) |
 | [1611.00041](https://arxiv.org/abs/1611.00041) | 36 | 27 | the B-field (2.7); U₄ in (4.7); (5.2); (5.9); (5.10); a₄, a₆, a₇ in the appendix |
+| [0806.1085](https://arxiv.org/abs/0806.1085) | 136 | 126 | a factor 2 in f₁, f₂; the sign of the argument of Π and the prefactor for one spin; ω₁² in ℰ − 𝒥 |
+| [0807.3134](https://arxiv.org/abs/0807.3134) | 37 | 32 | a factor 2 in the energy of the magnon and in f₁; κ/2 for κ in (A.5) |
+| [0810.2171](https://arxiv.org/abs/0810.2171) | 41 | 37 | a factor 2 in μ₁, μ₂ |
+| [0807.0566](https://arxiv.org/abs/0807.0566) | 114 | 98 | v₁, v₂, u₁, u₂ of the magnon; a factor 2 in μ₁, μ₂; the signs of K₁₁ and of n |
 
 - `check.escript` runs the program of each family of papers: `hhl_ads5.erl` for the first six, `eta_magnons.erl` for the next four,
-  `magnons_fs.erl` for the four after them, `nr_strings.erl` for the last three; `bz.erl` has the shared parts.
+  `magnons_fs.erl` for the four after them, `nr_strings.erl` for the three after them, `magnons_spikes.erl` for the last four; `bz.erl` has the shared parts.
 - `formulas/ID.config`: the formulas, as LaTeX and as `pq_mpk` trees. `extract.py` makes them from the sources with `rules/`,
   which names the place of each formula and the small changes made to read it. `labels.config` has the printed equation numbers.
 - `results/ID.txt`: the output; `results/lean.txt`: lean-check's verdicts.

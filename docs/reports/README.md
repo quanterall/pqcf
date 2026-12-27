@@ -30,7 +30,11 @@ the input and what is printed; all these commands were run in a new clone. All r
 
 | paper | subject | result |
 | --- | --- | --- |
+| [0806.1085](strings/arXiv_0806.1085_single_spike.pdf) | finite-size single spikes and giant magnons on R × S³ | the dispersion relations agree; the phases have a factor 2 too much and mixed sign conventions; a square is missing in the energy of the magnon |
+| [0807.0566](strings/arXiv_0807.0566_membranes_S7.pdf) | finite-size membranes on AdS₄ × S⁷ | the dispersion relations agree; four expansion coefficients of the magnon are replaced; a factor 2 in the phases |
+| [0807.3134](strings/arXiv_0807.3134_strings_CP3.pdf) | giant magnons and single spikes on R × CP³ | the dispersion relations agree; a factor 2 in the energy of the magnon and in the phase |
 | [0810.2079](strings/arXiv_0810.2079_magnon_CP3.pdf) | dispersion relation of dyonic giant magnons, AdS₄ × CP³ | the string result agrees; a factor 2 in the energy (2.15); numerical factors and the length in the Lüscher forms on p. 11 |
+| [0810.2171](strings/arXiv_0810.2171_membranes_level_k.pdf) | membranes on AdS₄ × S⁷/Z_k | the dispersion relations agree; a factor 2 in the phases |
 | [1005.2508](strings/arXiv_1005.2508_magnon_twisted.pdf) | dispersion relation of dyonic giant magnons, TsT-transformed AdS₅ × S⁵ | agrees; the constant Λ is 1/2; three misprints corrected |
 | [1010.5465](strings/arXiv_1010.5465_close_to_magnons.pdf) | finite-size strings on R × S³ to the subleading order | the leading correction agrees; the subleading one (5.3) is replaced, and agrees with Arutyunov, Frolov and Zamaklar for the ordinary giant magnon |
 | [1105.3084](strings/arXiv_1105.3084_magnon_dilaton.pdf) | finite-size giant magnons and the dilaton, AdS₅ × S⁵ | agrees; one sign corrected in (3.6); the relation to the dimension also holds for dyonic magnons at finite size |
