@@ -33,6 +33,12 @@ the public API is additive.
 
 ### Added
 
+- **`pq_matching`: minimum-weight decoding with a proof of optimality** (decision record
+  [Q6](docs/decisions/Q6-decoding.md)): Edmonds' matching in integers on the decoding graph of a Stim error model. Each correction
+  comes with a packing of odd cuts that bounds the weight of every other one.
+  - **Result**: the same least weight as PyMatching for 240,000 surface-code syndromes, each proved minimal:
+    [comparison/decoding](comparison/decoding/README.md).
+  - **Certificate**: `pq_lean:decoding/3`; the general theorem is `priv/lean/decoding.lean`, an instance `decoding.lean`.
 - **`pq_photon_collider`: the electron-to-photon conversion of a photon collider, event by event**: repeated Compton scattering
   with up to n laser photons absorbed at once, a focused pulse, the crossing angle, the bunch's sizes and angles, and the
   helicities of both particles. Seeded and parallel; no time steps.

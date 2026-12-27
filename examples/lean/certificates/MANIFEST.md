@@ -123,6 +123,7 @@ of its row says which results are numerical, and how they are checked instead.
 | pq_noise | numerical | | noise channels |
 | pq_sampling | numerical | | boson sampling |
 | pq_stats | numerical | | statistics |
+| pq_matching | certified | decoding.lean | minimum-weight decoding (decision record Q6): a packing of odd cuts bounds the weight of every correction, for every graph and syndrome; `pq_lean:decoding/3` certifies single syndromes, the instance here at distance 5; the rounding of log((1 - p)/p) to integers is not covered |
 | pq_mc | partial | | the exact part of sampling (decision record Q2): `binomial_test_half/2`'s p-value is certified by `pq_lean:binomial_test/3` (norm_num), generated on demand by examples/lean/exact_tests.erl and valid there (24 Dec 2026) up to 256 terms of the tail; above that the p-value stays exact and uncertified, the decision p < alpha being the planned statement |
 | pq_qec | partial | | detector statistics of an error model (decision records Q1, Q2): `pq_lean:detector_rate/2` and `detector_total/2` certify a rate and the total, `pq_lean:repetition_failure/2` the repetition code's enumeration against its closed form for every p; generated on demand by examples/lean/detector_rates.erl and exact_tests.erl and valid there (24 Dec 2026), d = 9's in 14 minutes. Not yet certified: `pair_rate/3`, and the variances (`total_variance/1`, `linear_variance/2`), whose statement would list every covariance term, 6,238 at d = 9 |
 | pq_cumulant | planned | | cumulant formulas [polynomial identities] |

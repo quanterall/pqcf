@@ -23,6 +23,9 @@
 %%                        Lean checks along with the arithmetic (the M3 method)                      (kernel / ring)
 %%   qubit_probability(N, Gates, Pattern)  the same run's outcome probability as the sum of |amplitude|^2 over the
 %%                        matching basis states                                                     (kernel / ring)
+%%   decoding(Graph, Fired, Correction)  pq_matching:correct/2's correction explains the syndrome, is made of the graph's edges and has
+%%                        the stated weight, and no correction made of them is lighter: the general theorem about odd cuts is proved in
+%%                        the source, and the kernel checks this instance's packing                        (decide +kernel)
 %%   radical_identity(L, R, Tower, Names)  an identity between numbers built from radicals (pq_radical): over ℝ,
 %%                        given the tower's relations as hypotheses (s^4 = 2, t^2 = 3/2 s^2 - 2, ..), L = R, by a
 %%                        linear combination of those relations whose coefficients PQCF computes (method M3)
@@ -35,7 +38,7 @@
 -export([factor/1, factor/2, gcd/2, gcd/3, linear/2, linear/3, detector_rate/1, detector_rate/2,
          detector_total/1, detector_total/2, identity/2, identity/3, repetition_failure/1,
          repetition_failure/2, binomial_test/2, binomial_test/3, qubit_run/2, qubit_run/3,
-         qubit_probability/3, qubit_probability/4, radical_identity/4, radical_identity/5, to_lean/1,
+         qubit_probability/3, qubit_probability/4, decoding/3, decoding/4, radical_identity/4, radical_identity/5, to_lean/1,
          check/2, cert_term/2]).
 
 %%% Certificates
@@ -221,6 +224,31 @@ pair(Lhs, Rhs) ->
         0 -> {expr(Lhs), {add, [expr(Rhs), {mul, [expr(Q1), {add, [{pow, {sym, s}, 2}, -2]}]},
                                 {mul, [expr(Q2), {add, [{pow, {sym, j}, 2}, 1]}]}]}};
         _ -> error({pq_lean, {qubit_identity_fails, Rest}})
+    end.
+
+%%% Decoding
+
+%% The graph's edges, the syndrome, the correction and the cuts are written out as lists; the proof that a packing of odd cuts bounds
+%% every correction's weight is priv/lean/decoding.lean, the same text in every certificate
+decoding(Graph, Fired, Correction) -> decoding(Graph, Fired, Correction, #{}).
+decoding(#{detectors := N, edges := Es} = Graph, Fired, #{edges := Is, weight := W, cuts := Cuts} = Correction, Opts) ->
+    case pq_matching:check(Graph, Fired, Correction) of
+        ok ->
+            {ok, Theory} = file:read_file(filename:join(code:priv_dir(pq), "lean/decoding.lean")), Int = fun integer_to_list/1,
+            Edge = fun({U, V, We, _}) -> ["(", Int(U), ", ", Int(V), ", ", Int(We), ")"] end, List = fun(F, L) -> ["[", lists:join(", ", [F(X) || X <- L]), "]"] end,
+            Src = [Theory, "\n/-! ## The instance: ", Int(N), " detectors, the boundary is ", Int(N), " -/\n\n",
+                   "def graph : List Edge :=\n  ", List(Edge, tuple_to_list(Es)), "\n",
+                   "def fired : List ℕ := ", List(Int, Fired), "\n",
+                   "def correction : List Edge := ", List(fun(I) -> Edge(element(I + 1, Es)) end, Is), "\n",
+                   "def cuts : List (ℕ × List ℕ) :=\n  ", List(fun({Y, S}) -> ["(", Int(Y), ", ", List(Int, S), ")"] end, Cuts), "\n\n",
+                   "set_option maxRecDepth 100000 in\n/-- the correction explains the syndrome with weight ", Int(W), ", and none is lighter -/\n",
+                   "theorem decoding :\n    Corrects ", Int(N), " fired correction ∧ (∀ e ∈ correction, e ∈ graph) ∧ weight correction = ", Int(W), " ∧\n",
+                   "    ∀ J : List Edge, (∀ e ∈ J, e ∈ graph) → Corrects ", Int(N), " fired J → ", Int(W), " ≤ weight J := by\n",
+                   "  refine ⟨by decide +kernel, by decide +kernel, by decide +kernel, fun J hG hJ => ?_⟩\n",
+                   "  have b := bound ", Int(N), " fired graph cuts (by decide +kernel) J hG hJ\n",
+                   "  have s : (cuts.map fun c => c.1).sum = 2 * ", Int(W), " := by decide +kernel\n  omega\n\nend PqcfDecoding\n"],
+            check(unicode:characters_to_binary(Src), Opts);
+        Err -> Err
     end.
 
 %%% Polynomials in s and j: #{{Ds, Dj} => Rational}
