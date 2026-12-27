@@ -5,6 +5,7 @@ use std::panic::{catch_unwind, AssertUnwindSafe};
 use std::sync::atomic::{AtomicBool, Ordering};
 
 pub mod boson;
+pub mod eehard;
 pub mod fock;
 pub mod fockdmb;
 pub mod ffslp;
@@ -1946,6 +1947,25 @@ fn ff_pivots(p: u64, rows: Vec<Vec<(usize, u64)>>, n: usize, targets: Vec<usize>
         return Err(rustler::Error::BadArg);
     }
     Ok(ffslp::pivots(p, rows, n, &targets))
+}
+
+/// ee_hard_sum(Process, Parameters, Lattice, N) -> {ok, {Sums, Lattice1}}: N points of pq_ee_hard's Monte Carlo loop from a lattice
+/// state on (eehard.rs). Process 0..6 = pair, bhabha, moller, higgs_z, z_z, gamma_z, gamma_gamma; Parameters = [sqrt(s), alpha, mZ, mH,
+/// GammaZ, me, mf, gL, gR, sin^2 thetaW, omega, cos_max]
+#[rustler::nif(schedule = "DirtyCpu")]
+fn ee_hard_sum<'a>(env: Env<'a>, process: u8, v: Vec<f64>, lattice: Vec<f64>, n: u64) -> NifResult<Term<'a>> {
+    use eehard::Proc::*;
+    let proc = *[Pair, Bhabha, Moller, HiggsZ, ZZ, GammaZ, GammaGamma].get(process as usize).ok_or(rustler::Error::BadArg)?;
+    let mut x: [f64; 5] = lattice.try_into().map_err(|_| rustler::Error::BadArg)?;
+    let [rs, alpha, mz, mh, gz, me, mf, gl, gr, sw2, omega, cos_max]: [f64; 12] = v.try_into().map_err(|_| rustler::Error::BadArg)?;
+    if n > 10_000_000 || !x.iter().all(|y| (0.0..1.0).contains(y)) {
+        return Err(rustler::Error::BadArg);
+    }
+    let p = eehard::Par { proc, rs, alpha, mz, mh, gz, me, mf, gl, gr, sw2, omega, cos_max };
+    Ok(guarded(env, || {
+        let s = eehard::sum(&p, &mut x, n);
+        if s.iter().all(|y| y.is_finite()) { (atoms::ok(), (s.to_vec(), x.to_vec())).encode(env) } else { error(env, atoms::non_finite()) }
+    }))
 }
 
 rustler::init!("pq_nif");

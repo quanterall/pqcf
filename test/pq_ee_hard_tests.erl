@@ -70,3 +70,17 @@ lepton(Rs, K, M, {Nx, Ny, Nz}) ->
     Q = {Q0, Qx, Qy, Qz} = sub({Rs, 0.0, 0.0, 0.0}, K), S = math:sqrt(mass2(Q)), E = S / 2, P = math:sqrt(E * E - M * M),
     {X, Y, Z} = {P * Nx, P * Ny, P * Nz}, Qp = Qx * X + Qy * Y + Qz * Z, T = (Q0 * E + Qp) / S, F = (E + T) / (Q0 + S),
     {T, X + F * Qx, Y + F * Qy, Z + F * Qz}.
+
+%% the Rust kernel takes the same points through the same formulas
+rust_test_() ->
+    {timeout, 120, fun() ->
+        case code:ensure_loaded(pq_nif) =:= {module, pq_nif} andalso (catch pq_nif:ee_hard_sum(3, [], [], 0)) of
+            {'EXIT', {nif_not_loaded, _}} -> ok;
+            _ ->
+                [begin
+                     O = #{omega => 0.05, points => 400, copies => 2, cos_max => C},
+                     [R, S] = [pq_ee_hard:helicity_totals(Pr, E, O#{backend => B}) || B <- [rust, erlang]],
+                     [begin {V, _} = maps:get(K, R), {W, _} = maps:get(K, S), ?assert(abs(V - W) < 1.0e-9 * W) end || K <- ['--', '-+', '+-', '++']]
+                 end || {Pr, C} <- [{{pair, muon}, 1.0}, {bhabha, 0.9}, {moller, 0.9}, {higgs_z, 1.0}, {z_z, 1.0}, {gamma_z, 0.9}, {gamma_gamma, 0.9}], E <- [250.0, 1000.0]]
+        end
+    end}.

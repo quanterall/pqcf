@@ -33,7 +33,7 @@
 parameters() -> (pq_ee_born:parameters())#{me => 0.51099895e-3}.
 
 %% options: omega (GeV, required), cos_max (default 1), points per copy (default 20000), copies (default 8, run in parallel),
-%% seed (default 1), parameters
+%% seed (default 1), parameters, backend (auto, the default: Rust if its library is there, else Erlang; or rust, erlang)
 -spec total(process(), number(), {number(), number()}, map()) -> estimate().
 total(Proc, E, {P1, P2}, Opts) when abs(P1) =< 1, abs(P2) =< 1 ->
     #{'--' := {A, Da}, '-+' := {B, Db}, '+-' := {C, Dc}, '++' := {D, Dd}} = helicity_totals(Proc, E, Opts),
@@ -69,7 +69,23 @@ lepton(M) when is_number(M) -> M.
 
 copy(Proc, Rs, P, Opts, N) ->
     Sh = [rand:uniform() || _ <- [1, 2, 3, 4, 5]], G = 1.1347241384015194, A = [math:pow(G, -J) || J <- [1, 2, 3, 4, 5]],
-    loop(N, Sh, A, fun(U) -> point(Proc, Rs, P, Opts, U) end, {0.0, 0.0, 0.0, 0.0}, N).
+    Slow = fun() -> loop(N, Sh, A, fun(U) -> point(Proc, Rs, P, Opts, U) end, {0.0, 0.0, 0.0, 0.0}, N) end,
+    case maps:get(backend, Opts, auto) of
+        erlang -> Slow();
+        B when B =:= auto; B =:= rust ->
+            {L, R, Sw} = pq_ee_born:couplings(maps:remove(me, P)), #{alpha := Al, mz := Mz, mh := Mh, gz := Gz, me := Me, omega := W, cos_max := C} = maps:merge(P, Opts),
+            V = [float(X) || X <- [Rs, Al, Mz, Mh, Gz, Me, maps:get(mf, Opts, Me), L, R, Sw, W, C]],
+            try native(index(Proc), V, Sh, N, [0.0, 0.0, 0.0, 0.0])
+            of S -> list_to_tuple([X / N || X <- S])
+            catch error:nif_not_loaded when B =:= auto -> Slow()
+            end
+    end.
+
+%% the same points and formulas in Rust (native/pq_nif/src/eehard.rs), in calls of about a second at most
+native(_, _, _, 0, S) -> S;
+native(I, V, Sh, N, S) ->
+    K = min(N, 500000), {ok, {S1, Sh1}} = pq_nif:ee_hard_sum(I, V, Sh, K), native(I, V, Sh1, N - K, lists:zipwith(fun(X, Y) -> X + Y end, S, S1)).
+index(Proc) -> maps:get(Proc, #{pair => 0, bhabha => 1, moller => 2, higgs_z => 3, z_z => 4, gamma_z => 5, gamma_gamma => 6}).
 
 loop(0, _, _, _, {A, B, C, D}, N) -> {A / N, B / N, C / N, D / N};
 loop(J, [U1, U2, U3, U4, U5], [A1, A2, A3, A4, A5] = A, F, {S1, S2, S3, S4}, N) ->

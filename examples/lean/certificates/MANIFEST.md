@@ -89,6 +89,7 @@ of its row says which results are numerical, and how they are checked instead.
 | pq_ew | partial | ee_weak_gz.lean | the fermion masses cancel in the pole of delta sw; the electron's coupling; the stable root in B0; self-energies in floats, tested by Delta r and the poles |
 | pq_eps | numerical | - | series in eps in floats from exact coefficients; tested through pq_ee_qed and pq_ee_weak |
 | pq_ee_qed | partial | ee_qed.lean | the independence of omega, the subtracted poles, the bubbles' series, the triangle's root, the polarised average; the one-loop coefficients are tested by the cancellation of the poles and the two-photon closed form |
+| pq_qed_ll | partial | ee_ll.lean | the orders of the evolution equations up to the third, among them the coefficient 2/9 of the singlet kernel; that kernel as the product of its two splittings; momentum conservation; the soft part; the folded cross sections are floats, tested on powers and by direct integration |
 | pq_ee_qed_table | numerical | - | generated coefficients of pq_ee_qed, by pq_dirac and pq_ibp |
 | pq_ee_hard | partial | ee_hard.lean | hard photon radiation: the recoiling mass, the boosted cut, the collinear variables without cancellation, the sampling densities' norm; the cross sections are Monte Carlo estimates, checked against pq_ee_born's soft and helicity-flip limits and against SANC, CalcHEP and WHIZARD |
 | pq_ee_line | partial | ee_hard.lean | the denominators after an emission; the amplitudes are numerical, tested for gauge invariance through the cross sections' limits |
