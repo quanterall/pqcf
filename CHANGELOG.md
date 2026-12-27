@@ -33,6 +33,9 @@ the public API is additive.
 
 ### Added
 
+- **Reports**: a preprint (PDF, LaTeX, Markdown) for each of the 12 SANC papers that PQCF has recalculated, with every
+  number compared, the open differences, the misprints found and the commands to reproduce it: [docs/reports](docs/reports/README.md). `docs/reports/build.escript`
+  makes them from their sources and the comparison data.
 - **`pq_matching`: minimum-weight decoding with a proof of optimality** (decision record
   [Q6](docs/decisions/Q6-decoding.md)): Edmonds' matching in integers on the decoding graph of a Stim error model. Each correction
   comes with a packing of odd cuts that bounds the weight of every other one.

@@ -2,7 +2,8 @@
 
 PQCF's `pq_ee_born` against the Born columns of seven papers of the SANC group, and `pq_ee_hard` against their cross sections
 with a hard photon, and `pq_ee_qed` against the QED corrections for γγ, γZ and ZZ. `pq_ee_weak` has the weak corrections
-for γγ. The weak corrections and the QED ones of the other processes are not computed here.
+for γγ, γZ, ZZ and ZH. The virtual corrections of the other processes are not computed here. A report on each paper, with the commands
+to reproduce it: [docs/reports](../../docs/reports/README.md).
 
 - *One-loop electroweak radiative corrections to polarized Bhabha scattering*,
   [arXiv:1801.00125](https://arxiv.org/abs/1801.00125)
@@ -77,9 +78,9 @@ values (S) with CalcHEP's (C) and WHIZARD's (W); PQCF's are Monte Carlo estimate
 | | 250 | -1, -1 | 2.51(1) | 2.53(1) | 2.53(1) | 2.539(6) |
 | | 500 | -1, -1 | 0.74(1) | 0.76(1) | 0.76(1) | 0.764(6) |
 | | 1000 | -1, -1 | 0.202(1) | 0.206(1) | 0.206(1) | 0.211(5) |
-| γγγ, pb | 250 | 0, 0 | 4.467(2) | 4.465(1) | 4.465(1) | 4.4655(11) |
-| | 500 | 0, 0 | 1.177(1) | 1.177(1) | 1.180(1) | 1.1777(2) |
-| | 1000 | 0, 0 | 0.3095(1) | 0.3096(1) | 0.3097(1) | 0.30969(4) |
+| γγγ, pb | 250 | 0, 0 | 4.467(2) | 4.465(1) | 4.465(1) | 4.4656(4) |
+| | 500 | 0, 0 | 1.177(1) | 1.177(1) | 1.180(1) | 1.17752(7) |
+| | 1000 | 0, 0 | 0.3095(1) | 0.3096(1) | 0.3097(1) | 0.30966(2) |
 | μ⁺μ⁻γ, fb | 250 | -1, 1 | 11263(1) | 11294(2) | 11261(2) | 11263(5) |
 | | 250 | -1, -1 | 169.0(1) | 169.8(1) | 167.3(1) | 169.05(19) |
 | | 500 | -1, 1 | 2899(1) | 2905(1) | 2900(1) | 2898.9(1.0) |
@@ -104,8 +105,7 @@ values (S) with CalcHEP's (C) and WHIZARD's (W); PQCF's are Monte Carlo estimate
   PQCF: 96.7.
 - **The polarisation's sign**: in the table of μ⁺μ⁻γ the columns are P(e⁻), P(e⁺) in this order, in that of γγZ P(e⁺), P(e⁻).
 
-Points per copy, 8 copies: 40000 (ZHγ, ZZγ), 200000 (γγZ), 400000 (μ⁺μ⁻γ, e⁻e⁻γ), 500000 (e⁺e⁻γ); γγγ two runs of 16 copies
-of 1000000.
+Points per copy, 8 copies: 40000 (ZHγ, ZZγ), 200000 (γγZ), 400000 (μ⁺μ⁻γ, e⁻e⁻γ), 500000 (e⁺e⁻γ); γγγ 4000000.
 
 ## QED corrections
 
@@ -116,17 +116,17 @@ Carlo error from the hard photons, given in the second column. The polarisations
 | | | 0, 0 | 1, -1 | -1, 1 | -0.8, 0.3 | 0.8, -0.3 | -0.8, 0 | 0.8, 0 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | γZ, 250 GeV | SANC | 7.63 | 7.52 | 7.50 | 7.57 | 7.60 | 7.61 | 7.65 |
-| | PQCF, ±0.047 | 7.63 | 7.50 | 7.50 | 7.57 | 7.60 | 7.61 | 7.66 |
+| | PQCF, ±0.007 | 7.639 | 7.513 | 7.513 | 7.577 | 7.609 | 7.620 | 7.666 |
 | γZ, 500 GeV | SANC | 7.35 | 7.21 | 7.20 | 7.26 | 7.33 | 7.33 | 7.40 |
-| | PQCF, ±0.039 | 7.33 | 7.18 | 7.18 | 7.26 | 7.30 | 7.31 | 7.37 |
+| | PQCF, ±0.006 | 7.358 | 7.202 | 7.202 | 7.282 | 7.322 | 7.335 | 7.393 |
 | γZ, 1000 GeV | SANC | 7.56 | 7.38 | 7.39 | 7.51 | 7.52 | 7.55 | 7.58 |
-| | PQCF, ±0.042 | 7.56 | 7.41 | 7.41 | 7.49 | 7.53 | 7.54 | 7.60 |
+| | PQCF, ±0.007 | 7.574 | 7.416 | 7.416 | 7.497 | 7.537 | 7.550 | 7.608 |
 | ZZ, 250 GeV | SANC | -1.36 | -1.39 | -1.39 | -1.38 | -1.37 | -1.37 | -1.34 |
-| | PQCF, ±0.006 | -1.36 | -1.39 | -1.39 | -1.38 | -1.37 | -1.37 | -1.35 |
+| | PQCF, ±0.004 | -1.361 | -1.388 | -1.388 | -1.376 | -1.362 | -1.368 | -1.348 |
 | ZZ, 500 GeV | SANC | 9.49 | 9.32 | 9.32 | 9.40 | 9.49 | 9.46 | 9.58 |
-| | PQCF, ±0.030 | 9.50 | 9.32 | 9.32 | 9.40 | 9.49 | 9.46 | 9.58 |
+| | PQCF, ±0.021 | 9.515 | 9.338 | 9.338 | 9.418 | 9.508 | 9.472 | 9.600 |
 | ZZ, 1000 GeV | SANC | 15.90 | 15.58 | 15.59 | 15.73 | 15.89 | 15.82 | 16.06 |
-| | PQCF, ±0.057 | 15.93 | 15.61 | 15.61 | 15.76 | 15.92 | 15.86 | 16.09 |
+| | PQCF, ±0.077 | 15.949 | 15.626 | 15.626 | 15.772 | 15.935 | 15.871 | 16.103 |
 
 γZ: [arXiv:2111.11490](https://arxiv.org/abs/2111.11490), |cos θ| < 0.9 for the Z and at least one photon.
 ZZ: [arXiv:2401.13402](https://arxiv.org/abs/2401.13402), no cut.
@@ -134,24 +134,25 @@ ZZ: [arXiv:2401.13402](https://arxiv.org/abs/2401.13402), no cut.
 | | | 0, 0 | 0.8, 0.3 | -0.8, 0.3 |
 | --- | --- | --- | --- | --- |
 | γγ, 250 GeV | SANC | 6.42(4) | 6.48(1) | 6.32(2) |
-| | PQCF, ±0.038 | 6.44 | 6.54 | 6.38 |
+| | PQCF, ±0.008 | 6.399 | 6.498 | 6.339 |
 | γγ, 500 GeV | SANC | 6.67(2) | 6.72(2) | 6.62(2) |
-| | PQCF, ±0.019 | 6.72 | 6.82 | 6.66 |
+| | PQCF, ±0.006 | 6.688 | 6.787 | 6.627 |
 | γγ, 1000 GeV | SANC | 6.90(2) | 7.00(2) | 6.90(4) |
-| | PQCF, ±0.014 | 7.01 | 7.10 | 6.95 |
+| | PQCF, ±0.006 | 6.976 | 7.075 | 6.916 |
 
 γγ: [arXiv:2211.11467](https://arxiv.org/abs/2211.11467), at least two photons with |cos θ| < 0.9.
 
 - **The virtual part is derived in PQCF**, not taken from the papers: [one_loop/interference.erl](one_loop/interference.erl) takes
   the traces in d dimensions with `pq_dirac`, reduces the integrals with `pq_ibp` and writes the coefficients to
   `src/pq_ee_qed_table.erl`. The poles in d - 4 cancel, and for γγ the known closed form comes out to 10⁻⁹.
-- **γZ and ZZ agree** within the errors, 1.0 combined errors at most over 42 values.
-- **γγ is an open difference**: PQCF is above SANC by 0.02 to 0.06 at 250 GeV, 0.04 to 0.10 at 500 GeV and 0.05 to 0.11 at
-  1 TeV, there about four combined errors for two of the three polarisations. Part of it is the hard cross section γγγ: at 1 TeV
-  SANC's 0.3095(1) pb is below WHIZARD's 0.3097(1) and PQCF's 0.30969(4) by 0.07 % of the Born cross section, and its own last
-  digit is 0.04 %. The virtual and soft part has no counterpart in the paper's tables to compare with.
+- **ZZ agrees** within 1.1 combined errors for all 21 values. **γZ agrees** to 0.04: 18 of 21 values are within two combined errors; at
+  1 TeV PQCF is 0.01 to 0.04 higher.
+- **γγ is an open difference**: six of nine values agree within 1.4 combined errors, three (one at 500 GeV, two at 1 TeV) are 0.07 to 0.08
+  higher in PQCF, 3.2 to 3.6 combined errors. At 1 TeV most of it may be the hard cross section γγγ: SANC's 0.3095(1) pb is below
+  WHIZARD's 0.3097(1) and PQCF's 0.30966(2) by 0.06(4) % of the Born cross section. The virtual and soft part has no counterpart in the
+  paper's tables to compare with.
 
-Points per copy, 8 copies: 1000000 (γγ), 500000 (γZ), 200000 (ZZ).
+Points per copy, 8 copies: 4000000 (γγ, γZ), 200000 (ZZ).
 
 ## Weak corrections
 

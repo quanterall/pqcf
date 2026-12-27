@@ -1,0 +1,150 @@
+title: Polarised e⁺e⁻ → γZ recalculated: lowest order, hard photons, QED and weak corrections of arXiv:2111.11490
+date: 2026-12-27
+source: 2111.11490
+keywords: electroweak corrections, polarised beams, electron-positron collider, SANC, PQCF, reproduction, photon and Z production
+abstract: We recalculate the cross sections of e⁺e⁻ → γZ with polarised beams published by the SANC group [@2111.11490], with all parts of the one-loop correction derived anew in PQCF. All 21 lowest-order values and all 21 weak corrections agree within the printed error, for energies of 250, 500 and 1000 GeV and seven combinations of beam polarisations. The 21 QED corrections agree to 0.04 % of the lowest-order cross section, 18 of them within two errors. The results in the Gμ scheme agree as well. Only one value is in doubt: a small hard-photon cross section at 1 TeV, 0.202 pb, which by symmetry must equal another in the same table, 0.206 pb.
+
+# Introduction
+
+The production of a photon with a Z boson tests the couplings among the neutral gauge bosons, which are absent in the Standard Model at lowest order. The SANC group has published its cross section with complete one-loop electroweak corrections and polarised beams [@2111.11490], and gives the QED and the weak corrections separately. This makes the paper a strong test: each part can be compared on its own.
+
+# What is compared
+
+- **Compared**: the lowest order, the QED and the weak corrections (21 values each), the hard-photon cross sections of SANC, CalcHEP and WHIZARD (12 values each), and the weak corrections in the Gμ scheme (3 values).
+- **Not compared**: the angular distributions and the left-right asymmetry, which the paper gives as figures.
+
+# Method
+
+The calculation is written in Erlang and does not use SANC, CalcHEP or WHIZARD. The input parameters are those the paper prints, unless stated otherwise below. The Z and at least one photon have |cos θ| < 0.9; the hard-photon table is calculated without such a cut.
+
+**Lowest order** (module pq_ee_born). The electron is massless, so only its left- and right-handed couplings appear, and each polarised cross section is a sum over the beams' helicities weighted with (1 ± P(1))(1 ± P(2))/4. The remaining integral over the scattering angle is done numerically in double precision. The amplitude is that of Brown and Mikaelian [@brown].
+
+**Hard photons** (pq_ee_hard). The amplitudes with one more photon are computed at tree level with the electron's mass kept everywhere: in the spinors, the propagators and the phase space. Photons along a beam therefore need no special treatment, and cross sections for equal helicities, which exist by the mass alone, come out with the others. The phase space is sampled with lattices in five variables; each has 8 copies with independent random shifts, and their spread is the error in brackets. Here ω is 10⁻⁴ of the beam energy.
+
+**QED corrections** (pq_ee_qed). The virtual photon on the electron line, soft photons below an energy ω and the hard photons above it. The virtual part is derived in PQCF: traces in d dimensions, then reduction to master integrals. The collinear logarithms are fixed by the known result for a neutral current [@dy]. The poles in d − 4 cancel.
+
+**Weak corrections** (pq_ee_weak_gz) use the on-shell scheme with α(0) and the conventions of Denner [@denner]. The Z and W between the electron's lines and on the outer Z are derived in PQCF. The self-energies have all fermions, and the fermion triangles γ*, Z* → γZ are included; they are 0.1 % at 250 and 500 GeV.
+
+# Results
+
+@born 2111.11490 | Z gamma | Lowest-order cross sections. P(1) is the electron's polarisation, P(2) the positron's.
+
+@hard gamma_z | pb | 1 | Cross sections with a second, hard photon. SANC, CalcHEP and WHIZARD as published.
+
+@qed gamma_z | ## QED corrections | The QED correction in per cent of the lowest-order cross section, for P(1), P(2) as in the head. The printed error is 0.01; that of PQCF, common to a row, is given with ±.
+
+@md comparison/ee/README.md | ### e⁺e⁻ → γZ | * | * | 0.12,0.08,0.07,0.07,0.08,0.085,0.085,0.085,0.085 | The weak correction in per cent of the lowest-order cross section. The printed error is 0.01.
+
+In the Gμ scheme the cross sections of the paper's Table 3 give weak corrections of −3.706, −7.406 and −13.838 % at the three energies. PQCF has −3.707, −7.406 and −13.841 %.
+
+# A value that breaks a symmetry
+
+Exchanging particles with antiparticles together with a reflection (CP) turns an electron and a positron of helicity −1, −1 into a pair of helicity 1, 1. The total cross sections for the two must therefore be equal. In the hard-photon table SANC's values at 1 TeV are 0.202(1) and 0.206(1) pb. CalcHEP and WHIZARD have 0.206(1) for both, and PQCF 0.206 with a larger error. The value 0.202 is probably a statistical fluctuation larger than its stated error. Its effect is small: equal helicities make up about 3 % of the hard-photon cross section of unpolarised beams, and the deviation is 2 % of one of the two values.
+
+# How the calculation is checked
+
+- The poles in d − 4 cancel for both helicities, for any masses of the W, the top quark and the Higgs boson.
+- Far above the Z mass, γZ with a photon's couplings goes over to γγ, for which the QED correction is known in closed form and comes out to 10⁻⁹.
+- The QED correction does not depend on ω.
+- Lean 4, a proof assistant, checks the algebra on which the programs rely, for all values of the variables: the dependence on the polarisations, the couplings, and the statements that the evaluation of the QED and weak corrections uses [@lean]. It does not certify the numbers in the tables, which are double-precision or Monte Carlo results.
+
+# Limitations
+
+- This is a comparison of numbers. Agreement shows that two calculations made separately give the same result for the same input; it does not show that the input or the model describes nature.
+- Where the two differ, this report says which checks PQCF's value has passed. The differences have not yet been discussed with the authors.
+- The text was written by an AI system from the calculations and has not been reviewed by a specialist.
+- The weak corrections with α(0) depend on effective light-quark masses (0.062, 0.083 and 0.215 GeV here), which stand for the hadronic vacuum polarisation.
+- PQCF's QED corrections have a Monte Carlo error of up to 0.007 %, below the printed one of 0.01 %.
+
+# How to reproduce the results
+
+## What you need
+
+A Linux machine with git, Erlang/OTP 27 and rebar3. Nothing else is needed for the numbers: no SANC, CalcHEP, WHIZARD or CAIN, no Python and no Rust. (Without Rust the build prints that it skips the native library, which these calculations do not use.) The commands below were run in a new clone at the commit given.
+
+@code
+git clone https://github.com/quanterall/pqcf.git
+cd pqcf
+git checkout d7487ac
+rebar3 compile
+
+All further commands are run in this folder. Without the checkout the newest version is used, which should give the same numbers.
+
+## Input parameters
+
+@inline 0.42,0.42 | The input of the calculation.
+quantity | value
+fine structure constant α(0) | 1/137.03599976
+W mass | 80.4514958 GeV
+Z mass | 91.1876 GeV
+Z width | 2.49977 GeV
+Higgs mass | 125 GeV
+electron mass (hard photons) | 0.51099907 MeV
+light quarks u, d, s | 0.062, 0.083, 0.215 GeV
+c, b quarks | 1.5, 4.7 GeV
+cut, except in Table 2 | |cos θ| < 0.9 for the Z and at least one photon
+least photon energy ω | 10⁻⁴ √s/2
+
+The masses of the other fermions are those of pq_ew:parameters().
+
+## The commands
+
+**Table 1, the lowest order**
+
+@code
+escript comparison/ee/born.escript all | grep 2111.11490
+
+The script has no parameters but "all", which prints every value; without it only those outside the printed error appear. The input is in comparison/ee/born.config: for each paper the constants, the cut and the published values. It takes about a second. Each line gives the paper, the process, the energy, the polarisations {P(1), P(2)}, the published value with its error, and PQCF's value.
+
+**Table 2, the hard photons**
+
+@code
+escript comparison/ee/hard.escript gamma_z 200000 1
+
+The arguments are PROCESS, POINTS and SEED. POINTS is the number of points in each of 8 copies of the sampling lattice, SEED the start of the random numbers. With the same POINTS and SEED (default 1) the result is the same to the last digit. Another SEED gives a statistically independent value; the error falls with more points. The photon's least energy ω is 10⁻⁴ √s/2. Each line gives the energy, the polarisations, and the cross section in pb with its error.
+
+**Table 3, the QED corrections**
+
+@code
+escript comparison/ee/qed.escript gamma_z 4000000 1
+
+The arguments are PROCESS, POINTS and SEED as for the hard photons. Each line gives the lowest-order cross section and the QED correction in per cent of it, with its Monte Carlo error. With 4000000 points it takes several minutes on six cores; 200000 give a first check in less than a minute, with a larger error.
+
+**Table 4, the weak corrections**
+
+@code
+escript comparison/ee/weak.escript | grep -A 7 "gamma Z"
+
+The script has no parameters. The head of each block has the unpolarised correction in the Gμ scheme. These integrals have no random numbers.
+
+## Another energy, polarisation or parameter
+
+Every number can be computed alone. pq_ee_weak:delta takes the process, the energy in GeV, the polarisations {P(1), P(2)} and the options; scheme => gmu gives the Gμ scheme. For example, the weak correction at 500 GeV for fully polarised beams:
+
+@code
+erl -noshell -pa _build/default/lib/pq/ebin -eval '
+P = #{alpha => 1 / 137.03599976, mw => 80.451495, mz => 91.1876, mh => 125.0},
+X = pq_ee_weak:delta(gamma_z, 500, {-1, 1}, #{cos_max => 0.9, parameters => P}),
+io:format("~.3f %~n", [X]),
+halt().'
+
+This prints −10.118 %, where −10.12(1) is published.
+
+## The Lean 4 certificates
+
+This part needs Docker, about 12 GB of disk and 16 GB of memory; the image takes 15 to 30 minutes to build the first time.
+
+@code
+git clone https://github.com/quanterall/erlang-lean4.git ../erlang-lean4
+docker build -t lean-check ../erlang-lean4/docker
+LEAN_CHECK_SRC=../erlang-lean4 sh examples/lean/certify_all.sh \
+    ee_born.lean ee_hard.lean ee_qed.lean \
+    ee_weak_gz.lean
+
+Every theorem must be reported as valid, and the last line must be "summary: 4 of 4 certificates valid".
+
+The published values with their inputs, and the points and seeds of the Monte Carlo runs, are in the same folder [@ee].
+
+# Conclusion
+
+Two calculations made separately agree for every table of the paper, polarised beams included, apart from one small hard-photon value. For the stated input, the published corrections are confirmed at the level of their printed error.

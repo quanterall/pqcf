@@ -1,0 +1,172 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[utf8]{inputenc}\usepackage[T1]{fontenc}\usepackage{lmodern}\usepackage{mathptmx}\usepackage{textcomp}\makeatletter\begingroup\catcode39=13 \gdef\straight{\catcode39=13 \def'{\textquotesingle}}\endgroup\g@addto@macro\@noligs{\straight}\makeatother\usepackage[margin=2.2cm]{geometry}
+\usepackage{amsmath,amssymb,booktabs,longtable,array,xcolor}\usepackage[font=small,labelfont=bf]{caption}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\setlength{\emergencystretch}{3em}
+\title{\textbf{The process \ensuremath{\gamma}\ensuremath{\gamma} \ensuremath{\rightarrow} ZZ in SANC recalculated: the cross-section components of arXiv:1709.05978}}
+\author{Quanterall}
+\date{2026-12-27\\ \small Preprint. Calculated with PQCF; the text was written by an AI system from the calculations and is not yet reviewed by a specialist}
+\begin{document}\maketitle
+\begin{abstract}
+We recalculate the cross section of \ensuremath{\gamma}\ensuremath{\gamma} \ensuremath{\rightarrow} ZZ and its polarisation components published by the SANC group \cite{p1}. The paper gives four components as curves, which we read from the figures' files and compare at 12 energies each. Two agree to 0.05 \% of the curve's maximum, one to 0.2 \% and one to 1.2 \%. The formulas printed for the cross sections have the flux factors of \ensuremath{\gamma}\ensuremath{\gamma} \ensuremath{\rightarrow} \ensuremath{\gamma}Z, not those of \ensuremath{\gamma}\ensuremath{\gamma} \ensuremath{\rightarrow} ZZ; the curves follow the right ones.
+\end{abstract}
+\noindent\textbf{Keywords:} light-by-light scattering, photon collider, polarised photons, SANC, SANCphot, PQCF, reproduction, Z pairs, Higgs boson
+
+\section{Introduction}
+A photon pair can turn into two Z bosons through loops of W bosons and charged fermions, and through a Higgs boson that such a loop produces. The SANC group has implemented the process with its own amplitudes \cite{p1} and compared it with the older calculation of Gounaris, Layssac, Porfyriadis and Renard \cite{p2}. PQCF uses the amplitudes of the latter, so the present comparison tests both.
+
+
+\section{What is compared}
+\begin{itemize}
+\item \textbf{Compared}: the components \ensuremath{\sigma}\ensuremath{_{0}}, \ensuremath{\sigma}\ensuremath{_{2}}\ensuremath{_{2}}, \ensuremath{\sigma}\ensuremath{_{3}}\ensuremath{_{3}} and \ensuremath{\sigma}\ensuremath{_{3}} in figures 1 to 4, at a fixed photon-photon energy and for angles from 30° to 150°. \ensuremath{\sigma}\ensuremath{_{0}} is the unpolarised cross section; \ensuremath{\sigma}\ensuremath{_{2}}\ensuremath{_{2}} belongs to the circular polarisation of both photons, \ensuremath{\sigma}\ensuremath{_{3}} to the linear polarisation of one, and \ensuremath{\sigma}\ensuremath{_{3}}\ensuremath{_{3}} to that of both.
+\item \textbf{Not compared}: the analytical expressions for the form factors and helicity amplitudes, term by term.
+\end{itemize}
+
+\section{Method}
+\textbf{The amplitudes} (pq\_lbl\_zz) are those of Gounaris, Layssac, Porfyriadis and Renard \cite{p2}. No misprint was found in them.
+
+
+\textbf{The loop integrals} (pq\_loop64) are closed forms in double precision, written so that they stay accurate for light particles in the loop, and tested against PQCF's integration at arbitrary precision.
+
+
+\textbf{The input} is not stated in the paper. With that of the group's earlier paper on \ensuremath{\gamma}\ensuremath{\gamma} \ensuremath{\rightarrow} \ensuremath{\gamma}Z \cite{p3}, MW = 80.22 GeV, a top quark of 120 GeV and \ensuremath{\alpha} = 1/128, and a Higgs mass of 125 GeV, PQCF gives the curves.
+
+
+\textbf{The published values} were read from the coordinates in the figures' EPS files, not from the printed picture.
+
+
+\section{Results}
+{\small\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.160\textwidth}>{\raggedright\arraybackslash}p{0.120\textwidth}>{\raggedright\arraybackslash}p{0.200\textwidth}>{\raggedright\arraybackslash}p{0.200\textwidth}@{}}
+\caption{The four components. The difference is the largest at any point, in per cent of the curve's maximum; the ratio is the mean over the points.}\\\toprule
+\textbf{component} & \textbf{points} & \textbf{largest difference} & \textbf{mean ratio PQCF / published} \\\midrule
+\endfirsthead\toprule
+\textbf{component} & \textbf{points} & \textbf{largest difference} & \textbf{mean ratio PQCF / published} \\\midrule
+\endhead\bottomrule\endfoot
+{}\ensuremath{\sigma}\ensuremath{_{0}} & 12 & 0.05 \% & 0.9999 \\
+{}\ensuremath{\sigma}\ensuremath{_{2}}\ensuremath{_{2}} & 12 & 0.18 \% & 0.9998 \\
+{}\ensuremath{\sigma}\ensuremath{_{3}}\ensuremath{_{3}} & 12 & 0.05 \% & 1.0001 \\
+{}\ensuremath{\sigma}\ensuremath{_{3}} & 12 & 1.23 \% & 1.0074 \\
+\end{longtable}}
+
+\section{The printed flux factors}
+The paper prints the cross sections with \ensuremath{\beta} = 1 \ensuremath{-} MZ²/s and the factor 1/(64\ensuremath{\pi}s). These belong to \ensuremath{\gamma}\ensuremath{\gamma} \ensuremath{\rightarrow} \ensuremath{\gamma}Z, with one massive and two different final particles. For two Z bosons they are \ensuremath{\beta} = \ensuremath{\surd}(1 \ensuremath{-} 4MZ²/s) and 1/(128\ensuremath{\pi}s), the latter for equal particles. The curves follow the second pair, as PQCF does. The text, not the calculation, needs the correction.
+
+
+\section{The older calculation}
+PQCF also compares the six components plotted in the older paper \cite{p2}. Five agree to 0.2 to 2.4 \%. The sixth, \ensuremath{\sigma}\ensuremath{_{3}}\ensuremath{_{3}}', differs by up to 19 \% below 400 GeV: near 300 GeV it is 1.29 fb there and 1.53 fb here. No mass of the top quark or the Higgs boson that we tried gives the published value. SANC does not plot this component. A value from SANC would decide the question.
+
+
+\section{How the calculation is checked}
+\begin{itemize}
+\item The loop integrals with two massive legs agree with PQCF's arbitrary-precision ones.
+\item All 18 amplitudes of a heavy scalar and of a heavy vector-coupled fermion fall like 1/m\ensuremath{^{4}}. For a massless Z the W's and the fermions' amplitudes are those of \ensuremath{\gamma}\ensuremath{\gamma} \ensuremath{\rightarrow} \ensuremath{\gamma}\ensuremath{\gamma}.
+\item The same amplitudes give the totals of SANCphot for a photon collider \cite{p4}, eight of nine within about one published error.
+\item Lean 4, a proof assistant, checks the algebra of the loop integrals with two masses \cite{p5}. It does not certify the numbers in the table.
+\end{itemize}
+
+\section{Limitations}
+\begin{itemize}
+\item This is a comparison of numbers. Agreement shows that two calculations made separately give the same result for the same input; it does not show that the input or the model describes nature.
+\item Where the two differ, this report says which checks PQCF's value has passed. The differences have not yet been discussed with the authors.
+\item The text was written by an AI system from the calculations and has not been reviewed by a specialist.
+\item The input of the paper is inferred, not known. That one choice gives all four curves supports it.
+\item Values read from figures limit the test.
+\end{itemize}
+
+\section{How to reproduce the results}
+\subsection{What you need}
+
+A Linux machine with git, Erlang/OTP 27 and rebar3. Nothing else is needed for the numbers: no SANC, CalcHEP, WHIZARD or CAIN, no Python and no Rust. (Without Rust the build prints that it skips the native library, which these calculations do not use.) The commands below were run in a new clone at the commit given.
+
+
+{\footnotesize\begin{verbatim}
+git clone https://github.com/quanterall/pqcf.git
+cd pqcf
+git checkout d7487ac
+rebar3 compile
+\end{verbatim}}
+
+
+All further commands are run in this folder. Without the checkout the newest version is used, which should give the same numbers.
+
+
+\subsection{Input parameters}
+{\small\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.420\textwidth}>{\raggedright\arraybackslash}p{0.420\textwidth}@{}}
+\caption{The input of the calculation.}\\\toprule
+\textbf{quantity} & \textbf{value} \\\midrule
+\endfirsthead\toprule
+\textbf{quantity} & \textbf{value} \\\midrule
+\endhead\bottomrule\endfoot
+{}\ensuremath{\alpha} & 1/128 \\
+{}W, Z mass & 80.22, 91.173 GeV \\
+{}top, bottom quark & 120, 5 GeV \\
+{}all other fermions & 0.1 GeV \\
+{}Higgs mass & 125 GeV \\
+{}angles & 30° \ensuremath{<} \ensuremath{\theta} \ensuremath{<} 150° in the photons' centre of mass \\
+{}integration & 16 Gauss-Legendre nodes \\
+\end{longtable}}
+\subsection{The commands}
+
+\textbf{Table 1}
+
+
+{\footnotesize\begin{verbatim}
+escript comparison/lbl/components.escript | grep sanc_zz
+escript comparison/lbl/components.escript points | grep sanc_zz
+\end{verbatim}}
+
+
+The first command prints one line per curve: its name, the number of points, the largest difference in per cent of the curve's maximum, and the mean ratio of PQCF to the published values. The word \textquotedbl{}points\textquotedbl{} prints every point. There are no random numbers, and it takes seconds. In the names, s0, s22, s33 and s3 are the components. The curves of the older paper are those named gounaris\_zz. The values read from the figures are in comparison/lbl/curves.config.
+
+
+\subsection{Another energy, polarisation or parameter}
+
+The components at one angle are given by pq\_lbl\_zz:cross\_sections; its arguments are the squared energy in GeV², the cosine of the angle, and the parameters. At 300 GeV and 90°:
+
+
+{\footnotesize\begin{verbatim}
+erl -noshell -pa _build/default/lib/pq/ebin -eval '
+L = 0.1, U = 2 / 3, D = 1 / 3,
+F = [{L,1,1.0}, {L,1,1.0}, {L,1,1.0}, {L,3,U}, {L,3,D}, {L,3,U}, {L,3,D}, {120.0,3,U}, {5.0,3,D}],
+P = #{alpha => 1 / 128, mw => 80.22, mz => 91.173, mh => 125.0, fermions => F},
+X = maps:get(s0, pq_lbl_zz:cross_sections(300 * 300, 0.0, P)),
+io:format("~.4f fb~n", [X]),
+halt().'
+\end{verbatim}}
+
+
+This prints 28.2594 fb for the derivative with respect to the cosine.
+
+
+\subsection{The Lean 4 certificates}
+
+This part needs Docker, about 12 GB of disk and 16 GB of memory; the image takes 15 to 30 minutes to build the first time.
+
+
+{\footnotesize\begin{verbatim}
+git clone https://github.com/quanterall/erlang-lean4.git ../erlang-lean4
+docker build -t lean-check ../erlang-lean4/docker
+LEAN_CHECK_SRC=../erlang-lean4 sh examples/lean/certify_all.sh \
+    light_by_light_zz.lean
+\end{verbatim}}
+
+
+Every theorem must be reported as valid, and the last line must be \textquotedbl{}summary: 1 of 1 certificates valid\textquotedbl{}.
+
+
+The published values are in the same folder \cite{p6}.
+
+
+\section{Conclusion}
+SANC's components of \ensuremath{\gamma}\ensuremath{\gamma} \ensuremath{\rightarrow} ZZ are confirmed, and with them the older amplitudes that PQCF uses. The printed flux factors should be corrected, and a value for \ensuremath{\sigma}\ensuremath{_{3}}\ensuremath{_{3}}' would settle an open difference with the older paper.
+
+
+\begin{thebibliography}{99}\small
+\bibitem{p1} D. Bardin, S. Bondarenko, P. Christova, L. Kalinovskaya, W. von Schlippe, E. Uglov. SANC: the process \ensuremath{\gamma}\ensuremath{\gamma} \ensuremath{\rightarrow} ZZ (2017). \href{https://arxiv.org/abs/1709.05978}{arXiv:1709.05978}.
+\bibitem{p2} G. J. Gounaris, J. Layssac, P. I. Porfyriadis, F. M. Renard. The \ensuremath{\gamma}\ensuremath{\gamma} \ensuremath{\rightarrow} ZZ process and the search for virtual SUSY effects at a \ensuremath{\gamma}\ensuremath{\gamma} collider. Eur. Phys. J. C 13, 79 (2000). \href{https://arxiv.org/abs/hep-ph/9909243}{arXiv:hep-ph/9909243}.
+\bibitem{p3} D. Bardin, L. Kalinovskaya, E. Uglov. Z\ensuremath{\gamma}\ensuremath{\gamma}\ensuremath{\gamma} \ensuremath{\rightarrow} 0 processes in SANC (2012). \href{https://arxiv.org/abs/1212.3105}{arXiv:1212.3105}.
+\bibitem{p4} S. Bondarenko, L. Kalinovskaya, A. Sapronov. Monte-Carlo tool SANCphot for polarized \ensuremath{\gamma}\ensuremath{\gamma} collision simulation (2022). \href{https://arxiv.org/abs/2201.04350}{arXiv:2201.04350}.
+\bibitem{p5} Quanterall. The Lean 4 certificates of PQCF, with what each one covers. \href{https://github.com/quanterall/pqcf/blob/main/examples/lean/certificates/MANIFEST.md}{certificates/MANIFEST.md}.
+\bibitem{p6} Quanterall. PQCF's comparison with SANCphot and earlier papers on light-by-light scattering: all tables, scripts and input. \href{https://github.com/quanterall/pqcf/blob/main/comparison/lbl/README.md}{comparison/lbl}.
+\end{thebibliography}
+\end{document}

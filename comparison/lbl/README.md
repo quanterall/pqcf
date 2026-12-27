@@ -3,7 +3,8 @@
 γγ → γγ, γγ → γZ and γγ → ZZ at one loop in the Standard Model, with both photons made by scattering laser light off polarised electron
 beams: PQCF's `pq_compton` (the photon beams), `pq_lbl` (γγ → γγ, and the
 convolution), `pq_lbl_z` (γγ → γZ), `pq_lbl_zz` (γγ → ZZ) and `pq_loop64` (the loop integrals) against the
-published totals of SANCphot, a Fortran and C++ Monte Carlo program.
+published totals of SANCphot, a Fortran and C++ Monte Carlo program. A report on each paper, with the commands to reproduce it:
+[docs/reports](../../docs/reports/README.md).
 
 - S. G. Bondarenko, L. V. Kalinovskaya, A. A. Sapronov, *Monte-Carlo tool SANCphot for polarized γγ collision
   simulation*, [arXiv:2201.04350](https://arxiv.org/abs/2201.04350): tables 1, 2 and 3, all three polarisation sets.

@@ -1,0 +1,34 @@
+# Reports
+
+One report for each paper that PQCF has recalculated: what was compared, the numbers side by side, the differences, the checks and the
+limits. The layout is that of the preprints written by our research swarm, whose module `rse_doc` writes the PDF, LaTeX and Markdown
+files. Each report has a section "How to reproduce the results" with the commands, their parameters,
+the input and what is printed; all these commands were run in a new clone. All reports are preprints: the text was written by an AI system from the calculations and is not yet reviewed by a specialist.
+
+## SANC
+
+| paper | process | result |
+| --- | --- | --- |
+| [1212.3105](sanc/arXiv_1212.3105_Zggg.pdf) | γγ → γZ | 11 curves agree to about 1 % or better |
+| [1709.05978](sanc/arXiv_1709.05978_ggZZ.pdf) | γγ → ZZ | 4 curves agree to about 1 % or better; the printed flux factors are those of γZ |
+| [1801.00125](sanc/arXiv_1801.00125_bhabha.pdf) | e⁺e⁻ → e⁺e⁻ | lowest order and hard photons agree, with M_Z = 91.1867 GeV instead of the printed 91.1876 |
+| [1812.10965](sanc/arXiv_1812.10965_ZH.pdf) | e⁺e⁻ → ZH | agrees at 250 GeV; 0.15 to 0.18 % lower at 1 TeV, open; one misprint |
+| [2005.04748](sanc/arXiv_2005.04748_lepton_pairs.pdf) | e⁺e⁻ → μ⁺μ⁻ | lowest order and hard photons agree; supports SANC where three programs differ |
+| [2111.11490](sanc/arXiv_2111.11490_gammaZ.pdf) | e⁺e⁻ → γZ | lowest order, QED and weak corrections agree; one small hard-photon value in doubt |
+| [2201.04350](sanc/arXiv_2201.04350_SANCphot.pdf) | γγ → γγ, γZ, ZZ | 29 of 33 totals agree to 0.15 % or better; the 4 for γZ with linear polarisation do not |
+| [2203.10538](sanc/arXiv_2203.10538_moller.pdf) | e⁻e⁻, μ⁺μ⁺ | lowest order and hard photons agree; the sign of the μ⁺ polarisation needs a definition |
+| [2211.11467](sanc/arXiv_2211.11467_photon_pairs.pdf) | e⁺e⁻ → γγ | agrees without polarisation, except one QED value by 0.08 %; the polarised weak corrections differ, open |
+| [2401.13402](sanc/arXiv_2401.13402_ZZ.pdf) | e⁺e⁻ → ZZ | all parts agree; one misplaced decimal point |
+| [2409.09640](sanc/arXiv_2409.09640_two_loop.pdf) | γγ → γγ, two loops | all 18 corrections agree in size and are opposite in sign |
+| [2507.06791](sanc/arXiv_2507.06791_realistic_spectra.pdf) | realistic photon beams | analytic spectrum: 10 of 12 agree; simulated beams: 11 % rms |
+
+## Build them
+
+```sh
+rebar3 compile
+RSE_EBIN=/path/to/research_swarm_eagents/_build/default/lib/rse/ebin escript docs/reports/build.escript        # or with a report's name
+```
+
+The sources are the `.src` files. Tables are not typed in where a source for them exists: the builder recomputes the lowest-order values,
+and takes the others from `sanc/data` (output of `comparison/ee/hard.escript` and `qed.escript`) and from the README files in [`comparison`](../../comparison).
+`catalog.json` lists the reports in the form that the research swarm reads as its owner's own work (`OWN_CATALOG`).

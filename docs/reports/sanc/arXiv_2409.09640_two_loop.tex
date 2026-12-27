@@ -1,0 +1,190 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[utf8]{inputenc}\usepackage[T1]{fontenc}\usepackage{lmodern}\usepackage{mathptmx}\usepackage{textcomp}\makeatletter\begingroup\catcode39=13 \gdef\straight{\catcode39=13 \def'{\textquotesingle}}\endgroup\g@addto@macro\@noligs{\straight}\makeatother\usepackage[margin=2.2cm]{geometry}
+\usepackage{amsmath,amssymb,booktabs,longtable,array,xcolor}\usepackage[font=small,labelfont=bf]{caption}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\setlength{\emergencystretch}{3em}
+\title{\textbf{Two-loop QED and QCD corrections to light-by-light scattering recalculated: the sign and size of the results of arXiv:2409.09640}}
+\author{Quanterall}
+\date{2026-12-27\\ \small Preprint. Calculated with PQCF; the text was written by an AI system from the calculations and is not yet reviewed by a specialist}
+\begin{document}\maketitle
+\begin{abstract}
+We recalculate the two-loop QED and QCD corrections to \ensuremath{\gamma}\ensuremath{\gamma} \ensuremath{\rightarrow} \ensuremath{\gamma}\ensuremath{\gamma} at a photon collider published with SANCphot \cite{p1}. All 18 published corrections agree with ours in size, within 0.3 published errors, and all 18 have the opposite sign. Our sign follows from the statement in the original paper on the two-loop amplitudes about its own result, which PQCF reproduces. The QCD values need a strong coupling of 0.1176, not the printed 0.176. The calculation treats the top quark as massless, which is not a good approximation at these energies.
+\end{abstract}
+\noindent\textbf{Keywords:} light-by-light scattering, photon collider, polarised photons, SANC, SANCphot, PQCF, reproduction, two-loop corrections, QCD
+
+\section{Introduction}
+At one loop, light scatters on light through W bosons and charged fermions. At two loops a photon or a gluon is exchanged inside the fermion loop. These amplitudes are known for massless fermions \cite{p2}. The SANC group has added them to its program SANCphot and published the corrections to the total cross sections \cite{p1}.
+
+
+\section{What is compared}
+\begin{itemize}
+\item \textbf{Compared}: the QED and QCD corrections to the total cross section at 250, 500 and 1000 GeV for three polarisation setups, 18 values. The one-loop totals beside them are those of an earlier paper \cite{p3} and are confirmed in our report on it.
+\item \textbf{Not compared}: the distributions.
+\end{itemize}
+
+\section{Method}
+\textbf{The photon beams} (pq\_compton). Laser light of 1.26 eV scatters back from the electron beams, one laser photon per electron, with the known spectrum and polarisation \cite{p4}.
+
+
+\textbf{The one-loop amplitudes} are those of Gounaris, Porfyriadis and Renard \cite{p5}, with W bosons and all charged fermions with their masses.
+
+
+\textbf{The two-loop amplitudes} are the massless ones of Bern and others \cite{p2}, for all charged fermions, the top quark included, as in the paper. They interfere with the one-loop amplitudes, and the correction is this interference relative to the one-loop cross section.
+
+
+Circular: electrons of polarisation 0.8 and laser helicity \ensuremath{-}1 in both beams. Linear: unpolarised electrons and linearly polarised lasers at the azimuth \ensuremath{\pi}/2. Mixed: one beam of each kind. Both final photons pass 30° \ensuremath{<} \ensuremath{\theta} \ensuremath{<} 150° in the laboratory.
+
+
+\section{Results}
+{\small\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.100\textwidth}>{\raggedright\arraybackslash}p{0.130\textwidth}>{\raggedright\arraybackslash}p{0.150\textwidth}>{\raggedright\arraybackslash}p{0.130\textwidth}>{\raggedright\arraybackslash}p{0.150\textwidth}>{\raggedright\arraybackslash}p{0.130\textwidth}@{}}
+\caption{The two-loop corrections in per cent of the one-loop cross section, with \ensuremath{\alpha}s = 0.1176 in PQCF.}\\\toprule
+\textbf{\ensuremath{\surd}s, GeV} & \textbf{polarisation} & \textbf{QED published} & \textbf{QED PQCF} & \textbf{QCD published} & \textbf{QCD PQCF} \\\midrule
+\endfirsthead\toprule
+\textbf{\ensuremath{\surd}s, GeV} & \textbf{polarisation} & \textbf{QED published} & \textbf{QED PQCF} & \textbf{QCD published} & \textbf{QCD PQCF} \\\midrule
+\endhead\bottomrule\endfoot
+{}250 & circular & 0.017(6) & \ensuremath{-}0.0171 & 0.184(6) & \ensuremath{-}0.1822 \\
+{}500 & circular & \ensuremath{-}0.039(3) & 0.0389 & \ensuremath{-}0.415(3) & 0.4149 \\
+{}1000 & circular & \ensuremath{-}0.062(3) & 0.0620 & \ensuremath{-}0.662(3) & 0.6621 \\
+{}250 & linear & \ensuremath{-}0.038(6) & 0.0380 & \ensuremath{-}0.406(6) & 0.4057 \\
+{}500 & linear & \ensuremath{-}0.099(2) & 0.0985 & \ensuremath{-}1.052(2) & 1.0518 \\
+{}1000 & linear & \ensuremath{-}0.087(3) & 0.0868 & \ensuremath{-}0.927(2) & 0.9266 \\
+{}250 & mixed & \ensuremath{-}0.042(6) & 0.0416 & \ensuremath{-}0.444(6) & 0.4444 \\
+{}500 & mixed & \ensuremath{-}0.103(2) & 0.1032 & \ensuremath{-}1.101(2) & 1.1014 \\
+{}1000 & mixed & \ensuremath{-}0.084(2) & 0.0843 & \ensuremath{-}0.900(2) & 0.9003 \\
+\end{longtable}}
+
+\section{The size and the strong coupling}
+Apart from the sign, all 18 values agree within 0.3 published errors. The nine QCD values determine the strong coupling that was used: \ensuremath{\alpha}s = 0.1176(1). The paper prints 0.176, which would give corrections 1.5 times as large. A digit was probably lost.
+
+
+\section{The sign}
+All 18 signs are opposite. Three facts speak for PQCF's sign:
+
+
+\begin{itemize}
+\item The original paper on the two-loop amplitudes \cite{p2} states the effect for one light lepton and angles from 30° to 150°: a decrease of 0.07 \% for photons of equal helicity and an increase of 0.35 \% for opposite ones. PQCF gives \ensuremath{-}0.070 \% and +0.352 \%.
+\item The one-loop amplitudes, in which the W and the fermions interfere, are fixed by the one-loop totals, which agree.
+\item The difference is the same for QED and QCD and for all polarisations, as a wrong relative sign between the one-loop and the two-loop amplitudes would make it.
+\end{itemize}
+
+\section{The massless top quark}
+The published calculation, and ours for the comparison, take the top quark as massless in the two-loop part. At 250 GeV every photon pair has less than 207 GeV, and at 500 GeV less than 414 GeV, while the threshold for top pairs is 348 GeV. The approximation is therefore not justified. Without the top quark the QCD corrections are about two thirds of those in the table. The true value needs the two-loop amplitudes with the quark's mass.
+
+
+\section{How the calculation is checked}
+\begin{itemize}
+\item The result for one light lepton agrees with the original paper, as above.
+\item Lean 4, a proof assistant, checks the interference formula, the couplings, and one two-loop amplitude at 90° in closed form \cite{p6}. It does not certify the numbers in the table.
+\end{itemize}
+
+\section{Limitations}
+\begin{itemize}
+\item This is a comparison of numbers. Agreement shows that two calculations made separately give the same result for the same input; it does not show that the input or the model describes nature.
+\item Where the two differ, this report says which checks PQCF's value has passed. The differences have not yet been discussed with the authors.
+\item The text was written by an AI system from the calculations and has not been reviewed by a specialist.
+\item The two-loop amplitudes are taken from the literature, by SANC and by PQCF. An error in them would not show in this comparison.
+\end{itemize}
+
+\section{How to reproduce the results}
+\subsection{What you need}
+
+A Linux machine with git, Erlang/OTP 27 and rebar3. Nothing else is needed for the numbers: no SANC, CalcHEP, WHIZARD or CAIN, no Python and no Rust. (Without Rust the build prints that it skips the native library, which these calculations do not use.) The commands below were run in a new clone at the commit given.
+
+
+{\footnotesize\begin{verbatim}
+git clone https://github.com/quanterall/pqcf.git
+cd pqcf
+git checkout d7487ac
+rebar3 compile
+\end{verbatim}}
+
+
+All further commands are run in this folder. Without the checkout the newest version is used, which should give the same numbers.
+
+
+\subsection{Input parameters}
+{\small\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.420\textwidth}>{\raggedright\arraybackslash}p{0.420\textwidth}@{}}
+\caption{The input of the calculation.}\\\toprule
+\textbf{quantity} & \textbf{value} \\\midrule
+\endfirsthead\toprule
+\textbf{quantity} & \textbf{value} \\\midrule
+\endhead\bottomrule\endfoot
+{}laser photon energy & 1.26120984 eV \\
+{}fine structure constant \ensuremath{\alpha} & 1/137.035990996 \\
+{}W, Z, Higgs mass & 80.45149, 91.1867, 125 GeV \\
+{}top, bottom, charm quark & 173.8, 4.7, 1.5 GeV \\
+{}u, d, s quark & 0.062, 0.083, 0.215 GeV \\
+{}e, \ensuremath{\mu}, \ensuremath{\tau} & 0.51099907 MeV, 0.105658389 GeV, 1.77705 GeV \\
+{}cut on the angles & 30° \ensuremath{<} \ensuremath{\theta} \ensuremath{<} 150° in the laboratory, both particles \\
+{}strong coupling \ensuremath{\alpha}s & 0.1176 (the paper prints 0.176) \\
+{}fermion masses in the two-loop part & 0, the top quark too \\
+{}circular & Pe = 0.8, laser helicity \ensuremath{-}1, both beams \\
+{}linear & Pe = 0, linear laser polarisation 1 at \ensuremath{\phi} = \ensuremath{\pi}/2, both beams \\
+{}mixed & one circular and one linear beam \\
+{}invariant mass of the pair & above 20 GeV \\
+\end{longtable}}
+\subsection{The commands}
+
+\textbf{Table 1}
+
+
+{\footnotesize\begin{verbatim}
+escript comparison/lbl/totals.escript aa-two-loop
+\end{verbatim}}
+
+
+The script takes no other arguments; it needs about a minute of processor time. There are no random numbers. Each line gives the energy, the polarisation set, and the published value beside PQCF's for the QED and the QCD correction in per cent.
+
+
+\subsection{Another energy, polarisation or parameter}
+
+The two-loop part is switched on by the parameter two\_loop of pq\_lbl: alpha\_s is the strong coupling, alpha\_v the electromagnetic one, fermions the particles in the loop. The correction is the change of the total. For example, the QCD correction at 500 GeV with circular polarisation:
+
+
+{\footnotesize\begin{verbatim}
+erl -noshell -pa _build/default/lib/pq/ebin -eval '
+B = pq_compton:beam(#{energy => 250, laser => 1.26120984, electron_mass => 0.51099907, pe => 0.8, pg => -1}),
+P = pq_lbl:parameters(), F = maps:get(fermions, P),
+T = fun(Q) -> pq_lbl:total(B, B, 500, #{nodes => 32, parameters => Q}) end,
+C = T(P#{two_loop => #{alpha_s => 0.1176, alpha_v => 0.0, fermions => F}}) / T(P) - 1,
+io:format("~.4f %~n", [100 * C]),
+halt().'
+\end{verbatim}}
+
+
+This prints 0.4149 \%, where \ensuremath{-}0.415(3) is published. With alpha\_s =\ensuremath{>} 0.176 one sees the effect of the printed coupling.
+
+
+\subsection{The Lean 4 certificates}
+
+This part needs Docker, about 12 GB of disk and 16 GB of memory; the image takes 15 to 30 minutes to build the first time.
+
+
+{\footnotesize\begin{verbatim}
+git clone https://github.com/quanterall/erlang-lean4.git ../erlang-lean4
+docker build -t lean-check ../erlang-lean4/docker
+LEAN_CHECK_SRC=../erlang-lean4 sh examples/lean/certify_all.sh \
+    light_by_light.lean light_by_light_two_loop.lean
+\end{verbatim}}
+
+
+Every theorem must be reported as valid, and the last line must be \textquotedbl{}summary: 2 of 2 certificates valid\textquotedbl{}.
+
+
+The published values are in the same folder \cite{p7}.
+
+
+\section{Conclusion}
+The size of the published corrections is confirmed, with \ensuremath{\alpha}s = 0.1176. Their sign appears to be wrong, and with it the statement whether the corrections raise or lower the cross section. The authors can test this quickly against the numbers for one light lepton in the original paper.
+
+
+\begin{thebibliography}{99}\small
+\bibitem{p1} S. Bondarenko, A. Issadykov, L. Kalinovskaya, A. Sapronov, D. Seitova. Two-loop QED/QCD corrections for polarized \ensuremath{\gamma}\ensuremath{\gamma} \ensuremath{\rightarrow} \ensuremath{\gamma}\ensuremath{\gamma} process in SANCphot (2024). \href{https://arxiv.org/abs/2409.09640}{arXiv:2409.09640}.
+\bibitem{p2} Z. Bern, A. De Freitas, L. Dixon, A. Ghinculov, H. L. Wong. QCD and QED corrections to light-by-light scattering. JHEP 0111, 031 (2001). \href{https://arxiv.org/abs/hep-ph/0109079}{arXiv:hep-ph/0109079}.
+\bibitem{p3} S. Bondarenko, L. Kalinovskaya, A. Sapronov. Monte-Carlo tool SANCphot for polarized \ensuremath{\gamma}\ensuremath{\gamma} collision simulation (2022). \href{https://arxiv.org/abs/2201.04350}{arXiv:2201.04350}.
+\bibitem{p4} I. F. Ginzburg, G. L. Kotkin, S. L. Panfil, V. G. Serbo, V. I. Telnov. Nucl. Instrum. Meth. A 219, 5 (1984). \href{https://doi.org/10.1016/0167-5087(84)90128-5}{doi:10.1016/0167-5087(84)90128-5}.
+\bibitem{p5} G. J. Gounaris, P. I. Porfyriadis, F. M. Renard. The \ensuremath{\gamma}\ensuremath{\gamma} \ensuremath{\rightarrow} \ensuremath{\gamma}\ensuremath{\gamma} process in the Standard and SUSY models at high energies. Eur. Phys. J. C 9, 673 (1999). \href{https://arxiv.org/abs/hep-ph/9902230}{arXiv:hep-ph/9902230}.
+\bibitem{p6} Quanterall. The Lean 4 certificates of PQCF, with what each one covers. \href{https://github.com/quanterall/pqcf/blob/main/examples/lean/certificates/MANIFEST.md}{certificates/MANIFEST.md}.
+\bibitem{p7} Quanterall. PQCF's comparison with SANCphot and earlier papers on light-by-light scattering: all tables, scripts and input. \href{https://github.com/quanterall/pqcf/blob/main/comparison/lbl/README.md}{comparison/lbl}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,121 @@
+title: Polarised Bhabha scattering recalculated: the lowest-order and hard-photon cross sections of arXiv:1801.00125
+date: 2026-12-27
+source: 1801.00125
+keywords: electroweak corrections, polarised beams, electron-positron collider, SANC, PQCF, reproduction, Bhabha scattering
+abstract: We recalculate the lowest-order and hard-photon cross sections of polarised Bhabha scattering, e⁺e⁻ → e⁺e⁻, published by the SANC group [@1801.00125], with PQCF, a separate program. All 12 lowest-order values at 250, 500 and 1000 GeV agree within two units of the last printed digit, and all 12 hard-photon values agree within the errors. The comparison shows that the published tables were computed with a Z mass of 91.1867 GeV, not with the printed 91.1876 GeV. The virtual corrections, and with them the complete one-loop cross sections, are not recalculated here.
+
+# Introduction
+
+Bhabha scattering measures the luminosity of electron-positron colliders, so its cross section must be known precisely, also for polarised beams. The SANC group has published it with complete one-loop electroweak corrections [@1801.00125], together with a comparison with WHIZARD for the parts that WHIZARD can compute. This report repeats two of these parts with a third program, PQCF [@pqcf].
+
+# What is compared
+
+- **Compared**: the lowest-order cross sections (12 values of the paper's table with the one-loop results) and the cross sections with a hard photon above 1 GeV (12 values of the comparison with WHIZARD).
+- **Not compared**: the one-loop cross sections and the relative corrections δ, the left-right asymmetry, and the angular distributions. PQCF has no virtual corrections for this process yet.
+
+# Method
+
+The calculation is written in Erlang and does not use SANC, CalcHEP or WHIZARD. The input parameters are those the paper prints, unless stated otherwise below. Both final leptons have |cos θ| < 0.9.
+
+**Lowest order** (module pq_ee_born). The electron is massless, so only its left- and right-handed couplings appear, and each polarised cross section is a sum over the beams' helicities weighted with (1 ± P(1))(1 ± P(2))/4. The remaining integral over the scattering angle is done numerically in double precision.
+
+**Hard photons** (pq_ee_hard). The amplitudes with one more photon are computed at tree level with the electron's mass kept everywhere: in the spinors, the propagators and the phase space. Photons along a beam therefore need no special treatment, and cross sections for equal helicities, which exist by the mass alone, come out with the others. The phase space is sampled with lattices in five variables; each has 8 copies with independent random shifts, and their spread is the error in brackets.
+
+# Results
+
+@born 1801.00125 | e+e- -> e+e- | Lowest-order cross sections. P(1) is the electron's polarisation, P(2) the positron's; the brackets give the printed error in the last digit.
+
+With the Z mass discussed below, 10 of the 12 values agree within one printed error and all within two, which is rounding.
+
+@hard bhabha | pb | 1 | Cross sections with a photon above 1 GeV. SANC and WHIZARD as published.
+
+# A Z mass that differs from the printed one
+
+The paper prints a Z mass of 91.1876 GeV. With it, PQCF's lowest-order values at 1 TeV differ from the table by up to 19 printed errors. With 91.1867 GeV all twelve agree. That is the value printed in the group's later paper on lepton pairs [@2005.04748], so the tables were most likely made with it. The effect is below 10⁻⁴ of the cross section; it matters only to somebody who reproduces the numbers.
+
+# How the calculation is checked
+
+- Photon exchange alone is compared with its closed form at four angles.
+- The hard-photon amplitudes vanish when the photon's polarisation is replaced by its momentum, and for a small ω the cross section depends on it as the soft-photon factor says.
+- Lean 4, a proof assistant, checks the algebra on which the programs rely, for all values of the variables: for this process the dependence on the polarisations, the couplings, the propagators and the sampling densities [@lean]. It does not certify the numbers in the tables, which are double-precision or Monte Carlo results.
+
+# Limitations
+
+- This is a comparison of numbers. Agreement shows that two calculations made separately give the same result for the same input; it does not show that the input or the model describes nature.
+- Where the two differ, this report says which checks PQCF's value has passed. The differences have not yet been discussed with the authors.
+- The text was written by an AI system from the calculations and has not been reviewed by a specialist.
+- The hard-photon values have a Monte Carlo error of about 0.2 %, larger than the published ones.
+
+# How to reproduce the results
+
+## What you need
+
+A Linux machine with git, Erlang/OTP 27 and rebar3. Nothing else is needed for the numbers: no SANC, CalcHEP, WHIZARD or CAIN, no Python and no Rust. (Without Rust the build prints that it skips the native library, which these calculations do not use.) The commands below were run in a new clone at the commit given.
+
+@code
+git clone https://github.com/quanterall/pqcf.git
+cd pqcf
+git checkout d7487ac
+rebar3 compile
+
+All further commands are run in this folder. Without the checkout the newest version is used, which should give the same numbers.
+
+## Input parameters
+
+@inline 0.42,0.42 | The input of the calculation.
+quantity | value
+fine structure constant α(0) | 1/137.03599976
+W mass | 80.4514958 GeV
+Z mass | 91.1867 GeV (the paper prints 91.1876)
+Z width | 2.49977 GeV
+Higgs mass | 125 GeV
+electron mass (hard photons) | 0.51099907 MeV
+cut | |cos θ| < 0.9 for both leptons
+least photon energy ω | 1 GeV
+
+## The commands
+
+**Table 1, the lowest order**
+
+@code
+escript comparison/ee/born.escript all | grep 1801.00125
+
+The script has no parameters but "all", which prints every value; without it only those outside the printed error appear. The input is in comparison/ee/born.config: for each paper the constants, the cut and the published values. It takes about a second. Each line gives the paper, the process, the energy, the polarisations {P(1), P(2)}, the published value with its error, and PQCF's value.
+
+**Table 2, the hard photons**
+
+@code
+escript comparison/ee/hard.escript bhabha 500000 1
+
+The arguments are PROCESS, POINTS and SEED. POINTS is the number of points in each of 8 copies of the sampling lattice, SEED the start of the random numbers. With the same POINTS and SEED (default 1) the result is the same to the last digit. Another SEED gives a statistically independent value; the error falls with more points. The photon's least energy ω is 1 GeV. Each line gives the energy, the polarisations, and the cross section in pb with its error.
+
+## Another energy, polarisation or parameter
+
+Every number can be computed alone. pq_ee_born:total takes the process, the energy in GeV, the polarisations {P(1), P(2)} and the options: cos_max is the cut on |cos θ|, 1 for none. For example, the last value at 250 GeV:
+
+@code
+erl -noshell -pa _build/default/lib/pq/ebin -eval '
+P = #{alpha => 1 / 137.03599976, mw => 80.4514958, mz => 91.1867, gz => 2.49977, mh => 125.0},
+X = pq_ee_born:total(bhabha, 250, {-0.8, 0.6}, #{cos_max => 0.9, parameters => P}),
+io:format("~.6g pb~n", [X]),
+halt().'
+
+This prints 59.2756 pb, where 59.2753(5) is published. With mz => 91.1876 one sees the effect of the printed Z mass.
+
+## The Lean 4 certificates
+
+This part needs Docker, about 12 GB of disk and 16 GB of memory; the image takes 15 to 30 minutes to build the first time.
+
+@code
+git clone https://github.com/quanterall/erlang-lean4.git ../erlang-lean4
+docker build -t lean-check ../erlang-lean4/docker
+LEAN_CHECK_SRC=../erlang-lean4 sh examples/lean/certify_all.sh \
+    ee_born.lean ee_hard.lean
+
+Every theorem must be reported as valid, and the last line must be "summary: 2 of 2 certificates valid".
+
+The published values with their inputs, and the points and seeds of the Monte Carlo runs, are in the same folder [@ee].
+
+# Conclusion
+
+The lowest-order and the hard-photon parts of the paper are confirmed by a separate calculation. The only correction to make is the Z mass in the list of input parameters. The virtual corrections remain to be compared.

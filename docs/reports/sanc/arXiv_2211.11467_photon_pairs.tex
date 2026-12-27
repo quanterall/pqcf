@@ -1,0 +1,276 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[utf8]{inputenc}\usepackage[T1]{fontenc}\usepackage{lmodern}\usepackage{mathptmx}\usepackage{textcomp}\makeatletter\begingroup\catcode39=13 \gdef\straight{\catcode39=13 \def'{\textquotesingle}}\endgroup\g@addto@macro\@noligs{\straight}\makeatother\usepackage[margin=2.2cm]{geometry}
+\usepackage{amsmath,amssymb,booktabs,longtable,array,xcolor}\usepackage[font=small,labelfont=bf]{caption}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\setlength{\emergencystretch}{3em}
+\title{\textbf{Polarised e\ensuremath{^{+}}e\ensuremath{^{-}} \ensuremath{\rightarrow} \ensuremath{\gamma}\ensuremath{\gamma} recalculated: lowest order, hard photons, QED and weak corrections of arXiv:2211.11467}}
+\author{Quanterall}
+\date{2026-12-27\\ \small Preprint. Calculated with PQCF; the text was written by an AI system from the calculations and is not yet reviewed by a specialist}
+\begin{document}\maketitle
+\begin{abstract}
+We recalculate the cross sections of photon-pair production in polarised e\ensuremath{^{+}}e\ensuremath{^{-}} annihilation published by the SANC group \cite{p1}, with the QED and weak corrections derived anew in PQCF. Thirteen of the 15 lowest-order values agree; the other two, at 160 and 365 GeV, differ in the last digits from both PQCF and BabaYaga. The weak corrections agree for unpolarised beams, but not for polarised ones, where the published values are inconsistent with the paper's own figure of the Z boson's contribution. Six of the nine QED corrections agree; three are 0.07 to 0.08 \% higher in PQCF. Both differences are open.
+\end{abstract}
+\noindent\textbf{Keywords:} electroweak corrections, polarised beams, electron-positron collider, SANC, PQCF, reproduction, photon pairs
+
+\section{Introduction}
+Photon pairs can measure the luminosity of an electron-positron collider independently of Bhabha scattering, if their cross section is known precisely. The SANC group has published it with complete one-loop corrections and polarised beams \cite{p1}, and gives the QED and the weak corrections separately.
+
+
+\section{What is compared}
+\begin{itemize}
+\item \textbf{Compared}: the lowest order (15 values), the hard-photon cross sections (3), the QED and the weak corrections (9 values each).
+\item \textbf{Not compared}: the QED results at 1 to 365 GeV in the comparison with BabaYaga, and the distributions.
+\end{itemize}
+
+\section{Method}
+The calculation is written in Erlang and does not use SANC, CalcHEP or WHIZARD. The input parameters are those the paper prints, unless stated otherwise below. At least two photons have \ensuremath{|}cos \ensuremath{\theta}\ensuremath{|} \ensuremath{<} 0.9. For its comparison with BabaYaga the paper refers to other papers for the cuts: 45° to 135° at 1 and 10 GeV and 20° to 160° from 91 GeV on give the published numbers.
+
+
+\textbf{Lowest order} (module pq\_ee\_born). The electron is massless, so only its left- and right-handed couplings appear, and each polarised cross section is a sum over the beams' helicities weighted with (1 ± P(1))(1 ± P(2))/4. The remaining integral over the scattering angle is done numerically in double precision.
+
+
+\textbf{Hard photons} (pq\_ee\_hard). The amplitudes with one more photon are computed at tree level with the electron's mass kept everywhere: in the spinors, the propagators and the phase space. Photons along a beam therefore need no special treatment, and cross sections for equal helicities, which exist by the mass alone, come out with the others. The phase space is sampled with lattices in five variables; each has 8 copies with independent random shifts, and their spread is the error in brackets. Here \ensuremath{\omega} is 10\ensuremath{^{-}}\ensuremath{^{4}} of the beam energy.
+
+
+\textbf{QED corrections} (pq\_ee\_qed). The virtual photon on the electron line, soft photons below an energy \ensuremath{\omega} and the hard photons above it. The virtual part is derived in PQCF: traces in d dimensions, then reduction to master integrals. The collinear logarithms are fixed by the known result for a neutral current \cite{p2}. The poles in d \ensuremath{-} 4 cancel.
+
+
+\textbf{Weak corrections} (pq\_ee\_weak). A virtual Z or W in the on-shell scheme with \ensuremath{\alpha}(0), derived in PQCF in the same way. The Z acts on both helicities of the electron, the W on the left-handed one only.
+
+
+\section{Results}
+{\small\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.100\textwidth}>{\raggedright\arraybackslash}p{0.140\textwidth}>{\raggedright\arraybackslash}p{0.180\textwidth}>{\raggedright\arraybackslash}p{0.180\textwidth}>{\raggedright\arraybackslash}p{0.160\textwidth}@{}}
+\caption{Lowest-order cross sections, \ensuremath{|}cos \ensuremath{\theta}\ensuremath{|} \ensuremath{<} 0.9. P(1) is the electron's polarisation, P(2) the positron's.}\\\toprule
+\textbf{\ensuremath{\surd}s, GeV} & \textbf{P(1), P(2)} & \textbf{published, pb} & \textbf{PQCF, pb} & \textbf{difference / error} \\\midrule
+\endfirsthead\toprule
+\textbf{\ensuremath{\surd}s, GeV} & \textbf{P(1), P(2)} & \textbf{published, pb} & \textbf{PQCF, pb} & \textbf{difference / error} \\\midrule
+\endhead\bottomrule\endfoot
+{}250 & 0, 0 & 4.2617(1) & 4.26165 & \ensuremath{-}0.5 \\
+{}250 & 0.8, 0.3 & 3.2388(1) & 3.23885 & 0.5 \\
+{}250 & \ensuremath{-}0.8, 0.3 & 5.2845(1) & 5.28444 & \ensuremath{-}0.6 \\
+{}500 & 0, 0 & 1.06542(1) & 1.065412 & \ensuremath{-}0.8 \\
+{}500 & 0.8, 0.3 & 0.80972(1) & 0.809713 & \ensuremath{-}0.7 \\
+{}500 & \ensuremath{-}0.8, 0.3 & 1.32112(1) & 1.321111 & \ensuremath{-}0.9 \\
+{}1000 & 0, 0 & 0.266353(1) & 0.2663530 & 0.0 \\
+{}1000 & 0.8, 0.3 & 0.202429(1) & 0.2024283 & \ensuremath{-}0.7 \\
+{}1000 & \ensuremath{-}0.8, 0.3 & 0.330279(1) & 0.3302777 & \ensuremath{-}1.3 \\
+\end{longtable}}
+{\small\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.100\textwidth}>{\raggedright\arraybackslash}p{0.140\textwidth}>{\raggedright\arraybackslash}p{0.180\textwidth}>{\raggedright\arraybackslash}p{0.180\textwidth}>{\raggedright\arraybackslash}p{0.160\textwidth}@{}}
+\caption{Lowest order, 20° to 160°, from the paper's comparison with BabaYaga.}\\\toprule
+\textbf{\ensuremath{\surd}s, GeV} & \textbf{P(1), P(2)} & \textbf{published, pb} & \textbf{PQCF, pb} & \textbf{difference / error} \\\midrule
+\endfirsthead\toprule
+\textbf{\ensuremath{\surd}s, GeV} & \textbf{P(1), P(2)} & \textbf{published, pb} & \textbf{PQCF, pb} & \textbf{difference / error} \\\midrule
+\endhead\bottomrule\endfoot
+{}91 & 0, 0 & 39.822(1) & 39.8214 & \ensuremath{-}0.6 \\
+{}160 & 0, 0 & 12.884(1) & 12.8813 & \ensuremath{-}2.7 \\
+{}240 & 0, 0 & 5.7252(1) & 5.72502 & \ensuremath{-}1.8 \\
+{}365 & 0, 0 & 2.4758(2) & 2.47522 & \ensuremath{-}2.9 \\
+\end{longtable}}
+{\small\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.100\textwidth}>{\raggedright\arraybackslash}p{0.140\textwidth}>{\raggedright\arraybackslash}p{0.180\textwidth}>{\raggedright\arraybackslash}p{0.180\textwidth}>{\raggedright\arraybackslash}p{0.160\textwidth}@{}}
+\caption{Lowest order, 45° to 135°, likewise.}\\\toprule
+\textbf{\ensuremath{\surd}s, GeV} & \textbf{P(1), P(2)} & \textbf{published, nb} & \textbf{PQCF, nb} & \textbf{difference / error} \\\midrule
+\endfirsthead\toprule
+\textbf{\ensuremath{\surd}s, GeV} & \textbf{P(1), P(2)} & \textbf{published, nb} & \textbf{PQCF, nb} & \textbf{difference / error} \\\midrule
+\endhead\bottomrule\endfoot
+{}1 & 0, 0 & 137.532(1) & 137.5306 & \ensuremath{-}1.4 \\
+{}10 & 0, 0 & 1.3755(1) & 1.37531 & \ensuremath{-}1.9 \\
+\end{longtable}}
+{\small\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.100\textwidth}>{\raggedright\arraybackslash}p{0.140\textwidth}>{\raggedright\arraybackslash}p{0.147\textwidth}>{\raggedright\arraybackslash}p{0.147\textwidth}>{\raggedright\arraybackslash}p{0.147\textwidth}>{\raggedright\arraybackslash}p{0.180\textwidth}@{}}
+\caption{Cross sections with a third, hard photon. SANC, CalcHEP and WHIZARD as published.}\\\toprule
+\textbf{\ensuremath{\surd}s, GeV} & \textbf{P(1), P(2)} & \textbf{SANC, pb} & \textbf{CalcHEP, pb} & \textbf{WHIZARD, pb} & \textbf{PQCF, pb} \\\midrule
+\endfirsthead\toprule
+\textbf{\ensuremath{\surd}s, GeV} & \textbf{P(1), P(2)} & \textbf{SANC, pb} & \textbf{CalcHEP, pb} & \textbf{WHIZARD, pb} & \textbf{PQCF, pb} \\\midrule
+\endhead\bottomrule\endfoot
+{}250 & 0, 0 & 4.467(2) & 4.465(1) & 4.465(1) & 4.4656(4) \\
+{}500 & 0, 0 & 1.177(1) & 1.177(1) & 1.180(1) & 1.17752(7) \\
+{}1000 & 0, 0 & 0.3095(1) & 0.3096(1) & 0.3097(1) & 0.30966(2) \\
+\end{longtable}}
+{\small\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.100\textwidth}>{\raggedright\arraybackslash}p{0.130\textwidth}>{\raggedright\arraybackslash}p{0.150\textwidth}>{\raggedright\arraybackslash}p{0.150\textwidth}>{\raggedright\arraybackslash}p{0.150\textwidth}@{}}
+\caption{The QED correction in per cent of the lowest-order cross section, for P(1), P(2) as in the head.}\\\toprule
+\textbf{\ensuremath{\surd}s} & \textbf{} & \textbf{0, 0} & \textbf{0.8, 0.3} & \textbf{\ensuremath{-}0.8, 0.3} \\\midrule
+\endfirsthead\toprule
+\textbf{\ensuremath{\surd}s} & \textbf{} & \textbf{0, 0} & \textbf{0.8, 0.3} & \textbf{\ensuremath{-}0.8, 0.3} \\\midrule
+\endhead\bottomrule\endfoot
+{}250 GeV & SANC & 6.42(4) & 6.48(1) & 6.32(2) \\
+{} & PQCF, ±0.008 & 6.399 & 6.498 & 6.339 \\
+{}500 GeV & SANC & 6.67(2) & 6.72(2) & 6.62(2) \\
+{} & PQCF, ±0.006 & 6.688 & 6.787 & 6.627 \\
+{}1000 GeV & SANC & 6.90(2) & 7.00(2) & 6.90(4) \\
+{} & PQCF, ±0.006 & 6.976 & 7.075 & 6.916 \\
+\end{longtable}}
+{\small\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.160\textwidth}>{\raggedright\arraybackslash}p{0.160\textwidth}>{\raggedright\arraybackslash}p{0.140\textwidth}>{\raggedright\arraybackslash}p{0.140\textwidth}>{\raggedright\arraybackslash}p{0.140\textwidth}@{}}
+\caption{The weak correction in per cent of the lowest-order cross section.}\\\toprule
+\textbf{} & \textbf{} & \textbf{0, 0} & \textbf{0.8, 0.3} & \textbf{\ensuremath{-}0.8, 0.3} \\\midrule
+\endfirsthead\toprule
+\textbf{} & \textbf{} & \textbf{0, 0} & \textbf{0.8, 0.3} & \textbf{\ensuremath{-}0.8, 0.3} \\\midrule
+\endhead\bottomrule\endfoot
+{}250 GeV & SANC & \ensuremath{-}0.32(1) & \ensuremath{-}0.13(1) & \ensuremath{-}0.57(1) \\
+{} & PQCF & \ensuremath{-}0.320 & \ensuremath{-}0.116 & \ensuremath{-}0.595 \\
+{}500 GeV & SANC & \ensuremath{-}2.01(1) & 0.24(1) & \ensuremath{-}5.05(1) \\
+{} & PQCF & \ensuremath{-}2.014 & \ensuremath{-}0.752 & \ensuremath{-}3.716 \\
+{}1000 GeV & SANC & \ensuremath{-}5.14(1) & \ensuremath{-}2.39(1) & \ensuremath{-}8.85(1) \\
+{} & PQCF & \ensuremath{-}5.144 & \ensuremath{-}1.964 & \ensuremath{-}9.433 \\
+\end{longtable}}
+
+\section{The lowest order at 160 and 365 GeV}
+The paper prints 12.884(1) and 2.4758(2) pb. PQCF gives 12.8813 and 2.4752. BabaYaga's values, printed beside them, are 12.881 and 2.4752, and PQCF gives all six of BabaYaga's lowest-order values to their last digit. The difference is about 2·10\ensuremath{^{-}}\ensuremath{^{4}}.
+
+
+\section{The weak corrections with polarised beams}
+For unpolarised beams the three values agree to the last printed digit. For polarised beams they agree at 250 GeV within 0.03, and at 500 GeV and 1 TeV they do not.
+
+
+The published values can be tested without PQCF. The two polarised columns fix the corrections for a left-handed and for a right-handed electron, and the unpolarised column is consistent with them. For the right-handed electron the table gives \ensuremath{-}0.03, 1.41 and \ensuremath{-}0.96 \% at the three energies. A right-handed electron does not couple to the W, so this is the virtual Z's part alone. The paper's figure of the Z's part for unpolarised beams is a smooth curve, about \ensuremath{-}0.1 \% at 500 GeV and \ensuremath{-}0.4 \% at 1 TeV. PQCF has \ensuremath{-}0.12 and \ensuremath{-}0.39 \% for it, and from it \ensuremath{-}0.01, \ensuremath{-}0.10 and \ensuremath{-}0.31 \% for the right-handed electron. A value that jumps from \ensuremath{-}0.03 to 1.41 and to \ensuremath{-}0.96 does not fit such a curve.
+
+
+The difference between the table and PQCF is equal and opposite for the two helicities. This is why it does not show without polarisation. Its origin is not known.
+
+
+\section{The QED corrections}
+Six of the nine values agree within 1.4 combined errors. The other three, one at 500 GeV and two at 1 TeV, are 0.07 to 0.08 \% higher in PQCF, 3.2 to 3.6 combined errors. At 1 TeV most of it may come from the hard photons: SANC's 0.3095(1) pb is below WHIZARD's 0.3097(1) and PQCF's 0.30966(2), by 0.06(4) \% of the lowest-order cross section. The virtual and soft part has no counterpart in the paper's tables. PQCF's agrees with the known closed form to 10\ensuremath{^{-}}\ensuremath{^{9}}.
+
+
+\section{How the calculation is checked}
+\begin{itemize}
+\item The poles in d \ensuremath{-} 4 cancel, for the Z and the W separately.
+\item Both weak parts vanish as s/M² at low energy, which tests the renormalisation without a published number.
+\item The virtual and soft photons are compared with the known closed form, and the QED correction does not depend on \ensuremath{\omega}.
+\item Lean 4, a proof assistant, checks the algebra on which the programs rely, for all values of the variables: the dependence on the polarisations, the couplings, and exact statements used by the QED and weak corrections \cite{p3}. It does not certify the numbers in the tables, which are double-precision or Monte Carlo results.
+\end{itemize}
+
+\section{Limitations}
+\begin{itemize}
+\item This is a comparison of numbers. Agreement shows that two calculations made separately give the same result for the same input; it does not show that the input or the model describes nature.
+\item Where the two differ, this report says which checks PQCF's value has passed. The differences have not yet been discussed with the authors.
+\item The text was written by an AI system from the calculations and has not been reviewed by a specialist.
+\item The weak corrections of the figure were read from the plot, so the comparison with it is only approximate.
+\end{itemize}
+
+\section{How to reproduce the results}
+\subsection{What you need}
+
+A Linux machine with git, Erlang/OTP 27 and rebar3. Nothing else is needed for the numbers: no SANC, CalcHEP, WHIZARD or CAIN, no Python and no Rust. (Without Rust the build prints that it skips the native library, which these calculations do not use.) The commands below were run in a new clone at the commit given.
+
+
+{\footnotesize\begin{verbatim}
+git clone https://github.com/quanterall/pqcf.git
+cd pqcf
+git checkout d7487ac
+rebar3 compile
+\end{verbatim}}
+
+
+All further commands are run in this folder. Without the checkout the newest version is used, which should give the same numbers.
+
+
+\subsection{Input parameters}
+{\small\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.420\textwidth}>{\raggedright\arraybackslash}p{0.420\textwidth}@{}}
+\caption{The input of the calculation.}\\\toprule
+\textbf{quantity} & \textbf{value} \\\midrule
+\endfirsthead\toprule
+\textbf{quantity} & \textbf{value} \\\midrule
+\endhead\bottomrule\endfoot
+{}fine structure constant \ensuremath{\alpha}(0) & 0.0072973525693 \\
+{}W mass & 80.379 GeV \\
+{}Z mass & 91.1876 GeV \\
+{}Z width & 2.4952 GeV \\
+{}Higgs mass & 125 GeV \\
+{}electron mass (photons) & 0.51099895 MeV \\
+{}cut, Tables 1, 4, 5 and 6 & \ensuremath{|}cos \ensuremath{\theta}\ensuremath{|} \ensuremath{<} 0.9 for at least two photons \\
+{}cut, Table 2 & 20° \ensuremath{<} \ensuremath{\theta} \ensuremath{<} 160° \\
+{}cut, Table 3 & 45° \ensuremath{<} \ensuremath{\theta} \ensuremath{<} 135° \\
+{}least photon energy \ensuremath{\omega} & 10\ensuremath{^{-}}\ensuremath{^{4}} \ensuremath{\surd}s/2 \\
+\end{longtable}}
+\subsection{The commands}
+
+\textbf{Tables 1 to 3, the lowest order}
+
+
+{\footnotesize\begin{verbatim}
+escript comparison/ee/born.escript all | grep 2211.11467
+\end{verbatim}}
+
+
+The script has no parameters but \textquotedbl{}all\textquotedbl{}, which prints every value; without it only those outside the printed error appear. The input is in comparison/ee/born.config: for each paper the constants, the cut and the published values. It takes about a second. Each line gives the paper, the process, the energy, the polarisations \{P(1), P(2)\}, the published value with its error, and PQCF's value.
+
+
+\textbf{Table 4, the hard photons}
+
+
+{\footnotesize\begin{verbatim}
+escript comparison/ee/hard.escript gamma_gamma 4000000 1
+\end{verbatim}}
+
+
+The arguments are PROCESS, POINTS and SEED. POINTS is the number of points in each of 8 copies of the sampling lattice, SEED the start of the random numbers. With the same POINTS and SEED (default 1) the result is the same to the last digit. Another SEED gives a statistically independent value; the error falls with more points. The photon's least energy \ensuremath{\omega} is 10\ensuremath{^{-}}\ensuremath{^{4}} \ensuremath{\surd}s/2. Each line gives the energy, the polarisations, and the cross section in pb with its error.
+
+
+\textbf{Table 5, the QED corrections}
+
+
+{\footnotesize\begin{verbatim}
+escript comparison/ee/qed.escript gamma_gamma 4000000 1
+\end{verbatim}}
+
+
+The arguments are PROCESS, POINTS and SEED as for the hard photons. Each line gives the lowest-order cross section and the QED correction in per cent of it, with its Monte Carlo error. With 4000000 points it takes several minutes on six cores; 200000 give a first check in less than a minute, with a larger error.
+
+
+\textbf{Table 6, the weak corrections}
+
+
+{\footnotesize\begin{verbatim}
+escript comparison/ee/weak.escript | head -12
+\end{verbatim}}
+
+
+The script has no parameters. The head of each block has the parts of the Z and the W for a left- and a right-handed electron, which the section on the polarised beams uses. These integrals have no random numbers.
+
+
+\subsection{Another energy, polarisation or parameter}
+
+Every number can be computed alone. pq\_ee\_weak:delta takes the process, the energy in GeV, the polarisations \{P(1), P(2)\} and the options. For example, the disputed weak correction at 500 GeV:
+
+
+{\footnotesize\begin{verbatim}
+erl -noshell -pa _build/default/lib/pq/ebin -eval '
+X = pq_ee_weak:delta(gamma_gamma, 500, {0.8, 0.3}, #{cos_max => 0.9}),
+io:format("~.3f %~n", [X]),
+halt().'
+\end{verbatim}}
+
+
+This prints \ensuremath{-}0.752 \%, where 0.24(1) is published.
+
+
+\subsection{The Lean 4 certificates}
+
+This part needs Docker, about 12 GB of disk and 16 GB of memory; the image takes 15 to 30 minutes to build the first time.
+
+
+{\footnotesize\begin{verbatim}
+git clone https://github.com/quanterall/erlang-lean4.git ../erlang-lean4
+docker build -t lean-check ../erlang-lean4/docker
+LEAN_CHECK_SRC=../erlang-lean4 sh examples/lean/certify_all.sh \
+    ee_born.lean ee_hard.lean ee_qed.lean \
+    ee_weak.lean
+\end{verbatim}}
+
+
+Every theorem must be reported as valid, and the last line must be \textquotedbl{}summary: 4 of 4 certificates valid\textquotedbl{}.
+
+
+The published values with their inputs, and the points and seeds of the Monte Carlo runs, are in the same folder \cite{p4}.
+
+
+\section{Conclusion}
+The lowest-order cross sections and the weak corrections without polarisation are confirmed. The weak corrections with polarised beams at 500 GeV and 1 TeV should be checked by the authors, since they disagree with the paper's own figure. Three of the nine QED corrections differ by 0.07 to 0.08 \%, which matters if this process is to measure a luminosity to 10\ensuremath{^{-}}³ or better.
+
+
+\begin{thebibliography}{99}\small
+\bibitem{p1} S. Bondarenko, Ya. Dydyshka, L. Kalinovskaya, A. Kampf, L. Rumyantsev, R. Sadykov, V. Yermolchyk. One-loop radiative corrections to photon-pair production in polarized positron-electron annihilation. Phys. Rev. D 107, 073003 (2023). \href{https://arxiv.org/abs/2211.11467}{arXiv:2211.11467}.
+\bibitem{p2} F. A. Berends, W. L. van Neerven, G. J. H. Burgers. Nucl. Phys. B 297, 429 (1988). \href{https://doi.org/10.1016/0550-3213(88)90313-6}{doi:10.1016/0550-3213(88)90313-6}.
+\bibitem{p3} Quanterall. The Lean 4 certificates of PQCF, with what each one covers. \href{https://github.com/quanterall/pqcf/blob/main/examples/lean/certificates/MANIFEST.md}{certificates/MANIFEST.md}.
+\bibitem{p4} Quanterall. PQCF's comparison with seven SANC papers on e\ensuremath{^{+}}e\ensuremath{^{-}} and e\ensuremath{^{-}}e\ensuremath{^{-}} processes: all tables, scripts and input. \href{https://github.com/quanterall/pqcf/blob/main/comparison/ee/README.md}{comparison/ee}.
+\end{thebibliography}
+\end{document}

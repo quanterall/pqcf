@@ -1,0 +1,121 @@
+title: Polarised Møller scattering recalculated: the lowest-order and hard-photon cross sections of arXiv:2203.10538
+date: 2026-12-27
+source: 2203.10538
+keywords: electroweak corrections, polarised beams, electron-positron collider, SANC, PQCF, reproduction, Møller scattering, muon collider
+abstract: We recalculate the lowest-order cross sections of polarised e⁻e⁻ → e⁻e⁻ and μ⁺μ⁺ → μ⁺μ⁺ scattering published by the SANC group [@2203.10538], from 250 GeV to 3 TeV, and the hard-photon cross sections at 250 GeV. All 27 lowest-order values and all 5 hard-photon values agree. For antimuons the agreement requires that the polarisation in the table's head is read as that of the corresponding μ⁻: with the definition in the paper's text the columns (0.8, 0.8) and (−0.8, −0.8) are exchanged. The one-loop corrections are not recalculated here.
+
+# Introduction
+
+Møller scattering of polarised beams measures the weak mixing angle, and its antimuon counterpart is proposed for μTRISTAN, a collider of positive muons. The SANC group has published both with one-loop electroweak corrections [@2203.10538].
+
+# What is compared
+
+- **Compared**: the lowest-order cross sections of the paper's Table 2 (e⁻e⁻, 18 values) and Table 3 (μ⁺μ⁺, 9 values), and the hard-photon cross sections of its Table 1 (5 values of each of three programs).
+- **Not compared**: the one-loop cross sections and corrections, and the angular distributions. PQCF has no virtual corrections for this process yet.
+
+# Method
+
+The calculation is written in Erlang and does not use SANC, CalcHEP or WHIZARD. The input parameters are those the paper prints, unless stated otherwise below. Both final particles have |cos θ| < 0.9.
+
+**Lowest order** (module pq_ee_born). The electron is massless, so only its left- and right-handed couplings appear, and each polarised cross section is a sum over the beams' helicities weighted with (1 ± P(1))(1 ± P(2))/4. The remaining integral over the scattering angle is done numerically in double precision.
+
+**Hard photons** (pq_ee_hard). The amplitudes with one more photon are computed at tree level with the electron's mass kept everywhere: in the spinors, the propagators and the phase space. Photons along a beam therefore need no special treatment, and cross sections for equal helicities, which exist by the mass alone, come out with the others. The phase space is sampled with lattices in five variables; each has 8 copies with independent random shifts, and their spread is the error in brackets. Here ω is 10⁻⁴ of the beam energy.
+
+# Results
+
+@born 2203.10538 | e-e- -> e-e- | Lowest-order cross sections of e⁻e⁻ → e⁻e⁻. P(1) and P(2) are the polarisations of the two beams.
+
+@born 2203.10538 | mu+mu+ | Lowest-order cross sections of μ⁺μ⁺ → μ⁺μ⁺, with the signs of P as in the published table, read as those of the corresponding μ⁻.
+
+@hard moller | pb | 1 | Cross sections of e⁻e⁻ with a hard photon at 250 GeV. SANC, WHIZARD and CalcHEP as published.
+
+# The sign of the antimuon's polarisation
+
+The table for μ⁺μ⁺ has the larger cross section for P = −0.8, −0.8, as the table for e⁻e⁻ has. The left-handed coupling to the Z is the larger one, so for electrons this is right. For an antimuon, however, the same coupling belongs to positive helicity. If P is the helicity of the μ⁺, as the paper defines it, the larger value belongs to 0.8, 0.8 and the two columns are exchanged. If P is that of the corresponding μ⁻, the table is right as it stands. A reader who plans beam polarisations for μTRISTAN should know which is meant: at 2 TeV the two values differ by 24 %.
+
+# How the calculation is checked
+
+- Photon exchange alone is compared with its closed form at four angles, and the cross section is symmetric in the angle, as it must be for equal particles.
+- The hard-photon amplitudes vanish when the photon's polarisation is replaced by its momentum, and for a small ω the cross section depends on it as the soft-photon factor says.
+- Lean 4, a proof assistant, checks the algebra on which the programs rely, for all values of the variables: for this process the dependence on the polarisations, the couplings, the propagators and the sampling densities [@lean]. It does not certify the numbers in the tables, which are double-precision or Monte Carlo results.
+
+# Limitations
+
+- This is a comparison of numbers. Agreement shows that two calculations made separately give the same result for the same input; it does not show that the input or the model describes nature.
+- Where the two differ, this report says which checks PQCF's value has passed. The differences have not yet been discussed with the authors.
+- The text was written by an AI system from the calculations and has not been reviewed by a specialist.
+- The hard-photon values of PQCF have an error of about 0.1 to 0.3 %, much larger than the published ones.
+
+# How to reproduce the results
+
+## What you need
+
+A Linux machine with git, Erlang/OTP 27 and rebar3. Nothing else is needed for the numbers: no SANC, CalcHEP, WHIZARD or CAIN, no Python and no Rust. (Without Rust the build prints that it skips the native library, which these calculations do not use.) The commands below were run in a new clone at the commit given.
+
+@code
+git clone https://github.com/quanterall/pqcf.git
+cd pqcf
+git checkout d7487ac
+rebar3 compile
+
+All further commands are run in this folder. Without the checkout the newest version is used, which should give the same numbers.
+
+## Input parameters
+
+@inline 0.42,0.42 | The input of the calculation.
+quantity | value
+fine structure constant α(0) | 0.0072973525693
+W mass | 80.379 GeV
+Z mass | 91.1876 GeV
+Z width | 2.4952 GeV
+Higgs mass | 125 GeV
+electron mass (photons) | 0.51099895 MeV
+cut | |cos θ| < 0.9 for both particles
+least photon energy ω | 10⁻⁴ √s/2
+
+## The commands
+
+**Tables 1 and 2, the lowest order**
+
+@code
+escript comparison/ee/born.escript all | grep 2203.10538
+
+The script has no parameters but "all", which prints every value; without it only those outside the printed error appear. The input is in comparison/ee/born.config: for each paper the constants, the cut and the published values. It takes about a second. Each line gives the paper, the process, the energy, the polarisations {P(1), P(2)}, the published value with its error, and PQCF's value.
+
+**Table 3, the hard photons**
+
+@code
+escript comparison/ee/hard.escript moller 400000 1
+
+The arguments are PROCESS, POINTS and SEED. POINTS is the number of points in each of 8 copies of the sampling lattice, SEED the start of the random numbers. With the same POINTS and SEED (default 1) the result is the same to the last digit. Another SEED gives a statistically independent value; the error falls with more points. The photon's least energy ω is 10⁻⁴ √s/2. Each line gives the energy, the polarisations, and the cross section in pb with its error.
+
+## Another energy, polarisation or parameter
+
+Every number can be computed alone. pq_ee_born:total takes the process, the energy in GeV, the polarisations {P(1), P(2)} and the options: cos_max is the cut on |cos θ|, 1 for none. For example, the last value for electrons at 3 TeV:
+
+@code
+erl -noshell -pa _build/default/lib/pq/ebin -eval '
+P = pq_ee_born:parameters(),
+X = pq_ee_born:total(moller, 3000, {-0.8, -0.8}, #{cos_max => 0.9, parameters => P}),
+io:format("~.6g pb~n", [X]),
+halt().'
+
+This prints 1.24859 pb, where 1.249(1) is published. For μ⁺μ⁺ use the same call; the polarisations are then those of the corresponding μ⁻, the negative of the antimuons' helicities.
+
+## The Lean 4 certificates
+
+This part needs Docker, about 12 GB of disk and 16 GB of memory; the image takes 15 to 30 minutes to build the first time.
+
+@code
+git clone https://github.com/quanterall/erlang-lean4.git ../erlang-lean4
+docker build -t lean-check ../erlang-lean4/docker
+LEAN_CHECK_SRC=../erlang-lean4 sh examples/lean/certify_all.sh \
+    ee_born.lean ee_hard.lean
+
+Every theorem must be reported as valid, and the last line must be "summary: 2 of 2 certificates valid".
+
+The published values with their inputs, and the points and seeds of the Monte Carlo runs, are in the same folder [@ee].
+
+# Conclusion
+
+The lowest-order and the hard-photon values of the paper are confirmed. The meaning of the polarisation's sign for μ⁺μ⁺ should be stated. The one-loop corrections, which reach −12 % and +17 % at 3 TeV, remain to be compared.

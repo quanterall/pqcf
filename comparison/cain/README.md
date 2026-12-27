@@ -115,7 +115,7 @@ paper leaves open:
 
 - **The distance from the conversion to the collision.** The rms difference is 11 % at 0 and 0.2 mm, 25 % at 0.5 mm, and grows beyond.
 - **The laser's peak intensity.** The table uses ξ² = 0.287. A Gaussian pulse of the stated 0.8 J, 1 ps and 0.1 mm Rayleigh length has
-  ξ² = 0.23, for which the rms difference is 14 %.
+  ξ² = 0.23, for which the rms difference is 13 %.
 
 The linear rows with n = 1 and 2 are left out: CAIN's nonlinear mode has circular lasers only, and the paper does not say what was used.
 
