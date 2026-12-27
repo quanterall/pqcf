@@ -99,6 +99,22 @@ The rates are what the model implies, with no sampling in them: against 400,000 
 largest standardised difference over the 120 detectors is 3.06 (the expected maximum of 120 normals is about 2.9),
 and the exact total of 9.817251 events per shot sits within half a standard deviation of the sampled 9.814777.
 
+## Minimum-weight decoding (Q6)
+
+PQCF's correction for one syndrome of the distance-5 surface code, and the proof that no correction is lighter
+([Q6](../../docs/decisions/Q6-decoding.md)). `certificates/decoding.lean` is the output of
+
+```sh
+rebar3 compile && escript examples/lean/decoding.escript > decoding.lean
+```
+
+for the model and the second syndrome in `comparison/decoding/data`; two file names and a line number select another. It is checked with the
+other certificates:
+
+```sh
+LEAN_CHECK_SRC=../erlang-lean4 sh examples/lean/certify_all.sh decoding.lean
+```
+
 ## Exact tests and code capacity (Q2)
 
 Two numbers that the quantum repository publishes as floating point, made exact and proved

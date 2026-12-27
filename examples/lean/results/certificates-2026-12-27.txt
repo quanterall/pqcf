@@ -7,3 +7,15 @@ photon_collider.lean: valid in 5156 ms
   PqcfPhotonCollider.interpolation_physical valid
 
 summary: 1 of 1 certificates valid
+
+decoding.lean: valid in 17344 ms
+  PqcfDecoding.mem_eq valid
+  PqcfDecoding.sum_ite_eq valid
+  PqcfDecoding.sum_degree valid
+  PqcfDecoding.sum_mod valid
+  PqcfDecoding.crossed valid
+  PqcfDecoding.load_sum valid
+  PqcfDecoding.bound valid
+  PqcfDecoding.decoding valid
+
+summary: 1 of 1 certificates valid

@@ -38,6 +38,7 @@ in a container without network access.
 | `pq_lean:detector_total(Rs, Opts)` | `pq_qec:total/1`'s expected detection events per shot: Σ r_i = T | `norm_num` |
 | `pq_lean:repetition_failure(D, Opts)` | `pq_qec`'s enumeration over the 2^d error patterns equals its binomial closed form, as polynomials in p, so for every p ([Q2](decisions/Q2-exact-tests-and-code-capacity.md)) | kernel (reflection) |
 | `pq_lean:binomial_test(K, N, Opts)` | `pq_mc:binomial_test_half/2`'s p-value: twice the smaller tail of Binomial(N, 1/2) is the rational PQCF reports, as a sum of the exact point probabilities (up to `max_terms`) | `norm_num` |
+| `pq_lean:decoding(Graph, Fired, Correction, Opts)` | `pq_matching:correct/2`'s correction explains the syndrome with the stated weight, and no correction made of the graph's edges is lighter ([Q6](decisions/Q6-decoding.md)) | a general theorem in the source, the instance by `decide +kernel` |
 | `pq_lean:identity(L, R, Opts)` | any identity between two canonical expressions; `name` and `tactic` in `Opts` | kernel or `ring` |
 | `pq_lean:qubit_run(N, Gates, Opts)` | `pq_qubit`'s run of a qubit circuit, gate by gate: every amplitude after a gate is the sum over the gate's matrix entries of the amplitudes before it, with s² = 2 and j² = −1 carried as cofactors ([Q3](decisions/Q3-exact-qubit-circuits.md)) | `ring` |
 | `pq_lean:qubit_probability(N, Gates, Pattern, Opts)` | the same run's outcome probability as the sum of the squared moduli of the matching amplitudes | `ring` |
