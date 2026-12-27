@@ -55,6 +55,9 @@ the public API is additive.
   - **Result**: the unpolarised corrections of [arXiv:2211.11467](https://arxiv.org/abs/2211.11467) to the last digit; its
     polarised ones differ and look inconsistent with that paper's own figure: [comparison/ee](comparison/ee/README.md).
   - **Certificate**: `ee_weak.lean`.
+- **Reports**: a preprint (PDF, LaTeX, Markdown) for each of the 12 SANC papers that PQCF has recalculated, with every
+  number compared, the open differences, the misprints found and the commands to reproduce it: [docs/reports](docs/reports/README.md). `docs/reports/build.escript`
+  makes them from their sources and the comparison data.
 - **`pq_ee_weak_gz`: weak corrections to e⁺e⁻ → γZ with polarised beams**, and `pq_ew`: the on-shell renormalisation of the
   electroweak theory (self-energies, counterterms, Δr), for α(0) and the Gμ scheme.
   - **Result**: all 21 corrections of [arXiv:2111.11490](https://arxiv.org/abs/2111.11490) within the printed error.

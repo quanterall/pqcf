@@ -1,0 +1,9 @@
+gamma_gamma 250 GeV {0,0}: Born 4.26165 pb, QED correction 6.399 +- 0.008 %
+gamma_gamma 250 GeV {0.8,0.3}: Born 3.23885 pb, QED correction 6.498 +- 0.008 %
+gamma_gamma 250 GeV {-0.8,0.3}: Born 5.28444 pb, QED correction 6.339 +- 0.008 %
+gamma_gamma 500 GeV {0,0}: Born 1.06541 pb, QED correction 6.688 +- 0.006 %
+gamma_gamma 500 GeV {0.8,0.3}: Born 0.809713 pb, QED correction 6.787 +- 0.006 %
+gamma_gamma 500 GeV {-0.8,0.3}: Born 1.32111 pb, QED correction 6.627 +- 0.006 %
+gamma_gamma 1000 GeV {0,0}: Born 0.266353 pb, QED correction 6.976 +- 0.006 %
+gamma_gamma 1000 GeV {0.8,0.3}: Born 0.202428 pb, QED correction 7.075 +- 0.006 %
+gamma_gamma 1000 GeV {-0.8,0.3}: Born 0.330278 pb, QED correction 6.916 +- 0.006 %

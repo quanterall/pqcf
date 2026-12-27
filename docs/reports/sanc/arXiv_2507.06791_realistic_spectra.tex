@@ -1,0 +1,233 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[utf8]{inputenc}\usepackage[T1]{fontenc}\usepackage{lmodern}\usepackage{mathptmx}\usepackage{textcomp}\makeatletter\begingroup\catcode39=13 \gdef\straight{\catcode39=13 \def'{\textquotesingle}}\endgroup\g@addto@macro\@noligs{\straight}\makeatother\usepackage[margin=2.2cm]{geometry}
+\usepackage{amsmath,amssymb,booktabs,longtable,array,xcolor}\usepackage[font=small,labelfont=bf]{caption}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\setlength{\emergencystretch}{3em}
+\title{\textbf{SANCphot with realistic photon spectra examined: the analytic totals of arXiv:2507.06791 and a separate simulation of the photon beams}}
+\author{Quanterall}
+\date{2026-12-27\\ \small Preprint. Calculated with PQCF; the text was written by an AI system from the calculations and is not yet reviewed by a specialist}
+\begin{document}\maketitle
+\begin{abstract}
+We examine the SANCphot results for photon colliders with realistic photon spectra \cite{p1}. Of the 12 cross sections with the analytic spectrum, nine agree with PQCF to 10\ensuremath{^{-}}\ensuremath{^{4}}, one to 2·10\ensuremath{^{-}}\ensuremath{^{4}}, and the two for \ensuremath{\gamma}\ensuremath{\gamma} \ensuremath{\rightarrow} \ensuremath{\gamma}Z with linear polarisation do not agree, as in the group's earlier paper. The first table of the paper contradicts its second and third. For the realistic spectra the authors use the program CAIN; PQCF's own simulation gives the same picture, with an rms difference of 11 \%, because the paper leaves some settings open. While testing against CAIN itself we found two errors in its linear mode.
+\end{abstract}
+\noindent\textbf{Keywords:} light-by-light scattering, photon collider, polarised photons, SANC, SANCphot, PQCF, reproduction, CAIN, Compton scattering
+
+\section{Introduction}
+The usual calculation of a photon collider assumes that each electron scatters once on one laser photon. In a strong, focused laser an electron scatters several times and can absorb several laser photons at once. The SANC group has extended SANCphot to photon spectra from the program CAIN, which simulates this \cite{p1}, and finds large effects on the cross sections. We recalculate the results with the analytic spectrum, and simulate the photon beams with a program of our own.
+
+
+\section{What is compared}
+\begin{itemize}
+\item \textbf{Compared}: the 12 SANCphot values with the analytic spectrum in the paper's tables 2 and 3, its table 1, and those rows with CAIN's spectra for which the laser's treatment is known. The photon beam itself is compared with CAIN 2.4.2.
+\item \textbf{Not compared}: the distributions, and the rows for a linearly polarised laser with one or two absorbed photons, since CAIN's nonlinear mode has circularly polarised lasers only and the paper does not say what was used.
+\end{itemize}
+
+\section{Method}
+\textbf{The cross sections} are PQCF's for \ensuremath{\gamma}\ensuremath{\gamma} \ensuremath{\rightarrow} \ensuremath{\gamma}\ensuremath{\gamma}, \ensuremath{\gamma}Z and ZZ, described in our report on the group's earlier paper \cite{p2}: published amplitudes, closed forms for the loop integrals, and integration without Monte Carlo methods.
+
+
+\textbf{The photon beam} (pq\_photon\_collider) is simulated electron by electron: a bunch crosses a focused laser pulse, and each electron may scatter several times and absorb several laser photons, with the rates of Tsai \cite{p3}. There are no time steps. The photons, weighted with the density of the other beam where they arrive, become a table over which the cross section is integrated. No parameter is fitted.
+
+
+\section{Results with the analytic spectrum}
+{\small\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.130\textwidth}>{\raggedright\arraybackslash}p{0.100\textwidth}>{\raggedright\arraybackslash}p{0.120\textwidth}>{\raggedright\arraybackslash}p{0.150\textwidth}>{\raggedright\arraybackslash}p{0.130\textwidth}>{\raggedright\arraybackslash}p{0.180\textwidth}@{}}
+\caption{Cross sections with the analytic spectrum, tables 2 and 3 of the paper.}\\\toprule
+\textbf{process} & \textbf{\ensuremath{\surd}s, GeV} & \textbf{laser} & \textbf{published, fb} & \textbf{PQCF, fb} & \textbf{PQCF / published \ensuremath{-} 1} \\\midrule
+\endfirsthead\toprule
+\textbf{process} & \textbf{\ensuremath{\surd}s, GeV} & \textbf{laser} & \textbf{published, fb} & \textbf{PQCF, fb} & \textbf{PQCF / published \ensuremath{-} 1} \\\midrule
+\endhead\bottomrule\endfoot
+{}\ensuremath{\gamma}\ensuremath{\gamma} \ensuremath{\rightarrow} \ensuremath{\gamma}\ensuremath{\gamma} & 500 & circular & 9.4432(5) & 9.4429 & \ensuremath{-}3·10\ensuremath{^{-}}\ensuremath{^{5}} \\
+{}\ensuremath{\gamma}\ensuremath{\gamma} \ensuremath{\rightarrow} \ensuremath{\gamma}\ensuremath{\gamma} & 1000 & circular & 6.9403(3) & 6.9408 & 7·10\ensuremath{^{-}}\ensuremath{^{5}} \\
+{}\ensuremath{\gamma}\ensuremath{\gamma} \ensuremath{\rightarrow} \ensuremath{\gamma}\ensuremath{\gamma} & 500 & linear & 8.0457(4) & 8.0458 & 1·10\ensuremath{^{-}}\ensuremath{^{5}} \\
+{}\ensuremath{\gamma}\ensuremath{\gamma} \ensuremath{\rightarrow} \ensuremath{\gamma}\ensuremath{\gamma} & 1000 & linear & 6.8598(3) & 6.8600 & 3·10\ensuremath{^{-}}\ensuremath{^{5}} \\
+{}\ensuremath{\gamma}\ensuremath{\gamma} \ensuremath{\rightarrow} \ensuremath{\gamma}Z & 500 & circular & 21.528(1) & 21.5275 & \ensuremath{-}3·10\ensuremath{^{-}}\ensuremath{^{5}} \\
+{}\ensuremath{\gamma}\ensuremath{\gamma} \ensuremath{\rightarrow} \ensuremath{\gamma}Z & 1000 & circular & 35.158(2) & 35.1575 & \ensuremath{-}1·10\ensuremath{^{-}}\ensuremath{^{5}} \\
+{}\ensuremath{\gamma}\ensuremath{\gamma} \ensuremath{\rightarrow} \ensuremath{\gamma}Z & 500 & linear & 19.3739(1) & 15.5807 & \ensuremath{-}20 \% \\
+{}\ensuremath{\gamma}\ensuremath{\gamma} \ensuremath{\rightarrow} \ensuremath{\gamma}Z & 1000 & linear & 38.279(2) & 34.9690 & \ensuremath{-}8.6 \% \\
+{}\ensuremath{\gamma}\ensuremath{\gamma} \ensuremath{\rightarrow} ZZ & 500 & circular & 32.335(2) & 32.3358 & 2·10\ensuremath{^{-}}\ensuremath{^{5}} \\
+{}\ensuremath{\gamma}\ensuremath{\gamma} \ensuremath{\rightarrow} ZZ & 1000 & circular & 59.679(3) & 59.6786 & \ensuremath{-}1·10\ensuremath{^{-}}\ensuremath{^{5}} \\
+{}\ensuremath{\gamma}\ensuremath{\gamma} \ensuremath{\rightarrow} ZZ & 500 & linear & 21.809(1) & 21.8125 & 2·10\ensuremath{^{-}}\ensuremath{^{4}} \\
+{}\ensuremath{\gamma}\ensuremath{\gamma} \ensuremath{\rightarrow} ZZ & 1000 & linear & 58.945(3) & 58.9427 & \ensuremath{-}4·10\ensuremath{^{-}}\ensuremath{^{5}} \\
+\end{longtable}}
+The two linear values of \ensuremath{\gamma}\ensuremath{\gamma} \ensuremath{\rightarrow} \ensuremath{\gamma}Z repeat those of the earlier paper. Our report on it explains why they are hard to reconcile with its other values.
+
+
+\section{Table 1 contradicts tables 2 and 3}
+Table 1 gives 8.2019(4) fb for linear and 8.8809(4) fb for circular polarisation, for \ensuremath{\gamma}\ensuremath{\gamma} \ensuremath{\rightarrow} \ensuremath{\gamma}\ensuremath{\gamma} at 500 GeV with the analytic spectrum. Tables 2 and 3 give 8.0457(4) and 9.4432(5) fb for the same description. PQCF agrees with the latter. Changing the cut on the mass, the laser's energy, and the size, sign and azimuth of the polarisations did not lead to the first pair. A setting that differs in table 1 is probably not stated.
+
+
+\section{Results with simulated beams}
+{\small\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.080\textwidth}>{\raggedright\arraybackslash}p{0.090\textwidth}>{\raggedright\arraybackslash}p{0.040\textwidth}>{\raggedright\arraybackslash}p{0.090\textwidth}>{\raggedright\arraybackslash}p{0.090\textwidth}>{\raggedright\arraybackslash}p{0.090\textwidth}>{\raggedright\arraybackslash}p{0.090\textwidth}>{\raggedright\arraybackslash}p{0.090\textwidth}>{\raggedright\arraybackslash}p{0.090\textwidth}@{}}
+\caption{Cross sections in fb with simulated photon beams; n is the largest number of laser photons absorbed at once, 0 for the linear mode.}\\\toprule
+\textbf{\ensuremath{\surd}s, GeV} & \textbf{laser} & \textbf{n} & \textbf{\ensuremath{\gamma}\ensuremath{\gamma} paper} & \textbf{\ensuremath{\gamma}\ensuremath{\gamma} PQCF} & \textbf{\ensuremath{\gamma}Z paper} & \textbf{\ensuremath{\gamma}Z PQCF} & \textbf{ZZ paper} & \textbf{ZZ PQCF} \\\midrule
+\endfirsthead\toprule
+\textbf{\ensuremath{\surd}s, GeV} & \textbf{laser} & \textbf{n} & \textbf{\ensuremath{\gamma}\ensuremath{\gamma} paper} & \textbf{\ensuremath{\gamma}\ensuremath{\gamma} PQCF} & \textbf{\ensuremath{\gamma}Z paper} & \textbf{\ensuremath{\gamma}Z PQCF} & \textbf{ZZ paper} & \textbf{ZZ PQCF} \\\midrule
+\endhead\bottomrule\endfoot
+{}500 & circular & 0 & 16.29 & 19.38 & 8.29 & 7.57 & 12.01 & 10.87 \\
+{}500 & circular & 1 & 17.09 & 18.71 & 9.03 & 8.33 & 12.47 & 11.79 \\
+{}500 & circular & 2 & 16.43 & 18.89 & 8.51 & 8.05 & 11.85 & 11.48 \\
+{}1000 & circular & 0 & 13.20 & 12.82 & 13.60 & 14.92 & 22.62 & 24.88 \\
+{}1000 & circular & 1 & 10.70 & 11.46 & 18.27 & 17.25 & 30.06 & 28.67 \\
+{}1000 & circular & 2 & 11.65 & 11.97 & 16.15 & 15.64 & 26.68 & 26.02 \\
+{}500 & linear & 0 & 13.85 & 16.09 & 8.72 & 6.08 & 9.24 & 8.06 \\
+{}1000 & linear & 0 & 10.38 & 9.78 & 17.37 & 17.00 & 25.64 & 27.89 \\
+\end{longtable}}
+The rms difference is 11 \%, the largest 30 \%. The paper's main effects come out: light-by-light scattering grows by a factor of 1.7 to 2 at 500 GeV, and the processes with a Z fall to between a quarter and a half. The remaining differences cannot be judged, because two settings matter that the paper leaves open:
+
+
+\begin{itemize}
+\item \textbf{The distance from the conversion to the collision.} The rms difference is 11 \% at 0 and 0.2 mm, 25 \% at 0.5 mm, and grows beyond.
+\item \textbf{The laser's peak intensity.} We used \ensuremath{\xi}² = 0.287, near the paper's stated 0.3. A Gaussian pulse with the stated energy, length and focus has 0.23, for which the rms difference is 13 \%.
+\end{itemize}
+The paper gives 4.1 and 5.6 photons per electron at 500 GeV and 1 TeV. Compton scattering with this laser gives about 1.1 and 0.7 to 0.8, in CAIN and in PQCF. Photons of another origin may be counted there.
+
+
+\section{Two errors in CAIN's linear mode}
+CAIN \cite{p4} is used here as published by its maintainers. Its nonlinear mode agrees with PQCF. Its linear mode (NPH = 0) does not, for two reasons:
+
+
+\begin{itemize}
+\item \textbf{The helicity part of the total cross section} (routine WINT1, equation 5.103 of the manual) is not the integral of the program's own spectrum. The number of photons is wrong by 10 to 15 \% when electrons and laser are both polarised. Lean 4 proves that the correct form is the integral, and that the two forms are equal at a single energy only \cite{p5}.
+\item \textbf{A sum is used without being set to zero} (file lsrgeo.f). What happens depends on the compiler; with gfortran the electrons lose energy that nobody receives.
+\end{itemize}
+With both corrected, the two programs agree in the number of photons, their energies and helicities \cite{p6}. Whether these errors are in the paper's rows with n = 0 cannot be told from its tables.
+
+
+\section{How the calculation is checked}
+\begin{itemize}
+\item The simulated beam reproduces the closed formula for a weak laser and single scattering, and CAIN's photon energies in 13 focused-laser cases.
+\item Lean 4 checks the limit of the nonlinear rates for a weak laser and the two statements on CAIN's formula \cite{p5}. It does not certify the numbers in the tables.
+\end{itemize}
+
+\section{Limitations}
+\begin{itemize}
+\item This is a comparison of numbers. Agreement shows that two calculations made separately give the same result for the same input; it does not show that the input or the model describes nature.
+\item Where the two differ, this report says which checks PQCF's value has passed. The differences have not yet been discussed with the authors.
+\item The text was written by an AI system from the calculations and has not been reviewed by a specialist.
+\item PQCF's simulation stops at the conversion: no e\ensuremath{^{+}}e\ensuremath{^{-}} pairs made by photons in the laser beam, no fields of the bunches, no low-energy background from the collision.
+\end{itemize}
+
+\section{How to reproduce the results}
+\subsection{What you need}
+
+A Linux machine with git, Erlang/OTP 27 and rebar3. Nothing else is needed for the numbers: no SANC, CalcHEP, WHIZARD or CAIN, no Python and no Rust. (Without Rust the build prints that it skips the native library, which these calculations do not use.) The commands below were run in a new clone at the commit given.
+
+
+{\footnotesize\begin{verbatim}
+git clone https://github.com/quanterall/pqcf.git
+cd pqcf
+git checkout d7487ac
+rebar3 compile
+\end{verbatim}}
+
+
+All further commands are run in this folder. Without the checkout the newest version is used, which should give the same numbers.
+
+
+\subsection{Input parameters}
+{\small\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.420\textwidth}>{\raggedright\arraybackslash}p{0.420\textwidth}@{}}
+\caption{The input of the calculation.}\\\toprule
+\textbf{quantity} & \textbf{value} \\\midrule
+\endfirsthead\toprule
+\textbf{quantity} & \textbf{value} \\\midrule
+\endhead\bottomrule\endfoot
+{}laser photon energy & 1.26120984 eV \\
+{}fine structure constant \ensuremath{\alpha} & 1/137.035990996 \\
+{}W, Z, Higgs mass & 80.45149, 91.1867, 125 GeV \\
+{}top, bottom, charm quark & 173.8, 4.7, 1.5 GeV \\
+{}u, d, s quark & 0.062, 0.083, 0.215 GeV \\
+{}e, \ensuremath{\mu}, \ensuremath{\tau} & 0.51099907 MeV, 0.105658389 GeV, 1.77705 GeV \\
+{}cut on the angles & 30° \ensuremath{<} \ensuremath{\theta} \ensuremath{<} 150° in the laboratory, both particles \\
+{}circular & Pe = 0.8, laser helicity \ensuremath{-}1, both beams \\
+{}linear & Pe = 0, linear laser polarisation 1 at \ensuremath{\phi} = \ensuremath{\pi}/2, both beams \\
+{}invariant mass of the pair & above 20 (\ensuremath{\gamma}\ensuremath{\gamma}), 100 (\ensuremath{\gamma}Z), 200 GeV (ZZ) \\
+{}peak laser strength \ensuremath{\xi}² & 0.287 \\
+{}laser & 0.3 mm rms length, 0.1 mm Rayleigh length, 14 mrad crossing angle \\
+{}distance to the collision & 0 mm \\
+\end{longtable}}
+\subsection{The commands}
+
+\textbf{Table 1, the analytic spectrum}
+
+
+{\footnotesize\begin{verbatim}
+escript comparison/lbl/totals.escript aa
+escript comparison/lbl/totals.escript az
+escript comparison/lbl/totals.escript zz
+\end{verbatim}}
+
+
+The argument is the process: aa for \ensuremath{\gamma}\ensuremath{\gamma} \ensuremath{\rightarrow} \ensuremath{\gamma}\ensuremath{\gamma}, az for \ensuremath{\gamma}\ensuremath{\gamma} \ensuremath{\rightarrow} \ensuremath{\gamma}Z, zz for \ensuremath{\gamma}\ensuremath{\gamma} \ensuremath{\rightarrow} ZZ. The rows for 500 and 1000 GeV, circular and linear, are those of Table 1. There are no random numbers. (The published column printed is that of the earlier paper \cite{p2}, which differs in the last digit only.)
+
+
+\textbf{Table 2, simulated beams}
+
+
+{\footnotesize\begin{verbatim}
+escript comparison/cain/beams.escript 0 0.287
+\end{verbatim}}
+
+
+The arguments are DISTANCE\_MM, from the conversion to the collision, and XI2, the laser's strength at its peak. For the other cases in the text use 0.2 or 0.5 as the first, or 0.23 as the second. The last line gives the rms and the largest relative difference. The random numbers start from fixed seeds.
+
+
+\textbf{The photon beam against CAIN}
+
+
+{\footnotesize\begin{verbatim}
+escript comparison/cain/compare.escript 400000
+\end{verbatim}}
+
+
+The argument is the number of simulated electrons per case; \textquotedbl{}bins\textquotedbl{} after it prints every energy bin. CAIN's numbers are stored in comparison/cain/results.config, so CAIN itself is not needed. How they were made, with CAIN's input files, is described beside them \cite{p6}.
+
+
+\subsection{Another energy, polarisation or parameter}
+
+Every number can be computed alone. pq\_compton:beam describes one photon beam: the electron's energy in GeV, the laser's in eV, the electron's polarisation pe, the laser's helicity pg, or its linear polarisation pt and azimuth phi. pq\_lbl:total takes both beams, the electron-electron energy in GeV and the options final (aa, az or zz) and nodes (the integration nodes). For example, \ensuremath{\gamma}\ensuremath{\gamma} \ensuremath{\rightarrow} ZZ at 1 TeV with circular polarisation:
+
+
+{\footnotesize\begin{verbatim}
+erl -noshell -pa _build/default/lib/pq/ebin -eval '
+B = pq_compton:beam(#{energy => 500, laser => 1.26120984, electron_mass => 0.51099907, pe => 0.8, pg => -1}),
+X = pq_lbl:total(B, B, 1000, #{final => zz, nodes => 32}),
+io:format("~.4f fb~n", [X]),
+halt().'
+\end{verbatim}}
+
+
+This prints 59.6786 fb, where 59.679(3) is published.
+
+
+\subsection{The Lean 4 certificates}
+
+This part needs Docker, about 12 GB of disk and 16 GB of memory; the image takes 15 to 30 minutes to build the first time.
+
+
+{\footnotesize\begin{verbatim}
+git clone https://github.com/quanterall/erlang-lean4.git ../erlang-lean4
+docker build -t lean-check ../erlang-lean4/docker
+LEAN_CHECK_SRC=../erlang-lean4 sh examples/lean/certify_all.sh \
+    light_by_light.lean photon_collider.lean
+\end{verbatim}}
+
+
+Every theorem must be reported as valid, and the last line must be \textquotedbl{}summary: 2 of 2 certificates valid\textquotedbl{}.
+
+
+The published values with their inputs, and the points and seeds of the Monte Carlo runs, are in the same folder \cite{p6}.
+
+
+\section{Conclusion}
+The analytic results are confirmed apart from the linear \ensuremath{\gamma}\ensuremath{\gamma} \ensuremath{\rightarrow} \ensuremath{\gamma}Z values and table 1. The large effects of realistic beams are confirmed in size, but the published numbers cannot be reproduced precisely until the distance to the collision point, the laser's intensity and the origin of the photons are stated. Users of CAIN's linear mode should apply the two corrections.
+
+
+\begin{thebibliography}{99}\small
+\bibitem{p1} S. G. Bondarenko, A. Issadykov, L. V. Kalinovskaya, A. A. Sapronov. A realistic photon spectra in polarized \ensuremath{\gamma}\ensuremath{\gamma} processes in SANCphot. Eur. Phys. J. C 85, 1165 (2025). \href{https://arxiv.org/abs/2507.06791}{arXiv:2507.06791}.
+\bibitem{p2} S. Bondarenko, L. Kalinovskaya, A. Sapronov. Monte-Carlo tool SANCphot for polarized \ensuremath{\gamma}\ensuremath{\gamma} collision simulation (2022). \href{https://arxiv.org/abs/2201.04350}{arXiv:2201.04350}.
+\bibitem{p3} Y. S. Tsai. Phys. Rev. D 48, 96 (1993). \href{https://doi.org/10.1103/PhysRevD.48.96}{doi:10.1103/PhysRevD.48.96}.
+\bibitem{p4} K. Yokoya and others. CAIN, a Monte Carlo program for beam-beam interactions; source, version 2.4.2. \href{https://github.com/slaclab/cain}{github.com/slaclab/cain}.
+\bibitem{p5} Quanterall. The Lean 4 certificates of PQCF, with what each one covers. \href{https://github.com/quanterall/pqcf/blob/main/examples/lean/certificates/MANIFEST.md}{certificates/MANIFEST.md}.
+\bibitem{p6} Quanterall. PQCF's comparison with CAIN: all tables, scripts and input. \href{https://github.com/quanterall/pqcf/blob/main/comparison/cain/README.md}{comparison/cain}.
+\end{thebibliography}
+\end{document}

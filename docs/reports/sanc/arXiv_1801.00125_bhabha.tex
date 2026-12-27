@@ -1,0 +1,200 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[utf8]{inputenc}\usepackage[T1]{fontenc}\usepackage{lmodern}\usepackage{mathptmx}\usepackage{textcomp}\makeatletter\begingroup\catcode39=13 \gdef\straight{\catcode39=13 \def'{\textquotesingle}}\endgroup\g@addto@macro\@noligs{\straight}\makeatother\usepackage[margin=2.2cm]{geometry}
+\usepackage{amsmath,amssymb,booktabs,longtable,array,xcolor}\usepackage[font=small,labelfont=bf]{caption}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\setlength{\emergencystretch}{3em}
+\title{\textbf{Polarised Bhabha scattering recalculated: the lowest-order and hard-photon cross sections of arXiv:1801.00125}}
+\author{Quanterall}
+\date{2026-12-27\\ \small Preprint. Calculated with PQCF; the text was written by an AI system from the calculations and is not yet reviewed by a specialist}
+\begin{document}\maketitle
+\begin{abstract}
+We recalculate the lowest-order and hard-photon cross sections of polarised Bhabha scattering, e\ensuremath{^{+}}e\ensuremath{^{-}} \ensuremath{\rightarrow} e\ensuremath{^{+}}e\ensuremath{^{-}}, published by the SANC group \cite{p1}, with PQCF, a separate program. All 12 lowest-order values at 250, 500 and 1000 GeV agree within two units of the last printed digit, and all 12 hard-photon values agree within the errors. The comparison shows that the published tables were computed with a Z mass of 91.1867 GeV, not with the printed 91.1876 GeV. The virtual corrections, and with them the complete one-loop cross sections, are not recalculated here.
+\end{abstract}
+\noindent\textbf{Keywords:} electroweak corrections, polarised beams, electron-positron collider, SANC, PQCF, reproduction, Bhabha scattering
+
+\section{Introduction}
+Bhabha scattering measures the luminosity of electron-positron colliders, so its cross section must be known precisely, also for polarised beams. The SANC group has published it with complete one-loop electroweak corrections \cite{p1}, together with a comparison with WHIZARD for the parts that WHIZARD can compute. This report repeats two of these parts with a third program, PQCF \cite{p2}.
+
+
+\section{What is compared}
+\begin{itemize}
+\item \textbf{Compared}: the lowest-order cross sections (12 values of the paper's table with the one-loop results) and the cross sections with a hard photon above 1 GeV (12 values of the comparison with WHIZARD).
+\item \textbf{Not compared}: the one-loop cross sections and the relative corrections \ensuremath{\delta}, the left-right asymmetry, and the angular distributions. PQCF has no virtual corrections for this process yet.
+\end{itemize}
+
+\section{Method}
+The calculation is written in Erlang and does not use SANC, CalcHEP or WHIZARD. The input parameters are those the paper prints, unless stated otherwise below. Both final leptons have \ensuremath{|}cos \ensuremath{\theta}\ensuremath{|} \ensuremath{<} 0.9.
+
+
+\textbf{Lowest order} (module pq\_ee\_born). The electron is massless, so only its left- and right-handed couplings appear, and each polarised cross section is a sum over the beams' helicities weighted with (1 ± P(1))(1 ± P(2))/4. The remaining integral over the scattering angle is done numerically in double precision.
+
+
+\textbf{Hard photons} (pq\_ee\_hard). The amplitudes with one more photon are computed at tree level with the electron's mass kept everywhere: in the spinors, the propagators and the phase space. Photons along a beam therefore need no special treatment, and cross sections for equal helicities, which exist by the mass alone, come out with the others. The phase space is sampled with lattices in five variables; each has 8 copies with independent random shifts, and their spread is the error in brackets.
+
+
+\section{Results}
+{\small\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.100\textwidth}>{\raggedright\arraybackslash}p{0.140\textwidth}>{\raggedright\arraybackslash}p{0.180\textwidth}>{\raggedright\arraybackslash}p{0.180\textwidth}>{\raggedright\arraybackslash}p{0.160\textwidth}@{}}
+\caption{Lowest-order cross sections. P(1) is the electron's polarisation, P(2) the positron's; the brackets give the printed error in the last digit.}\\\toprule
+\textbf{\ensuremath{\surd}s, GeV} & \textbf{P(1), P(2)} & \textbf{published, pb} & \textbf{PQCF, pb} & \textbf{difference / error} \\\midrule
+\endfirsthead\toprule
+\textbf{\ensuremath{\surd}s, GeV} & \textbf{P(1), P(2)} & \textbf{published, pb} & \textbf{PQCF, pb} & \textbf{difference / error} \\\midrule
+\endhead\bottomrule\endfoot
+{}250 & 0, 0 & 56.6763(1) & 56.67623 & \ensuremath{-}0.7 \\
+{}250 & \ensuremath{-}0.8, 0 & 57.7738(1) & 57.77383 & 0.3 \\
+{}250 & \ensuremath{-}0.8, \ensuremath{-}0.6 & 56.2725(4) & 56.27207 & \ensuremath{-}1.1 \\
+{}250 & \ensuremath{-}0.8, 0.6 & 59.2753(5) & 59.27560 & 0.6 \\
+{}500 & 0, 0 & 14.3789(1) & 14.37890 & 0.0 \\
+{}500 & \ensuremath{-}0.8, 0 & 15.0305(1) & 15.03054 & 0.4 \\
+{}500 & \ensuremath{-}0.8, \ensuremath{-}0.6 & 12.7061(1) & 12.70600 & \ensuremath{-}1.0 \\
+{}500 & \ensuremath{-}0.8, 0.6 & 17.3550(2) & 17.35509 & 0.4 \\
+{}1000 & 0, 0 & 3.67921(1) & 3.679209 & \ensuremath{-}0.1 \\
+{}1000 & \ensuremath{-}0.8, 0 & 3.90568(1) & 3.905683 & 0.3 \\
+{}1000 & \ensuremath{-}0.8, \ensuremath{-}0.6 & 3.03577(3) & 3.035783 & 0.4 \\
+{}1000 & \ensuremath{-}0.8, 0.6 & 4.77562(5) & 4.775582 & \ensuremath{-}0.8 \\
+\end{longtable}}
+With the Z mass discussed below, 10 of the 12 values agree within one printed error and all within two, which is rounding.
+
+{\small\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.100\textwidth}>{\raggedright\arraybackslash}p{0.140\textwidth}>{\raggedright\arraybackslash}p{0.220\textwidth}>{\raggedright\arraybackslash}p{0.220\textwidth}>{\raggedright\arraybackslash}p{0.180\textwidth}@{}}
+\caption{Cross sections with a photon above 1 GeV. SANC and WHIZARD as published.}\\\toprule
+\textbf{\ensuremath{\surd}s, GeV} & \textbf{P(1), P(2)} & \textbf{SANC, pb} & \textbf{WHIZARD, pb} & \textbf{PQCF, pb} \\\midrule
+\endfirsthead\toprule
+\textbf{\ensuremath{\surd}s, GeV} & \textbf{P(1), P(2)} & \textbf{SANC, pb} & \textbf{WHIZARD, pb} & \textbf{PQCF, pb} \\\midrule
+\endhead\bottomrule\endfoot
+{}250 & 0, 0 & 48.65(1) & 48.62(1) & 48.70(9) \\
+{}250 & \ensuremath{-}0.8, 0 & 49.56(1) & 49.58(1) & 49.66(9) \\
+{}250 & \ensuremath{-}0.8, \ensuremath{-}0.6 & 48.78(1) & 48.74(1) & 48.83(9) \\
+{}250 & \ensuremath{-}0.8, 0.6 & 50.44(1) & 50.40(1) & 50.50(10) \\
+{}500 & 0, 0 & 15.12(1) & 15.14(1) & 15.15(3) \\
+{}500 & \ensuremath{-}0.8, 0 & 15.79(1) & 15.81(1) & 15.82(3) \\
+{}500 & \ensuremath{-}0.8, \ensuremath{-}0.6 & 13.55(1) & 13.54(1) & 13.55(3) \\
+{}500 & \ensuremath{-}0.8, 0.6 & 18.11(2) & 18.07(1) & 18.09(4) \\
+{}1000 & 0, 0 & 4.694(1) & 4.693(1) & 4.695(9) \\
+{}1000 & \ensuremath{-}0.8, 0 & 4.975(1) & 4.976(1) & 4.979(10) \\
+{}1000 & \ensuremath{-}0.8, \ensuremath{-}0.6 & 3.913(1) & 3.912(1) & 3.914(7) \\
+{}1000 & \ensuremath{-}0.8, 0.6 & 6.043(2) & 6.041(1) & 6.043(13) \\
+\end{longtable}}
+
+\section{A Z mass that differs from the printed one}
+The paper prints a Z mass of 91.1876 GeV. With it, PQCF's lowest-order values at 1 TeV differ from the table by up to 19 printed errors. With 91.1867 GeV all twelve agree. That is the value printed in the group's later paper on lepton pairs \cite{p3}, so the tables were most likely made with it. The effect is below 10\ensuremath{^{-}}\ensuremath{^{4}} of the cross section; it matters only to somebody who reproduces the numbers.
+
+
+\section{How the calculation is checked}
+\begin{itemize}
+\item Photon exchange alone is compared with its closed form at four angles.
+\item The hard-photon amplitudes vanish when the photon's polarisation is replaced by its momentum, and for a small \ensuremath{\omega} the cross section depends on it as the soft-photon factor says.
+\item Lean 4, a proof assistant, checks the algebra on which the programs rely, for all values of the variables: for this process the dependence on the polarisations, the couplings, the propagators and the sampling densities \cite{p4}. It does not certify the numbers in the tables, which are double-precision or Monte Carlo results.
+\end{itemize}
+
+\section{Limitations}
+\begin{itemize}
+\item This is a comparison of numbers. Agreement shows that two calculations made separately give the same result for the same input; it does not show that the input or the model describes nature.
+\item Where the two differ, this report says which checks PQCF's value has passed. The differences have not yet been discussed with the authors.
+\item The text was written by an AI system from the calculations and has not been reviewed by a specialist.
+\item The hard-photon values have a Monte Carlo error of about 0.2 \%, larger than the published ones.
+\end{itemize}
+
+\section{How to reproduce the results}
+\subsection{What you need}
+
+A Linux machine with git, Erlang/OTP 27 and rebar3. Nothing else is needed for the numbers: no SANC, CalcHEP, WHIZARD or CAIN, no Python and no Rust. (Without Rust the build prints that it skips the native library, which these calculations do not use.) The commands below were run in a new clone at the commit given.
+
+
+{\footnotesize\begin{verbatim}
+git clone https://github.com/quanterall/pqcf.git
+cd pqcf
+git checkout d7487ac
+rebar3 compile
+\end{verbatim}}
+
+
+All further commands are run in this folder. Without the checkout the newest version is used, which should give the same numbers.
+
+
+\subsection{Input parameters}
+{\small\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.420\textwidth}>{\raggedright\arraybackslash}p{0.420\textwidth}@{}}
+\caption{The input of the calculation.}\\\toprule
+\textbf{quantity} & \textbf{value} \\\midrule
+\endfirsthead\toprule
+\textbf{quantity} & \textbf{value} \\\midrule
+\endhead\bottomrule\endfoot
+{}fine structure constant \ensuremath{\alpha}(0) & 1/137.03599976 \\
+{}W mass & 80.4514958 GeV \\
+{}Z mass & 91.1867 GeV (the paper prints 91.1876) \\
+{}Z width & 2.49977 GeV \\
+{}Higgs mass & 125 GeV \\
+{}electron mass (hard photons) & 0.51099907 MeV \\
+{}cut & \ensuremath{|}cos \ensuremath{\theta}\ensuremath{|} \ensuremath{<} 0.9 for both leptons \\
+{}least photon energy \ensuremath{\omega} & 1 GeV \\
+\end{longtable}}
+\subsection{The commands}
+
+\textbf{Table 1, the lowest order}
+
+
+{\footnotesize\begin{verbatim}
+escript comparison/ee/born.escript all | grep 1801.00125
+\end{verbatim}}
+
+
+The script has no parameters but \textquotedbl{}all\textquotedbl{}, which prints every value; without it only those outside the printed error appear. The input is in comparison/ee/born.config: for each paper the constants, the cut and the published values. It takes about a second. Each line gives the paper, the process, the energy, the polarisations \{P(1), P(2)\}, the published value with its error, and PQCF's value.
+
+
+\textbf{Table 2, the hard photons}
+
+
+{\footnotesize\begin{verbatim}
+escript comparison/ee/hard.escript bhabha 500000 1
+\end{verbatim}}
+
+
+The arguments are PROCESS, POINTS and SEED. POINTS is the number of points in each of 8 copies of the sampling lattice, SEED the start of the random numbers. With the same POINTS and SEED (default 1) the result is the same to the last digit. Another SEED gives a statistically independent value; the error falls with more points. The photon's least energy \ensuremath{\omega} is 1 GeV. Each line gives the energy, the polarisations, and the cross section in pb with its error.
+
+
+\subsection{Another energy, polarisation or parameter}
+
+Every number can be computed alone. pq\_ee\_born:total takes the process, the energy in GeV, the polarisations \{P(1), P(2)\} and the options: cos\_max is the cut on \ensuremath{|}cos \ensuremath{\theta}\ensuremath{|}, 1 for none. For example, the last value at 250 GeV:
+
+
+{\footnotesize\begin{verbatim}
+erl -noshell -pa _build/default/lib/pq/ebin -eval '
+P = #{alpha => 1 / 137.03599976, mw => 80.4514958, mz => 91.1867, gz => 2.49977, mh => 125.0},
+X = pq_ee_born:total(bhabha, 250, {-0.8, 0.6}, #{cos_max => 0.9, parameters => P}),
+io:format("~.6g pb~n", [X]),
+halt().'
+\end{verbatim}}
+
+
+This prints 59.2756 pb, where 59.2753(5) is published. With mz =\ensuremath{>} 91.1876 one sees the effect of the printed Z mass.
+
+
+\subsection{The Lean 4 certificates}
+
+This part needs Docker, about 12 GB of disk and 16 GB of memory; the image takes 15 to 30 minutes to build the first time.
+
+
+{\footnotesize\begin{verbatim}
+git clone https://github.com/quanterall/erlang-lean4.git ../erlang-lean4
+docker build -t lean-check ../erlang-lean4/docker
+LEAN_CHECK_SRC=../erlang-lean4 sh examples/lean/certify_all.sh \
+    ee_born.lean ee_hard.lean
+\end{verbatim}}
+
+
+Every theorem must be reported as valid, and the last line must be \textquotedbl{}summary: 2 of 2 certificates valid\textquotedbl{}.
+
+
+The published values with their inputs, and the points and seeds of the Monte Carlo runs, are in the same folder \cite{p5}.
+
+
+\section{Conclusion}
+The lowest-order and the hard-photon parts of the paper are confirmed by a separate calculation. The only correction to make is the Z mass in the list of input parameters. The virtual corrections remain to be compared.
+
+
+\begin{thebibliography}{99}\small
+\bibitem{p1} D. Bardin, Ya. Dydyshka, L. Kalinovskaya, L. Rumyantsev, A. Arbuzov, R. Sadykov, S. Bondarenko. One-loop electroweak radiative corrections to polarized Bhabha scattering. Phys. Rev. D 98, 013001 (2018). \href{https://arxiv.org/abs/1801.00125}{arXiv:1801.00125}.
+\bibitem{p2} Quanterall. PQCF, exact and numerical calculation in Erlang and Rust. \href{https://github.com/quanterall/pqcf}{github.com/quanterall/pqcf}.
+\bibitem{p3} S. Bondarenko, Ya. Dydyshka, L. Kalinovskaya, R. Sadykov, V. Yermolchyk. One-loop electroweak radiative corrections to lepton pair production in polarized electron-positron collisions. Phys. Rev. D 102, 033004 (2020). \href{https://arxiv.org/abs/2005.04748}{arXiv:2005.04748}.
+\bibitem{p4} Quanterall. The Lean 4 certificates of PQCF, with what each one covers. \href{https://github.com/quanterall/pqcf/blob/main/examples/lean/certificates/MANIFEST.md}{certificates/MANIFEST.md}.
+\bibitem{p5} Quanterall. PQCF's comparison with seven SANC papers on e\ensuremath{^{+}}e\ensuremath{^{-}} and e\ensuremath{^{-}}e\ensuremath{^{-}} processes: all tables, scripts and input. \href{https://github.com/quanterall/pqcf/blob/main/comparison/ee/README.md}{comparison/ee}.
+\end{thebibliography}
+\end{document}
