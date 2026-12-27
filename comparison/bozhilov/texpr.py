@@ -80,6 +80,8 @@ class P:
         n=c.strip('\\')
         if n in('frac','dfrac','tfrac'): a=s.brace(); return ('/',a,s.brace())
         if n=='sqrt': return ('f','sqrt',[s.brace()])
+        if n=='gq': x=s.grp(); return ('/',('f','Gamma',[x]),('f','Gamma',[('-',('n','1'),x)]))          # Gamma(x)/Gamma(1 - x)
+        if n=='Bt': x,y=s.args(); return ('/',('*',('f','Gamma',[x]),('f','Gamma',[y])),('f','Gamma',[('+',x,y)]))
         if n=='FD': return ('f','lauricella',s.args())          # a, b_1 .. b_n, c, z_1 .. z_n
         if n=='det' and s.pk() in ('(','{'): return ('f','det',[s.grp()])
         if n in('jsn','jcn','jdn','incF','incE','incP'): return ('f',n,s.args())          # Jacobi's functions (u, k^2), Legendre's integrals (phi, k^2), (phi, n, k^2)
