@@ -7,7 +7,7 @@
 %%   pi
 %%   {Op, A, B}        Op: '+' '-' '*' '/' '^'
 %%   {neg, A}
-%%   {f, F, [Args]}    sqrt exp log sin cos tan cot sec csc; the elliptic integrals 'K' 'E' (parameter m = k^2) and
+%%   {f, F, [Args]}    sqrt exp log sin cos tan cot sec csc atan; the elliptic integrals 'K' 'E' (parameter m = k^2) and
 %%                     'Pi' (n, m); 'Kc' 'Ec' 'Pic' the same with 1 - m for m, exact near m = 1; hyp2f1 (a, b, c, z), |z| < 1
 %%   {'let', Name, A, B}   B with the value of A as Name, computed once
 %%
@@ -125,6 +125,7 @@ fcode('Kc', 1) -> 19;
 fcode('Ec', 1) -> 20;
 fcode('Pic', 2) -> 21;
 fcode(hyp2f1, 4) -> 22;
+fcode(atan, 1) -> 23;
 fcode(F, _) -> error(badarg, [F]).
 
 expand(tan, [X]) -> {'/', {f, sin, [X]}, {f, cos, [X]}};
@@ -157,6 +158,7 @@ fn(exp, [X], P) -> pq_mp:exp(X, P);
 fn(log, [X], P) -> domain(sgn(X) > 0, log), pq_mp:log(X, P);
 fn(sin, [X], P) -> pq_mp:sin(X, P);
 fn(cos, [X], P) -> pq_mp:cos(X, P);
+fn(atan, [X], P) -> pq_mp:atan(X, P);
 fn('K', [M], P) -> elliptic(fun() -> pq_elliptic:ellipk(M, P) end);
 fn('E', [M], P) -> elliptic(fun() -> pq_elliptic:ellipe(M, P) end);
 fn('Pi', [N, M], P) -> elliptic(fun() -> pq_elliptic:ellippi(N, M, P) end);

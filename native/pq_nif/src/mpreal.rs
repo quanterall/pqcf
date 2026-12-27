@@ -321,6 +321,34 @@ pub fn sin_cos(x: &Mp, p: u64) -> Result<(Mp, Mp), Fail> {
     }
 }
 
+pub fn atan(x: &Mp, p: u64) -> R {
+    if x.is_zero() {
+        return Ok(zero());
+    }
+    if x.mag() > 1 {
+        // atan x = +-pi/2 - atan(1/x)
+        let h = pi(p + 8).ldexp(-1);
+        return Ok(sub(&if x.is_neg() { h.neg() } else { h }, &atan(&div(&int(1), x, p + 16)?, p + 8)?, p));
+    }
+    let small = (-x.mag()).max(0) as u64;
+    if small > p / 2 + 8 {
+        return Ok(x.round(p)); // the next term is x^3 / 3
+    }
+    let w = p + 24 + small;
+    let mut y = if small > 500 { x.round(w) } else { from_f64(x.to_f64().atan()) };
+    // y + z - z^3 / 3 with z = tan(atan x - y): five times the digits at each step
+    let mut bits = 48u64;
+    while bits < w {
+        bits = (5 * bits).min(w);
+        let q = bits + 16;
+        let (s, c) = sin_cos(&y, q)?;
+        let z = div(&sub(&mul(x, &c, q), &s, q), &add(&c, &mul(x, &s, q), q), q)?;
+        let z3 = div(&mul(&mul(&z, &z, q), &z, q), &int(3), q)?;
+        y = add(&y, &sub(&z, &z3, q), q);
+    }
+    Ok(y.round(p))
+}
+
 /// x^y: integer and half-integer y (|y| <= 512) by products and a square root
 pub fn pow(x: &Mp, y: &Mp, p: u64) -> R {
     let t = y.ldexp(1);
@@ -462,6 +490,7 @@ pub enum Op {
     EllEc,
     EllPic,
     Hyp2f1,
+    Atan,
 }
 
 pub fn run(prog: &[Op], slots: &mut [Mp], p: u64) -> R {
@@ -507,6 +536,7 @@ pub fn run(prog: &[Op], slots: &mut [Mp], p: u64) -> R {
                     Op::Log => log(&a, p)?,
                     Op::Sin => sin_cos(&a, p)?.0,
                     Op::Cos => sin_cos(&a, p)?.1,
+                    Op::Atan => atan(&a, p)?,
                     Op::EllK => ell_k(&sub(&int(1), &a, p + 32), p)?,
                     Op::EllE => ell_e(&sub(&int(1), &a, p + 32), p)?,
                     Op::EllKc => ell_k(&a, p)?,

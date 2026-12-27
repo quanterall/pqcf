@@ -43,6 +43,10 @@ the public API is additive.
   - **Result**: 55 values agree with mpmath to 48 digits. Needed to check the giant-magnon structure constants of
     [arXiv:1712.04816](https://arxiv.org/abs/1712.04816), whose appendix has three misprints in the reductions of F1.
   - **Certificate**: `elliptic.lean`, the corrected reductions.
+- **`pq_oneloop:soft_box/8` and `pq_jfun`: boxes with a photon between two lines on their mass shells**, without the infrared divergence, at
+  arbitrary precision, integrated in Rust through `pq_mpk` (which gets `atan`); and the subtracted J functions of u d̄ → Wγ in closed form.
+  - **Result**: the 30 values of [arXiv:1411.6845](https://arxiv.org/abs/1411.6845) agree (`comparison/sanc/jfun.escript`).
+  - **Certificate**: `jfun.lean`.
 - **`pq_qq_prompt`: a prompt photon with two gluons from polarised, massive quarks** at tree level, loop in Rust (`prompt.rs`,
   `pq_nif:qq_prompt_sum/3`), certificate `qq_prompt.lean`. All cross sections of [arXiv:2506.09700](https://arxiv.org/abs/2506.09700)
   agree (`comparison/sanc/prompt.escript`).

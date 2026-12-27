@@ -71,3 +71,13 @@ qq_prompt.lean: valid in 2672 ms
   PqcfQqPrompt.density valid
 
 summary: 1 of 1 certificates valid
+
+jfun.lean: valid in 3444 ms
+  PqcfJfun.denominator valid
+  PqcfJfun.log_argument valid
+  PqcfJfun.two_poles valid
+  PqcfJfun.inverted valid
+  PqcfJfun.invariants valid
+  PqcfJfun.t6_sum valid
+
+summary: 1 of 1 certificates valid

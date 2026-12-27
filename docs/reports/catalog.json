@@ -25,6 +25,31 @@
     "note": "Preprint. Calculated with PQCF; the text was written by an AI system from the calculations and is not yet reviewed by a specialist"
   },
   {
+    "id": "arXiv_1411.6845_J_functions",
+    "title": "The subtracted box functions for the production of Wγ by quarks recalculated: the J functions of arXiv:1411.6845",
+    "authors": "Quanterall",
+    "date": "2026-12-27",
+    "kind": "Reproduction",
+    "source": {
+      "cite": "D. Bardin, L. Kalinovskaya, E. Uglov, W. von Schlippe. J functions for the process ud→WA. arXiv preprint (2014).",
+      "url": "https://arxiv.org/abs/1411.6845"
+    },
+    "file": "sanc/arXiv_1411.6845_J_functions.pdf",
+    "pages": 5,
+    "abstract": "We recalculate the functions J with subtracted singularities, which introduces for the box diagrams of the production of a W boson and a photon by quarks. PQCF evaluates the paper's closed forms at arbitrary precision and, independently, the box and triangle integrals with small quark masses. All 30 numbers of the paper's three tables are confirmed, those from SANC to 10 digits or better. Where the paper's comparison with LoopTools agrees to 7 or 8 digits only, the difference is of the size that quark masses of about 10⁻⁵ GeV cause. One relation is printed with a wrong sign, and the rows of one table belong to the other of its two topologies, in the convention of the other tables. Neither affects the closed forms.",
+    "keywords": [
+      "one-loop integrals",
+      "box diagrams",
+      "infrared divergences",
+      "mass singularities",
+      "SANC",
+      "LoopTools",
+      "PQCF",
+      "reproduction"
+    ],
+    "note": "Preprint. Calculated with PQCF; the text was written by an AI system from the calculations and is not yet reviewed by a specialist"
+  },
+  {
     "id": "arXiv_1709.05978_ggZZ",
     "title": "The process γγ → ZZ in SANC recalculated: the cross-section components of arXiv:1709.05978",
     "authors": "Quanterall",
