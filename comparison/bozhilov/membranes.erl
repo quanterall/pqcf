@@ -2,7 +2,7 @@
 %% Neumann-Rosochatius systems: arXiv:0704.3082, 0708.0325. Reference: the gauge-fixed action (1/(4 lambda^0)) [G_00 - (2 lambda^0 T_2)^2 det G_ij]
 %% and its constraints, evaluated on the embedding in the metric of the background; integrals over the worldvolume; the limits themselves.
 -module(membranes).
--export([ids/0, run/2]).
+-export([ids/0, run/2, membrane/3, names/2, fs/1, z/1, osc34/1, circle/2, mp/0]).
 -import(bz, [f/1, a/2, s/2, m/2, m/1, sum/1, d/2, r/1, n/1, sq/1, ip/2, sn/1, cs/1, lg/1, ex/1, ev/2, row/4, row/5, erow/4, erow/5]).
 
 ids() -> ["0704.3082", "0708.0325", "hep-th/0607116", "hep-th/0612175"].

@@ -82,7 +82,7 @@ In (3.26) the coordinates depend on ξ = ασ₁ + βτ and η = γσ₂ + δτ.
 
 −Σ ((β∂_ξ r + δ∂_η r)² + r²(ω + β∂_ξ μ + δ∂_η μ)²),
 
-where r, μ and ω have the index a. The reduced Lagrangian (3.27) contains these terms, with δ too, and agrees with the action. Nothing that follows is affected.
+where r, μ and ω have the index a. The later summary of the results [21] prints the Lagrangian with these terms. The reduced Lagrangian (3.27) contains these terms, with δ too, and agrees with the action. Nothing that follows is affected.
 
 ## 6. What Lean 4 certifies
 
@@ -190,7 +190,7 @@ A valid verdict means that Lean accepts the proof of the statement in the file. 
 | Lean, Mathlib | 4.36.0, commit fc4f59e of Mathlib |
 | machine | aarch64, 20 cores, of which at most 6 were used |
 
-The program, the formulas and the full output are in the folder comparison/bozhilov [21].
+The program, the formulas and the full output are in the folder comparison/bozhilov [22].
 
 ## 9. Conclusion
 
@@ -238,5 +238,7 @@ All five reductions, the constraints and the energy-charge relations are confirm
 
 [20] Quanterall. lean-check: Lean 4 proof checking for Erlang/OTP. <https://github.com/quanterall/erlang-lean4>
 
-[21] Quanterall. PQCF's checks of P. Bozhilov's papers: programs, formulas and output. <https://github.com/quanterall/pqcf/blob/main/comparison/bozhilov/README.md>
+[21] P. Bozhilov. Integrable systems from membranes on AdS₄ × S⁷. Fortsch. Phys. 56, 373 (2008). <https://arxiv.org/abs/0711.1524>
+
+[22] Quanterall. PQCF's checks of P. Bozhilov's papers: programs, formulas and output. <https://github.com/quanterall/pqcf/blob/main/comparison/bozhilov/README.md>
 

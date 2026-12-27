@@ -1,0 +1,20 @@
+
+## arXiv:0711.1524  Integrable systems from membranes on AdS4 x S7
+S.2.1        membrane: Lagrangian, general r_a, mu_a                        -21.64991909       -21.64991909  agrees  (1.0e-99)
+S.2.1        membrane: Lagrangian, r_1(xi), r_3(eta)                        -8.414870501       -8.414870501  agrees  (1.0e-99)
+S.2.1        membrane: A^2                                                   1.327104000        1.327104000  agrees  (1.0e-99)
+S.2.1        membrane: dmu_a/dxi, from the conserved momentum               0.1111111111       0.1111111111  agrees  (1.0e-99)
+S.2.1        membrane: Neumann-Rosochatius Lagrangian                       -8.810217630       -8.810217630  agrees  (1.0e-99)
+S.2.1        membrane: Hamiltonian, from the constraints                     2.603184676        2.603184676  agrees  (1.0e-99)
+(2.10)       membrane: sum of omega_a C_a, from G_01                       -0.8173242643      -0.8173242643  agrees  (1.0e-99)
+S.2.2        membrane: E, density over xi                                    35.99741582        35.99741582  agrees  (1.0e-99)
+S.2.2        membrane: J_1, density over xi                                  6.751089750        6.751089750  agrees  (1.0e-99)
+S.2.2        membrane: sum of J_a/omega_a over E/kappa                       1.948009267        1.948009267  agrees  (1.0e-99)
+S.2.2        string: sum of J_a/omega_a over E/kappa                        0.6513611111       0.6513611111  agrees  (1.0e-99)
+S.3          membrane, limit: Lagrangian                                    -11.00826020       -11.00826020  agrees  (7.6e-37)
+S.3          membrane, r_3 and r_4 fixed: Lagrangian                        0.7748572950       0.7748572950  agrees  (9.7e-36)
+S.3          membrane: SU(2) spin chain                                     0.4711227046       0.4711227046  agrees  (1.6e-35)
+S.3          lambda-tilde                                                    67883.31322        67883.31322  agrees  (7.5e-37)
+summary 0711.1524: 15 comparisons; printed form agrees in 15, differs in 0; of 0 corrected forms 0 agree
+
+time: 0.1 s
