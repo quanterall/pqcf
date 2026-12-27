@@ -2,6 +2,8 @@
 %% its variations and its Euler-Lagrange equations by differences, in the generic background of m2_branes.erl: coordinates 0, 3, 4 (isometries) and 1, 2.
 -module(probe_strings).
 -export([ids/0, run/2]).
+-export([gg/3, up/2, gammas/1, nm/2, lift/1, ya/1, ix/0, nth/2, fld/1, dv/3]).           % also for strings_b.erl
+-export([action/1, ansatz/1, particle/1, diagonal/1, solution/1, kasner/1, cp/0, v0/0, w0/0, am/0, pr/0]).    % also for strings_d.erl
 -import(bz, [f/1, a/2, s/2, m/2, m/1, sum/1, d/2, r/1, n/1, sq/1, ip/2, ev/2, q/6, grad/3, row/4, row/5, erow/4]).
 -import(m2_branes, [gmn/1, tens/1, cramer/2, add/2, sc/2, e/2, df/1, pt/0, mg/1, g/2]).
 ids() -> ["hep-th/0008006"].

@@ -1276,6 +1276,88 @@
     "note": "Preprint. Calculated with PQCF; the text was written by an AI system from the calculations and is not yet reviewed by a specialist"
   },
   {
+    "id": "arXiv_hep-th_0103154_strings_D_strings",
+    "title": "Exact string and D-string solutions in nontrivial backgrounds, recalculated and checked with Lean 4: the formulas of hep-th/0103154",
+    "authors": "Quanterall",
+    "date": "2026-12-27",
+    "kind": "Reproduction",
+    "source": {
+      "cite": "P. Bozhilov. Exact String Solutions in Nontrivial Backgrounds. Phys.Rev. D65 (2002) 026004.",
+      "url": "https://arxiv.org/abs/hep-th/0103154"
+    },
+    "file": "strings/arXiv_hep-th_0103154_strings_D_strings.pdf",
+    "pages": 7,
+    "abstract": "We recalculate the exact solutions for strings and D-strings in backgrounds with Killing vectors and a B field, with their examples, published by Bozhilov. The reference values are computed in PQCF from the gauge-fixed Lagrangians, in a background without further symmetry, and from the metrics of the examples. Of 128 formulas compared, 116 agree with the paper, among them the general solutions with and without B field and for the D-string. Eleven others have corrected forms that agree. They concern a constraint, a term for two isometries, and details of the examples: signs, a power, and the B field of a fundamental string, which as printed does not solve the field equations. The central steps are also proved in Lean 4.",
+    "keywords": [
+      "string theory",
+      "D-strings",
+      "curved backgrounds",
+      "Kalb-Ramond field",
+      "exact solutions",
+      "null strings",
+      "PQCF",
+      "Rust",
+      "Lean 4",
+      "reproduction"
+    ],
+    "note": "Preprint. Calculated with PQCF; the text was written by an AI system from the calculations and is not yet reviewed by a specialist"
+  },
+  {
+    "id": "arXiv_hep-th_0307113_classical_strings_duality",
+    "title": "Classical string solutions and the string/field theory duality, recalculated and checked with Lean 4: the formulas of hep-th/0307113",
+    "authors": "Quanterall",
+    "date": "2026-12-27",
+    "kind": "Reproduction",
+    "source": {
+      "cite": "D. Aleksandrova, P. Bozhilov. On the Classical String Solutions and String/Field Theory Duality. JHEP 0308 (2003) 018.",
+      "url": "https://arxiv.org/abs/hep-th/0307113"
+    },
+    "file": "strings/arXiv_hep-th_0307113_classical_strings_duality.pdf",
+    "pages": 6,
+    "abstract": "We recalculate the exact string solutions in backgrounds with isometries and a 2-form field, and their examples in AdS₅ × S⁵, published by Aleksandrova and Bozhilov. The reference values are computed in PQCF from the Polyakov Lagrangian, in a background without further symmetry and in the metrics of the examples. Of 88 formulas compared, 83 agree with the paper, among them all effective potentials and general solutions. Three others have corrected forms that agree: a sign in an equation of motion, and a term with the energy in a tensionless limit. The last two show that the energy is not conserved in the examples with t = τ and a constant worldsheet metric, unless the radius is constant. The central steps are also proved in Lean 4.",
+    "keywords": [
+      "AdS/CFT",
+      "string theory",
+      "pulsating strings",
+      "2-form field",
+      "Killing vectors",
+      "tensionless strings",
+      "PQCF",
+      "Rust",
+      "Lean 4",
+      "reproduction"
+    ],
+    "note": "Preprint. Calculated with PQCF; the text was written by an AI system from the calculations and is not yet reviewed by a specialist"
+  },
+  {
+    "id": "arXiv_hep-th_0308087_classical_strings_duality_II",
+    "title": "Classical string solutions and the string/field theory duality II, recalculated and checked with Lean 4: the formulas of hep-th/0308087",
+    "authors": "Quanterall",
+    "date": "2026-12-27",
+    "kind": "Reproduction",
+    "source": {
+      "cite": "D. Aleksandrova, P. Bozhilov. On the Classical String Solutions and String/Field Theory Duality II. Int.J.Mod.Phys. A19 (2004) 4475-4502.",
+      "url": "https://arxiv.org/abs/hep-th/0308087"
+    },
+    "file": "strings/arXiv_hep-th_0308087_classical_strings_duality_II.pdf",
+    "pages": 8,
+    "abstract": "We recalculate the exact string solutions that depend on σ, in backgrounds with isometries and a 2-form field, and their four examples, published by Aleksandrova and Bozhilov. The reference values are computed in PQCF from the Polyakov Lagrangian, in a background without further symmetry and in the metrics of the examples. Of 161 formulas compared, 153 agree with the paper: the general solutions, the strings in AdS₅ and AdS₃, and the integrals of the new solutions. Six others, all for the string in the AdS₅ black hole, have corrected forms that agree. The last two concern the string in AdS₅ × S⁵: its constants of the motion are constant only if some parameters vanish, and then three of the nine R-charges are zero. The central steps are also proved in Lean 4.",
+    "keywords": [
+      "AdS/CFT",
+      "string theory",
+      "spinning strings",
+      "AdS black hole",
+      "R-charges",
+      "2-form field",
+      "tensionless strings",
+      "PQCF",
+      "Rust",
+      "Lean 4",
+      "reproduction"
+    ],
+    "note": "Preprint. Calculated with PQCF; the text was written by an AI system from the calculations and is not yet reviewed by a specialist"
+  },
+  {
     "id": "arXiv_hep-th_0309215_M2_AdS7_S4",
     "title": "M2-brane solutions on AdS₇ × S⁴, recalculated and checked with Lean 4: the formulas of hep-th/0309215",
     "authors": "Quanterall",
@@ -1294,6 +1376,33 @@
       "AdS/CFT",
       "exact solutions",
       "elliptic functions",
+      "PQCF",
+      "Rust",
+      "Lean 4",
+      "reproduction"
+    ],
+    "note": "Preprint. Calculated with PQCF; the text was written by an AI system from the calculations and is not yet reviewed by a specialist"
+  },
+  {
+    "id": "arXiv_hep-th_0503026_strings_general_backgrounds",
+    "title": "Exact string solutions in general backgrounds with a 2-form field, recalculated and checked with Lean 4: the formulas of hep-th/0503026",
+    "authors": "Quanterall",
+    "date": "2026-12-27",
+    "kind": "Reproduction",
+    "source": {
+      "cite": "P. Bozhilov. String Solutions in General Backgrounds (2005).",
+      "url": "https://arxiv.org/abs/hep-th/0503026"
+    },
+    "file": "strings/arXiv_hep-th_0503026_strings_general_backgrounds.pdf",
+    "pages": 7,
+    "abstract": "We recalculate the reduction of string dynamics in backgrounds with a metric and a 2-form field that have isometries, and the exact solutions that follow, published by Bozhilov. The reference values are computed in PQCF from the Polyakov Lagrangian, in a background without further symmetry. Of 132 formulas compared, 130 agree with the paper: all constraints, momenta, effective potentials, reduced equations and solutions, for the dependence on τ and on σ, and for tensionless strings. The other two rows come from one wrong sign, in an equation of motion that is not used later. The central steps are also proved in Lean 4.",
+    "keywords": [
+      "AdS/CFT",
+      "string theory",
+      "curved backgrounds",
+      "2-form field",
+      "Killing vectors",
+      "exact solutions",
       "PQCF",
       "Rust",
       "Lean 4",

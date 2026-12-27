@@ -62,6 +62,7 @@ def main(d, ids):
         for pid, rules in m.RULES.items():
             if ids and pid not in ids: continue
             t = open(f'{d}/{pid.replace("/", "_")}.txt', encoding='utf8').read(); out = []
+            if getattr(m, 'FLAT', False): t = re.sub(r'\s+', ' ', t)          # the rules of this file are written with single spaces
             for name, after, start, end, *rep in rules:
                 try:
                     s = cut(t, after, start, end); val = None
