@@ -401,6 +401,60 @@
     "note": "Preprint. Calculated with PQCF; the text was written by an AI system from the calculations and is not yet reviewed by a specialist"
   },
   {
+    "id": "arXiv_0810.2079_magnon_CP3",
+    "title": "Finite-size effect of dyonic giant magnons in N = 6 super Chern-Simons theory, recalculated and checked with Lean 4: the formulas of arXiv:0810.2079",
+    "authors": "Quanterall",
+    "date": "2026-12-27",
+    "kind": "Reproduction",
+    "source": {
+      "cite": "C. Ahn, P. Bozhilov. Finite-size Effect of the Dyonic Giant Magnons in N=6 super Chern-Simons Theory. Phys. Rev. D79, 046008 (2009).",
+      "url": "https://arxiv.org/abs/0810.2079"
+    },
+    "file": "strings/arXiv_0810.2079_magnon_CP3.pdf",
+    "pages": 5,
+    "abstract": "We recalculate the finite-size correction to the dispersion relation of dyonic giant magnons on AdS₄ × CP³, published by Ahn and Bozhilov. The reference values are integrals computed in PQCF at more than 390 bits. The dispersion relation from classical strings, (2.18), agrees with the paper, and so do both angular momenta and the momentum. The energy in (2.15) is printed twice too large. The paper’s second derivation, from the S-matrix, is given in several forms on page 11. We find that they do not agree with each other as printed, and give the numerical factors, and the shift of the length by the charge Q, with which they do. Lean 4 proves these relations for all parameters.",
+    "keywords": [
+      "AdS/CFT",
+      "giant magnons",
+      "dispersion relation",
+      "finite-size corrections",
+      "PQCF",
+      "Rust",
+      "Lean 4",
+      "reproduction",
+      "Chern-Simons-matter theory",
+      "Lüscher corrections"
+    ],
+    "note": "Preprint. Calculated with PQCF; the text was written by an AI system from the calculations and is not yet reviewed by a specialist"
+  },
+  {
+    "id": "arXiv_1005.2508_magnon_twisted",
+    "title": "Finite-size dyonic giant magnons in TsT-transformed AdS₅ × S⁵, recalculated and checked with Lean 4: the formulas of arXiv:1005.2508",
+    "authors": "Quanterall",
+    "date": "2026-12-27",
+    "kind": "Reproduction",
+    "source": {
+      "cite": "C. Ahn, P. Bozhilov. Finite-Size Dyonic Giant Magnons in TsT-transformed AdS₅ × S⁵. JHEP 1007, 048 (2010).",
+      "url": "https://arxiv.org/abs/1005.2508"
+    },
+    "file": "strings/arXiv_1005.2508_magnon_twisted.pdf",
+    "pages": 5,
+    "abstract": "We recalculate the finite-size giant magnons with two angular momenta and twisted boundary conditions, which describe strings on the TsT-transformed AdS₅ × S⁵ background, published by Ahn and Bozhilov. The reference values are integrals computed in PQCF at more than 390 bits. The dispersion relation with its leading finite-size correction agrees with the paper, and so do the energy, the angular momenta, the momentum and nearly all expansion coefficients. We determine the constant Λ, which the paper leaves open: it is 1/2 in the appendix. Three misprints are corrected: j² for u²j² in the cubic on page 6, a factor 2 in the twist angle δ, and sin²p for sin³p in one coefficient. Lean 4 proves the first and the last.",
+    "keywords": [
+      "AdS/CFT",
+      "giant magnons",
+      "dispersion relation",
+      "finite-size corrections",
+      "PQCF",
+      "Rust",
+      "Lean 4",
+      "reproduction",
+      "TsT transformation",
+      "twisted boundary conditions"
+    ],
+    "note": "Preprint. Calculated with PQCF; the text was written by an AI system from the calculations and is not yet reviewed by a specialist"
+  },
+  {
     "id": "arXiv_1105.3084_magnon_dilaton",
     "title": "Three-point functions of finite-size giant magnons and the dilaton, recalculated and checked with Lean 4: the formulas of arXiv:1105.3084",
     "authors": "Quanterall",
@@ -422,6 +476,33 @@
       "Rust",
       "Lean 4",
       "reproduction"
+    ],
+    "note": "Preprint. Calculated with PQCF; the text was written by an AI system from the calculations and is not yet reviewed by a specialist"
+  },
+  {
+    "id": "arXiv_1106.3686_magnon_CP3_gamma",
+    "title": "Finite-size giant magnons on γ-deformed AdS₄ × CP³, recalculated and checked with Lean 4: the formulas of arXiv:1106.3686",
+    "authors": "Quanterall",
+    "date": "2026-12-27",
+    "kind": "Reproduction",
+    "source": {
+      "cite": "C. Ahn, P. Bozhilov. Finite-size Giant Magnons on AdS₄ × CP³_γ (2011).",
+      "url": "https://arxiv.org/abs/1106.3686"
+    },
+    "file": "strings/arXiv_1106.3686_magnon_CP3_gamma.pdf",
+    "pages": 5,
+    "abstract": "We recalculate the finite-size giant magnons with two angular momenta on γ-deformed AdS₄ × CP³, published by Ahn and Bozhilov. The reference values are computed in PQCF at more than 390 bits from the metric, the Virasoro constraints and the momentum densities. The solution, the charges, the angles, the relation between the angle Φ and the winding, and the dispersion relation with its leading finite-size correction all agree with the paper. One intermediate coefficient, χp₁ in (3.4), needs an additional factor 1/(1 − u₀²). Lean 4 proves that the solution satisfies the second Virasoro constraint in the deformed background, for all parameters, and that the factor is missing.",
+    "keywords": [
+      "AdS/CFT",
+      "giant magnons",
+      "dispersion relation",
+      "finite-size corrections",
+      "PQCF",
+      "Rust",
+      "Lean 4",
+      "reproduction",
+      "Chern-Simons-matter theory",
+      "deformed CP³"
     ],
     "note": "Preprint. Calculated with PQCF; the text was written by an AI system from the calculations and is not yet reviewed by a specialist"
   },
@@ -661,6 +742,33 @@
       "reproduction",
       "η-deformation",
       "hypergeometric functions"
+    ],
+    "note": "Preprint. Calculated with PQCF; the text was written by an AI system from the calculations and is not yet reviewed by a specialist"
+  },
+  {
+    "id": "arXiv_1711.09252_magnon_Schrodinger",
+    "title": "A giant magnon-like solution in Sch₅ × S⁵, recalculated and checked with Lean 4: the formulas of arXiv:1711.09252",
+    "authors": "Quanterall",
+    "date": "2026-12-27",
+    "kind": "Reproduction",
+    "source": {
+      "cite": "C. Ahn, P. Bozhilov. Giant magnon-like solution in Sch₅ × S⁵. Phys. Rev. D98, 106005 (2018).",
+      "url": "https://arxiv.org/abs/1711.09252"
+    },
+    "file": "strings/arXiv_1711.09252_magnon_Schrodinger.pdf",
+    "pages": 5,
+    "abstract": "We recalculate the giant magnon-like string in the Schrödinger space Sch₅ × S⁵, published by Ahn and Bozhilov. The reference values are integrals computed in PQCF at more than 390 bits. The solution, the conserved charges and the dispersion relation at infinite size agree with the paper. Its main result, the leading finite-size correction (4.20), is confirmed without deformation, β = 0. For β ≠ 0 it is not the leading correction: the paper expands in the ratio E/K of elliptic integrals, which vanishes only logarithmically with ε. The exact charges give a correction of order 1/J, much larger than the exponential one. We give it in closed form, and Lean 4 proves it.",
+    "keywords": [
+      "AdS/CFT",
+      "giant magnons",
+      "dispersion relation",
+      "finite-size corrections",
+      "PQCF",
+      "Rust",
+      "Lean 4",
+      "reproduction",
+      "Schrödinger space",
+      "dipole deformation"
     ],
     "note": "Preprint. Calculated with PQCF; the text was written by an AI system from the calculations and is not yet reviewed by a specialist"
   },
