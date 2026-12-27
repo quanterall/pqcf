@@ -33,6 +33,11 @@ the public API is additive.
 
 ### Added
 
+- **`pq_elliptic`: the complete elliptic integrals K, E, Π and Appell's F1 at arbitrary precision**, for real arguments below 1,
+  negative ones included. K, E and Π by the arithmetic-geometric mean; F1 by its series or Euler's integral.
+  - **Result**: 55 values agree with mpmath to 48 digits. Needed to check the giant-magnon structure constants of
+    [arXiv:1712.04816](https://arxiv.org/abs/1712.04816), whose appendix has three misprints in the reductions of F1.
+  - **Certificate**: `elliptic.lean`, the corrected reductions.
 - **`comparison/decoding/union_find.escript`** checks another decoder's corrections against the syndrome and the proved least weight. The
   union-find decoder of quantum_computing_simulations: 240,000 corrections, all explain their syndrome, at most 4.8 % heavier on average.
 - **`pq_matching`: minimum-weight decoding with a proof of optimality** (decision record
