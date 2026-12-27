@@ -2037,6 +2037,7 @@ fn mp_program(ops: Vec<(u8, rustler::BigInt, rustler::BigInt)>) -> Option<Vec<mp
                 20 => EllEc,
                 21 => EllPic,
                 22 => Hyp2f1,
+                23 => Atan,
                 _ => return None,
             })
         })

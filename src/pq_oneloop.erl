@@ -18,9 +18,10 @@
 %% Arguments are exact: integers or fractions {N, D}; mu2 also. Results are {Re, Im} of pq_mp numbers at P bits, or
 %% decimal strings (value/3).
 -module(pq_oneloop).
--export([a0/2, a0/3, b0/4, b0/5, b1/4, b1/5, b00/4, b00/5, b11/4, b11/5, db0/4, db0/5, c0/7, d0/11, value/3]).
+-export([a0/2, a0/3, b0/4, b0/5, b1/4, b1/5, b00/4, b00/5, b11/4, b11/5, db0/4, db0/5, c0/7, d0/11, soft_box/8, value/3]).
 
 -define(Z, {mp, 0, 0}).
+-type num() :: integer() | {integer(), pos_integer()}.
 
 a0(M2, P) -> a0(M2, P, #{}).
 a0(M2, P, Opts) ->
@@ -393,6 +394,83 @@ confluent2(X, Y, W) ->
 zlogz({0, _}, _) -> ?Z;
 zlogz(X, W) -> mul(mp(X, W), log_(X, W), W).
 
+%%% The four-point function with a photon between two lines on shell
+%%
+%% soft_box(Pab, Pac, Pbc, Pgc, Ma, Mb, Mc, P): the finite part that a massless propagator g leaves between the lines a and b on their
+%% mass shells (p_ga^2 = Ma, p_gb^2 = Mb; all arguments squared):
+%%   J = (Mc - Pgc) D0 + C0(g, a, b)
+%% in LoopTools' signs; the photon's mass drops out. With the Feynman parameters of a, b, c put as (1 - c)(1 - v), (1 - c) v, c and
+%% that of the photon integrated,
+%%   (Mc - Pgc) D0 = int dv dc (1 - c) / (c R),  R = (1 - c)^2 R0 + c (1 - c) e + c^2 Mc,
+%%   R0 = (1 - v)^2 Ma + v^2 Mb + v (1 - v) (Ma + Mb - Pab),   e = (1 - v) (Ma + Mc - Pac) + v (Mb + Mc - Pbc),
+%% and C0 takes away the pole in c, which leaves
+%%   J = int_0^1 dv / R0 [log(Mc - Pgc) - log R0 - 1/2 log(Mc / R0) - e/2 int_0^1 dc / R].
+%% With D = e^2 - 4 R0 Mc, int_0^1 dc / R = 1/sqrt(D) log|(e + sqrt D) / (e - sqrt D)| for D > 0, 2/sqrt(-D) (pi/2 - atan(e / sqrt(-D)))
+%% for D < 0; its imaginary part (R - i eps) is pi/sqrt(D) for each zero of R in (0, 1): one for R0 < 0, two for R0, D > 0 > e.
+%% Above the threshold in Pab, R0 = Pab (v - v1) (v - v2) has two zeros in (0, 1). The bracket is regular there, log(Mc - Pgc) - log e; the
+%% line through its two values is subtracted and integrated in closed form. All logarithms are those of x - i eps.
+%% Between the zeros of R0, D and e both parts are real expressions, integrated by pq_mpk, in Rust where it is built.
+-spec soft_box(num(), num(), num(), num(), num(), num(), num(), pos_integer()) -> {pq_mp:mp(), pq_mp:mp()}.
+soft_box(Pab0, Pac0, Pbc0, Pgc0, Ma0, Mb0, Mc0, P) ->
+    [Pab, Pac, Pbc, Pgc, Ma, Mb, Mc] = [q(X) || X <- [Pab0, Pac0, Pbc0, Pgc0, Ma0, Mb0, Mc0]],
+    lists:all(fun(X) -> sgn(X) > 0 end, [Ma, Mb, Mc]) andalso sgn(qsub(Mc, Pgc)) =/= 0 orelse error({pq_oneloop, infrared_divergent}),
+    W = pq_quad:bits(P + 16) + 64, Ld = logr(mp(qsub(Mc, Pgc), W), W), Pi = pq_mp:pi(W),
+    E0 = qsub(qadd(Ma, Mc), Pac), Ed = qsub(qsub(qadd(Mb, Mc), Pbc), E0), Eq = {{0, 1}, Ed, E0}, G0 = {Pab, qsub(qsub(Mb, Ma), Pab), Ma},
+    Dq = {qsub(qmul(Ed, Ed), qmul({4, 1}, qmul(Pab, Mc))), qsub(qmul({2, 1}, qmul(E0, Ed)), qmul({4, 1}, qmul(element(2, G0), Mc))),
+          qsub(qmul(E0, E0), qmul({4, 1}, qmul(Ma, Mc)))},
+    Sort = fun(L) -> lists:usort(fun(A, B) -> pq_mp:cmp(A, B) =< 0 end, [X || X <- L, pq_mp:cmp(X, ?Z) > 0, pq_mp:cmp(X, one()) < 0]) end,
+    % the zeros as pq_mpk rounds the ends of the intervals, so that no node is beyond them
+    [Gz, Dz, Ez] = [[pq_mp:from(Y, W - 64) || Y <- real_roots(X, W)] || X <- [G0, Dq, Eq]],
+    At = case Sort(Gz) of
+             [V1, V2] -> [{V, csub(Ld, logr(qeval_r(Eq, Ez, V, W), W), W)} || V <- [V1, V2]];
+             _ -> []
+         end,
+    Ln = case At of
+             [] -> fun(_) -> 0 end;
+             [{Xa, Na}, {Xb, Nb}] ->
+                 Sl = cscale(csub(Nb, Na, W), divide(one(), sub(Xb, Xa, W), W), W),
+                 fun(K) -> {'+', element(K, Na), {'*', element(K, Sl), {'-', {v, x}, Xa}}} end
+         end,
+    Cuts = Sort(Gz ++ Dz ++ Ez), Soft = Sort(soft_breaks(Ma, Mb, Mc, Pab, W)),
+    Part = fun(Lo, Hi) ->
+                   At0 = pq_mp:ldexp(add(Lo, Hi, W), -1), S = fun(Q, Z) -> pq_mp:cmp(qeval_r(Q, Z, At0, W), ?Z) end,
+                   {Sr, Sd, Se} = {S(G0, Gz), S(Dq, Dz), S(Eq, Ez)}, [R0, D, E, M] = [{v, X} || X <- [r, d, e, m]],
+                   {Re, Im} = case Sd of
+                                  -1 -> {{'*', {'/', {'*', 2, E}, D}, {'-', {'/', pi, 2}, {f, atan, [{'/', E, D}]}}}, 0};
+                                  _ -> {{'*', {'/', E, {'*', Se, D}}, {f, log, [{'/', {'^', {'+', E, {'*', Se, D}}, 2}, {'*', 4 * Sr, {'*', R0, M}}}]}},
+                                        case {Sr, Se} of {-1, _} -> {'/', {'*', pi, E}, D}; {1, -1} -> {'/', {'*', {'*', 2, pi}, E}, D}; _ -> 0 end}
+                              end,
+                   Log = {'+', {f, log, [{'*', Sr, R0}]}, log_(Mc, W)}, ImR = case Sr of -1 -> pi; _ -> 0 end,
+                   Tree = fun(K, B, I) ->
+                                  N = {'-', {'-', element(K, Ld), Ln(K)}, {'*', {1, 2}, {'+', B, I}}},
+                                  {'let', r, factored(G0, Gz), {'let', e, factored(Eq, Ez), {'let', m, Mc, {'let', d, {f, sqrt, [{'*', Sd, factored(Dq, Dz)}]}, {'/', N, R0}}}}}
+                          end,
+                   Int = fun(T) -> pq_mpk:integrate(T, x, #{}, Lo, Hi, Soft, P + 16) end,
+                   {Int(Tree(1, Log, Re)), Int(Tree(2, {neg, ImR}, Im))}
+           end,
+    Pts = [?Z | Cuts] ++ [one()],
+    Sum = lists:foldl(fun({A, B}, X) -> cadd2(Part(A, B), X, W) end, {?Z, ?Z}, lists:zip(lists:droplast(Pts), tl(Pts))),
+    Poles = case At of
+                [] -> {?Z, ?Z};
+                [{Va, Ka}, {Vb, Kb}] ->
+                    % 1 / (v - v1 + i eps) and 1 / (v - v2 - i eps), since R0 falls at v1 and rises at v2
+                    L = fun(V, Im) -> {pq_mp:log(divide(sub(one(), V, W), V, W), W), Im} end,
+                    cscale(csub(cmul(Ka, L(Va, neg(Pi)), W), cmul(Kb, L(Vb, Pi), W), W), divide(one(), mul(mp(Pab, W), sub(Va, Vb, W), W), W), W)
+            end,
+    round_c(cadd2(Sum, Poles, W), P).
+
+%% a quadratic in x as an expression, by its real zeros
+factored({{0, _}, {0, _}, C}, _) -> C;
+factored({{0, _}, B, _}, [R]) -> {'*', B, {'-', {v, x}, R}};
+factored({A, _, _}, [R1, R2]) -> {'*', A, {'*', {'-', {v, x}, R1}, {'-', {v, x}, R2}}};
+factored({A, _, _}, [R]) -> {'*', A, {'^', {'-', {v, x}, R}, 2}};
+factored({A, B, C}, []) -> {'+', {'*', {'+', {'*', A, {v, x}}, B}, {v, x}}, C}.
+
+%% where the light masses make logarithms: v or 1 - v of the order of their ratios to the large invariants
+soft_breaks(Ma, Mb, Mc, Ex, W) ->
+    S = lists:foldl(fun(X, Y) -> case sgn(qsub(X, Y)) of 1 -> X; _ -> Y end end, {0, 1}, [qabs(Ex), Ma, Mb, Mc]),
+    lists:append([[mp(R, W), mp(qsub({1, 1}, R), W)] || X <- [Ma, Mb, Mc], sgn(X) > 0, R <- [qdiv(X, S)], sgn(qsub({1, 10}, R)) > 0]).
+
 %%% The four-point function
 %%
 %% D0(p1^2, p2^2, p3^2, p4^2, s12, s23; m1^2, m2^2, m3^2, m4^2) in LoopTools' order (propagators q^2 - m1^2,
@@ -582,6 +660,7 @@ cadd2({A, B}, {C, D}, W) -> {add(A, C, W), add(B, D, W)}.
 %%% Complex numbers {Re, Im} of pq_mp numbers
 
 csub({A, B}, {C, D}, W) -> {sub(A, C, W), sub(B, D, W)}.
+cmul({A, B}, {C, D}, W) -> {sub(mul(A, C, W), mul(B, D, W), W), add(mul(A, D, W), mul(B, C, W), W)}.
 cneg({A, B}) -> {neg(A), neg(B)}.
 cscale({A, B}, S, W) -> {mul(A, S, W), mul(B, S, W)}.
 cdiv({A, B}, {C, D}, W) ->

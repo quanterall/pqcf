@@ -10,6 +10,7 @@ published values and the input; their output is in `results`. A report on each p
 | [arXiv:2112.09361](https://arxiv.org/abs/2112.09361), polarised μ⁻e⁻ and μ⁺e⁻ scattering | `mue.escript` | [mue.md](results/mue.md) |
 | [arXiv:2206.09469](https://arxiv.org/abs/2206.09469), lepton pairs at 5 and 7 GeV | `tau_factory.escript` | [tau_factory.md](results/tau_factory.md) |
 | [arXiv:2312.14766](https://arxiv.org/abs/2312.14766), small-angle Bhabha scattering | `sabs.escript` | [sabs.md](results/sabs.md) |
+| [arXiv:1411.6845](https://arxiv.org/abs/1411.6845), J functions of u d̄ → Wγ | `jfun.escript` | [jfun.md](results/jfun.md) |
 | [arXiv:2506.09700](https://arxiv.org/abs/2506.09700), c̄c → gγg | `prompt.escript` | [prompt.md](results/prompt.md) |
 
 ```sh
@@ -19,6 +20,7 @@ escript comparison/sanc/mue.escript 8
 escript comparison/sanc/tau_factory.escript
 escript comparison/sanc/sabs.escript
 escript comparison/sanc/prompt.escript
+escript comparison/sanc/jfun.escript
 escript comparison/sanc/renesance.escript zh 8            # millions of points per copy of the lattice
 escript comparison/sanc/renesance.escript bhabha 8        # 5 minutes; "bhabha 2 1000" is one energy with fewer points
 ```
@@ -28,6 +30,11 @@ slower without it, with the same digits.
 
 ## Findings
 
+- **1411.6845, an inverted relation**: where the paper solves the definition of J_sub for topology T2 for the box, J_sub must enter with a plus sign;
+  a minus is printed (`jfun.lean`, `inverted`). The definition, the closed forms and the triangles' formulas checked are right as printed.
+- **1411.6845, table 2**: its rows for cos θ = ±0.999 belong to T6′ if those of tables 1 and 3 belong to T2 and T1, or the other way round.
+- **1411.6845, LoopTools' column for T2** differs from SANC's from the 8th digit. PQCF's boxes with quarks of mass 10⁻⁵ GeV differ from the
+  massless limit by nearly the same amounts at s = 10⁴ GeV²; SANC's column is the massless limit.
 - **2312.14766, selections of the LEP workshop**: PQCF agrees with BHLUMI and OLDBIS within 1.4 of their errors. ReneSANCe's BARE1 values are
   0.03 to 0.05 % lower, 4 to 8 times their printed error in four of the five cases.
 - **2312.14766, Z pole**: the lowest order is 0.015 % above PQCF's at 91.18 GeV and agrees within 10⁻⁶ at 240 GeV. The convention
