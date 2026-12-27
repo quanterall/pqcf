@@ -8,11 +8,13 @@ published values and the input; their output is in `results`. A report on each p
 | [arXiv:2105.11708](https://arxiv.org/abs/2105.11708), e⁺e⁻ → ZH beyond one loop | `zh.escript` | [zh.md](results/zh.md) |
 | [arXiv:2001.10755](https://arxiv.org/abs/2001.10755), the generator ReneSANCe | `renesance.escript` | [ZH](results/renesance_zh.md), [Bhabha](results/renesance_bhabha.md) |
 | [arXiv:2112.09361](https://arxiv.org/abs/2112.09361), polarised μ⁻e⁻ and μ⁺e⁻ scattering | `mue.escript` | [mue.md](results/mue.md) |
+| [arXiv:2206.09469](https://arxiv.org/abs/2206.09469), lepton pairs at 5 and 7 GeV | `tau_factory.escript` | [tau_factory.md](results/tau_factory.md) |
 
 ```sh
 rebar3 compile
 escript comparison/sanc/zh.escript
 escript comparison/sanc/mue.escript 8
+escript comparison/sanc/tau_factory.escript
 escript comparison/sanc/renesance.escript zh 8            # millions of points per copy of the lattice
 escript comparison/sanc/renesance.escript bhabha 8        # 5 minutes; "bhabha 2 1000" is one energy with fewer points
 ```
@@ -27,7 +29,9 @@ slower without it, with the same digits.
 - **A misprint in 2001.10755**: Bhabha scattering at 250 GeV, polarisations (1, 1), ReneSANCe's lowest order is printed as 55.253 pb. It must
   be 55.263 pb: parity makes it equal to that for (−1, −1), and CalcHEP's and WHIZARD's lines have 55.263.
 - **A coefficient in 2105.11708**: the paper has −1/9 for the singlet term R_s in the third order of the electron's structure function.
-  The evolution equations with one running coupling give 2/9 (`ee_ll.lean`). The effect on ZH is below 0.0001 %, so the numbers cannot decide.
+  The evolution equations with one running coupling give 2/9 (`ee_ll.lean`). The effect on ZH is below 0.0001 %,
+  so its numbers cannot decide. Those of [2206.09469](https://arxiv.org/abs/2206.09469) for muon pairs at 5 and 7 GeV can: they were calculated
+  with −1/9; with 2/9 two of them would be 0.003 % larger.
 - **Muon pairs in 2105.11708**: the printed values are those of electron pairs times L_μ/L_e, L = log(s/m²). The leading logarithm of
   a pair heavier than the radiating electron is L_μ², since the photon's collinear logarithm is cut at the pair's mass, and an incoming
   electron has no singlet partner among muons. This would make the correction 0.04 (240 GeV) and 0.03 % (250 GeV) of the cross section smaller in size.

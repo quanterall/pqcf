@@ -48,6 +48,7 @@ the public API is additive.
 - **Muon-electron scattering**: `{exchange, muon}` and `{exchange, antimuon}` in `pq_ee_born` and `pq_ee_hard`, with both masses, and
   `pq_ew:delta_alpha/2`, the vacuum polarisation at one loop.
   - **Result**: hard photons, lowest order and vacuum polarisation of [arXiv:2112.09361](https://arxiv.org/abs/2112.09361) agree.
+- **Lepton pairs at 5 and 7 GeV** ([arXiv:2206.09469](https://arxiv.org/abs/2206.09469)): `pq_qed_ll` with cuts in the laboratory, 12 of 12 radiation logarithms agree.
 - **`comparison/sanc`**: the generator ReneSANCe ([arXiv:2001.10755](https://arxiv.org/abs/2001.10755)) and ZH beyond one loop. The former
   settles PQCF's difference at 1 TeV with the group's 2018 paper: the newer values agree with PQCF.
 - **`comparison/decoding/union_find.escript`** checks another decoder's corrections against the syndrome and the proved least weight. The
