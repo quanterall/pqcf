@@ -1277,6 +1277,34 @@
     "note": "Preprint. Calculated with PQCF; the text was written by an AI system from the calculations and is not yet reviewed by a specialist"
   },
   {
+    "id": "arXiv_hep-th_0111103_open_string_fields",
+    "title": "Exact string solutions and the open string on a D-brane in non-constant fields, recalculated and checked with Lean 4: the formulas of hep-th/0111103",
+    "authors": "Quanterall",
+    "date": "2026-12-27",
+    "kind": "Reproduction",
+    "source": {
+      "cite": "P. Bozhilov. Exact String Solutions and the Open String - D-Brane System in Non-Constant Background Fields I (2001).",
+      "url": "https://arxiv.org/abs/hep-th/0111103"
+    },
+    "file": "strings/arXiv_hep-th_0111103_open_string_fields.pdf",
+    "pages": 7,
+    "abstract": "We recalculate the exact string solutions in non-constant background fields, and their use for an open string on a D-brane, published by Bozhilov. The reference values are computed in PQCF from the Lagrangian of the string, in a background without further symmetry. Of 96 formulas compared, 90 agree with the paper, among them the solutions, the constraints and all Poisson brackets. The other six have corrected forms that agree: a sign for one of the two directions in an example, and the boundary conditions, which hold only if the metric does not mix the directions along and across the brane. We also find that the new solutions need constant ratios of the velocities, which restricts the background. The central steps are also proved in Lean 4.",
+    "keywords": [
+      "string theory",
+      "D-branes",
+      "open strings",
+      "2-form field",
+      "exact solutions",
+      "Poisson brackets",
+      "Virasoro algebra",
+      "PQCF",
+      "Rust",
+      "Lean 4",
+      "reproduction"
+    ],
+    "note": "Preprint. Calculated with PQCF; the text was written by an AI system from the calculations and is not yet reviewed by a specialist"
+  },
+  {
     "id": "arXiv_hep-th_0307113_classical_strings_duality",
     "title": "Classical string solutions and the string/field theory duality, recalculated and checked with Lean 4: the formulas of hep-th/0307113",
     "authors": "Quanterall",
@@ -1350,6 +1378,34 @@
       "AdS/CFT",
       "exact solutions",
       "elliptic functions",
+      "PQCF",
+      "Rust",
+      "Lean 4",
+      "reproduction"
+    ],
+    "note": "Preprint. Calculated with PQCF; the text was written by an AI system from the calculations and is not yet reviewed by a specialist"
+  },
+  {
+    "id": "arXiv_hep-th_0312093_open_string_dbrane",
+    "title": "The open string ending on a D-brane in external fields, recalculated and checked with Lean 4: the formulas of hep-th/0312093",
+    "authors": "Quanterall",
+    "date": "2026-12-27",
+    "kind": "Reproduction",
+    "source": {
+      "cite": "P. Bozhilov. On the Open String Ending on D-brane (2003).",
+      "url": "https://arxiv.org/abs/hep-th/0312093"
+    },
+    "file": "strings/arXiv_hep-th_0312093_open_string_dbrane.pdf",
+    "pages": 8,
+    "abstract": "We recalculate the solutions for an open string on a D-brane in external fields, and the constraint algebra that contains the condition for them, published by Bozhilov. The reference values are computed in PQCF from the Lagrangian of the string and by a Legendre transform, in a background without further symmetry. Of 131 formulas compared, 116 agree with the paper, among them the solutions, their example and all Poisson brackets. Fourteen others have corrected forms that agree. Most of them have one reason: the effective 2-form field that the new constraint produces is not antisymmetric, as the paper assumes. We give the Lagrangian and the equations of motion that hold in general. The printed ones are right for a constant 2-form, and to first order in the new multipliers. The central steps are also proved in Lean 4.",
+    "keywords": [
+      "string theory",
+      "D-branes",
+      "open strings",
+      "2-form field",
+      "constraints",
+      "Poisson brackets",
+      "effective background",
       "PQCF",
       "Rust",
       "Lean 4",
