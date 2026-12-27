@@ -22,7 +22,7 @@ escript comparison/sanc/tau_factory.escript
 escript comparison/sanc/sabs.escript
 escript comparison/sanc/prompt.escript
 escript comparison/sanc/jfun.escript
-escript comparison/sanc/top_gluon.escript                 # 6 minutes; 0.2 as argument: one minute with larger errors
+escript comparison/sanc/top_gluon.escript                 # 8 minutes; 0.2 as argument: one minute with larger errors
 escript comparison/sanc/renesance.escript zh 8            # millions of points per copy of the lattice
 escript comparison/sanc/renesance.escript bhabha 8        # 5 minutes; "bhabha 2 1000" is one energy with fewer points
 ```
