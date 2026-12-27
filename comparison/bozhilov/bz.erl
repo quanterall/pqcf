@@ -57,7 +57,7 @@ load(Dir, Id) ->
     maps:from_list([{N, A} || {N, _Tex, A} <- L]).
 %% in Rust (pq_mpk); Gamma, Legendre's polynomials, Appell's F1 and inverse sines, which the kernel does not have, first, as numbers
 ev(T, E) -> pq_mpk:eval(prep(T, E), E, ?W, ?RUST).
-prep({f, F, L}, E) when F =:= 'Gamma'; F =:= legendre; F =:= appell; F =:= lauricella; F =:= arctan; F =:= arcsin; F =:= arccos -> fn(F, [ev(X, E) || X <- L]);
+prep({f, F, L}, E) when F =:= 'Gamma'; F =:= legendre; F =:= appell; F =:= lauricella; F =:= jsn; F =:= jcn; F =:= jdn; F =:= incF; F =:= incE; F =:= incP; F =:= arctan; F =:= arcsin; F =:= arccos -> fn(F, [ev(X, E) || X <- L]);
 prep({f, hyp2f1, [A, B, C, 1]}, E) -> [X, Y, Z] = [ev(Q, E) || Q <- [A, B, C]], d(m(g(Z), g(s(s(Z, X), Y))), m(g(s(Z, X)), g(s(Z, Y))));   % Gauss
 prep({f, hyp2f1, [A, B, C, Z]}, E) ->                                                                    % z < -0.9: Euler's integral
     case [ev(Q, E) || Q <- [A, B, C, Z]] of [A1, B1, C1, Z1] -> case fl(Z1) < -0.9 of true -> appell(A1, B1, f(0), C1, Z1, f(0)); false -> {f, hyp2f1, [A1, B1, C1, Z1]} end end;
@@ -68,9 +68,19 @@ fn('Gamma', [X]) -> g(X);
 fn(arctan, [X]) -> at(X);
 fn(arcsin, [X]) -> as(X);
 fn(arccos, [X]) -> s(d(pi(), 2), as(X));
+fn(incF, [X, M]) -> fn(incP, [X, f(0), M]);
+fn(incE, [X, M]) -> q({f, sqrt, [{'-', 1, {'*', {v, m}, {'*', {f, sin, [{v, p}]}, {f, sin, [{v, p}]}}}}]}, p, #{m => M}, 0, X, []);
+fn(incP, [X, N, M]) -> S = {f, sin, [{v, p}]}, Q = fun(K) -> {'-', 1, {'*', {v, K}, {'*', S, S}}} end, q({'/', 1, {'*', Q(n), {f, sqrt, [Q(m)]}}}, p, #{m => M, n => N}, 0, X, []);
+fn(F, [U, M]) when F =:= jsn; F =:= jcn; F =:= jdn -> maps:get(F, jacobi(U, M));
 fn(legendre, [N, X]) -> legendre(round(fl(N)), X);
 fn(appell, [A, B1, B2, C, X, Y]) -> appell(A, B1, B2, C, X, Y);
 fn(lauricella, [A | L]) -> N = (length(L) - 1) div 2, {B, [C | Z]} = lists:split(N, L), lauricella(A, B, C, Z).
+%% Jacobi's sn, cn, dn (u, k^2), 0 <= k^2 < 1, by descending Landen (Gauss) steps
+jacobi(U, M) ->
+    Up = fun Up(A, B, C, L) -> case abs(fl(C)) < 1.0e-110 of true -> {A, L}; false -> A1 = d(a(A, B), 2), C1 = d(s(A, B), 2), Up(A1, r(m(A, B)), C1, [{A1, C1} | L]) end end,
+    {An, L} = Up(f(1), r(s(1, M)), r(M), []), F0 = m([ip(2, length(L)), An, U]),
+    Phi = lists:foldl(fun({A1, C1}, F) -> d(a(F, as(m(d(C1, A1), sn(F)))), 2) end, F0, L),
+    S = sn(Phi), #{jsn => S, jcn => cs(Phi), jdn => r(s(1, m(M, sq(S))))}.
 %% F1 by Euler's integral, a >= 1/2, c - a >= 1/2, x, y < 1
 appell(A, B1, B2, C, X, Y) ->
     P = fun(Q, Z) -> {'^', Q, Z} end, Tt = {v, t}, U = {v, u}, One = fun(Z, Zc) -> {'+', Zc, {'*', Z, U}} end,
