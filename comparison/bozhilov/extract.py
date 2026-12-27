@@ -30,7 +30,8 @@ def main(d, ids):
                 try:
                     s = cut(t, after, start, end)
                     for a, b in (rep[0] if rep else []):
-                        if a not in s: raise ValueError(f'not found: {a}')
+                        if a[0] == '?': a = a[1:]                   # optional
+                        elif a not in s: raise ValueError(f'not found: {a}')
                         s = s.replace(a, b)
                     tree = erl(parse(s))
                 except Exception as e: print('FAILED', pid, name, repr(e)[:300]); continue

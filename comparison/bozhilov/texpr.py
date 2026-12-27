@@ -14,6 +14,7 @@ def clean(t):
     t=re.sub(r'\\mathbf\{([KE])\}|\{\\bf ([KE])\}',lambda m:' \\ell'+(m[1] or m[2])+' ',t)
     t=re.sub(r'\\mbox\{(arcsinh|arctanh)\}',r' \\\1 ',t); t=re.sub(r'\\mathbf\{\\Pi\}',r' \\Pi ',t)
     t=re.sub(r'\{\}_2 ?F_1','\\\\hyp ',t); t=t.replace('\\times','*').replace('\\cdot','*').replace('\\vert','|').replace('\\Big|','|')
+    t=re.sub(r'([A-Za-z])\^2_0',r'\1_0^2',t)
     t=re.sub(r'\\label\{[^}]*\}','',t); t=re.sub(r'\\\\|&|\\[ ,;!]|~|\\\s','  ',t); return t
 TOK=re.compile(r'\s*(\\[a-zA-Z]+|\\[{}|]|\d+(?:\.\d+)?|[A-Za-z]|[()\[\]{}^_+\-*/=,;|])')
 def lex(t):
@@ -90,7 +91,7 @@ class P:
             if s.pk() in('(','[','\\{','{'): a=s.grp()
             else:
                 a=s.atom()
-                while a[0]=='n' and s.pk() and s.pk() not in(')',']','}','\\}','+','-','=',',',';','|','*','/'): a=('*',a,s.atom())
+                while a[0]=='n' and n!='log' and s.pk() and s.pk() not in(')',']','}','\\}','+','-','=',',',';','|','*','/'): a=('*',a,s.atom())
                 if s.pk()=='/' and a[0]=='v' : s.nx(); a=('/',a,s.atom())
             a=('f',n,[a]); return ('^',a,p) if p else a
         return ('v',n+s.sub())
