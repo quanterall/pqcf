@@ -81,3 +81,14 @@ jfun.lean: valid in 3444 ms
   PqcfJfun.t6_sum valid
 
 summary: 1 of 1 certificates valid
+
+top_gluon.lean: valid in 3309 ms
+  PqcfTopGluon.born valid
+  PqcfTopGluon.square valid
+  PqcfTopGluon.path valid
+  PqcfTopGluon.width_factor valid
+  PqcfTopGluon.field_constant valid
+  PqcfTopGluon.pole valid
+  PqcfTopGluon.colour valid
+
+summary: 1 of 1 certificates valid

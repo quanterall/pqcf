@@ -30,7 +30,7 @@ theorem path (x v S : ℝ) (hv : 0 < v) (hS : 0 < S) (h0 : 0 ≤ x) (h1 : x ≤ 
 /-- the propagator with a width relative to the one without: z / (z - i g) = (z^2 + i g z) / (z^2 + g^2), with the square z^2 / (z^2 + g^2) -/
 theorem width_factor (z g : ℝ) (h : z ^ 2 + g ^ 2 ≠ 0) :
     (z ^ 2 / (z ^ 2 + g ^ 2)) ^ 2 + (g * z / (z ^ 2 + g ^ 2)) ^ 2 = z ^ 2 / (z ^ 2 + g ^ 2) := by
-  field_simp
+  rw [div_pow, div_pow, ← add_div, div_eq_div_iff (pow_ne_zero 2 h) h]
   ring
 
 /-- the integrand of the field's constant with a width: x / (x^2 + g^2), which gives - log g, minus 1, plus a term that vanishes with g -/
