@@ -19,3 +19,19 @@ decoding.lean: valid in 17344 ms
   PqcfDecoding.decoding valid
 
 summary: 1 of 1 certificates valid
+
+elliptic.lean: valid in 7605 ms
+  PqcfElliptic.P_pos valid
+  PqcfElliptic.arcsin_deriv valid
+  PqcfElliptic.base_int valid
+  PqcfElliptic.int_of_cont valid
+  PqcfElliptic.exact_part valid
+  PqcfElliptic.key valid
+  PqcfElliptic.F1p_1 valid
+  PqcfElliptic.F1p_2 valid
+  PqcfElliptic.F1m_1 valid
+  PqcfElliptic.F1m_2 valid
+  PqcfElliptic.K_pos valid
+  PqcfElliptic.E_pos valid
+
+summary: 1 of 1 certificates valid

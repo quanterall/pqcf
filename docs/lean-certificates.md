@@ -135,6 +135,7 @@ from it or a certificate it names is missing. `examples/lean/certify_all.sh` che
 | certificate | what Lean checks | how |
 | --- | --- | --- |
 | `worldsheet.lean` | the central charges 1, −26, 11, 1 and the commutator's cubic form; the critical dimensions 26 and 10; Harer-Zagier = the ribbon-graph count for k ≤ 4; the planar Catalan numbers | the mode sums and the pairings recomputed in the kernel (`decide +kernel`) |
+| `elliptic.lean` | Appell's F₁(1/2; ±1/2, −j; 1; x, y), j = 1, 2, equals e E(x) + k K(x) with the stated rational coefficients, for 0 < x < 1 and every y | Mathlib's fundamental theorem of calculus, with an explicit antiderivative |
 | `mirror.lean` | the quintic's period recurrence n⁴ a_n = 5(5n−4)(5n−3)(5n−2)(5n−1) a_(n−1), for every n; the instanton numbers 2875 .. 229305888887625 | a Mathlib proof (factorials); the series computation over ℚ in the kernel |
 | `modular.lean` | E4² = E8, E4E6 = E10, Δ = (E4³ − E6²)/1728 = q ∏(1−qⁿ)²⁴, τ(1..10), the E8 lattice's theta series = E4, D16+'s = E4² | integer q-series in the kernel |
 | `d7_mesons.lean` | the D7-brane's meson eigenfunctions ₂F₁(−n−1, −n; 2; −ρ²)/(1+ρ²)^(n+1) solve the fluctuation equation at M² = 4(n+1)(n+2), n ≤ 3; M² = 9 does not | polynomial identities with Mathlib's `Polynomial.derivative` |
