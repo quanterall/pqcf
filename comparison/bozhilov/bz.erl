@@ -57,7 +57,7 @@ load(Dir, Id) ->
     maps:from_list([{N, A} || {N, _Tex, A} <- L]).
 %% in Rust (pq_mpk); Gamma, Legendre's polynomials, Appell's F1 and inverse sines, which the kernel does not have, first, as numbers
 ev(T, E) -> pq_mpk:eval(prep(T, E), E, ?W, ?RUST).
-prep({f, F, L}, E) when F =:= 'Gamma'; F =:= legendre; F =:= appell; F =:= lauricella; F =:= jsn; F =:= jcn; F =:= jdn; F =:= incF; F =:= incE; F =:= incP; F =:= arctan; F =:= arcsin; F =:= arccos -> fn(F, [ev(X, E) || X <- L]);
+prep({f, F, L}, E) when F =:= 'Gamma'; F =:= legendre; F =:= appell; F =:= lauricella; F =:= jsn; F =:= jcn; F =:= jdn; F =:= jacp; F =:= incF; F =:= incE; F =:= incP; F =:= arctan; F =:= arcsin; F =:= arccos -> fn(F, [ev(X, E) || X <- L]);
 prep({f, hyp2f1, [A, B, C, 1]}, E) -> [X, Y, Z] = [ev(Q, E) || Q <- [A, B, C]], d(m(g(Z), g(s(s(Z, X), Y))), m(g(s(Z, X)), g(s(Z, Y))));   % Gauss
 prep({f, hyp2f1, [A, B, C, Z]}, E) ->                                                                    % z < -0.9: Euler's integral
     case [ev(Q, E) || Q <- [A, B, C, Z]] of [A1, B1, C1, Z1] -> case fl(Z1) < -0.9 of true -> appell(A1, B1, f(0), C1, Z1, f(0)); false -> {f, hyp2f1, [A1, B1, C1, Z1]} end end;
@@ -72,6 +72,7 @@ fn(incF, [X, M]) -> fn(incP, [X, f(0), M]);
 fn(incE, [X, M]) -> q({f, sqrt, [{'-', 1, {'*', {v, m}, {'*', {f, sin, [{v, p}]}, {f, sin, [{v, p}]}}}}]}, p, #{m => M}, 0, X, []);
 fn(incP, [X, N, M]) -> S = {f, sin, [{v, p}]}, Q = fun(K) -> {'-', 1, {'*', {v, K}, {'*', S, S}}} end, q({'/', 1, {'*', Q(n), {f, sqrt, [Q(m)]}}}, p, #{m => M, n => N}, 0, X, []);
 fn(F, [U, M]) when F =:= jsn; F =:= jcn; F =:= jdn -> maps:get(F, jacobi(U, M));
+fn(jacp, [N, A, B, Z]) -> jacobi_p(round(fl(N)), A, B, Z);
 fn(legendre, [N, X]) -> legendre(round(fl(N)), X);
 fn(appell, [A, B1, B2, C, X, Y]) -> appell(A, B1, B2, C, X, Y);
 fn(lauricella, [A | L]) -> N = (length(L) - 1) div 2, {B, [C | Z]} = lists:split(N, L), lauricella(A, B, C, Z).
@@ -105,6 +106,10 @@ mul([A | L]) -> {'*', A, mul(L)}.
 add([T]) -> T;
 add([A | L]) -> {'+', A, add(L)}.
 
+%% Jacobi's polynomial P_N^(A,B)(Z), any real A, B
+jacobi_p(N, A, B, Z) ->
+    Bin = fun(X, K) -> lists:foldl(fun(I, P) -> d(m(P, s(X, I - 1)), I) end, f(1), lists:seq(1, K)) end, [P, Q] = [d(s(Z, 1), 2), d(a(Z, 1), 2)],
+    sum([m([Bin(a(N, A), N - K), Bin(a(N, B), K), ip(P, K), ip(Q, N - K)]) || K <- lists:seq(0, N)]).
 legendre(0, _) -> f(1);
 legendre(1, X) -> X;
 legendre(N, X) -> d(s(m([2 * N - 1, X, legendre(N - 1, X)]), m(N - 1, legendre(N - 2, X))), N).

@@ -35,7 +35,9 @@ the input and what is printed; all these commands were run in a new clone. All r
 | paper | subject | result |
 | --- | --- | --- |
 | [hep-th/0008006](strings/arXiv_hep-th_0008006_exact_strings.pdf) | strings in backgrounds with Killing vectors | the equations and the exact solution agree; a factor in a constraint and a sign in the example are corrected |
+| [hep-th/0103154](strings/arXiv_hep-th_0103154_strings_D_strings.pdf) | strings and D-strings in backgrounds with Killing vectors | the general solutions agree; details of the examples are corrected, among them the B field of a fundamental string |
 | [hep-th/0309215](strings/arXiv_hep-th_0309215_M2_AdS7_S4.pdf) | M2-branes on AdS₇ × S⁴ | the general formulas and the solutions in general gauges agree except for one sign; in linear gauges the energy is not constant |
+| [hep-th/0503026](strings/arXiv_hep-th_0503026_strings_general_backgrounds.pdf) | strings in backgrounds with a 2-form field | 130 of 132 formulas agree; one sign in an equation of motion is corrected |
 | [hep-th/0507149](strings/arXiv_hep-th_0507149_membrane_solutions.pdf) | membranes in a generic background and on AdS₄ × S⁷ | the method agrees except for one sign; two solutions need another modulus, one energy a factor 2 |
 | [hep-th/0511253](strings/arXiv_hep-th_0511253_membranes_g2.pdf) | rotating membranes on a G₂ manifold | the exact solutions agree except for two misprints; in one energy-charge relation the next term is positive, in another it is a logarithm |
 | [hep-th/0605157](strings/arXiv_hep-th_0605157_strings_d2_branes_g2.pdf) | rotating strings and D2-branes from a G₂ manifold | the relations of the strings agree; a numerical factor in one type of relation of the D2-branes |
