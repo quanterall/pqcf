@@ -2,7 +2,8 @@
 %% t -> W b and W -> f f': https://arxiv.org/abs/0903.1533. alpha(0) scheme, the b quark and the light pair without masses in the result.
 %%
 %% width/1: diagrams (pq_cc_oneloop) and photons below an energy cut, averaged over the W's virtuality S and the pair's angle with the
-%% lowest order's weight, and harder photons by a Monte Carlo loop, in Rust (native/pq_nif/src/topline.rs) or here. The W's width is only in
+%% lowest order's weight, and harder photons by a Monte Carlo loop, in Rust (native/pq_nif/src/topline.rs) or here. The diagrams need the
+%% Rust library (pq_ibp). The W's width is only in
 %% the Breit-Wigner factor of the lowest order; the diagrams have logarithms log|S - M^2| next to the resonance.
 %% Internally the W's mass is the unit, and corrections are in units of alpha / (4 pi).
 %%

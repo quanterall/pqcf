@@ -30,7 +30,7 @@ escript comparison/sanc/renesance.escript bhabha 8        # 5 minutes; "bhabha 2
 ```
 
 Monte Carlo runs use the Rust library when it is built (`native/build.sh`, by `rebar3 compile` where cargo is installed) and are 12 to 40 times
-slower without it, with the same digits.
+slower without it, with the same digits. `top_weak.escript` needs the library: `pq_ibp`, which reduces its diagrams, has no version in Erlang.
 
 ## Findings
 
