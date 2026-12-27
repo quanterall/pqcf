@@ -34,7 +34,7 @@ fn vers(t: f64) -> f64 {
     2.0 * x * x
 }
 
-fn squared(s: f64, u: f64, s1: f64, u1: f64, t: f64, k1: f64, k3: f64, m2: f64) -> f64 {
+fn squared([s, u, s1, u1]: [f64; 4], t: f64, k1: f64, k3: f64, m2: f64) -> f64 {
     -4.0 * ((s * s + u * u + s1 * s1 + u1 * u1) / (t * k1 * k3)
         + 2.0 * m2 / (t * t) * ((s1 * s1 + u * u) / (k1 * k1) + (s * s + u1 * u1) / (k3 * k3)))
 }
@@ -80,7 +80,7 @@ fn point(p: &Par, r: &[f64; 5]) -> Option<(f64, V4, V4, V4)> {
     let p3 = [q[0] - k[0], q[1] - k[1], q[2] - k[2], q[3] - k[3]];
     let (s1, us, uq) = (2.0 * dot(&p3, &p4), -2.0 * e * (p3[0] + p3[3]), -2.0 * e * e4 * (2.0 - v));
     let ee = 4.0 * PI * al;
-    let wt = GEV2_PB / (2.0 * s) / (16.0 * PI * PI * s) / (16.0 * PI * PI * d) * ee * ee * ee * squared(s, us, s1, uq, t, k1, k3, m2) * fl * k3 * la * -t * lv * k1 * ly * 2.0 * PI;
+    let wt = GEV2_PB / (2.0 * s) / (16.0 * PI * PI * s) / (16.0 * PI * PI * d) * ee * ee * ee * squared([s, us, s1, uq], t, k1, k3, m2) * fl * k3 * la * -t * lv * k1 * ly * 2.0 * PI;
     Some((wt, p3, k, p4))
 }
 
