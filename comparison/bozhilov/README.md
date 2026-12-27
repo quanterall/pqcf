@@ -8,7 +8,7 @@ at 400 bits. The reports, with the corrected formulas, are in [docs/reports/stri
 docker build -t pqcf-dev . && sh comparison/bozhilov/run.sh > out.txt               # all papers, under a minute after the build
 sh comparison/bozhilov/run.sh 1212.3485                                             # one paper
 rebar3 compile && escript comparison/bozhilov/check.escript 1212.3485               # without Docker; needs Rust
-LEAN_CHECK_SRC=../erlang-lean4 sh examples/lean/certify_all.sh magnon_algebra.lean magnon_primary1.lean magnon_levels.lean magnon_eta.lean magnon_dispersion.lean string_reductions.lean magnon_spikes.lean membranes.lean spin_chains.lean g2_branes.lean m2_branes.lean wzw_strings.lean bfield_strings.lean
+LEAN_CHECK_SRC=../erlang-lean4 sh examples/lean/certify_all.sh magnon_algebra.lean magnon_primary1.lean magnon_levels.lean magnon_eta.lean magnon_dispersion.lean string_reductions.lean magnon_spikes.lean membranes.lean spin_chains.lean g2_branes.lean m2_branes.lean wzw_strings.lean bfield_strings.lean duality_strings.lean
 ```
 
 | paper | comparisons | agree as printed | corrected |
@@ -48,9 +48,11 @@ LEAN_CHECK_SRC=../erlang-lean4 sh examples/lean/certify_all.sh magnon_algebra.le
 | [hep-th/0008006](https://arxiv.org/abs/hep-th/0008006) | 44 | 38 | a factor 2 in the first constraint; a term for two isometries; a sign in the example for T = 0; the momenta of the reduced Lagrangian are not conserved |
 | [hep-th/0103154](https://arxiv.org/abs/hep-th/0103154) | 128 | 116 | as in hep-th/0008006; a power in t(τ); the sign of a series; the B field of a fundamental string and a limit in it; a sign for the D-string in AdS₅ |
 | [hep-th/0503026](https://arxiv.org/abs/hep-th/0503026) | 132 | 130 | the sign of the term with H in one equation of motion |
+| [hep-th/0307113](https://arxiv.org/abs/hep-th/0307113) | 88 | 83 | the sign of the term with H in one equation of motion; the energy in a tensionless limit; E is not constant for t = τ |
+| [hep-th/0308087](https://arxiv.org/abs/hep-th/0308087) | 161 | 153 | AdS₅ black hole: a factor in E, S₁, S₂ and in Λ₀⁴; constants of the motion in AdS₅ × S⁵ that are not constant |
 
 - `check.escript` runs the program of each family of papers: `hhl_ads5.erl` for the first six, `eta_magnons.erl` for the next four,
-  `magnons_fs.erl` for the four after them, `nr_strings.erl` for the three after them, `magnons_spikes.erl` for the four after them, `membranes.erl` for the four after them, `chains.erl` for the two after them, `g2_branes.erl` for the two after them, `m2_branes.erl` for the two after them, `wzw.erl` for 1204.1322, `probe_strings.erl` for hep-th/0008006, `strings_d.erl` for hep-th/0103154, `strings_b.erl` for hep-th/0503026; `bz.erl` has the shared parts.
+  `magnons_fs.erl` for the four after them, `nr_strings.erl` for the three after them, `magnons_spikes.erl` for the four after them, `membranes.erl` for the four after them, `chains.erl` for the two after them, `g2_branes.erl` for the two after them, `m2_branes.erl` for the two after them, `wzw.erl` for 1204.1322, `probe_strings.erl` for hep-th/0008006, `strings_d.erl` for hep-th/0103154, `strings_b.erl` for hep-th/0503026, `duality.erl` for hep-th/0307113 and hep-th/0308087; `bz.erl` has the shared parts.
 - `formulas/ID.config`: the formulas, as LaTeX and as `pq_mpk` trees. `extract.py` makes them from the sources with `rules/`,
   which names the place of each formula and the small changes made to read it; `einstein.py` writes out sums over repeated indices. `labels.config` has the printed equation numbers.
 - `results/ID.txt`: the output, with `_` for the `/` in old identifiers; `results/lean.txt`: lean-check's verdicts.
