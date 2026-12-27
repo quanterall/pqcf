@@ -8,7 +8,7 @@ at 400 bits. The reports, with the corrected formulas, are in [docs/reports/stri
 docker build -t pqcf-dev . && sh comparison/bozhilov/run.sh > out.txt               # all papers, under a minute after the build
 sh comparison/bozhilov/run.sh 1212.3485                                             # one paper
 rebar3 compile && escript comparison/bozhilov/check.escript 1212.3485               # without Docker; needs Rust
-LEAN_CHECK_SRC=../erlang-lean4 sh examples/lean/certify_all.sh magnon_algebra.lean magnon_primary1.lean magnon_levels.lean magnon_eta.lean magnon_dispersion.lean
+LEAN_CHECK_SRC=../erlang-lean4 sh examples/lean/certify_all.sh magnon_algebra.lean magnon_primary1.lean magnon_levels.lean magnon_eta.lean magnon_dispersion.lean string_reductions.lean
 ```
 
 | paper | comparisons | agree as printed | corrected |
@@ -27,9 +27,12 @@ LEAN_CHECK_SRC=../erlang-lean4 sh examples/lean/certify_all.sh magnon_algebra.le
 | [1005.2508](https://arxiv.org/abs/1005.2508) | 36 | 30 | u²j² in the cubic, p. 6; a factor 2 in δ, (4.1) and (4.5); sin³p in App. A |
 | [1106.3686](https://arxiv.org/abs/1106.3686) | 47 | 45 | the prefactor of χp₁ in (3.4) |
 | [1711.09252](https://arxiv.org/abs/1711.09252) | 27 | 23 | a factor 2 in (3.8); the finite-size correction (4.20) for β ≠ 0 |
+| [1010.5465](https://arxiv.org/abs/1010.5465) | 154 | 138 | the subleading correction (5.3); terms ε² log²ε and ε² log³ε in App. A |
+| [1404.7644](https://arxiv.org/abs/1404.7644) | 67 | 60 | a factor 2 in (4.9), (4.10); u₁ in (4.22); a sum of roots in (A.4); (A.16); T⁴ in the Virasoro constraint (A.23) |
+| [1611.00041](https://arxiv.org/abs/1611.00041) | 36 | 27 | the B-field (2.7); U₄ in (4.7); (5.2); (5.9); (5.10); a₄, a₆, a₇ in the appendix |
 
 - `check.escript` runs the program of each family of papers: `hhl_ads5.erl` for the first six, `eta_magnons.erl` for the next four,
-  `magnons_fs.erl` for the last four; `bz.erl` has the shared parts.
+  `magnons_fs.erl` for the four after them, `nr_strings.erl` for the last three; `bz.erl` has the shared parts.
 - `formulas/ID.config`: the formulas, as LaTeX and as `pq_mpk` trees. `extract.py` makes them from the sources with `rules/`,
   which names the place of each formula and the small changes made to read it. `labels.config` has the printed equation numbers.
 - `results/ID.txt`: the output; `results/lean.txt`: lean-check's verdicts.

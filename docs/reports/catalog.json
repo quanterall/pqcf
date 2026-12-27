@@ -455,6 +455,32 @@
     "note": "Preprint. Calculated with PQCF; the text was written by an AI system from the calculations and is not yet reviewed by a specialist"
   },
   {
+    "id": "arXiv_1010.5465_close_to_magnons",
+    "title": "Close to the giant magnons, recalculated and checked with Lean 4: the subleading finite-size correction of arXiv:1010.5465",
+    "authors": "Quanterall",
+    "date": "2026-12-27",
+    "kind": "Reproduction",
+    "source": {
+      "cite": "P. Bozhilov. Close to the Giant Magnons (2010).",
+      "url": "https://arxiv.org/abs/1010.5465"
+    },
+    "file": "strings/arXiv_1010.5465_close_to_magnons.pdf",
+    "pages": 6,
+    "abstract": "We recalculate the finite-size corrections to the energy of strings on R × S³ published by Bozhilov. The reference values are computed in PQCF at more than 390 bits from integrals and from the exact solution at small ε. The exact charges and the leading correction, with one and two angular momenta, agree with the paper. Its subleading correction for one angular momentum does not. The paper notes that it contradicts the earlier result of Arutyunov, Frolov and Zamaklar for the ordinary giant magnon and leaves the reason open. We find that the earlier result is right. The paper leaves out one contribution: the next order of ε as a function of the angular momentum. For a non-zero additional angle its expansion also lacks terms of the form ε² log³ε, and three coefficients of ε² log²ε are wrong. We give the corrected subleading correction for every value of the additional angle.",
+    "keywords": [
+      "AdS/CFT",
+      "giant magnons",
+      "strings",
+      "finite-size corrections",
+      "PQCF",
+      "Rust",
+      "Lean 4",
+      "reproduction",
+      "Neumann-Rosochatius system"
+    ],
+    "note": "Preprint. Calculated with PQCF; the text was written by an AI system from the calculations and is not yet reviewed by a specialist"
+  },
+  {
     "id": "arXiv_1105.3084_magnon_dilaton",
     "title": "Three-point functions of finite-size giant magnons and the dilaton, recalculated and checked with Lean 4: the formulas of arXiv:1105.3084",
     "authors": "Quanterall",
@@ -638,6 +664,33 @@
     "note": "Preprint. Calculated with PQCF; the text was written by an AI system from the calculations and is not yet reviewed by a specialist"
   },
   {
+    "id": "arXiv_1404.7644_AdS3_S3_T4",
+    "title": "String solutions in AdS₃ × S³ × T⁴ with a B-field, recalculated and checked with Lean 4: the formulas of arXiv:1404.7644",
+    "authors": "Quanterall",
+    "date": "2026-12-27",
+    "kind": "Reproduction",
+    "source": {
+      "cite": "C. Ahn, P. Bozhilov. String solutions in AdS₃ × S³ × T⁴ with NS-NS B-field (2014).",
+      "url": "https://arxiv.org/abs/1404.7644"
+    },
+    "file": "strings/arXiv_1404.7644_AdS3_S3_T4.pdf",
+    "pages": 5,
+    "abstract": "We recalculate the string solutions in AdS₃ × S³ × T⁴ with NS-NS flux, and the finite-size correction to the energy of dyonic giant magnons on them, published by Ahn and Bozhilov. The reference values are computed in PQCF at more than 390 bits from the metric, the B-field and the Virasoro constraints. The charges and the dispersion relation with its leading finite-size correction agree with the paper. Six formulas need corrections. Five are misprints that do not affect the results. The sixth is the first Virasoro constraint in the general solution, which lacks the contribution of the motion on T⁴. Lean 4 proves the cubic equations of both subspaces, the solution of the conditions at infinite size, and the corrected constraint.",
+    "keywords": [
+      "AdS/CFT",
+      "giant magnons",
+      "strings",
+      "finite-size corrections",
+      "PQCF",
+      "Rust",
+      "Lean 4",
+      "reproduction",
+      "AdS3/CFT2",
+      "NS-NS flux"
+    ],
+    "note": "Preprint. Calculated with PQCF; the text was written by an AI system from the calculations and is not yet reviewed by a specialist"
+  },
+  {
     "id": "arXiv_1406.0628_magnon_eta",
     "title": "Finite-size giant magnons on η-deformed AdS₅ × S⁵, recalculated and checked with Lean 4: the formulas of arXiv:1406.0628",
     "authors": "Quanterall",
@@ -742,6 +795,34 @@
       "reproduction",
       "η-deformation",
       "hypergeometric functions"
+    ],
+    "note": "Preprint. Calculated with PQCF; the text was written by an AI system from the calculations and is not yet reviewed by a specialist"
+  },
+  {
+    "id": "arXiv_1611.00041_AdS3_S3_S3_S1",
+    "title": "String solutions in AdS₃ × S³ × S³ × S¹ with a B-field, recalculated and checked with Lean 4: the formulas of arXiv:1611.00041",
+    "authors": "Quanterall",
+    "date": "2026-12-27",
+    "kind": "Reproduction",
+    "source": {
+      "cite": "P. Bozhilov. String solutions in AdS₃ × S³ × S³ × S¹ with B-field. Int. J. Mod. Phys. A32, 1750007 (2017).",
+      "url": "https://arxiv.org/abs/1611.00041"
+    },
+    "file": "strings/arXiv_1611.00041_AdS3_S3_S3_S1.pdf",
+    "pages": 6,
+    "abstract": "We recalculate the string solutions in AdS₃ × S³ × S³ × S¹ with a B-field published by Bozhilov. Most formulas agree with reference values computed in PQCF at more than 390 bits; seven need corrections, among them the angular momenta expressed by Lauricella functions. There is also a problem with the starting point. The B-field, taken over from another paper, contains a misprint: two denominators have cos ϕ and sin ϕ in place of their squares. With the printed field, the three-form flux on each sphere is not proportional to the volume form, so that the background does not solve the field equations. With the correct field the equation on the spheres is a cubic, the solutions are elliptic, and Lauricella functions are not needed. Lean 4 proves this and the corrected polynomial of degree ten.",
+    "keywords": [
+      "AdS/CFT",
+      "giant magnons",
+      "strings",
+      "finite-size corrections",
+      "PQCF",
+      "Rust",
+      "Lean 4",
+      "reproduction",
+      "AdS3/CFT2",
+      "NS-NS flux",
+      "Lauricella functions"
     ],
     "note": "Preprint. Calculated with PQCF; the text was written by an AI system from the calculations and is not yet reviewed by a specialist"
   },
