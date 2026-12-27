@@ -19,8 +19,8 @@ main(Args) ->
     Res = [receive {Pid, F, Bx} -> {Pt, F, Bx} end || {Pid, Pt} <- lists:zip(Pids, Points)],
     [begin
          R = [{Pt, element(I, F), element(I, Bx), [lists:nth(I, L) || L <- Pub]} || {{Top0, _, _, _, Pub} = Pt, F, Bx} <- Res, Top0 =:= Top, I <- parts(Top)],
-         sanc:table(Title, ["cos θ, s/GeV²", "part", "SANC", "LoopTools", "PQCF, closed form", "SANC off", "LoopTools off", "boxes off"],
-                    [[[c(C), ", ", s(S)], I, Sa, Lt, dec(F), off(Sa, F), off(Lt, F), rel(Bx, F)]
+         sanc:table(Title, ["cos θ, s/GeV²", "part", "unit", "SANC", "LoopTools", "PQCF, closed form", "SANC off", "LoopTools off", "boxes off"],
+                    [[[c(C), ", ", s(S)], I, unit(Sa), man(Sa), man(Lt), dec(F, Sa), off(Sa, F), off(Lt, F), rel(Bx, F)]
                      || {{{_, _, C, S, _}, F, Bx, [Sa, Lt]}, I} <- lists:zip(R, lists:append(lists:duplicate(length(R) div length(parts(Top)), [N || N <- [case J of 1 -> "Re"; 2 -> "Im" end || J <- parts(Top)]])))])
      end || {Top, Title} <- [{t2, "J(T2), M_W = 80 GeV"}, {t6, "J(T6), M_W = 80 GeV"}, {t1, "J(T1), M_W = 80.4 GeV"}]],
     io:format("~n\"off\": relative difference from the closed form. Boxes with quarks of mass squared 1e-~b GeV². ~.1f s~n", [K, (erlang:monotonic_time(millisecond) - T0) / 1000]).
@@ -38,7 +38,10 @@ invariants(S, M, C) ->
     {Mn, Md} = case M of {A, B} -> {A, B}; _ -> {M, 1} end, {Cn, Cd} = case C of 0 -> {0, 1}; _ -> C end, H = S * Md - Mn,
     {{H * (Cd - Cn), 2 * Md * Cd}, {H * (Cd + Cn), 2 * Md * Cd}}.
 
-dec(X) -> io_lib:format("~.16e", [pq_mp:to_float(X)]).
+%% "6.53E-08": the power of ten and the rest; PQCF's value in the same unit
+man(T) -> [M, _] = string:split(T, "E"), M.
+unit(T) -> [_, E] = string:split(T, "E"), ["10⁻", [lists:nth(D - $0 + 1, "⁰¹²³⁴⁵⁶⁷⁸⁹") || D <- integer_to_list(-list_to_integer(E))]].
+dec(X, T) -> [_, E] = string:split(T, "E"), io_lib:format("~.14f", [pq_mp:to_float(pq_mp:mul(X, pq_mp:from(pow10(-list_to_integer(E)), 120), 120))]).
 off(T, X) -> {N, D} = exact(T), rel(pq_mp:from({N, D}, 120), X).
 rel(A, B) -> io_lib:format("~.2e", [abs(pq_mp:to_float(pq_mp:divide(pq_mp:sub(A, B, 120), B, 120)))]).
 %% "6.53E-08" as a fraction
