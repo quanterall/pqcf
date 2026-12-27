@@ -14,6 +14,8 @@ def erl(a):
     if k == 'v': return '{v,"%s"}' % a[1]
     if k == 'f' and a[1] == 'arcsinh': x = a[2][0]; return erl(('f', 'log', [('+', x, ('f', 'sqrt', [('+', ('*', x, x), ('n', '1'))]))]))
     if k == 'f' and a[1] == 'arctanh': x = a[2][0]; return erl(('/', ('f', 'log', [('/', ('+', ('n', '1'), x), ('-', ('n', '1'), x))]), ('n', '2')))
+    if k == 'f' and a[1] == 'cosh': x = a[2][0]; return erl(('/', ('+', ('f', 'exp', [x]), ('f', 'exp', [('-', ('n', '0'), x)])), ('n', '2')))
+    if k == 'f' and a[1] == 'tanh': x = ('f', 'exp', [('*', ('n', '2'), a[2][0])]); return erl(('/', ('-', x, ('n', '1')), ('+', x, ('n', '1'))))
     if k == 'f': return "{f,'%s',[%s]}" % ({'ellK': 'K', 'ellE': 'E', 'appellf1': 'appell'}.get(a[1], a[1]), ','.join(erl(b) for b in a[2]))
     return "{'%s',%s,%s}" % (k, erl(a[1]), erl(a[2]))
 
@@ -30,6 +32,7 @@ def main(d, ids):
                 try:
                     s = cut(t, after, start, end)
                     for a, b in (rep[0] if rep else []):
+                        if a[0] == '~': s = re.sub(r'\s*'.join(re.escape(c) for c in a[1:] if not c.isspace()), lambda _: b, s); continue   # optional, any spacing
                         if a[0] == '?': a = a[1:]                   # optional
                         elif a not in s: raise ValueError(f'not found: {a}')
                         s = s.replace(a, b)

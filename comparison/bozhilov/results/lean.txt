@@ -1,4 +1,4 @@
-magnon_algebra.lean: valid in 6311 ms
+magnon_algebra.lean: valid in 6584 ms
   MagnonAlgebra.first_integral valid
   MagnonAlgebra.chirel valid
   MagnonAlgebra.chirel_printed_false valid
@@ -12,7 +12,7 @@ magnon_algebra.lean: valid in 6311 ms
   MagnonAlgebra.dilaton_deformed_printed_false valid
   MagnonAlgebra.infinite_size valid
   MagnonAlgebra.levels valid
-magnon_dispersion.lean: valid in 8189 ms
+magnon_dispersion.lean: valid in 8230 ms
   MagnonDispersion.cubic_1005 valid
   MagnonDispersion.vt1_bracket valid
   MagnonDispersion.virasoro01 valid
@@ -23,7 +23,7 @@ magnon_dispersion.lean: valid in 8189 ms
   MagnonDispersion.luescher_prefactor valid
   MagnonDispersion.square_identity valid
   MagnonDispersion.power_correction valid
-magnon_eta.lean: valid in 8794 ms
+magnon_eta.lean: valid in 8599 ms
   MagnonEta.quartic valid
   MagnonEta.one_spin_roots valid
   MagnonEta.chi_m_of_eps valid
@@ -38,7 +38,7 @@ magnon_eta.lean: valid in 8794 ms
   MagnonEta.upr_at_one valid
   MagnonEta.moment_relation valid
   MagnonEta.primary_two valid
-magnon_levels.lean: valid in 46561 ms
+magnon_levels.lean: valid in 47790 ms
   MagnonLevels.moment_step valid
   MagnonLevels.roots valid
   MagnonLevels.charge valid
@@ -79,7 +79,7 @@ magnon_levels.lean: valid in 46561 ms
   MagnonLevels.table valid
   MagnonLevels.delta_step valid
   MagnonLevels.twisted valid
-magnon_primary1.lean: valid in 5393 ms
+magnon_primary1.lean: valid in 5931 ms
   MagnonPrimary.R_pos valid
   MagnonPrimary.deriv_arcsin valid
   MagnonPrimary.deriv_sqrt valid
@@ -90,7 +90,17 @@ magnon_primary1.lean: valid in 5393 ms
   MagnonPrimary.primary1 valid
   MagnonPrimary.primary1_one_spin valid
   MagnonPrimary.pr1u_bracket_pos valid
-string_reductions.lean: valid in 22155 ms
+magnon_spikes.lean: valid in 6072 ms
+  MagnonSpikes.first_integral valid
+  MagnonSpikes.discriminant valid
+  MagnonSpikes.phase valid
+  MagnonSpikes.phase_one_spin valid
+  MagnonSpikes.sine_gordon_map valid
+  MagnonSpikes.spike_angle valid
+  MagnonSpikes.spike_exponent valid
+  MagnonSpikes.u2_differs valid
+  MagnonSpikes.j2_fixed valid
+string_reductions.lean: valid in 20759 ms
   StringReductions.subleading_ordinary valid
   StringReductions.printed_differs valid
   StringReductions.cubic_1404 valid
@@ -102,4 +112,4 @@ string_reductions.lean: valid in 22155 ms
   StringReductions.sphere_cubic valid
   StringReductions.polynomial_1611 valid
 
-summary: 6 of 6 certificates valid
+summary: 7 of 7 certificates valid

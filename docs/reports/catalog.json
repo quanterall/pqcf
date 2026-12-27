@@ -401,6 +401,89 @@
     "note": "Preprint. Calculated with PQCF; the text was written by an AI system from the calculations and is not yet reviewed by a specialist"
   },
   {
+    "id": "arXiv_0806.1085_single_spike",
+    "title": "Finite-size effects for the single spike, recalculated and checked with Lean 4: the formulas of arXiv:0806.1085",
+    "authors": "Quanterall",
+    "date": "2026-12-27",
+    "kind": "Reproduction",
+    "source": {
+      "cite": "C. Ahn, P. Bozhilov. Finite-size Effects for Single Spike. JHEP 0807, 105 (2008).",
+      "url": "https://arxiv.org/abs/0806.1085"
+    },
+    "file": "strings/arXiv_0806.1085_single_spike.pdf",
+    "pages": 7,
+    "abstract": "We recalculate the finite-size giant magnons and single spikes on R × S² and R × S³ published by Ahn and Bozhilov. The reference values are computed in PQCF at more than 390 bits from integrals and from the exact solution at small ε. The main result, the leading finite-size correction to the relation between the energy and the angle of a single spike with one or two angular momenta, agrees with the paper. So do all charges, all expansion coefficients and the map to the complex sine-Gordon system. Corrections are needed for the phases of the finite-size solutions: a factor 2, the sign convention of the elliptic integral of the third kind, and a prefactor. One square is missing in the energy of the magnon.",
+    "keywords": [
+      "AdS/CFT",
+      "giant magnons",
+      "strings",
+      "finite-size corrections",
+      "PQCF",
+      "Rust",
+      "Lean 4",
+      "reproduction",
+      "single spikes",
+      "complex sine-Gordon"
+    ],
+    "note": "Preprint. Calculated with PQCF; the text was written by an AI system from the calculations and is not yet reviewed by a specialist"
+  },
+  {
+    "id": "arXiv_0807.0566_membranes_S7",
+    "title": "Finite-size effects of membranes on AdS₄ × S⁷, recalculated and checked with Lean 4: the formulas of arXiv:0807.0566",
+    "authors": "Quanterall",
+    "date": "2026-12-27",
+    "kind": "Reproduction",
+    "source": {
+      "cite": "C. Ahn, P. Bozhilov. Finite-size effects of Membranes on AdS₄ × S⁷. JHEP 0808, 054 (2008).",
+      "url": "https://arxiv.org/abs/0807.0566"
+    },
+    "file": "strings/arXiv_0807.0566_membranes_S7.pdf",
+    "pages": 7,
+    "abstract": "We recalculate the finite-size membranes on R × S⁷ published by Ahn and Bozhilov, which behave like giant magnons and single spikes. The reference values are computed in PQCF at more than 390 bits from integrals and from the exact solution at small ε. The dispersion relations with their leading finite-size corrections agree with the paper, and so do the map to the complex sine-Gordon system and all results for the spike. For the magnon, the four coefficients v₁, v₂, u₁ and u₂ of the expansion of the parameters are wrong; we give the correct ones. They do not change the dispersion relation. The phases have a factor 2 too much, and two signs are wrong.",
+    "keywords": [
+      "AdS/CFT",
+      "giant magnons",
+      "strings",
+      "finite-size corrections",
+      "PQCF",
+      "Rust",
+      "Lean 4",
+      "reproduction",
+      "single spikes",
+      "complex sine-Gordon",
+      "membranes"
+    ],
+    "note": "Preprint. Calculated with PQCF; the text was written by an AI system from the calculations and is not yet reviewed by a specialist"
+  },
+  {
+    "id": "arXiv_0807.3134_strings_CP3",
+    "title": "Strings on AdS₄ × CP³ and the Neumann-Rosochatius system, recalculated and checked with Lean 4: the formulas of arXiv:0807.3134",
+    "authors": "Quanterall",
+    "date": "2026-12-27",
+    "kind": "Reproduction",
+    "source": {
+      "cite": "C. Ahn, P. Bozhilov, R. C. Rashkov. Neumann-Rosochatius integrable system for strings on AdS₄ × CP³. JHEP 0809, 017 (2008).",
+      "url": "https://arxiv.org/abs/0807.3134"
+    },
+    "file": "strings/arXiv_0807.3134_strings_CP3.pdf",
+    "pages": 6,
+    "abstract": "We recalculate the giant magnons and single spikes with two angular momenta on R × CP³ published by Ahn, Bozhilov and Rashkov. The reference values are computed in PQCF at more than 390 bits from integrals and from the exact solution at small ε. The dispersion relations of both, with their leading finite-size corrections, agree with the paper. The energy of the giant magnon is printed with a factor 2 too much; the formula for the spike is right. A factor 2 has to be removed from the phase of the solutions. In the appendix, κ must be replaced by κ/2 in the parameters of the single spike.",
+    "keywords": [
+      "AdS/CFT",
+      "giant magnons",
+      "strings",
+      "finite-size corrections",
+      "PQCF",
+      "Rust",
+      "Lean 4",
+      "reproduction",
+      "single spikes",
+      "complex sine-Gordon",
+      "ABJM theory"
+    ],
+    "note": "Preprint. Calculated with PQCF; the text was written by an AI system from the calculations and is not yet reviewed by a specialist"
+  },
+  {
     "id": "arXiv_0810.2079_magnon_CP3",
     "title": "Finite-size effect of dyonic giant magnons in N = 6 super Chern-Simons theory, recalculated and checked with Lean 4: the formulas of arXiv:0810.2079",
     "authors": "Quanterall",
@@ -424,6 +507,35 @@
       "reproduction",
       "Chern-Simons-matter theory",
       "Lüscher corrections"
+    ],
+    "note": "Preprint. Calculated with PQCF; the text was written by an AI system from the calculations and is not yet reviewed by a specialist"
+  },
+  {
+    "id": "arXiv_0810.2171_membranes_level_k",
+    "title": "Membranes on AdS₄ × S⁷/Z_k, recalculated and checked with Lean 4: the formulas of arXiv:0810.2171",
+    "authors": "Quanterall",
+    "date": "2026-12-27",
+    "kind": "Reproduction",
+    "source": {
+      "cite": "C. Ahn, P. Bozhilov. M2-brane Perspective on N=6 Super Chern-Simons Theory at Level k. JHEP 0812, 049 (2008).",
+      "url": "https://arxiv.org/abs/0810.2171"
+    },
+    "file": "strings/arXiv_0810.2171_membranes_level_k.pdf",
+    "pages": 5,
+    "abstract": "We recalculate the membrane configurations on R × S⁷/Z_k that behave like giant magnons and single spikes, published by Ahn and Bozhilov. The reference values are computed in PQCF at more than 390 bits from integrals and from the exact solution at small ε. The dispersion relations with their leading finite-size corrections agree with the paper, and so does the effective tension as a function of the level k and the ’t Hooft coupling. The phases of the finite-size solutions are printed with a factor 2 that must be 1.",
+    "keywords": [
+      "AdS/CFT",
+      "giant magnons",
+      "strings",
+      "finite-size corrections",
+      "PQCF",
+      "Rust",
+      "Lean 4",
+      "reproduction",
+      "single spikes",
+      "complex sine-Gordon",
+      "membranes",
+      "ABJM theory"
     ],
     "note": "Preprint. Calculated with PQCF; the text was written by an AI system from the calculations and is not yet reviewed by a specialist"
   },
