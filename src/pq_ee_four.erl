@@ -5,7 +5,7 @@
 %% J_a^mu = psibar gamma^mu P_a psi' (a = L, R) an exchange is sum_ab G_ab(q^2) J_a . J'_b, G_ab = 1/q^2 + g_a g_b / (q^2 - mz^2).
 %% The term q q / mz^2 of the Z propagator is dropped: it is of the order (lepton mass / mz)^2.
 -module(pq_ee_four).
--export([squared/3]).
+-export([squared/3, spinor/4, current/2]).
 -import(pq_ee_line, [slash/4]).
 
 -type lepton() :: {pq_ee_line:vec(), float(), float()}.                % momentum, mass, p.k

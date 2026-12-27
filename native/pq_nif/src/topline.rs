@@ -1,0 +1,330 @@
+//! t -> b W* -> b f f', q q' -> W* -> t b and b q -> t q' by exchange of a W, with a hard gluon: the Monte Carlo loop of pq_top_gluon.erl, which has the formulas.
+//! Same lattice and same order of operations. The gluon couples to one of the two fermion lines; they do not interfere.
+use crate::eehard::{boost, current, mink, propagate, slash, spinor, Cur, Leg, V4};
+use std::f64::consts::PI;
+
+const GEV2_PB: f64 = 3.8937937e8;
+const STEP: f64 = 1.1347241384015194;
+
+pub struct Par {
+    /// 0: the decay; at the energy rs 1: q q' -> t b, 2: b u -> t d, 3: b antid -> t antiu
+    pub kind: i64,
+    /// radiation from the line of the top quark, or from the other
+    pub heavy: bool,
+    /// the cut on the gluon's energy in the frame of gluon and pair, instead of the top quark's rest frame
+    pub compound: bool,
+    pub rs: f64,
+    /// top, bottom, up, down (or the leptons)
+    pub m: [f64; 4],
+    pub gt: f64,
+    pub mw: f64,
+    pub gw: f64,
+    /// the product of couplings and colour factors
+    pub c: f64,
+    pub cut: f64,
+}
+
+struct Fermion {
+    leg: Leg,
+    p: V4,
+    m: f64,
+}
+
+pub fn sum(p: &Par, x: &mut [f64; 5], n: u64) -> f64 {
+    let a: [f64; 5] = std::array::from_fn(|j| STEP.powf(-(j as f64 + 1.0)));
+    let mut s = 0.0;
+    for _ in 0..n {
+        for j in 0..5 {
+            let y = x[j] + a[j];
+            x[j] = if y >= 1.0 { y - 1.0 } else { y };
+        }
+        s += match p.kind {
+            0 => decay(p, x),
+            1 => production(p, x),
+            _ => exchange(p, x),
+        };
+    }
+    s
+}
+
+/// the momentum of two bodies in their rest frame, times 2 M
+fn kallen(s: f64, a: f64, b: f64) -> f64 {
+    let d = s - a - b;
+    (d * d - 4.0 * a * b).max(0.0).sqrt()
+}
+
+fn dot(a: &V4, b: &V4) -> f64 {
+    a[0] * b[0] - a[1] * b[1] - a[2] * b[2] - a[3] * b[3]
+}
+
+/// cos from u, evenly in log(1 / b - cos): {cos, dcos/du}
+fn one_side(b: f64, u: f64) -> (f64, f64) {
+    let (lo, hi) = ((1.0 - b) / b, (1.0 + b) / b);
+    let l = (hi / lo).ln();
+    let y = lo * (u * l).exp();
+    (1.0 - (y - lo), y * l)
+}
+
+/// cos from u, evenly in artanh(b cos): {cos, dcos/du}
+fn two_sides(b: f64, u: f64) -> (f64, f64) {
+    let t = b.atanh();
+    let z = (t * (2.0 * u - 1.0)).tanh();
+    (z / b, (1.0 - z * z) / b * 2.0 * t)
+}
+
+fn norm3(v: &V4) -> f64 {
+    (v[1] * v[1] + v[2] * v[2] + v[3] * v[3]).sqrt()
+}
+
+/// two members of a pair at pq, mass^2 s1, back to back in its rest frame, the first at c, ph to the gluon there
+fn split(pq: &V4, s1: f64, k: &V4, m: (f64, f64), c: f64, ph: f64) -> (V4, V4) {
+    let w = s1.sqrt();
+    let back = [pq[0], -pq[1], -pq[2], -pq[3]];
+    let ks = boost(&back, w, k);
+    let n = norm3(&ks);
+    let z = [ks[1] / n, ks[2] / n, ks[3] / n];
+    // two axes across
+    let t = (z[0] * z[0] + z[1] * z[1]).sqrt();
+    let (x, y) = if t > 1.0e-12 { ([z[0] * z[2] / t, z[1] * z[2] / t, -t], [-z[1] / t, z[0] / t, 0.0]) } else { ([1.0, 0.0, 0.0], [0.0, 1.0, 0.0]) };
+    let p = kallen(s1, m.0 * m.0, m.1 * m.1) / (2.0 * w);
+    let si = (1.0 - c * c).max(0.0).sqrt();
+    let (a, b) = (si * ph.cos(), si * ph.sin());
+    let v: [f64; 3] = std::array::from_fn(|i| p * (a * x[i] + b * y[i] + c * z[i]));
+    let (e1, e2) = ((p * p + m.0 * m.0).sqrt(), (p * p + m.1 * m.1).sqrt());
+    (boost(pq, w, &[e1, v[0], v[1], v[2]]), boost(pq, w, &[e2, -v[0], -v[1], -v[2]]))
+}
+
+/// evenly in arctan((s - M^2) / (M G)): {s, ds / |s - M^2 + i M G|^2 / du}
+fn resonance(p: &Par, lo: f64, hi: f64, u: f64) -> (f64, f64) {
+    let (m2, g) = (p.mw * p.mw, p.mw * p.gw);
+    let (a, b) = (((lo - m2) / g).atan(), ((hi - m2) / g).atan());
+    (m2 + g * (a + (b - a) * u).tan(), (b - a) / g)
+}
+
+fn decay(p: &Par, u: &[f64; 5]) -> f64 {
+    let [mt, mb, mu, md] = p.m;
+    let (t2, b2) = (mt * mt, mb * mb);
+    let (lo, hi) = ((mu + md) * (mu + md), (mt - mb) * (mt - mb));
+    // the W's mass^2 is s1 (the pair) or s (pair and gluon); the difference d = s - s1 evenly in its logarithm
+    let (sw, ws) = resonance(p, lo, hi, u[0]);
+    let (d0, dm) = if p.heavy {
+        (if p.compound { 2.0 * p.cut * (p.cut + (p.cut * p.cut + sw).sqrt()) } else { 2.0 * p.cut * sw / mt }, hi - sw)
+    } else {
+        (if p.compound { 2.0 * p.cut * sw.sqrt() } else { 2.0 * p.cut * sw / mt }, sw - lo)
+    };
+    if sw <= lo || d0 >= dm {
+        return 0.0;
+    }
+    let l = (dm / d0).ln();
+    let d = d0 * (u[1] * l).exp();
+    let (s, s1) = if p.heavy { (sw + d, sw) } else { (sw, sw - d) };
+    if s1 <= lo || s >= hi {
+        return 0.0;
+    }
+    let rs = s.sqrt();
+    let kt = kallen(t2, b2, s);
+    let pb = kt / (2.0 * mt);
+    let q = [(t2 + s - b2) / (2.0 * mt), 0.0, 0.0, pb];
+    let bq = [mt - q[0], 0.0, 0.0, -pb];
+    let e = d / (2.0 * rs);
+    // the gluon against the b quark, which is at -z also in the system's frame
+    let beta = pb * mt / (rs * ((t2 - b2 - s) / (2.0 * rs)));
+    let (c, wc) = if p.heavy { one_side(beta, u[2]) } else { (1.0 - 2.0 * u[2], 2.0) };
+    let si = (1.0 - c * c).max(0.0).sqrt();
+    let k = boost(&q, rs, &[e, e * si, 0.0, -e * c]);
+    if !p.compound && k[0] < p.cut {
+        return 0.0;
+    }
+    let pq = [q[0] - k[0], -k[1], 0.0, q[3] - k[3]];
+    let kp = kallen(s1, mu * mu, md * md);
+    let bl = kp / (s1 - (mu * mu - md * md).abs());
+    let (cu, wu) = if p.heavy { (1.0 - 2.0 * u[3], 2.0) } else { two_sides(bl, u[3]) };
+    let (pu, pd) = split(&pq, s1, &k, (mu, md), cu, 2.0 * PI * u[4]);
+    // at rest the spinor needs a direction
+    let l4 = [
+        Fermion { leg: Leg::In, p: [mt, 0.0, 0.0, 1.0e-30], m: mt },
+        Fermion { leg: Leg::Out, p: bq, m: mb },
+        Fermion { leg: Leg::AntiOut, p: pd, m: md },
+        Fermion { leg: Leg::Out, p: pu, m: mu },
+    ];
+    // 1/(2 mt) 1/2 sum |M|^2; two-body phase spaces kallen/(8 pi M^2) dcos/2, each mass^2 with 1/(2 pi)
+    let w = kt / (8.0 * PI * t2) * (d / (8.0 * PI * s) * wc / 2.0) * (kp / (8.0 * PI * s1) * wu / 2.0) / (4.0 * PI * PI) * ws * d * l;
+    w * p.c / (4.0 * mt) * squared(p, &l4, &k)
+}
+
+fn production(p: &Par, u: &[f64; 5]) -> f64 {
+    let [mt, mb, mu, md] = p.m;
+    let s = p.rs * p.rs;
+    let lo = (mt + mb) * (mt + mb);
+    let d0 = 2.0 * p.cut * p.rs;
+    if s - lo <= d0 {
+        return 0.0;
+    }
+    let l = ((s - lo) / d0).ln();
+    let d = d0 * (u[1] * l).exp();
+    let s1 = s - d;
+    let e = d / (2.0 * p.rs);
+    let ki = kallen(s, mu * mu, md * md);
+    let (eu, ed) = ((s + mu * mu - md * md) / (2.0 * p.rs), (s + md * md - mu * mu) / (2.0 * p.rs));
+    let pi = ki / (2.0 * p.rs);
+    let (c, wc) = if p.heavy { (1.0 - 2.0 * u[2], 2.0) } else { two_sides(pi / eu.max(ed), u[2]) };
+    let k = [e, e * (1.0 - c * c).max(0.0).sqrt(), 0.0, e * c];
+    let pq = [p.rs - e, -k[1], 0.0, -k[3]];
+    let kf = kallen(s1, mb * mb, mt * mt);
+    // the antiquark b against the gluon
+    let (cb, wb) = if p.heavy { one_side(kf / (s1 + mb * mb - mt * mt), u[3]) } else { (1.0 - 2.0 * u[3], 2.0) };
+    let (pb, pt) = split(&pq, s1, &k, (mb, mt), cb, 2.0 * PI * u[4]);
+    let l4 = [
+        Fermion { leg: Leg::AntiOut, p: pb, m: mb },
+        Fermion { leg: Leg::Out, p: pt, m: mt },
+        Fermion { leg: Leg::In, p: [eu, 0.0, 0.0, pi], m: mu },
+        Fermion { leg: Leg::AntiIn, p: [ed, 0.0, 0.0, -pi], m: md },
+    ];
+    let sw = if p.heavy { s } else { s1 };
+    let (x, y) = (sw - p.mw * p.mw, p.mw * p.gw);
+    let w = (d / (8.0 * PI * s) * wc / 2.0) * (kf / (8.0 * PI * s1) * wb / 2.0) / (2.0 * PI) * d * l / (x * x + y * y);
+    GEV2_PB * w * p.c / (2.0 * ki) / 4.0 * squared(p, &l4, &k)
+}
+
+/// cos evenly in 1 / (a - b cos): {cos, dcos/du / (a - b cos)^2}
+fn pole(a: f64, b: f64, u: f64) -> (f64, f64) {
+    let (lo, hi) = (1.0 / (a + b), 1.0 / (a - b));
+    let y = lo + (hi - lo) * u;
+    ((a - 1.0 / y) / b, (hi - lo) / b)
+}
+
+/// M^2 - (p - p')^2 = a - b cos for p in the frame of the total momentum with mass w, p' of energy eo and momentum po there
+fn exchanged(p: &Par, v: (f64, f64, f64), o: (f64, f64, f64)) -> (f64, f64) {
+    (p.mw * p.mw - v.2 * v.2 - o.2 * o.2 + 2.0 * v.0 * o.0, 2.0 * v.1 * o.1)
+}
+
+/// b along +z, the light quark along -z. The line in -> out radiates, the other goes si -> so. Two sets of variables, for the gluon along
+/// in and along out, with the weights (out.k) and (in.k) over their sum
+fn exchange(p: &Par, u: &[f64; 5]) -> f64 {
+    let [mt, mb, mu, md] = p.m;
+    let (ma, mc) = if p.kind == 2 { (mu, md) } else { (md, mu) };
+    let (rs, s) = (p.rs, p.rs * p.rs);
+    let ki = kallen(s, mb * mb, ma * ma);
+    let pi = ki / (2.0 * rs);
+    let b = [(s + mb * mb - ma * ma) / (2.0 * rs), 0.0, 0.0, pi];
+    let a = [(s + ma * ma - mb * mb) / (2.0 * rs), 0.0, 0.0, -pi];
+    let (pin, si, m_out, m_si, m_so) = if p.heavy { (b, a, mt, ma, mc) } else { (a, b, mc, mb, mt) };
+    let matrix = |out: V4, so: V4, k: &V4| -> f64 {
+        let (t, c) = if p.heavy { (out, so) } else { (so, out) };
+        let light = if p.kind == 2 {
+            [Fermion { leg: Leg::In, p: a, m: ma }, Fermion { leg: Leg::Out, p: c, m: mc }]
+        } else {
+            [Fermion { leg: Leg::AntiOut, p: c, m: mc }, Fermion { leg: Leg::AntiIn, p: a, m: ma }]
+        };
+        let [l0, l1] = light;
+        squared(p, &[Fermion { leg: Leg::In, p: b, m: mb }, Fermion { leg: Leg::Out, p: t, m: mt }, l0, l1], k)
+    };
+    let ph = 2.0 * PI * u[4];
+    let mut o = 0.0;
+    let top = (s - (mt + mc) * (mt + mc)) / (2.0 * rs);
+    if top > p.cut {
+        let l = (top / p.cut).ln();
+        let e = p.cut * (u[1] * l).exp();
+        let (c, wc) = one_side(pi / pin[0], u[2]);
+        let k = [e, e * (1.0 - c * c).max(0.0).sqrt(), 0.0, e * c * pin[3].signum()];
+        let q = [rs - e, -k[1], 0.0, -k[3]];
+        let s1 = s - 2.0 * rs * e;
+        let w = s1.sqrt();
+        let v = boost(&[q[0], -q[1], -q[2], -q[3]], w, &si);
+        let kf = kallen(s1, m_so * m_so, m_out * m_out);
+        let (x, y) = exchanged(p, (v[0], norm3(&v), m_si), ((s1 + m_so * m_so - m_out * m_out) / (2.0 * w), kf / (2.0 * w), m_so));
+        let (cs, ws) = pole(x, y, u[3]);
+        let (so, out) = split(&q, s1, &si, (m_so, m_out), cs, ph);
+        let (di, d_o) = (dot(&pin, &k), dot(&out, &k));
+        o += e * e * l * wc / (8.0 * PI * PI) * kf / (8.0 * PI * s1) * ws / 2.0 * d_o / (di + d_o) * matrix(out, so, &k);
+    }
+    let m2 = m_out * m_out;
+    let (lo, hi) = (2.0 * p.cut * m2 / rs, (rs - m_so) * (rs - m_so) - m2);
+    if hi > lo {
+        let l = (hi / lo).ln();
+        let d = lo * (u[1] * l).exp();
+        let sx = m2 + d;
+        let w = sx.sqrt();
+        let kf = kallen(s, m_so * m_so, sx);
+        let px = kf / (2.0 * rs);
+        let (eo, ex) = ((s + m_so * m_so - sx) / (2.0 * rs), (s + sx - m_so * m_so) / (2.0 * rs));
+        let es = d / (2.0 * w);
+        let (e0, e1) = (p.cut.max(es * w / (ex + px)), es * (ex + px) / w);
+        if e1 > e0 && px > 0.0 {
+            let le = (e1 / e0).ln();
+            let e = e0 * (u[2] * le).exp();
+            let cx = ((e * w / es - ex) / px).clamp(-1.0, 1.0);
+            let (x, y) = exchanged(p, (si[0], pi, m_si), (eo, px, m_so));
+            let (cs, ws) = pole(x, y, u[3]);
+            let sn = (1.0 - cs * cs).max(0.0).sqrt();
+            let so = [eo, px * sn, 0.0, px * cs * si[3].signum()];
+            let (k, out) = split(&[ex, -so[1], 0.0, -so[3]], sx, &so, (0.0, m_out), -cx, ph);
+            let (di, d_o) = (dot(&pin, &k), d / 2.0);
+            o += d * l / (2.0 * PI) * kf / (8.0 * PI * s) * ws / 2.0 * d / (8.0 * PI * sx) * (w * e * le / (es * px)) / 2.0 * di / (di + d_o) * matrix(out, so, &k);
+        }
+    }
+    GEV2_PB * p.c / (2.0 * ki) / 4.0 * o
+}
+
+/// the sum over all spins of |J1.J2|^2, left-handed currents, the gluon at the first line (heavy) or the second
+fn squared(p: &Par, l: &[Fermion; 4], k: &V4) -> f64 {
+    let (a, b) = if p.heavy { ((&l[0], &l[1]), (&l[2], &l[3])) } else { ((&l[2], &l[3]), (&l[0], &l[1])) };
+    let plain = line(b.0, b.1);
+    let t = |f: &Fermion| if p.heavy && f.m == p.m[0] { p.m[0] * p.gt } else { 0.0 };
+    let mut o = 0.0;
+    // -g for the sum over polarisations where the width spoils the conservation of the current
+    let feynman = p.heavy && p.gt > 0.0;
+    let axes: [V4; 4] = std::array::from_fn(|i| std::array::from_fn(|j| if i == j { 1.0 } else { 0.0 }));
+    let two = pols(k);
+    for (sg, e) in if feynman { axes.iter().enumerate().map(|(i, e)| (if i == 0 { -1.0 } else { 1.0 }, e)).collect::<Vec<_>>() } else { two.iter().map(|e| (1.0, e)).collect() } {
+        for x in radiating(a.0, a.1, k, e, (t(a.0), t(a.1))) {
+            for y in &plain {
+                let z = mink(&x, y);
+                o += sg * (z.0 * z.0 + z.1 * z.1);
+            }
+        }
+    }
+    o
+}
+
+fn line(a: &Fermion, b: &Fermion) -> [Cur; 4] {
+    std::array::from_fn(|i| current(&spinor(b.leg, &b.p, b.m, i / 2), &spinor(a.leg, &a.p, a.m, i % 2))[0])
+}
+
+/// a from which the line comes (In: u, AntiOut: v), b to which it goes; g the width times mass of either propagator: z/(z - i g)
+fn radiating(a: &Fermion, b: &Fermion, k: &V4, e: &V4, g: (f64, f64)) -> [Cur; 4] {
+    let s1 = if a.leg == Leg::In { -1.0 } else { 1.0 };
+    let s2 = if b.leg == Leg::Out { 1.0 } else { -1.0 };
+    let comb = |x: f64, p: &V4, y: f64| -> V4 { std::array::from_fn(|i| x * p[i] + y * k[i]) };
+    // the propagators of the outer lines: q = p - k for the incoming quark, -(p + k) for the outgoing antiquark
+    let (qa, da) = (comb(-s1, &a.p, -1.0), 2.0 * s1 * dot(&a.p, k));
+    let (qb, db) = (comb(s2, &b.p, 1.0), 2.0 * s2 * dot(&b.p, k));
+    let f = |d: f64, g: f64| {
+        let n = d * d + g * g;
+        (d * d / n, -d * g / n)
+    };
+    let (fa, fb) = (f(da, g.0), f(db, g.1));
+    std::array::from_fn(|i| {
+        let (ua, ub) = (spinor(a.leg, &a.p, a.m, i % 2), spinor(b.leg, &b.p, b.m, i / 2));
+        let xa = current(&ub, &propagate(&qa, a.m, da, &slash(e, 1.0, 1.0, &ua)))[0];
+        let xb = current(&propagate(&qb, b.m, db, &slash(e, 1.0, 1.0, &ub)), &ua)[0];
+        std::array::from_fn(|j| {
+            let (r, m) = (j & !1, j | 1);
+            if j % 2 == 0 {
+                fa.0 * xa[r] - fa.1 * xa[m] + fb.0 * xb[r] - fb.1 * xb[m]
+            } else {
+                fa.0 * xa[m] + fa.1 * xa[r] + fb.0 * xb[m] + fb.1 * xb[r]
+            }
+        })
+    })
+}
+
+fn pols(k: &V4) -> [V4; 2] {
+    let [e, x, y, z] = *k;
+    let t = (x * x + y * y).sqrt();
+    if t > 1.0e-12 * e {
+        [[0.0, x * z / (e * t), y * z / (e * t), -t / e], [0.0, -y / t, x / t, 0.0]]
+    } else {
+        [[0.0, 1.0, 0.0, 0.0], [0.0, 0.0, 1.0, 0.0]]
+    }
+}

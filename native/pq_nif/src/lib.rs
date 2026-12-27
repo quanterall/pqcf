@@ -28,6 +28,7 @@ pub mod perm;
 pub mod polymul;
 pub mod rpoly;
 pub mod rng;
+mod topline;
 pub mod toronto;
 
 use num::C64;
@@ -1998,6 +1999,22 @@ fn qq_prompt_sum<'a>(env: Env<'a>, v: Vec<f64>, lattice: Vec<f64>, n: u64) -> Ni
     Ok(guarded(env, || {
         let s = prompt::sum(&p, &mut x, n);
         if s.iter().all(|y| y.is_finite()) { (atoms::ok(), (s.to_vec(), x.to_vec())).encode(env) } else { error(env, atoms::non_finite()) }
+    }))
+}
+
+/// top_gluon_sum({kind, heavy, compound}, [sqrt(s), mt, mb, mu, md, Gt, MW, GW, C, cut], Lattice, N) -> {ok, {Sum, Lattice1}}: N points
+/// of pq_top_gluon's Monte Carlo loop (topline.rs)
+#[rustler::nif(schedule = "DirtyCpu")]
+fn top_gluon_sum<'a>(env: Env<'a>, kind: (i64, bool, bool), v: Vec<f64>, lattice: Vec<f64>, n: u64) -> NifResult<Term<'a>> {
+    let v: [f64; 10] = v.try_into().map_err(|_| rustler::Error::BadArg)?;
+    let p = topline::Par { kind: kind.0, heavy: kind.1, compound: kind.2, rs: v[0], m: [v[1], v[2], v[3], v[4]], gt: v[5], mw: v[6], gw: v[7], c: v[8], cut: v[9] };
+    let mut x: [f64; 5] = lattice.try_into().map_err(|_| rustler::Error::BadArg)?;
+    if n > 10_000_000 || !x.iter().all(|y| (0.0..1.0).contains(y)) {
+        return Err(rustler::Error::BadArg);
+    }
+    Ok(guarded(env, || {
+        let s = topline::sum(&p, &mut x, n);
+        if s.is_finite() { (atoms::ok(), (s, x.to_vec())).encode(env) } else { error(env, atoms::non_finite()) }
     }))
 }
 
