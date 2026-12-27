@@ -1,0 +1,24 @@
+
+## arXiv:hep-th/0612175  A note on two-spin magnon-like energy-charge relations from M-theory viewpoint
+(2.9)        K, f = 1, from det G_ij                                        -2.265867878       -2.265867878  agrees  (1.0e-99)
+(2.9)        V, from G_00                                                    2.639884800        2.639884800  agrees  (1.0e-99)
+(2.10)       M^2: zero of G_00                                              0.6400000000       0.6400000000  agrees  (1.0e-99)
+(2.11)       f = 1: xi^2(theta)                                             0.3461386600       0.3461386600  agrees  (1.0e-99)
+(2.12)       f = 1: E                                                        23.65818526        23.65818526  agrees  (2.1e-47)
+(2.13)       f = 1: J1                                                       12.25821977        12.25821977  agrees  (4.4e-47)
+(2.14)       f = 1: J2                                                       10.31474253        10.31474253  agrees  (1.4e-46)
+(2.15)       f = 1: E - J2/c3 at M = 1                                       20.86821435        20.86821435  agrees  (1.4e-61)
+(2.17)       K, f = sin^2, from det G_ij                                   -0.3625388605      -0.3625388605  agrees  (1.0e-99)
+(2.18)       f = sin^2: xi^2(theta)                                        0.07186691088      0.07186691088  agrees  (3.1e-46)
+(2.19)       f = sin^2: E                                                    13.02617996        13.02617996  agrees  (4.5e-46)
+(2.20)       f = sin^2: J1                                                   5.740865588        5.740865588  agrees  (1.2e-45)
+(2.21)       f = sin^2: J2                                                   7.185816808        7.185816808  agrees  (4.7e-46)
+(2.22)       f = sin^2: E - J2/c3 at M = 1                                   10.43410717        10.43410717  agrees  (2.8e-61)
+(2.25)       string: E - J2/c3 at M = 1                                      12.35595040        12.35595040  agrees  (1.4e-61)
+S.3          S^7, theta fixed: E - J2/(2 cos)                                26.42074248        26.42074248  agrees  (2.4e-61)
+S.3          S^7, phi_4 = 0, psi_1 and theta fixed                           39.93957009        39.93957009  agrees  (1.2e-61)
+S.3          S^7, phi_4 = 0, wound on phi_3                                  23.26997430        23.26997430  agrees  (2.2e-61)
+S.3          S^7, phi_4 = 0, wound on phi_2                                  34.11549913        34.11549913  agrees  (1.7e-61)
+summary hep-th/0612175: 19 comparisons; printed form agrees in 19, differs in 0; of 0 corrected forms 0 agree
+
+time: 0.1 s

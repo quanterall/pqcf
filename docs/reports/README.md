@@ -30,6 +30,10 @@ the input and what is printed; all these commands were run in a new clone. All r
 
 | paper | subject | result |
 | --- | --- | --- |
+| [hep-th/0607116](strings/arXiv_hep-th_0607116_magnon_M_theory.pdf) | a membrane with the dispersion relation of a giant magnon | the main result agrees; the energy-charge relation in the appendix has the wrong sign and coefficient, and the second solution there is not a solution |
+| [hep-th/0612175](strings/arXiv_hep-th_0612175_two_spin_membranes.pdf) | membranes with two-spin magnon-like relations | everything agrees |
+| [0704.3082](strings/arXiv_0704.3082_Neumann_Rosochatius.pdf) | Neumann and Neumann-Rosochatius systems from membranes on AdS₄ × S⁷ | everything agrees except one general Lagrangian, which lacks the time derivatives |
+| [0708.0325](strings/arXiv_0708.0325_membrane_spikes.pdf) | membranes that behave like single spikes and giant magnons | the dispersion relations agree; factors are missing in the review of strings and in the summary |
 | [0806.1085](strings/arXiv_0806.1085_single_spike.pdf) | finite-size single spikes and giant magnons on R × S³ | the dispersion relations agree; the phases have a factor 2 too much and mixed sign conventions; a square is missing in the energy of the magnon |
 | [0807.0566](strings/arXiv_0807.0566_membranes_S7.pdf) | finite-size membranes on AdS₄ × S⁷ | the dispersion relations agree; four expansion coefficients of the magnon are replaced; a factor 2 in the phases |
 | [0807.3134](strings/arXiv_0807.3134_strings_CP3.pdf) | giant magnons and single spikes on R × CP³ | the dispersion relations agree; a factor 2 in the energy of the magnon and in the phase |
