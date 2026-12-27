@@ -98,4 +98,28 @@ theorem cain_equal_iff (a : ℝ) (ha : 0 < a) : D1 a = cain a ↔ a = 1 := by
   · rintro (h | h) <;> linarith
   · intro h; left; linarith
 
+/-! ## A tabulated beam (pq_compton:tabulated) -/
+
+/-- between two bins with physical polarisations, ξ2² + ξ3² ≤ 1 as densities b² + c² ≤ a², the interpolation is physical -/
+theorem interpolation_physical (a b c a' b' c' w : ℝ) (ha : 0 ≤ a) (ha' : 0 ≤ a') (h : b ^ 2 + c ^ 2 ≤ a ^ 2)
+    (h' : b' ^ 2 + c' ^ 2 ≤ a' ^ 2) (h0 : 0 ≤ w) (h1 : w ≤ 1) :
+    0 ≤ (1 - w) * a + w * a' ∧
+    ((1 - w) * b + w * b') ^ 2 + ((1 - w) * c + w * c') ^ 2 ≤ ((1 - w) * a + w * a') ^ 2 := by
+  have v : 0 ≤ 1 - w := by linarith
+  have cs : b * b' + c * c' ≤ a * a' := by
+    apply le_of_not_gt
+    intro g
+    have g2 : (a * a') ^ 2 < (b * b' + c * c') ^ 2 := pow_lt_pow_left₀ g (mul_nonneg ha ha') two_ne_zero
+    revert g2
+    apply not_lt_of_ge
+    have e : (b * b' + c * c') ^ 2 = (b ^ 2 + c ^ 2) * (b' ^ 2 + c' ^ 2) - (b * c' - c * b') ^ 2 := by ring
+    have m : (b ^ 2 + c ^ 2) * (b' ^ 2 + c' ^ 2) ≤ a ^ 2 * a' ^ 2 := mul_le_mul h h' (by positivity) (by positivity)
+    rw [e, mul_pow]
+    linarith [sq_nonneg (b * c' - c * b')]
+  refine ⟨by positivity, ?_⟩
+  have t1 := mul_le_mul_of_nonneg_left h (sq_nonneg (1 - w))
+  have t2 := mul_le_mul_of_nonneg_left h' (sq_nonneg w)
+  have t3 := mul_le_mul_of_nonneg_left cs (mul_nonneg v h0)
+  nlinarith [t1, t2, t3]
+
 end PqcfPhotonCollider

@@ -48,3 +48,13 @@ outside_test() ->
 refused_test() ->
     ?assertError({pq_compton, {x0, _}}, pq_compton:beam(#{x0 => 0})),
     ?assertError({pq_compton, {polarisation, _, _, _}}, pq_compton:beam(#{x0 => 1, pg => 1, pt => 0.5})).
+
+tabulated_test() ->
+    T = pq_compton:tabulated([{1.0, 0.5, 0.0}, {3.0, -1.0, 1.0}, {2.0, 2.0, 0.0}, {0, 0, 0}], #{phi => 1}),
+    ?assertEqual(0.75, pq_compton:x_max(T)),
+    ?assertEqual({1.0, 0.5, 0.0}, pq_compton:spectrum(T, 0.05)),
+    ?assertEqual({3.0, -1.0, 1.0}, pq_compton:spectrum(T, 0.375)),
+    ?assertEqual({2.0, -0.25, 0.5}, pq_compton:spectrum(T, 0.25)),
+    ?assertEqual({0.0, 0.0, 0.0}, pq_compton:spectrum(T, 0.76)),
+    ?assertError({pq_compton, table}, pq_compton:tabulated([{1.0, 1.1, 0.0}, {1.0, 0.0, 0.0}], #{})),
+    ?assertError({pq_compton, table}, pq_compton:tabulated([{0, 0, 0}, {0, 0, 0}], #{})).

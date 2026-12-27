@@ -19,7 +19,7 @@
 %%   Not modelled: pairs from photons on the laser beam or on each other, the bunches' fields, transverse electron spin. The laser's
 %% linear polarisation (pt) is for the linear regime, nph = 0; the photon then has the azimuthal mean of xi3.
 -module(pq_photon_collider).
--export([convert/1, functions/4, cross_section/2, strength/2, bessel/2]).
+-export([convert/1, spectrum/3, functions/4, cross_section/2, strength/2, bessel/2]).
 -export_type([photon/0, electron/0]).
 
 -type photon() :: #{energy := float(), generation := pos_integer(), xi2 := float(), xi3 := float(), position := {float(), float(), float()},
@@ -57,6 +57,17 @@ setup(#{energy := E, laser := W} = O) ->
     #{e => float(E), me => Me * 1.0e-3, w => float(W), pe => Pe, pg => Pg, pt => Pt, nph => Nph, i0 => I0, var => Var, zr => Zr, st => St,
       angle => float(Get(crossing, 0)), cut => float(Get(cut, 2.5)), sz => float(Get(sigma_z, 0)), focus => -float(Get(distance, 0)),
       size => {math:sqrt(Ex / Gamma * Bx), math:sqrt(Ey / Gamma * By)}, div_ => {math:sqrt(Ex / Gamma / Bx), math:sqrt(Ey / Gamma / By)}}.
+
+%% the photons' spectrum in N bins of x = energy / E over 0 =< x =< 1, norm 1, for pq_compton:tabulated/2. Photons may carry a weight,
+%% such as the density of the other beam where they arrive
+-spec spectrum([photon() | {number(), photon()}], number(), pos_integer()) -> [{float(), float(), float()}].
+spectrum(Photons, E, N) ->
+    {M, T} = lists:foldl(fun(P, {M0, T0}) ->
+                                 {W, #{energy := En, xi2 := A, xi3 := B}} = case P of {_, _} -> P; _ -> {1, P} end,
+                                 {maps:update_with(min(N - 1, trunc(N * En / E)), fun({D, S2, S3}) -> {D + W, S2 + W * A, S3 + W * B} end, {W, W * A, W * B}, M0), T0 + W}
+                         end, {#{}, 0}, Photons),
+    T > 0 orelse error({pq_photon_collider, no_photons}),
+    [begin {D, A, B} = maps:get(I, M, {0, 0, 0}), {D * N / T, A * N / T, B * N / T} end || I <- lists:seq(0, N - 1)].
 
 %% xi^2 of a laser of the given intensity (W/m^2) and photon energy (eV)
 -spec strength(number(), number()) -> float().

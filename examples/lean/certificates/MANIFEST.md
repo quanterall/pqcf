@@ -149,7 +149,7 @@ of its row says which results are numerical, and how they are checked instead.
 | pq_nif | infrastructure | | native functions |
 | pq_node_registry | infrastructure | | nodes |
 | pq_parallel | infrastructure | | parallel maps |
-| pq_photon_collider | partial | photon_collider.lean light_by_light.lean | in a weak field the rate and the helicities are pq_compton's closed forms; both spin states' rates are not negative; the rejection's bound; the difference of CAIN's total cross section from the integral of the spectrum; the simulation and the strong-field rates are numerical, checked against closed forms and CAIN |
+| pq_photon_collider | partial | photon_collider.lean light_by_light.lean | in a weak field the rate and the helicities are pq_compton's closed forms; both spin states' rates are not negative; the rejection's bound; an interpolated beam table (pq_compton:tabulated) stays physical; the difference of CAIN's total cross section from the integral of the spectrum; the simulation and the strong-field rates are numerical, checked against closed forms and CAIN |
 | pq_service | infrastructure | | JSON service |
 | pq_simulator | infrastructure | | simulator front |
 | pq_spec_cache | infrastructure | | caches |
