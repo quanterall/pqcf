@@ -33,6 +33,11 @@ the public API is additive.
 
 ### Added
 
+- **`pq_mpk`: expressions and their integrals at arbitrary precision, in Rust** (`mpreal.rs`; decision MP1). `eval` and
+  `integrate` take an expression tree with exp, log, sin, cos, the complete elliptic integrals K, E, Π and 2F1;
+  tanh-sinh quadrature as in `pq_quad`, on several threads if asked. The kernel is compared with `pq_mp` and `pq_quad` at
+  64, 200 and 700 bits.
+  - **Result**: integrals at 150 bits 3.5 to 11 times faster than `pq_quad` on one thread.
 - **`pq_elliptic`: the complete elliptic integrals K, E, Π and Appell's F1 at arbitrary precision**, for real arguments below 1,
   negative ones included. K, E and Π by the arithmetic-geometric mean; F1 by its series or Euler's integral.
   - **Result**: 55 values agree with mpmath to 48 digits. Needed to check the giant-magnon structure constants of

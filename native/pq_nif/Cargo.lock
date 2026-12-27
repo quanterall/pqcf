@@ -200,6 +200,9 @@ version = "1.4.0"
 dependencies = [
  "libloading",
  "nalgebra",
+ "num-bigint",
+ "num-integer",
+ "num-traits",
  "rand_chacha",
  "rand_core",
  "rustler",
@@ -269,6 +272,7 @@ checksum = "e3fe55230a9c379733dd38ee67d4072fa5c558b2e22b76b0e7f924390456e003"
 dependencies = [
  "inventory",
  "libloading",
+ "num-bigint",
  "regex-lite",
  "rustler_codegen",
 ]

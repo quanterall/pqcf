@@ -17,7 +17,8 @@
          fock_dm_adjoint_gradient/5, sym_poly_mul/6, sym_poly_pow/5,
          rpoly_new/4, rpoly_mul/5, rpoly_add/5, rpoly_pow/2, rpoly_scale/4, rpoly_info/1, rpoly_to_map/2, rpoly_to_ast/2,
          rpoly_nodes/2, rpoly_permanent/3, mgcd_mod/4, mfactor_lift/6, factor_mod/3,
-         horner_prepare/2, horner_count/2, ff_prepare/3, ff_eval/3, ff_tvandermonde/3, ff_column/6, ff_line_column/10, ff_linsys/8, ff_linsys_all/3, ff_pivots/4]).
+         horner_prepare/2, horner_count/2, ff_prepare/3, ff_eval/3, ff_tvandermonde/3, ff_column/6, ff_line_column/10, ff_linsys/8, ff_linsys_all/3, ff_pivots/4,
+         mp_eval/3, mp_integrate/6]).
 -on_load(load/0).
 
 %% The NIF {Major, Minor} this code was written against (FS 8.1).
@@ -431,3 +432,13 @@ ff_linsys_all(_Program, _P, _Points) -> erlang:nif_error(nif_not_loaded).
 -spec ff_pivots(pos_integer(), [[{non_neg_integer(), non_neg_integer()}]], non_neg_integer(), [non_neg_integer()]) ->
           {[non_neg_integer()], [non_neg_integer()], [non_neg_integer()]}.
 ff_pivots(_P, _Rows, _N, _Targets) -> erlang:nif_error(nif_not_loaded).
+
+%% Arbitrary-precision reals (MP1; pq_mpk makes the programs): a postfix program {Code, Integer, Integer}, the values of its
+%% slots as {Mantissa, Exponent}, P bits; the value, and the integral over slot 0 through the points in Points.
+-type mp_program() :: [{0..22, integer(), integer()}].
+-type mp_raw() :: {integer(), integer()}.
+-type mp_result() :: {ok, mp_raw()} | {error, {domain, binary()} | no_convergence | cancelled | bad_program | {nif_panic, binary()}}.
+-spec mp_eval(mp_program(), [mp_raw()], pos_integer()) -> mp_result().
+mp_eval(_Prog, _Slots, _P) -> erlang:nif_error(nif_not_loaded).
+-spec mp_integrate(mp_program(), [mp_raw()], [mp_raw()], pos_integer(), pos_integer(), map()) -> mp_result().
+mp_integrate(_Prog, _Slots, _Points, _P, _MaxLevel, _Opts) -> erlang:nif_error(nif_not_loaded).
