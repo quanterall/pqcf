@@ -5,6 +5,7 @@ papers' LaTeX by the rules in rules/*.py and parsed by texpr.py. Needed only to 
 """
 import importlib.util, pathlib, re, sys
 from texpr import parse, clean
+import einstein
 HERE = pathlib.Path(__file__).resolve().parent
 
 def erl(a):
@@ -52,14 +53,15 @@ def main(d, ids):
             t = open(f'{d}/{pid.replace("/", "_")}.txt', encoding='utf8').read(); out = []
             for name, after, start, end, *rep in rules:
                 try:
-                    s = cut(t, after, start, end)
+                    s = cut(t, after, start, end); val = None
                     for a, b in (rep[0] if rep else []):
                         if a == '#sums': s = sums(s); continue
+                        if a == '#ein': s = einstein.norm(s); val = einstein.free(b); continue       # tensors, with the values of the free indices
                         if a[0] == '~': s = re.sub(r'\s*'.join(re.escape(c) for c in a[1:] if not c.isspace()), lambda _: b, s); continue   # optional, any spacing
                         if a[0] == '?': a = a[1:]                   # optional
                         elif a not in s: raise ValueError(f'not found: {a}')
                         s = s.replace(a, b)
-                    tree = erl(parse(s))
+                    tree = erl(parse(s) if val is None else einstein.expand(parse(s), val))
                 except Exception as e: print('FAILED', pid, name, repr(e)[:300]); continue
                 out.append('{"%s",\n <<"%s"/utf8>>,\n %s}.\n' % (name, re.sub(r'\s+', ' ', s).strip().replace('\\', '\\\\').replace('"', '\\"'), tree))
             (HERE / 'formulas').mkdir(exist_ok=True)

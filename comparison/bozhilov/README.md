@@ -8,7 +8,7 @@ at 400 bits. The reports, with the corrected formulas, are in [docs/reports/stri
 docker build -t pqcf-dev . && sh comparison/bozhilov/run.sh > out.txt               # all papers, under a minute after the build
 sh comparison/bozhilov/run.sh 1212.3485                                             # one paper
 rebar3 compile && escript comparison/bozhilov/check.escript 1212.3485               # without Docker; needs Rust
-LEAN_CHECK_SRC=../erlang-lean4 sh examples/lean/certify_all.sh magnon_algebra.lean magnon_primary1.lean magnon_levels.lean magnon_eta.lean magnon_dispersion.lean string_reductions.lean magnon_spikes.lean membranes.lean spin_chains.lean g2_branes.lean
+LEAN_CHECK_SRC=../erlang-lean4 sh examples/lean/certify_all.sh magnon_algebra.lean magnon_primary1.lean magnon_levels.lean magnon_eta.lean magnon_dispersion.lean string_reductions.lean magnon_spikes.lean membranes.lean spin_chains.lean g2_branes.lean m2_branes.lean
 ```
 
 | paper | comparisons | agree as printed | corrected |
@@ -42,11 +42,13 @@ LEAN_CHECK_SRC=../erlang-lean4 sh examples/lean/certify_all.sh magnon_algebra.le
 | [0711.1524](https://arxiv.org/abs/0711.1524) | 15 | 15 | none |
 | [hep-th/0511253](https://arxiv.org/abs/hep-th/0511253) | 173 | 146 | the energy-charge relations (4.34) and (4.40)–(4.43); limits of the eighth membrane; the prefactor in (2.5); a factor 2 between momenta and (3.14) |
 | [hep-th/0605157](https://arxiv.org/abs/hep-th/0605157) | 103 | 89 | 2³·3 for 2³/3⁵ in (5.8), (5.22); the next term (4.31); a square in (4.21); a sign in v₊, v₋; r₁ of the fourth D2-brane |
+| [hep-th/0507149](https://arxiv.org/abs/hep-th/0507149) | 57 | 51 | a sign in (2.20); the moduli of two solutions; a factor 2 and an incomplete integral in the energy of the general solution |
+| [hep-th/0309215](https://arxiv.org/abs/hep-th/0309215) | 103 | 98 | a sign in (3.24); 1/(2π)² with E in three relations; the energy in linear gauges is not constant |
 
 - `check.escript` runs the program of each family of papers: `hhl_ads5.erl` for the first six, `eta_magnons.erl` for the next four,
-  `magnons_fs.erl` for the four after them, `nr_strings.erl` for the three after them, `magnons_spikes.erl` for the four after them, `membranes.erl` for the four after them, `chains.erl` for the two after them, `g2_branes.erl` for the last two; `bz.erl` has the shared parts.
+  `magnons_fs.erl` for the four after them, `nr_strings.erl` for the three after them, `magnons_spikes.erl` for the four after them, `membranes.erl` for the four after them, `chains.erl` for the two after them, `g2_branes.erl` for the two after them, `m2_branes.erl` for the last two; `bz.erl` has the shared parts.
 - `formulas/ID.config`: the formulas, as LaTeX and as `pq_mpk` trees. `extract.py` makes them from the sources with `rules/`,
-  which names the place of each formula and the small changes made to read it. `labels.config` has the printed equation numbers.
+  which names the place of each formula and the small changes made to read it; `einstein.py` writes out sums over repeated indices. `labels.config` has the printed equation numbers.
 - `results/ID.txt`: the output, with `_` for the `/` in old identifiers; `results/lean.txt`: lean-check's verdicts.
 - `tools/levels_lean.py` writes `magnon_levels.lean`.
 

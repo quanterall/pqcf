@@ -1173,6 +1173,58 @@
     "note": "Preprint. Calculated with PQCF; the text was written by an AI system from the calculations and is not yet reviewed by a specialist"
   },
   {
+    "id": "arXiv_hep-th_0309215_M2_AdS7_S4",
+    "title": "M2-brane solutions on AdS₇ × S⁴, recalculated and checked with Lean 4: the formulas of hep-th/0309215",
+    "authors": "Quanterall",
+    "date": "2026-12-27",
+    "kind": "Reproduction",
+    "source": {
+      "cite": "P. Bozhilov. M2-brane Solutions in AdS₇ × S⁴. JHEP 0310 (2003) 032.",
+      "url": "https://arxiv.org/abs/hep-th/0309215"
+    },
+    "file": "strings/arXiv_hep-th_0309215_M2_AdS7_S4.pdf",
+    "pages": 6,
+    "abstract": "We recalculate the M2-brane solutions on AdS₇ × S⁴ and the general formulas behind them, published by Bozhilov. The reference values are computed in PQCF from the membrane action, its momenta and its Euler-Lagrange equations. Of 103 formulas compared, 98 agree with the paper, among them the solutions in general gauges, except for a sign in (3.24), and all formulas of the appendix that we compared. In addition, three relations need the factor 1/(2π)² with the energy. The solutions in linear gauges have a problem of principle: their energy, treated as constant, changes as the membrane moves. The central steps are also proved in Lean 4.",
+    "keywords": [
+      "M-theory",
+      "membranes",
+      "AdS/CFT",
+      "exact solutions",
+      "elliptic functions",
+      "PQCF",
+      "Rust",
+      "Lean 4",
+      "reproduction"
+    ],
+    "note": "Preprint. Calculated with PQCF; the text was written by an AI system from the calculations and is not yet reviewed by a specialist"
+  },
+  {
+    "id": "arXiv_hep-th_0507149_membrane_solutions",
+    "title": "Membrane solutions in M-theory, recalculated and checked with Lean 4: the formulas of hep-th/0507149",
+    "authors": "Quanterall",
+    "date": "2026-12-27",
+    "kind": "Reproduction",
+    "source": {
+      "cite": "P. Bozhilov. Membrane solutions in M-theory. JHEP 0508 (2005) 087.",
+      "url": "https://arxiv.org/abs/hep-th/0507149"
+    },
+    "file": "strings/arXiv_hep-th_0507149_membrane_solutions.pdf",
+    "pages": 6,
+    "abstract": "We recalculate the reduction of membrane dynamics in a generic background and the exact solutions on AdS₄ × S⁷, published by Bozhilov. The reference values are computed in PQCF from the membrane action, its momenta and its Euler-Lagrange equations. Of 57 formulas compared, 51 agree with the paper: the reduced Lagrangian, the momenta, the equations of motion, and the general solution with its trajectory. Corrections are needed for a sign in (2.20), the moduli of two solutions with one Jacobi function, and the energy of the general solution. The central steps are also proved in Lean 4.",
+    "keywords": [
+      "M-theory",
+      "membranes",
+      "AdS/CFT",
+      "exact solutions",
+      "elliptic functions",
+      "PQCF",
+      "Rust",
+      "Lean 4",
+      "reproduction"
+    ],
+    "note": "Preprint. Calculated with PQCF; the text was written by an AI system from the calculations and is not yet reviewed by a specialist"
+  },
+  {
     "id": "arXiv_hep-th_0511253_membranes_g2",
     "title": "Rotating membranes on a G₂ manifold, recalculated and checked with Lean 4: the formulas of hep-th/0511253",
     "authors": "Quanterall",
