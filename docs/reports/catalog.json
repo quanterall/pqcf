@@ -325,6 +325,31 @@
     "note": "Preprint. Calculated with PQCF; the text was written by an AI system from the calculations and is not yet reviewed by a specialist"
   },
   {
+    "id": "arXiv_2312.14766_small_angle_Bhabha",
+    "title": "Small-angle Bhabha scattering for luminosity monitors recalculated: the first-order results of arXiv:2312.14766",
+    "authors": "Quanterall",
+    "date": "2026-12-27",
+    "kind": "Reproduction",
+    "source": {
+      "cite": "A. B. Arbuzov, S. G. Bondarenko, I. R. Boyko and others. SANC Monte Carlo programs for small-angle Bhabha scattering. arXiv preprint (2023).",
+      "url": "https://arxiv.org/abs/2312.14766"
+    },
+    "file": "sanc/arXiv_2312.14766_small_angle_Bhabha.pdf",
+    "pages": 5,
+    "abstract": "We recalculate the first-order cross sections of small-angle Bhabha scattering published by the SANC group, which test the programs ReneSANCe and MCSANC. For the two event selections of the 1996 LEP workshop, PQCF agrees with BHLUMI within 1.4 of its errors in all ten cases. ReneSANCe's values for the selection without calorimeter are 0.03 to 0.05 % lower than PQCF's, more than their printed error. For the paper's own selections the photonic corrections agree within 0.005 % at 240 GeV and within 0.02 % at the Z pole. We confirm the paper's main point: 1.3 per mille of the accepted events have a lepton below the monitor's edge at 30 mrad, and 0.65·10⁻⁴ one below 10 mrad. One difference stays open: at 91.18 GeV the published lowest order is 0.015 % higher than ours.",
+    "keywords": [
+      "Bhabha scattering",
+      "luminosity",
+      "small angles",
+      "radiative corrections",
+      "ReneSANCe",
+      "BHLUMI",
+      "PQCF",
+      "reproduction"
+    ],
+    "note": "Preprint. Calculated with PQCF; the text was written by an AI system from the calculations and is not yet reviewed by a specialist"
+  },
+  {
     "id": "arXiv_2401.13402_ZZ",
     "title": "Polarised e⁺e⁻ → ZZ recalculated: lowest order, hard photons, QED and weak corrections of arXiv:2401.13402",
     "authors": "Quanterall",
