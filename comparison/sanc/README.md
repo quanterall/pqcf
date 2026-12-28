@@ -19,6 +19,7 @@ published values and the input; their output is in `results`. A report on each p
 | [arXiv:hep-ph/0506110](https://arxiv.org/abs/hep-ph/0506110), charged-current Drell-Yan process | `dy_cc.escript` | [dy_cc.md](results/dy_cc.md) |
 | [arXiv:hep-ph/0703043](https://arxiv.org/abs/hep-ph/0703043), t → b l ν | `top_lnu.escript` | [top_lnu.md](results/top_lnu.md) |
 | [arXiv:0711.0625](https://arxiv.org/abs/0711.0625), q q̄ → μ⁻μ⁺ | `dy_nc.escript` | [dy_nc.md](results/dy_nc.md) |
+| [arXiv:hep-ph/0702115](https://arxiv.org/abs/hep-ph/0702115), e⁻e⁺ → γH, H → μ⁻μ⁺γ, e⁻γ → e⁻H | `h_gamma.escript` | [h_gamma.md](results/h_gamma.md) |
 | [arXiv:0710.3083](https://arxiv.org/abs/0710.3083), f f̄ → Zγ, Z → μ⁻μ⁺γ, e⁻γ → e⁻Z | `z_gamma.escript` | [z_gamma.md](results/z_gamma.md) |
 
 ```sh
@@ -28,6 +29,7 @@ escript comparison/sanc/mue.escript 8
 escript comparison/sanc/tau_factory.escript
 escript comparison/sanc/sabs.escript
 escript comparison/sanc/prompt.escript
+escript comparison/sanc/h_gamma.escript                   # 20 seconds; one part: amplitude, annihilation, born, decay, resonance or production
 escript comparison/sanc/jfun.escript
 escript comparison/sanc/top_weak.escript                  # 4 minutes; 1 as argument: 2 minutes with larger errors
 escript comparison/sanc/z_gamma.escript                   # 4 minutes; one part: born, hard, compton, electron, quarks or decay
@@ -47,6 +49,15 @@ their diagrams, has no version in Erlang.
 
 ## Findings
 
+- **hep-ph/0702115, form factors**: the formulas printed in the paper and PQCF's diagrams give the same amplitude to seven digits, for the annihilation, the decay and the
+  production.
+- **hep-ph/0702115, e⁻e⁺ → γH**: the paper's figure and its two printed values do not follow from these formulas. At 500 GeV the figure is 5 to 28 % below PQCF, at 1500 GeV
+  2 to 5 % above. The independent [hep-ph/9609420](https://arxiv.org/abs/hep-ph/9609420) agrees with PQCF within 3 % at 500 GeV and 5 % at 1500 GeV if two of the four couplings
+  are 1/128, an assumption that fits its curves; no single factor does this for the paper's. The cause is not known.
+- **hep-ph/0702115, e⁻γ → e⁻H**: agreement within 1.2 % with the paper and with [hep-ph/9702414](https://arxiv.org/abs/hep-ph/9702414) if the part in which the electron's helicity
+  changes is left out. It is negative and lowers the cross section by 2 to 3 %.
+- **hep-ph/0702115, H → μ⁻μ⁺γ**: lowest order in all digits but the last, the loops 0.1 to 0.2 % (from 2 m_μ 0.9 %) above the paper. The paper's sums of loops and lowest order are
+  smaller than the sum of its own parts by 0.108 of the lowest order; the interference is a fifth of that or less. The cause is not known.
 - **0710.3083, e⁻γ → e⁻Z and the decay's hard photons** agree, also the paper's comparison of three programs up to a constant 0.03 % from the input that is not given.
 - **0710.3083, f f̄ → Zγ**: the paper's corrections are higher: 17 to 32 % for electrons, 5.8 to 6.6 % for u, 1.3 to 1.6 % for d quarks. Divided by Q² ln(E²/m²) with
   E = 1° √s/2 they are the same for all three at 200 GeV: one hard photon within 1° of the beam that the paper counts and PQCF does not. The cause is not known.
