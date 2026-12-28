@@ -13,7 +13,7 @@ ids() -> ["hep-th/0103154"].
 run(Id, Dir) ->
     T = bz:load(Dir, [case C of $/ -> $_; _ -> C end || C <- Id]), E = fun(K, N) -> ev(maps:get(K, T), N) end,
     Old = [fun() -> [renum(R) || R <- F(E)] end || F <- [fun probe_strings:action/1, fun probe_strings:ansatz/1, fun(X) -> [R || R <- probe_strings:particle(fun("kk", _) -> f(0); (K, N) -> X(K, N) end), element(1, R) =/= "S.5"] end, fun probe_strings:diagonal/1, fun probe_strings:solution/1]],
-    bz:table(Id, "Exact string solutions in nontrivial backgrounds", Old ++ [fun() -> induced(E) end, fun() -> field(E) end, fun() -> einstein(E) end, fun() -> dstring(E) end, fun() -> kas(E) end, fun() -> asym(E) end, fun() -> series(E) end, fun() -> fstring(E) end, fun() -> jac(E) end, fun() -> ads5(E) end, fun() -> hole(E) end]).
+    bz:table(Id, "Exact string solutions in nontrivial backgrounds", Old ++ [fun() -> induced(E) end, fun() -> field(E) end, fun() -> einstein(E) end, fun() -> dstring(E) end, fun() -> kas(E) end, fun() -> asym(E) end, fun() -> series(E) end, fun() -> fstring(E) end, fun() -> jac(E) end, fun() -> ads5(E) end, fun() -> hole(E) end, fun() -> fixed() end]).
 %% the numbers of the equations in the texts of the common rows
 renum(R) -> setelement(2, R, lists:foldl(fun({X, Y}, T) -> lists:flatten(string:replace(T, X, Y)) end, element(2, R), [{"ansatz (8)", "ansatz (9)"}, {"ansatz (5)", "ansatz (6)"}, {"condition (7)", "condition (8)"}, {"on (9)", "on (10)"}, {"on (7)", "on (8)"}])).
 
@@ -146,3 +146,13 @@ hole(E) ->
     {[V0, V9, V2, V5 | _], Rd} = vels(G, Gr, [[f(0) || _ <- Cv] || _ <- Cv], Cv, Bv, Aq, L2), N = #{"Ba" => B0, "Bb" => B2, "Bc" => B9, "Ca" => C0, "Cb" => C2, "Cd" => C9, "Apm" => Aq, "u" => U, "c" => C, "Gz" => Gz, "Gm" => Gm, "Gn" => Gn, "Gr" => Gr, "Sl" => a(m(sq(Aq), dot(Cl, Cl)), dot(Bl, Bl))}, M = N#{"Wq" => E("nW", N)},
     [row("S.6", "black string: W(u), from (dr/dtau)^2", E("nW", N), sq(Rd)), row("S.6", "black string: integrand of I^0", E("n0", M), d(V0, Rd)), row("S.6", "black string: integrand of I^9", E("n9", M), d(V9, Rd)), row("S.6", "black string: integrand of I^2", E("nl", M#{"Bl" => B2, "Gl" => sq(m(U, C))}), d(V2, Rd)),
      row("S.6", "black string: integrand of I^5", E("nl", M#{"Bl" => hd(Bl), "Gl" => f(1)}), d(V5, Rd)), row("S.6", "black string: integrand of tau", E("nt", M), d(1, Rd))].
+%% coordinates that the examples keep constant: their equation of motion is the derivative of g_mn (V^m V^n - A^2 C^m C^n) by them, V the velocities of all coordinates and A = 2 l0 T for the string
+held(Tag, What, Gl, Y0, V, Aq, C, P) -> row(Tag, What, f(0), bz:grad(fun([Y]) -> Gd = Gl(Y), s(dot([sq(X) || X <- V], Gd), m(sq(Aq), dot([sq(X) || X <- C ++ [f(0)]], Gd))) end, [Y0], P)).
+fixed() ->
+    Eq = d(bz:pi(), 2), {P0, K, _} = fs(), U = f({7, 4}), {[_, _, B3] = Bv, Cv} = fc(), W = m([2, f({2, 3}), f({1, 8})]), De = a(1, d(K, ip(U, 6))), Eh = ex(d(P0, 2)), Bz = n(ex(n(m(2, s(s(P0, d(bz:lg(De), 2)), m({3, 4}, P0)))))), _ = B3,
+    Sph = fun(Y) -> G = [n(d(Eh, De)), d(Eh, De), m([Eh, sq(U), sq(bz:sn(Y))]), Eh], G end,
+    Fs = fun(Tx, Y) -> G = Sph(Y), {V, Rd} = vels(diag(lists:sublist(G, 3)), Eh, [[f(0), Bz, f(0)], [n(Bz), f(0), f(0)], [f(0), f(0), f(0)]], Cv, Bv, W, W), held("S.6", "string field: equation of the angle y at " ++ Tx, Sph, Y, V ++ [Rd], W, Cv, 1) end,
+    {_, _, _, L2} = pr(), Aq = element(3, dp()), [B0, C0, C2] = [f(3), f({1, 6}), f({2, 5})], Ca = [C0, C2], Ba = [B0, n(d(m(B0, C0), C2))], Rr = f({3, 2}), R0 = f(2), Zr = [[f(0), f(0)], [f(0), f(0)]], H = fun(R) -> a(1, sq(d(R, Rr))) end,
+    Ar = fun(Tx, Y) -> G = fun(Z) -> [n(H(R0)), sq(m(R0, bz:sn(Z))), d(1, H(R0))] end, {V, Rd} = vels(diag(lists:sublist(G(Y), 2)), d(1, H(R0)), Zr, Ca, Ba, Aq, L2), held("S.6", "AdS5, r varies: equation of the angle x^3 at " ++ Tx, G, Y, V ++ [Rd], Aq, Ca, 1) end,
+    At = fun(Tx, Th) -> G = fun(R) -> [n(H(R)), sq(m([R, {4, 5}, bz:sn(Th)])), sq(m(R, {4, 5}))] end, {V, Td} = vels(diag(lists:sublist(G(R0), 2)), lists:last(G(R0)), Zr, Ca, Ba, Aq, L2), held("S.6", "AdS5, theta varies: equation of r at r_0, theta = " ++ Tx, G, R0, V ++ [Td], Aq, Ca, 1) end,
+    [Fs("1", f(1)), Fs("pi/2", Eq), Ar("1", f(1)), Ar("pi/2", Eq), At("1", f(1)), At("pi/2", Eq)].

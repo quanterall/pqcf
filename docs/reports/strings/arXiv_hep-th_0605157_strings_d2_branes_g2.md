@@ -182,7 +182,15 @@ This is the relation of the membrane that the paper quotes next to (4.12), with 
 
 **The quoted membrane relations.** Section 6 repeats two relations of [12], (4.34) and (4.40) there, that need corrections. Our report on that paper gives them.
 
-## 7. What Lean 4 certifies
+## 7. One condition
+
+For the string and the D2-branes that rotate in two angles θ₁ and θ₂, the paper keeps ψ₁ at a constant value ψ₁⁰ that it treats as free. But the equation of motion of ψ₁ must hold too. In the Lagrangian of the string, ψ₁ appears in the term
+
+2Λ(θ₁)Λ(θ₂)(B² − A²) cos ψ₁, with A² − B² = lr/3.
+
+Its derivative vanishes only for sin ψ₁⁰ = 0, if both rotations are present. So only ψ₁⁰ = 0 and π are allowed. The final relations between energy and momenta do not contain ψ₁⁰ and are not affected. The steps are proved in thesis.lean, in the theorems g2_coefficients and g2_fixed_angle. We have not made this check for the other constant angles in the paper.
+
+## 8. What Lean 4 certifies
 
 **The theorems of g2_branes.lean that concern this paper. All are valid.**
 
@@ -196,14 +204,14 @@ This is the relation of the membrane that the paper quotes next to (4.12), with 
 
 **What is assumed.** The limits themselves are checked numerically and not in Lean. The limits of E and of the momenta enter first_d2_relation as assumptions.
 
-## 8. Limitations
+## 9. Limitations
 
 - Agreement with the integrals shows that a formula follows from the metric and the ansatz. It does not test the dual gauge theory.
 - The numerical comparison is made at the parameters listed below. It is strong evidence for a formula, not a proof. What is proved for all parameters is listed in the section on Lean.
 - The differences, where there are any, have not been discussed with the author.
 - The text was written by an AI system from the calculations and has not been reviewed by a specialist.
 
-## 9. How to reproduce the results
+## 10. How to reproduce the results
 
 ### What you need
 
@@ -292,7 +300,7 @@ A valid verdict means that Lean accepts the proof of the statement in the file. 
 
 The program, the formulas and the full output are in the folder comparison/bozhilov [22].
 
-## 10. Conclusion
+## 11. Conclusion
 
 The solutions are right, except for two misprints and one sign. Strings repeat the type E ~ K^{1/2} of the membranes, and D2-branes repeat E ~ K^{1/2} and E ~ K^{2/3}, as the paper says. With the corrected factor, the first type also has the coefficient of the membrane.
 

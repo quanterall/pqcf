@@ -1,13 +1,14 @@
 %% The null string and null branes, their quantization and critical dimension: hep-th/9711136. Reference: Poisson brackets of functionals and of the Fourier modes in the exact algebra of
 %% superalg.erl (pq_grass, in Rust); central terms from the two-point functions of each vacuum, as finite sums of integers; central extensions from the linear equations of the Jacobi identity.
 -module(nullquant).
--export([ids/0, run/2]).
+-export([ids/0, run/2, jobs/1, ghosts/0, env/1, gpairs/0, cent/4]).
 -import(bz, [row/4, row/5]).
 -import(superalg, [z/0, c/1, c/2, add/2, sub/2, neg/1, sum/1, mul/2, prod/1, sc/2, d/2, inv/1, even/1, odd/2, num/1, rn/1, at0/1]).
 ids() -> ["hep-th/9711136"].
 run(Id, Dir) ->
     T = bz:load(Dir, "hep-th_9711136"), E = fun(K, N) -> superalg:ev(maps:get(K, T), N) end,
-    bz:table(Id, "Tensionless branes and the null string critical dimension", [fun() -> put(sg, 1), F(E) end || F <- [fun algebra/1, fun charge/1, fun flowing/1, fun modes/1, fun central/1, fun extensions/1, fun super/1]]).
+    bz:table(Id, "Tensionless branes and the null string critical dimension", jobs(E)).
+jobs(E) -> [fun() -> put(sg, 1), F(E) end || F <- [fun algebra/1, fun charge/1, fun flowing/1, fun modes/1, fun central/1, fun extensions/1, fun super/1]].
 rw(Tag, What, P, R) -> row(Tag, What, nm(P), nm(R)).
 rw(Tag, What, P, R, C) -> row(Tag, What, nm(P), nm(R), nm(C)).
 nm(X) when is_integer(X); is_tuple(X), tuple_size(X) =:= 2 -> bz:f(X);
