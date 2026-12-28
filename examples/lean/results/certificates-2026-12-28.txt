@@ -124,3 +124,14 @@ h_ffz.lean: valid in 5649 ms
   PqcfHFfz.second_structure valid
 
 summary: 1 of 1 certificates valid
+
+qcd_pair.lean: valid in 10332 ms
+  PqcfQcdPair.v_minus_a_even valid
+  PqcfQcdPair.scalar_vertex valid
+  PqcfQcdPair.charged_born valid
+  PqcfQcdPair.neutral_born valid
+  PqcfQcdPair.continuation valid
+  PqcfQcdPair.drell_yan_constant valid
+  PqcfQcdPair.top_logarithm valid
+
+summary: 1 of 1 certificates valid

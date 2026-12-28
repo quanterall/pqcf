@@ -77,6 +77,7 @@ of its row says which results are numerical, and how they are checked instead.
 | pq_lagrangian | planned | | Feynman-rule algebra [part 6] |
 | pq_perturb | planned | | Bender-Wu coefficients, exact rationals [finite computation] |
 | pq_qo_exact | planned | | exact quantum-optics steady states [part 2, field_simp; ring] |
+| pq_qcd_pair | partial | qcd_pair.lean | the sum over spins and its evenness in the masses for V - A, the numerator of the scalar vertex, the pi^2 of the continuation above the threshold, the formulas compared with arXiv:hep-ph/0610268; the integrations are numerical and tested against closed forms |
 | pq_qcd | partial | | beta and gamma_m coefficients exact [planned: polynomial identities from pq_lie invariants]; the running is numerical |
 | pq_oneloop | numerical | | one-loop integrals to arbitrary precision |
 | pq_ee_born | partial | ee_born.lean | lowest-order e+ e- and e- e- scattering: the dependence on both polarisations, the electron's Z couplings, the photon-exchange angular dependences, the boson pairs' partial fractions and antiderivative, the H Z angular integral; the cross sections are double precision, checked against closed forms and the Born columns of seven SANC papers |
