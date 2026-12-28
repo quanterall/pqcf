@@ -87,7 +87,9 @@ soft({Ps, Ds}, E, {N, M}) ->
                            {Q1, E1, M1} = element(I, T), {Q2, E2, M2} = element(J, T),
                            if Q1 == 0; Q2 == 0 -> 0.0;
                               true ->
-                                  2 * Q1 * Q2 * D * 0.25 * lists:sum([begin X = 1 / (1 + math:exp(-K / 4)), Y = 1 / (1 + math:exp(K / 4)), X * Y * Line(X * E1 + Y * E2, X * X * M1 + Y * Y * M2 + 2 * X * Y * D) end || K <- lists:seq(-140, 140)])
+                                  % the integrand falls off beyond the logarithm of 2 D / M
+                                  N1 = if min(M1, M2) < 1.0e-7 * abs(D) -> 300; true -> 140 end,
+                                  2 * Q1 * Q2 * D * 0.25 * lists:sum([begin X = 1 / (1 + math:exp(-K / 4)), Y = 1 / (1 + math:exp(K / 4)), X * Y * Line(X * E1 + Y * E2, X * X * M1 + Y * Y * M2 + 2 * X * Y * D) end || K <- lists:seq(-N1, N1)])
                            end
                        end || {I, J, D} <- Ds]),
     -2 * (Self + Cross).
