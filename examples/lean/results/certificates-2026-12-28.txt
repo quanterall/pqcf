@@ -112,3 +112,15 @@ ee_ff.lean: valid in 4337 ms
   PqcfEeFf.sign_of_ll valid
 
 summary: 1 of 1 certificates valid
+
+h_ffz.lean: valid in 5649 ms
+  PqcfHFfz.crossed_kinematics valid
+  PqcfHFfz.massive_born valid
+  PqcfHFfz.photon_angles valid
+  PqcfHFfz.photon_total valid
+  PqcfHFfz.photon_parts valid
+  PqcfHFfz.printed_sum valid
+  PqcfHFfz.box_fractions valid
+  PqcfHFfz.second_structure valid
+
+summary: 1 of 1 certificates valid
