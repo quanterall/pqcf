@@ -49,8 +49,9 @@ run("1005.2508" = Id, Dir) ->
                    erow("App.A", T("omega_1"), E("omega_1", M), co(d(1, r(W1)), 1)), erow("App.A", T("nu: coefficient of eps"), (Co("nu_1", "nu_2"))(M), co(Nu, E("nu_0", M))),
                    erow("App.A", T("A_21"), E("A_21", M), n(d(m([K1, d(1, r(W1))]), m(V1, eps())))), erow("App.A", T("chi_n1"), E("chi_n1", M), d(Rn, eps())),
                    erow("p.9", T("eps/eps(J1,J2,p)"), d(E("eps", M), eps()), f(1)),
-                   erow("(fd)", T("delta by Phi, J1, J2"), s(d(Ph, 2), E("fd", M)), P2, s(Ph, m(2, E("fd", M)))),
-                   erow("(IEJ1)", T("E - J1, leading term"), L0, s(En, J1)), erow("(IEJ1)", T("E - J1, coefficient of eps"), co(E("disp", M), L0), co(s(En, J1), L0))] end || {P, Jj, Ph} <- points()],
+                   erow("(fd)", T("delta by Phi, J1, J2"), s(case F of #{"fdr" := Z} -> ev(Z, M); _ -> d(Ph, 2) end, E("fd", M)), P2, case F of #{"fdr" := _} -> none; _ -> s(Ph, m(2, E("fd", M))) end),      % fdr, A21: only in the thesis, which takes Lambda = 1
+                   erow("(IEJ1)", T("E - J1, leading term"), L0, s(En, J1)), erow("(IEJ1)", T("E - J1, coefficient of eps"), co(E("disp", M), L0), co(s(En, J1), L0))] ++
+                  [begin A21 = ev(Y, M#{"Lambda" => 1, "v_0" => E("v_0", M), "nu_0" => E("nu_0", M)}), erow("(fd)", T("A_21 for Lambda = 1"), A21, n(d(m([K1, d(1, r(W1))]), m(V1, eps()))), d(A21, 2)) end || #{"A21" := Y} <- [F]] end || {P, Jj, Ph} <- points()],
     bz:table(Id, "Finite-size dyonic giant magnons in TsT-transformed AdS5 x S5", J);
 
 run("1106.3686" = Id, Dir) ->

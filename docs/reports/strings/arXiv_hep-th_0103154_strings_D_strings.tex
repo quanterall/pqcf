@@ -8,7 +8,7 @@
 \date{2026-12-27\\ \small Preprint. Calculated with PQCF; the text was written by an AI system from the calculations and is not yet reviewed by a specialist}
 \begin{document}\maketitle
 \begin{abstract}
-We recalculate the exact solutions for strings and D-strings in backgrounds with Killing vectors and a B field, with their examples, published by Bozhilov \cite{p1}. The reference values are computed in PQCF from the gauge-fixed Lagrangians, in a background without further symmetry, and from the metrics of the examples. Of 128 formulas compared, 116 agree with the paper, among them the general solutions with and without B field and for the D-string. Eleven others have corrected forms that agree. They concern a constraint, a term for two isometries, and details of the examples: signs, a power, and the B field of a fundamental string, which as printed does not solve the field equations. The central steps are also proved in Lean 4.
+We recalculate the exact solutions for strings and D-strings in backgrounds with Killing vectors and a B field, with their examples, published by Bozhilov \cite{p1}. The reference values are computed in PQCF from the gauge-fixed Lagrangians, in a background without further symmetry, and from the metrics of the examples. Of 134 comparisons, 118 agree with the paper, among them the general solutions with and without B field and for the D-string. Eleven others have corrected forms that agree. They concern a constraint, a term for two isometries, and details of the examples: signs, a power, and the B field of a fundamental string, which as printed does not solve the field equations. Coordinates that the examples keep fixed must solve their own equations of motion: angles must be \ensuremath{\pi}/2, and a D-string in AdS\ensuremath{_{5}} cannot stay at a fixed radius while it moves in \ensuremath{\theta}. The central steps are also proved in Lean 4.
 \end{abstract}
 \noindent\textbf{Keywords:} string theory, D-strings, curved backgrounds, Kalb-Ramond field, exact solutions, null strings, PQCF, Rust, Lean 4, reproduction
 
@@ -46,7 +46,7 @@ The paper \cite{p1} extends an earlier one of the same author \cite{p9}. That on
 
 
 \section{Results}
-116 of the 128 comparisons agree with the paper as printed. Of the other 12, 11 have a corrected form, and these agree. The last one is a momentum that is not conserved.
+118 of the 134 comparisons agree with the paper as printed. Of the other 16, 11 have a corrected form, and these agree. The other five are a momentum that is not conserved, and four equations of motion of coordinates that are kept fixed.
 
 {\small\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.070\textwidth}>{\raggedright\arraybackslash}p{0.400\textwidth}>{\raggedright\arraybackslash}p{0.160\textwidth}>{\raggedright\arraybackslash}p{0.160\textwidth}>{\raggedright\arraybackslash}p{0.090\textwidth}@{}}
 \caption{S.: section without equation numbers. In Sections 2 to 5, coordinates 0, 3, 4 are the isometries, and 1, 2 the others. For zeros, the printed side is the claim.}\\\toprule
@@ -182,6 +182,12 @@ The paper \cite{p1} extends an earlier one of the same author \cite{p9}. That on
 {}S.6 & black string: integrand of I² & 0.21017973 & 0.21017973 & agrees \\
 {}S.6 & black string: integrand of I\ensuremath{^{5}} & 0.40354508 & 0.40354508 & agrees \\
 {}S.6 & black string: integrand of \ensuremath{\tau} & 1.2106352 & 1.2106352 & agrees \\
+{}S.6 & string field: equation of the angle y at y = 1 & 0 & 0.54783604 & differs \\
+{}S.6 & string field: equation of the angle y at \ensuremath{\pi}/2 & 0 & 0 & agrees \\
+{}S.6 & AdS\ensuremath{_{5}}, r varies: equation of the angle x³ at 1 & 0 & 0.52659086 & differs \\
+{}S.6 & AdS\ensuremath{_{5}}, r varies: equation of the angle x³ at \ensuremath{\pi}/2 & 0 & 0 & agrees \\
+{}S.6 & AdS\ensuremath{_{5}}, \ensuremath{\theta} varies: equation of r at r\ensuremath{_{0}}, \ensuremath{\theta} = 1 & 0 & 1.024678 & differs \\
+{}S.6 & AdS\ensuremath{_{5}}, \ensuremath{\theta} varies: equation of r at r\ensuremath{_{0}}, \ensuremath{\theta} = \ensuremath{\pi}/2 & 0 & 0.94994475 & differs \\
 \end{longtable}}
 
 \section{The corrections in the general part}
@@ -220,6 +226,31 @@ The paper has the factor 5/3 outside the power 3/5. Lean proves the inverse.
 
 
 \textbf{The D-string in AdS\ensuremath{_{5}}.} In X\ensuremath{^{0}}(\ensuremath{\theta}), the sign of the integral must be reversed: the upper sign is plus. Here the metric component g\ensuremath{_{0}}\ensuremath{_{0}} \ensuremath{<} 0 stands in the denominator. In X\ensuremath{^{0}}(r), it is written out, and the sign is right.
+
+
+\section{Coordinates that are kept fixed}
+In the examples, one coordinate varies, and other coordinates without a symmetry are constant. The paper takes their values as free. But their equations of motion must hold too. For a constant coordinate y, the derivative by y of
+
+
+g(\ensuremath{\mu}\ensuremath{\nu})(DX\textasciicircum{}\ensuremath{\mu} DX\textasciicircum{}\ensuremath{\nu} \ensuremath{-} A² C\textasciicircum{}\ensuremath{\mu} C\textasciicircum{}\ensuremath{\nu})
+
+
+must vanish, where DX is \ensuremath{\partial}\ensuremath{_{0}}X \ensuremath{-} \ensuremath{\lambda}¹\ensuremath{\partial}\ensuremath{_{1}}X with all coordinates included, and A = 2\ensuremath{\lambda}\ensuremath{^{0}}T for a string. We added this check later than the others.
+
+
+\textbf{Angles.} In the field of a fundamental string, for the black string, and in AdS\ensuremath{_{5}} with varying r, the fixed angles enter only by the factor s or c, a product of sines. The derivative is proportional to sin y cos y. So each of these angles must be \ensuremath{\pi}/2, and s² = c² = 1. The only exception is a string without motion and extension along the angle that remains. The solutions as functions of r then hold.
+
+
+\textbf{The D-string at fixed r.} The last example in AdS\ensuremath{_{5}} keeps r = r\ensuremath{_{0}} and \ensuremath{\psi} = \ensuremath{\psi}\ensuremath{_{0}}, and \ensuremath{\theta} varies. With h = 1 + r\ensuremath{_{0}}²/R², the equation of motion of r requires
+
+
+2B\ensuremath{_{0}}²/(r\ensuremath{_{0}}h²) + A²C\ensuremath{_{0}}²(2/r\ensuremath{_{0}} + 4r\ensuremath{_{0}}/R²) \ensuremath{-} 4A²C\ensuremath{_{2}}² r\ensuremath{_{0}} sin²\ensuremath{\psi}\ensuremath{_{0}} sin²\ensuremath{\theta} = 0.
+
+
+The first two terms are positive and do not depend on \ensuremath{\theta}, but the third does. The equation cannot hold while \ensuremath{\theta} changes, so this example satisfies the constraints but is not a solution. The same is true if \ensuremath{\psi} varies instead of \ensuremath{\theta}. Lean proves this in thesis.lean, in the theorems ads5\_force, ads5\_radius and fixed\_angle.
+
+
+The Kasner examples depend on time only, and there is no such condition.
 
 
 \section{A remark on large T}
@@ -281,7 +312,7 @@ The first command takes a few minutes, once. The second builds PQCF with its Rus
 
 
 {\footnotesize\begin{verbatim}
-summary hep-th/0103154: 128 comparisons; printed form agrees in 116,
+summary hep-th/0103154: 134 comparisons; printed form agrees in 118,
          differs in 12; of 11 corrected forms 11 agree
 \end{verbatim}}
 
@@ -361,7 +392,7 @@ The program, the formulas and the full output are in the folder comparison/bozhi
 
 
 \section{Conclusion}
-The general solutions for strings and D-strings are right, and so are most of the examples. Before the examples are used, five details have to be changed: two signs for the Kasner metrics, a power, the B field of the fundamental string with its limit, and a sign for the D-string in AdS\ensuremath{_{5}}.
+The general solutions for strings and D-strings are right, and so are most of the examples. Before the examples are used, five details have to be changed: two signs for the Kasner metrics, a power, the B field of the fundamental string with its limit, and a sign for the D-string in AdS\ensuremath{_{5}}. The fixed angles must be \ensuremath{\pi}/2, and the D-string that moves in \ensuremath{\theta} at a fixed radius of AdS\ensuremath{_{5}} is not a solution.
 
 
 \begin{thebibliography}{99}\small

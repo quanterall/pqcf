@@ -1221,6 +1221,34 @@
     "note": "Preprint. Calculated with PQCF; the text was written by an AI system from the calculations and is not yet reviewed by a specialist"
   },
   {
+    "id": "arXiv_1507.06762_thesis",
+    "title": "The thesis “P-Branes Dynamics, AdS/CFT and Correlation Functions”, recalculated and checked with Lean 4: the formulas of arXiv:1507.06762",
+    "authors": "Quanterall",
+    "date": "2026-12-28",
+    "kind": "Reproduction",
+    "source": {
+      "cite": "P. Bozhilov. P-Branes Dynamics, AdS/CFT and Correlation Functions (2015).",
+      "url": "https://arxiv.org/abs/1507.06762"
+    },
+    "file": "strings/arXiv_1507.06762_thesis.pdf",
+    "pages": 8,
+    "abstract": "We recalculate the formulas of the thesis of Bozhilov, which collects the results of 30 papers. Of its 1001 displayed equations, 947 stand word for word in the papers. For 811 formulas read from the thesis, we make 946 comparisons with reference values computed in PQCF: 838 agree as printed. For 101 of the other 108, a corrected form agrees. The differences are those of the papers, and the thesis repeats them. One example, a D-string at a fixed radius of AdS₅, is not a solution. One misprint is corrected in the thesis: a factor 1/2 in the relation between the angles of a magnon in a TsT-transformed background. But the new form requires another value of a constant than a formula next to it. This is the only new difference. The step and the conditions for fixed coordinates are proved in Lean 4.",
+    "keywords": [
+      "p-branes",
+      "D-branes",
+      "AdS/CFT correspondence",
+      "giant magnons",
+      "finite-size corrections",
+      "three-point functions",
+      "G₂ holonomy",
+      "PQCF",
+      "Rust",
+      "Lean 4",
+      "reproduction"
+    ],
+    "note": "Preprint. Calculated with PQCF; the text was written by an AI system from the calculations and is not yet reviewed by a specialist"
+  },
+  {
     "id": "arXiv_1601.00127_eta_finite_size",
     "title": "Leading finite-size corrections to structure constants in η-deformed AdS₅ × S⁵, recalculated and checked with Lean 4: the formulas of arXiv:1601.00127",
     "authors": "Quanterall",
@@ -1393,8 +1421,8 @@
       "url": "https://arxiv.org/abs/hep-th/0103154"
     },
     "file": "strings/arXiv_hep-th_0103154_strings_D_strings.pdf",
-    "pages": 7,
-    "abstract": "We recalculate the exact solutions for strings and D-strings in backgrounds with Killing vectors and a B field, with their examples, published by Bozhilov. The reference values are computed in PQCF from the gauge-fixed Lagrangians, in a background without further symmetry, and from the metrics of the examples. Of 128 formulas compared, 116 agree with the paper, among them the general solutions with and without B field and for the D-string. Eleven others have corrected forms that agree. They concern a constraint, a term for two isometries, and details of the examples: signs, a power, and the B field of a fundamental string, which as printed does not solve the field equations. The central steps are also proved in Lean 4.",
+    "pages": 8,
+    "abstract": "We recalculate the exact solutions for strings and D-strings in backgrounds with Killing vectors and a B field, with their examples, published by Bozhilov. The reference values are computed in PQCF from the gauge-fixed Lagrangians, in a background without further symmetry, and from the metrics of the examples. Of 134 comparisons, 118 agree with the paper, among them the general solutions with and without B field and for the D-string. Eleven others have corrected forms that agree. They concern a constraint, a term for two isometries, and details of the examples: signs, a power, and the B field of a fundamental string, which as printed does not solve the field equations. Coordinates that the examples keep fixed must solve their own equations of motion: angles must be π/2, and a D-string in AdS₅ cannot stay at a fixed radius while it moves in θ. The central steps are also proved in Lean 4.",
     "keywords": [
       "string theory",
       "D-strings",

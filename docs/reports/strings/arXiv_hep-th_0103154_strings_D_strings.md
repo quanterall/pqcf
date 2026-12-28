@@ -5,7 +5,7 @@ Quanterall · 2026-12-27
 
 ## Abstract
 
-We recalculate the exact solutions for strings and D-strings in backgrounds with Killing vectors and a B field, with their examples, published by Bozhilov [1]. The reference values are computed in PQCF from the gauge-fixed Lagrangians, in a background without further symmetry, and from the metrics of the examples. Of 128 formulas compared, 116 agree with the paper, among them the general solutions with and without B field and for the D-string. Eleven others have corrected forms that agree. They concern a constraint, a term for two isometries, and details of the examples: signs, a power, and the B field of a fundamental string, which as printed does not solve the field equations. The central steps are also proved in Lean 4.
+We recalculate the exact solutions for strings and D-strings in backgrounds with Killing vectors and a B field, with their examples, published by Bozhilov [1]. The reference values are computed in PQCF from the gauge-fixed Lagrangians, in a background without further symmetry, and from the metrics of the examples. Of 134 comparisons, 118 agree with the paper, among them the general solutions with and without B field and for the D-string. Eleven others have corrected forms that agree. They concern a constraint, a term for two isometries, and details of the examples: signs, a power, and the B field of a fundamental string, which as printed does not solve the field equations. Coordinates that the examples keep fixed must solve their own equations of motion: angles must be π/2, and a D-string in AdS₅ cannot stay at a fixed radius while it moves in θ. The central steps are also proved in Lean 4.
 
 **Keywords:** string theory, D-strings, curved backgrounds, Kalb-Ramond field, exact solutions, null strings, PQCF, Rust, Lean 4, reproduction
 
@@ -37,7 +37,7 @@ The paper [1] extends an earlier one of the same author [9]. That one reduced th
 
 ## 4. Results
 
-116 of the 128 comparisons agree with the paper as printed. Of the other 12, 11 have a corrected form, and these agree. The last one is a momentum that is not conserved.
+118 of the 134 comparisons agree with the paper as printed. Of the other 16, 11 have a corrected form, and these agree. The other five are a momentum that is not conserved, and four equations of motion of coordinates that are kept fixed.
 
 **S.: section without equation numbers. In Sections 2 to 5, coordinates 0, 3, 4 are the isometries, and 1, 2 the others. For zeros, the printed side is the claim.**
 
@@ -171,6 +171,12 @@ The paper [1] extends an earlier one of the same author [9]. That one reduced th
 | S.6 | black string: integrand of I² | 0.21017973 | 0.21017973 | agrees |
 | S.6 | black string: integrand of I⁵ | 0.40354508 | 0.40354508 | agrees |
 | S.6 | black string: integrand of τ | 1.2106352 | 1.2106352 | agrees |
+| S.6 | string field: equation of the angle y at y = 1 | 0 | 0.54783604 | differs |
+| S.6 | string field: equation of the angle y at π/2 | 0 | 0 | agrees |
+| S.6 | AdS₅, r varies: equation of the angle x³ at 1 | 0 | 0.52659086 | differs |
+| S.6 | AdS₅, r varies: equation of the angle x³ at π/2 | 0 | 0 | agrees |
+| S.6 | AdS₅, θ varies: equation of r at r₀, θ = 1 | 0 | 1.024678 | differs |
+| S.6 | AdS₅, θ varies: equation of r at r₀, θ = π/2 | 0 | 0.94994475 | differs |
 
 ## 5. The corrections in the general part
 
@@ -200,11 +206,29 @@ The paper has the factor 5/3 outside the power 3/5. Lean proves the inverse.
 
 **The D-string in AdS₅.** In X⁰(θ), the sign of the integral must be reversed: the upper sign is plus. Here the metric component g₀₀ &lt; 0 stands in the denominator. In X⁰(r), it is written out, and the sign is right.
 
-## 7. A remark on large T
+## 7. Coordinates that are kept fixed
+
+In the examples, one coordinate varies, and other coordinates without a symmetry are constant. The paper takes their values as free. But their equations of motion must hold too. For a constant coordinate y, the derivative by y of
+
+g(μν)(DX^μ DX^ν − A² C^μ C^ν)
+
+must vanish, where DX is ∂₀X − λ¹∂₁X with all coordinates included, and A = 2λ⁰T for a string. We added this check later than the others.
+
+**Angles.** In the field of a fundamental string, for the black string, and in AdS₅ with varying r, the fixed angles enter only by the factor s or c, a product of sines. The derivative is proportional to sin y cos y. So each of these angles must be π/2, and s² = c² = 1. The only exception is a string without motion and extension along the angle that remains. The solutions as functions of r then hold.
+
+**The D-string at fixed r.** The last example in AdS₅ keeps r = r₀ and ψ = ψ₀, and θ varies. With h = 1 + r₀²/R², the equation of motion of r requires
+
+2B₀²/(r₀h²) + A²C₀²(2/r₀ + 4r₀/R²) − 4A²C₂² r₀ sin²ψ₀ sin²θ = 0.
+
+The first two terms are positive and do not depend on θ, but the third does. The equation cannot hold while θ changes, so this example satisfies the constraints but is not a solution. The same is true if ψ varies instead of θ. Lean proves this in thesis.lean, in the theorems ads5_force, ads5_radius and fixed_angle.
+
+The Kasner examples depend on time only, and there is no such condition.
+
+## 8. A remark on large T
 
 For T → ∞ and t → 0, the paper has a term with Γ(0) in X¹ and X². It stands for a logarithm that diverges at t = 0. In the full integral, the terms with A₁ and A₂ cut it off, because they dominate the potential for small t at every finite T. The two limits cannot be exchanged, and we do not compare this term.
 
-## 8. What Lean 4 certifies
+## 9. What Lean 4 certifies
 
 **The theorems of bfield_strings.lean that concern this paper. All are valid.**
 
@@ -219,14 +243,14 @@ For T → ∞ and t → 0, the paper has a term with Γ(0) in X¹ and X². It st
 
 **What is assumed.** The Euler-Lagrange equations, the series and the integrals are checked numerically and not in Lean.
 
-## 9. Limitations
+## 10. Limitations
 
 - Agreement with the integrals shows that a formula follows from the metric and the ansatz. It does not test the dual gauge theory.
 - The numerical comparison is made at the parameters listed below. It is strong evidence for a formula, not a proof. What is proved for all parameters is listed in the section on Lean.
 - The differences, where there are any, have not been discussed with the author.
 - The text was written by an AI system from the calculations and has not been reviewed by a specialist.
 
-## 10. How to reproduce the results
+## 11. How to reproduce the results
 
 ### What you need
 
@@ -252,7 +276,7 @@ diff out.txt comparison/bozhilov/results/hep-th_0103154.txt
 The first command takes a few minutes, once. The second builds PQCF with its Rust library in a container without network, on a copy of the source, and runs the check: under a minute here, of which a few seconds are the calculation. There are no random numbers, so only the last line, the time, may differ. The line before it must be:
 
 ```sh
-summary hep-th/0103154: 128 comparisons; printed form agrees in 116,
+summary hep-th/0103154: 134 comparisons; printed form agrees in 118,
          differs in 12; of 11 corrected forms 11 agree
 ```
 
@@ -318,9 +342,9 @@ A valid verdict means that Lean accepts the proof of the statement in the file. 
 
 The program, the formulas and the full output are in the folder comparison/bozhilov [17].
 
-## 11. Conclusion
+## 12. Conclusion
 
-The general solutions for strings and D-strings are right, and so are most of the examples. Before the examples are used, five details have to be changed: two signs for the Kasner metrics, a power, the B field of the fundamental string with its limit, and a sign for the D-string in AdS₅.
+The general solutions for strings and D-strings are right, and so are most of the examples. Before the examples are used, five details have to be changed: two signs for the Kasner metrics, a power, the B field of the fundamental string with its limit, and a sign for the D-string in AdS₅. The fixed angles must be π/2, and the D-string that moves in θ at a fixed radius of AdS₅ is not a solution.
 
 ## References
 
