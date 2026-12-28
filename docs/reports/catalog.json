@@ -669,7 +669,7 @@
       "cite": "P. Bozhilov. Neumann and Neumann-Rosochatius integrable systems from membranes on AdS₄ × S⁷. JHEP 0708, 073 (2007).",
       "url": "https://arxiv.org/abs/0704.3082"
     },
-    "file": "strings/arXiv_0704.3082_Neumann_Rosochatius.pdf",
+    "file": "strings/arXiv_0704.3082_Neumann_Rosochatius/arXiv_0704.3082_Neumann_Rosochatius.pdf",
     "pages": 5,
     "abstract": "We recalculate the reduction of five types of membranes on AdS₄ × S⁷ to the Neumann and Neumann-Rosochatius integrable systems, published by Bozhilov. The reference values are computed in PQCF from the membrane action, its constraints and the embedding. All reduced Lagrangians, Hamiltonians, constraints, charges and energy-charge relations agree with the paper. One intermediate formula, the general Lagrangian (3.26), lacks the terms with the time derivatives; the reduced Lagrangian after it contains them. That the constraints give the Hamiltonian is also proved in Lean 4.",
     "keywords": [
@@ -695,7 +695,7 @@
       "cite": "P. Bozhilov. Spin chain from membrane and the Neumann-Rosochatius integrable system. Phys. Rev. D76, 106003 (2007).",
       "url": "https://arxiv.org/abs/0706.1443"
     },
-    "file": "strings/arXiv_0706.1443_spin_chain_membrane.pdf",
+    "file": "strings/arXiv_0706.1443_spin_chain_membrane/arXiv_0706.1443_spin_chain_membrane.pdf",
     "pages": 5,
     "abstract": "We recalculate the limit in which a rotating membrane on AdS₄ × S⁷ has the action of the continuous SU(2) spin chain, published by Bozhilov. The reference values are computed in PQCF from the membrane and string actions, with all derivatives as independent numbers. Of 47 formulas compared, 46 agree with the paper: the induced metrics, the fast-rotation limits, the spin chain actions, the coupling and the comparison with the Neumann-Rosochatius system. In (2.8), a derivative by τ must be one by t. The central steps are also proved in Lean 4.",
     "keywords": [
@@ -722,7 +722,7 @@
       "cite": "P. Bozhilov, R. C. Rashkov. On the multi-spin magnon and spike solutions from membranes. Nucl. Phys. B794, 429 (2008).",
       "url": "https://arxiv.org/abs/0708.0325"
     },
-    "file": "strings/arXiv_0708.0325_membrane_spikes.pdf",
+    "file": "strings/arXiv_0708.0325_membrane_spikes/arXiv_0708.0325_membrane_spikes.pdf",
     "pages": 5,
     "abstract": "We recalculate the membranes on AdS₄ × S⁷ that behave like single spikes and giant magnons, published by Bozhilov and Rashkov. The reference values are computed in PQCF at more than 390 bits from the membrane action, its constraints and integrals. The equations of motion, the charges and the dispersion relations in Section 3 agree with the paper. In the review of strings, a square root has to be removed from the turning point, a factor from one form of E − Tμ₁, and 1/sin γ must be 1/cos γ. In the summary of Section 4, two of the formulas for the spike differ from those of Section 3 by a factor √(1 − a²); Section 3 is right.",
     "keywords": [
@@ -749,7 +749,7 @@
       "cite": "P. Bozhilov. Integrable systems from membranes on AdS₄ × S⁷. Fortsch. Phys. 56, 373 (2008).",
       "url": "https://arxiv.org/abs/0711.1524"
     },
-    "file": "strings/arXiv_0711.1524_integrable_membranes.pdf",
+    "file": "strings/arXiv_0711.1524_integrable_membranes/arXiv_0711.1524_integrable_membranes.pdf",
     "pages": 5,
     "abstract": "We recalculate the reductions of membranes on AdS₄ × S⁷ to the Neumann-Rosochatius system and to the continuous SU(2) spin chain, as summarised by Bozhilov. The reference values are computed in PQCF from the membrane action, its constraints and its momenta. All 15 formulas compared agree with the paper. Among them is the general Lagrangian, in which an earlier paper lacked the terms with time derivatives. The energy-charge relation and the central steps of the spin chain limit are also proved in Lean 4.",
     "keywords": [
@@ -776,7 +776,7 @@
       "cite": "C. Ahn, P. Bozhilov. Finite-size Effects for Single Spike. JHEP 0807, 105 (2008).",
       "url": "https://arxiv.org/abs/0806.1085"
     },
-    "file": "strings/arXiv_0806.1085_single_spike.pdf",
+    "file": "strings/arXiv_0806.1085_single_spike/arXiv_0806.1085_single_spike.pdf",
     "pages": 7,
     "abstract": "We recalculate the finite-size giant magnons and single spikes on R × S² and R × S³ published by Ahn and Bozhilov. The reference values are computed in PQCF at more than 390 bits from integrals and from the exact solution at small ε. The main result, the leading finite-size correction to the relation between the energy and the angle of a single spike with one or two angular momenta, agrees with the paper. So do all charges, all expansion coefficients and the map to the complex sine-Gordon system. Corrections are needed for the phases of the finite-size solutions: a factor 2, the sign convention of the elliptic integral of the third kind, and a prefactor. One square is missing in the energy of the magnon.",
     "keywords": [
@@ -803,7 +803,7 @@
       "cite": "C. Ahn, P. Bozhilov. Finite-size effects of Membranes on AdS₄ × S⁷. JHEP 0808, 054 (2008).",
       "url": "https://arxiv.org/abs/0807.0566"
     },
-    "file": "strings/arXiv_0807.0566_membranes_S7.pdf",
+    "file": "strings/arXiv_0807.0566_membranes_S7/arXiv_0807.0566_membranes_S7.pdf",
     "pages": 7,
     "abstract": "We recalculate the finite-size membranes on R × S⁷ published by Ahn and Bozhilov, which behave like giant magnons and single spikes. The reference values are computed in PQCF at more than 390 bits from integrals and from the exact solution at small ε. The dispersion relations with their leading finite-size corrections agree with the paper, and so do the map to the complex sine-Gordon system and all results for the spike. For the magnon, the four coefficients v₁, v₂, u₁ and u₂ of the expansion of the parameters are wrong; we give the correct ones. They do not change the dispersion relation. The phases have a factor 2 too much, and two signs are wrong.",
     "keywords": [
@@ -831,7 +831,7 @@
       "cite": "C. Ahn, P. Bozhilov, R. C. Rashkov. Neumann-Rosochatius integrable system for strings on AdS₄ × CP³. JHEP 0809, 017 (2008).",
       "url": "https://arxiv.org/abs/0807.3134"
     },
-    "file": "strings/arXiv_0807.3134_strings_CP3.pdf",
+    "file": "strings/arXiv_0807.3134_strings_CP3/arXiv_0807.3134_strings_CP3.pdf",
     "pages": 6,
     "abstract": "We recalculate the giant magnons and single spikes with two angular momenta on R × CP³ published by Ahn, Bozhilov and Rashkov. The reference values are computed in PQCF at more than 390 bits from integrals and from the exact solution at small ε. The dispersion relations of both, with their leading finite-size corrections, agree with the paper. The energy of the giant magnon is printed with a factor 2 too much; the formula for the spike is right. A factor 2 has to be removed from the phase of the solutions. In the appendix, κ must be replaced by κ/2 in the parameters of the single spike.",
     "keywords": [
@@ -859,7 +859,7 @@
       "cite": "C. Ahn, P. Bozhilov. Finite-size Effect of the Dyonic Giant Magnons in N=6 super Chern-Simons Theory. Phys. Rev. D79, 046008 (2009).",
       "url": "https://arxiv.org/abs/0810.2079"
     },
-    "file": "strings/arXiv_0810.2079_magnon_CP3.pdf",
+    "file": "strings/arXiv_0810.2079_magnon_CP3/arXiv_0810.2079_magnon_CP3.pdf",
     "pages": 5,
     "abstract": "We recalculate the finite-size correction to the dispersion relation of dyonic giant magnons on AdS₄ × CP³, published by Ahn and Bozhilov. The reference values are integrals computed in PQCF at more than 390 bits. The dispersion relation from classical strings, (2.18), agrees with the paper, and so do both angular momenta and the momentum. The energy in (2.15) is printed twice too large. The paper’s second derivation, from the S-matrix, is given in several forms on page 11. We find that they do not agree with each other as printed, and give the numerical factors, and the shift of the length by the charge Q, with which they do. Lean 4 proves these relations for all parameters.",
     "keywords": [
@@ -886,7 +886,7 @@
       "cite": "C. Ahn, P. Bozhilov. M2-brane Perspective on N=6 Super Chern-Simons Theory at Level k. JHEP 0812, 049 (2008).",
       "url": "https://arxiv.org/abs/0810.2171"
     },
-    "file": "strings/arXiv_0810.2171_membranes_level_k.pdf",
+    "file": "strings/arXiv_0810.2171_membranes_level_k/arXiv_0810.2171_membranes_level_k.pdf",
     "pages": 5,
     "abstract": "We recalculate the membrane configurations on R × S⁷/Z_k that behave like giant magnons and single spikes, published by Ahn and Bozhilov. The reference values are computed in PQCF at more than 390 bits from integrals and from the exact solution at small ε. The dispersion relations with their leading finite-size corrections agree with the paper, and so does the effective tension as a function of the level k and the ’t Hooft coupling. The phases of the finite-size solutions are printed with a factor 2 that must be 1.",
     "keywords": [
@@ -915,7 +915,7 @@
       "cite": "C. Ahn, P. Bozhilov. Finite-Size Dyonic Giant Magnons in TsT-transformed AdS₅ × S⁵. JHEP 1007, 048 (2010).",
       "url": "https://arxiv.org/abs/1005.2508"
     },
-    "file": "strings/arXiv_1005.2508_magnon_twisted.pdf",
+    "file": "strings/arXiv_1005.2508_magnon_twisted/arXiv_1005.2508_magnon_twisted.pdf",
     "pages": 5,
     "abstract": "We recalculate the finite-size giant magnons with two angular momenta and twisted boundary conditions, which describe strings on the TsT-transformed AdS₅ × S⁵ background, published by Ahn and Bozhilov. The reference values are integrals computed in PQCF at more than 390 bits. The dispersion relation with its leading finite-size correction agrees with the paper, and so do the energy, the angular momenta, the momentum and nearly all expansion coefficients. We determine the constant Λ, which the paper leaves open: it is 1/2 in the appendix. Three misprints are corrected: j² for u²j² in the cubic on page 6, a factor 2 in the twist angle δ, and sin²p for sin³p in one coefficient. Lean 4 proves the first and the last.",
     "keywords": [
@@ -942,7 +942,7 @@
       "cite": "P. Bozhilov. Close to the Giant Magnons (2010).",
       "url": "https://arxiv.org/abs/1010.5465"
     },
-    "file": "strings/arXiv_1010.5465_close_to_magnons.pdf",
+    "file": "strings/arXiv_1010.5465_close_to_magnons/arXiv_1010.5465_close_to_magnons.pdf",
     "pages": 6,
     "abstract": "We recalculate the finite-size corrections to the energy of strings on R × S³ published by Bozhilov. The reference values are computed in PQCF at more than 390 bits from integrals and from the exact solution at small ε. The exact charges and the leading correction, with one and two angular momenta, agree with the paper. Its subleading correction for one angular momentum does not. The paper notes that it contradicts the earlier result of Arutyunov, Frolov and Zamaklar for the ordinary giant magnon and leaves the reason open. We find that the earlier result is right. The paper leaves out one contribution: the next order of ε as a function of the angular momentum. For a non-zero additional angle its expansion also lacks terms of the form ε² log³ε, and three coefficients of ε² log²ε are wrong. We give the corrected subleading correction for every value of the additional angle.",
     "keywords": [
@@ -968,7 +968,7 @@
       "cite": "C. Ahn, P. Bozhilov. Three-point Correlation functions of Giant magnons with finite size. Phys. Lett. B702, 286 (2011).",
       "url": "https://arxiv.org/abs/1105.3084"
     },
-    "file": "strings/arXiv_1105.3084_magnon_dilaton.pdf",
+    "file": "strings/arXiv_1105.3084_magnon_dilaton/arXiv_1105.3084_magnon_dilaton.pdf",
     "pages": 5,
     "abstract": "We recalculate the structure constants of two finite-size giant magnons and the zero-momentum dilaton in AdS₅ × S⁵ published by Ahn and Bozhilov. All 43 comparisons, of closed forms, charges and expansions with worldsheet integrals computed in PQCF to about 45 digits, agree with the paper, except for one sign: in (3.6) the product χp χm contains +v²W², not −v²W². The error is confined to that line. The paper’s main statement, that the structure constant is (16/3) times the derivative of the dimension with respect to the coupling, holds for the dyonic magnon at every size tested, not only to leading order in ε as shown in the paper. Lean 4 certifies the corrected relation, and the reduction of the integral to (2.4) once its two moments are given.",
     "keywords": [
@@ -993,7 +993,7 @@
       "cite": "C. Ahn, P. Bozhilov. Finite-size Giant Magnons on AdS₄ × CP³_γ (2011).",
       "url": "https://arxiv.org/abs/1106.3686"
     },
-    "file": "strings/arXiv_1106.3686_magnon_CP3_gamma.pdf",
+    "file": "strings/arXiv_1106.3686_magnon_CP3_gamma/arXiv_1106.3686_magnon_CP3_gamma.pdf",
     "pages": 5,
     "abstract": "We recalculate the finite-size giant magnons with two angular momenta on γ-deformed AdS₄ × CP³, published by Ahn and Bozhilov. The reference values are computed in PQCF at more than 390 bits from the metric, the Virasoro constraints and the momentum densities. The solution, the charges, the angles, the relation between the angle Φ and the winding, and the dispersion relation with its leading finite-size correction all agree with the paper. One intermediate coefficient, χp₁ in (3.4), needs an additional factor 1/(1 − u₀²). Lean 4 proves that the solution satisfies the second Virasoro constraint in the deformed background, for all parameters, and that the factor is missing.",
     "keywords": [
@@ -1020,7 +1020,7 @@
       "cite": "C. Ahn, P. Bozhilov. Three-point Correlation Function of Giant Magnons in the Lunin-Maldacena background (2011).",
       "url": "https://arxiv.org/abs/1106.5656"
     },
-    "file": "strings/arXiv_1106.5656_magnon_LM.pdf",
+    "file": "strings/arXiv_1106.5656_magnon_LM/arXiv_1106.5656_magnon_LM.pdf",
     "pages": 5,
     "abstract": "We recalculate the structure constant of two finite-size giant magnons and the zero-momentum dilaton in the TsT-deformed AdS₅ × S⁵ background, published by Ahn and Bozhilov. 15 of 16 comparisons with worldsheet integrals, computed in PQCF to about 45 digits, agree with the paper: the Lagrangian, the energy, both angular momenta, both angles, and the expansions for large angular momentum. The exact result (2.12) needs a small correction: the factor in front of E(1 − ε) is χp − χn, not its square root. The expansions (3.10) and (3.11) are right, so they were not computed from the misprinted form. Lean 4 certifies the corrected form for all parameters, once the two moments of the integral are given.",
     "keywords": [
@@ -1046,7 +1046,7 @@
       "cite": "P. Bozhilov. More three-point correlators of giant magnons with finite size. JHEP 1108, 121 (2011).",
       "url": "https://arxiv.org/abs/1107.2645"
     },
-    "file": "strings/arXiv_1107.2645_magnon_momentum.pdf",
+    "file": "strings/arXiv_1107.2645_magnon_momentum/arXiv_1107.2645_magnon_momentum.pdf",
     "pages": 5,
     "abstract": "We recalculate the structure constants of two finite-size dyonic giant magnons with a dilaton or a primary scalar operator of momentum j, in AdS₅ × S⁵ and in its TsT deformation, published by Bozhilov. All 23 comparisons with worldsheet integrals, computed in PQCF to about 45 digits for j = 1, 2, 3, agree with the paper as printed. We add one result: for the primary scalar with j = 1 the hypergeometric form reduces to π²u²/√((1 − u²)W). It vanishes for one spin at every size. Lean 4 proves this as a theorem about the integral, and certifies the parametrisation of the infinite-size limit.",
     "keywords": [
@@ -1072,7 +1072,7 @@
       "cite": "P. Bozhilov. Three-point correlators: finite-size giant magnons and singlet scalar operators on higher string levels (2011).",
       "url": "https://arxiv.org/abs/1108.3812"
     },
-    "file": "strings/arXiv_1108.3812_magnon_levels.pdf",
+    "file": "strings/arXiv_1108.3812_magnon_levels/arXiv_1108.3812_magnon_levels.pdf",
     "pages": 5,
     "abstract": "We recalculate the structure constants of two finite-size giant magnons and a singlet scalar operator on a higher string level n = q − 1, in AdS₅ × S⁵ and in its TsT deformation, published by Bozhilov. All 21 comparisons with worldsheet integrals, computed in PQCF to about 45 digits, agree with the paper as printed: the explicit results for q = 1, 2, 3 with one and two spins, those for q = 1, 2 in the deformed background, and the general formulas (2.10) and (3.13) for q = 1 to 4. Lean 4 certifies the roots, the Lagrangian and the reduction of the q-th power to moments.",
     "keywords": [
@@ -1098,7 +1098,7 @@
       "cite": "P. Bozhilov, P. Furlan, V. B. Petkova, M. Stanishkov. On the semiclassical 3-point function in AdS₃ (2012).",
       "url": "https://arxiv.org/abs/1204.1322"
     },
-    "file": "strings/arXiv_1204.1322_three_point_AdS3.pdf",
+    "file": "strings/arXiv_1204.1322_three_point_AdS3/arXiv_1204.1322_three_point_AdS3.pdf",
     "pages": 6,
     "abstract": "We recalculate the classical limit of the three-point function in the Euclidean AdS₃ model, derived by Bozhilov, Furlan, Petkova and Stanishkov from the Knizhnik-Zamolodchikov equation. The reference values are computed in PQCF from the action, from the Ward identities, and from the integral for Υ. Of 53 formulas compared, 49 agree with the paper, among them the solutions, their normalisation, the action with sources and the final constant. The other four are side formulas: the limit of Υ lacks a term that cancels later, a factor belongs in the denominator, and two components have the opposite sign. The central steps are also proved in Lean 4.",
     "keywords": [
@@ -1124,7 +1124,7 @@
       "cite": "P. Bozhilov. Leading finite-size effects on some three-point correlators in AdS₅ × S⁵ (2012).",
       "url": "https://arxiv.org/abs/1212.3485"
     },
-    "file": "strings/arXiv_1212.3485_magnon_finite_size.pdf",
+    "file": "strings/arXiv_1212.3485_magnon_finite_size/arXiv_1212.3485_magnon_finite_size.pdf",
     "pages": 6,
     "abstract": "We recalculate the leading finite-size corrections to the structure constants of two giant magnons with a primary scalar, a dilaton of momentum j, or a singlet scalar on the string level n = q − 1, published by Bozhilov. The reference values are worldsheet integrals computed in PQCF. The results for primary scalars and dilatons agree with the paper, except for one coefficient in the dilaton with j = 1. For the ten string levels in (3.14) and (3.15) the leading terms are right, but the coefficients of ε are not: they lack the term of order ε in the relation between ε and the angular momentum. With it, the coefficients change in a simple way and those of the squared angular momentum vanish. Lean 4 proves the corrected coefficients for all ten levels and every momentum, starting from the standard expansions of the elliptic integrals.",
     "keywords": [
@@ -1150,7 +1150,7 @@
       "cite": "P. Bozhilov. Leading finite-size effects on some three-point correlators in TsT-deformed AdS₅ × S⁵ (2013).",
       "url": "https://arxiv.org/abs/1304.2139"
     },
-    "file": "strings/arXiv_1304.2139_magnon_TsT_finite_size.pdf",
+    "file": "strings/arXiv_1304.2139_magnon_TsT_finite_size/arXiv_1304.2139_magnon_TsT_finite_size.pdf",
     "pages": 6,
     "abstract": "We recalculate the leading finite-size corrections to the structure constants of two giant magnons with a primary scalar, a dilaton of momentum j, or a singlet scalar on the string level n = q − 1, in the TsT-deformed AdS₅ × S⁵ background, published by Bozhilov. The reference values are worldsheet integrals computed in PQCF. The parameters of the solution and the results for primary scalars with j ≥ 3 agree with the paper, as do (A.2) and (A.5) for j = 1 and 2. Four things need correction: a misplaced factor in the final dilaton formula, after (3.18); the coefficients of ε for the five string levels, which lack the order-ε term of the angular momentum; (A.3), where the exact value is 0; and a bracket in (A.4). All corrected forms agree with the integrals. Lean 4 proves the vanishing in (A.3) as a theorem about an integral, and the simplified coefficients for the string levels.",
     "keywords": [
@@ -1177,7 +1177,7 @@
       "cite": "C. Ahn, P. Bozhilov. String solutions in AdS₃ × S³ × T⁴ with NS-NS B-field (2014).",
       "url": "https://arxiv.org/abs/1404.7644"
     },
-    "file": "strings/arXiv_1404.7644_AdS3_S3_T4.pdf",
+    "file": "strings/arXiv_1404.7644_AdS3_S3_T4/arXiv_1404.7644_AdS3_S3_T4.pdf",
     "pages": 5,
     "abstract": "We recalculate the string solutions in AdS₃ × S³ × T⁴ with NS-NS flux, and the finite-size correction to the energy of dyonic giant magnons on them, published by Ahn and Bozhilov. The reference values are computed in PQCF at more than 390 bits from the metric, the B-field and the Virasoro constraints. The charges and the dispersion relation with its leading finite-size correction agree with the paper. Six formulas need corrections. Five are misprints that do not affect the results. The sixth is the first Virasoro constraint in the general solution, which lacks the contribution of the motion on T⁴. Lean 4 proves the cubic equations of both subspaces, the solution of the conditions at infinite size, and the corrected constraint.",
     "keywords": [
@@ -1204,7 +1204,7 @@
       "cite": "C. Ahn, P. Bozhilov. Finite-size giant magnons on η-deformed AdS₅ × S⁵ (2014).",
       "url": "https://arxiv.org/abs/1406.0628"
     },
-    "file": "strings/arXiv_1406.0628_magnon_eta.pdf",
+    "file": "strings/arXiv_1406.0628_magnon_eta/arXiv_1406.0628_magnon_eta.pdf",
     "pages": 5,
     "abstract": "We recalculate the finite-size giant magnons with one and two angular momenta on the η-deformed AdS₅ × S⁵ background, published by Ahn and Bozhilov. The reference values are integrals of the conserved densities on the solution, computed in PQCF at more than 390 bits. All 28 comparisons agree with the paper: the four roots of the first integral, the energy, both angular momenta and the angle of the dyonic solution, the small-ε expansions, and the dispersion relation with its leading finite-size correction. Lean 4 proves that the printed symmetric functions of the roots follow from the energy constraint, for all parameters, and the algebra of the leading solution.",
     "keywords": [
@@ -1231,7 +1231,7 @@
       "cite": "C. Ahn, P. Bozhilov. A HHL 3-point correlation function in the η-deformed AdS₅ × S⁵ (2014).",
       "url": "https://arxiv.org/abs/1412.6668"
     },
-    "file": "strings/arXiv_1412.6668_eta_dilaton.pdf",
+    "file": "strings/arXiv_1412.6668_eta_dilaton/arXiv_1412.6668_eta_dilaton.pdf",
     "pages": 5,
     "abstract": "We recalculate the structure constant of two finite-size giant magnons and the dilaton with zero momentum in η-deformed AdS₅ × S⁵, published by Ahn and Bozhilov. The reference values are worldsheet integrals computed in PQCF at more than 390 bits. The exact structure constant, its relation to the derivative of the dimension by the coupling, and all expansions for large angular momentum agree with the paper. The only difference is the overall sign of the momentum in (2.17), which has no effect on the other results. Lean 4 proves the algebra of the dilaton’s density and the sign of the angle’s density.",
     "keywords": [
@@ -1258,7 +1258,7 @@
       "cite": "P. Bozhilov. Some three-point correlation functions in the η-deformed AdS₅ × S⁵. Int. J. Mod. Phys. A30, 1550224 (2016).",
       "url": "https://arxiv.org/abs/1502.00610"
     },
-    "file": "strings/arXiv_1502.00610_eta_structure_constants.pdf",
+    "file": "strings/arXiv_1502.00610_eta_structure_constants/arXiv_1502.00610_eta_structure_constants.pdf",
     "pages": 5,
     "abstract": "We recalculate the structure constants of two finite-size giant magnons with a primary scalar, a dilaton of momentum j, or a singlet scalar on the string level n = q − 1, in η-deformed AdS₅ × S⁵, published by Bozhilov. The reference values are worldsheet integrals computed in PQCF at more than 390 bits. All formulas with deformation, given by Appell’s function F₁ of two variables, agree with the paper for j = 1, 2, 3 and q = 1 to 4, and so do the special cases. One formula is wrong: the limit of the primary scalar without deformation, on page 8, is printed as the formula for the dilaton. The limit of the paper’s own general formula is correct, and we give it.",
     "keywords": [
@@ -1285,9 +1285,9 @@
       "cite": "P. Bozhilov. P-Branes Dynamics, AdS/CFT and Correlation Functions (2015).",
       "url": "https://arxiv.org/abs/1507.06762"
     },
-    "file": "strings/arXiv_1507.06762_thesis.pdf",
+    "file": "strings/arXiv_1507.06762_thesis/arXiv_1507.06762_thesis.pdf",
     "pages": 8,
-    "abstract": "We recalculate the formulas of the thesis of Bozhilov, which collects the results of 30 papers. Of its 1001 displayed equations, 947 stand word for word in the papers. For 811 formulas read from the thesis, we make 946 comparisons with reference values computed in PQCF: 838 agree as printed. For 101 of the other 108, a corrected form agrees. The differences are those of the papers, and the thesis repeats them. One example, a D-string at a fixed radius of AdS₅, is not a solution. One misprint is corrected in the thesis: a factor 1/2 in the relation between the angles of a magnon in a TsT-transformed background. But the new form requires another value of a constant than a formula next to it. This is the only new difference. The step and the conditions for fixed coordinates are proved in Lean 4.",
+    "abstract": "We recalculate the formulas of the thesis of Bozhilov, which collects the results of 30 papers. Of its 1001 displayed equations, 947 stand word for word in the papers. For 811 formulas read from the thesis, we make 975 comparisons with reference values computed in PQCF: 854 agree as printed. For 101 of the other 121, a corrected form agrees. The differences are those of the papers, and the thesis repeats them. Many angles that are kept constant are not free, and one example, a D-string at a fixed radius of AdS₅, is not a solution. One misprint is corrected in the thesis: a factor 1/2 in the relation between the angles of a magnon in a TsT-transformed background. But the new form requires another value of a constant than a formula next to it. This is the only new difference. The step and the conditions for fixed coordinates are proved in Lean 4.",
     "keywords": [
       "p-branes",
       "D-branes",
@@ -1313,7 +1313,7 @@
       "cite": "P. Bozhilov. Semiclassical structure constants in the η-deformed AdS₅ × S⁵: Leading finite-size corrections (2016).",
       "url": "https://arxiv.org/abs/1601.00127"
     },
-    "file": "strings/arXiv_1601.00127_eta_finite_size.pdf",
+    "file": "strings/arXiv_1601.00127_eta_finite_size/arXiv_1601.00127_eta_finite_size.pdf",
     "pages": 6,
     "abstract": "We recalculate the leading finite-size corrections to the structure constants of two giant magnons with a dilaton of momentum j or a primary scalar in η-deformed AdS₅ × S⁵, published by Bozhilov. The reference values are worldsheet integrals computed in PQCF. The exact forms, the parameters of the solution, the general formula for the dilaton, its case j = 2 and its limit without deformation agree with the paper. Two things need correction: a factor 4 in the dilaton formula for j = 1, and the part of the primary scalar’s correction that is proportional to f, which is counted twice, in the general formula and for j = 1. The corrected forms agree with the integrals. Lean 4 proves that the two terms with f are equal. For primary scalars with j = 2, where the printed formulas have a pole, we give the result without deformation.",
     "keywords": [
@@ -1340,7 +1340,7 @@
       "cite": "P. Bozhilov. String solutions in AdS₃ × S³ × S³ × S¹ with B-field. Int. J. Mod. Phys. A32, 1750007 (2017).",
       "url": "https://arxiv.org/abs/1611.00041"
     },
-    "file": "strings/arXiv_1611.00041_AdS3_S3_S3_S1.pdf",
+    "file": "strings/arXiv_1611.00041_AdS3_S3_S3_S1/arXiv_1611.00041_AdS3_S3_S3_S1.pdf",
     "pages": 6,
     "abstract": "We recalculate the string solutions in AdS₃ × S³ × S³ × S¹ with a B-field published by Bozhilov. Most formulas agree with reference values computed in PQCF at more than 390 bits; seven need corrections, among them the angular momenta expressed by Lauricella functions. There is also a problem with the starting point. The B-field, taken over from another paper, contains a misprint: two denominators have cos ϕ and sin ϕ in place of their squares. With the printed field, the three-form flux on each sphere is not proportional to the volume form, so that the background does not solve the field equations. With the correct field the equation on the spheres is a cubic, the solutions are elliptic, and Lauricella functions are not needed. Lean 4 proves this and the corrected polynomial of degree ten.",
     "keywords": [
@@ -1368,7 +1368,7 @@
       "cite": "C. Ahn, P. Bozhilov. Giant magnon-like solution in Sch₅ × S⁵. Phys. Rev. D98, 106005 (2018).",
       "url": "https://arxiv.org/abs/1711.09252"
     },
-    "file": "strings/arXiv_1711.09252_magnon_Schrodinger.pdf",
+    "file": "strings/arXiv_1711.09252_magnon_Schrodinger/arXiv_1711.09252_magnon_Schrodinger.pdf",
     "pages": 5,
     "abstract": "We recalculate the giant magnon-like string in the Schrödinger space Sch₅ × S⁵, published by Ahn and Bozhilov. The reference values are integrals computed in PQCF at more than 390 bits. The solution, the conserved charges and the dispersion relation at infinite size agree with the paper. Its main result, the leading finite-size correction (4.20), is confirmed without deformation, β = 0. For β ≠ 0 it is not the leading correction: the paper expands in the ratio E/K of elliptic integrals, which vanishes only logarithmically with ε. The exact charges give a correction of order 1/J, much larger than the exponential one. We give it in closed form, and Lean 4 proves it.",
     "keywords": [
@@ -1395,7 +1395,7 @@
       "cite": "C. Ahn, P. Bozhilov. Some semiclassical structure constants for AdS₄ × CP³ (2017).",
       "url": "https://arxiv.org/abs/1712.04816"
     },
-    "file": "strings/arXiv_1712.04816_HHL.pdf",
+    "file": "strings/arXiv_1712.04816_HHL/arXiv_1712.04816_HHL.pdf",
     "pages": 6,
     "abstract": "We recalculate the structure constants of two heavy giant magnons and one light operator in AdS₄ × CP³ published by Ahn and Bozhilov. Every closed form is compared with its defining worldsheet integral, computed with PQCF to about 40 digits. The main results for the dilaton with momentum, eqs. (3.7), (3.18), (3.24) and (3.25), and for singlet operators on RP³, eq. (5.4), are confirmed. Other formulas are not right as printed: a factor √π in (3.16), a factor 4 in (4.3), a Gamma function in (4.4), (4.6) and (4.7), a power of 4 in (5.3), three coefficients in the appendix, and the leading finite-size corrections in (3.21), (4.5), (5.5), (5.6) and (5.7). We give a corrected form for each, and all of them agree with the integrals. Lean 4 certifies the algebra of the backgrounds, the four reductions of the Appell functions as theorems about integrals, and the corrected finite-size coefficients except (3.21), as algebra from the standard expansions of the elliptic integrals.",
     "keywords": [
@@ -1421,7 +1421,7 @@
       "cite": "P. Bozhilov. Exact String Solutions in Curved Backgrounds (2000).",
       "url": "https://arxiv.org/abs/hep-th/0008006"
     },
-    "file": "strings/arXiv_hep-th_0008006_exact_strings.pdf",
+    "file": "strings/arXiv_hep-th_0008006_exact_strings/arXiv_hep-th_0008006_exact_strings.pdf",
     "pages": 6,
     "abstract": "We recalculate the reduction of string dynamics in backgrounds with Killing vectors and the exact solutions that follow, published by Bozhilov. The reference values are computed in PQCF from the gauge-fixed string Lagrangian in a background without further symmetry. Of 44 formulas compared, 38 agree with the paper, among them all equations of motion, the first integrals and the exact solution. Corrections are needed for a factor in a constraint, a term for two isometries, and a sign in the example for null strings. The momenta of the reduced Lagrangian are not conserved, but the solution does not use them. The central steps are also proved in Lean 4.",
     "keywords": [
@@ -1447,7 +1447,7 @@
       "cite": "P. Bozhilov. Null p-Branes (2000).",
       "url": "https://arxiv.org/abs/hep-th/0011032"
     },
-    "file": "strings/arXiv_hep-th_0011032_null_branes_review.pdf",
+    "file": "strings/arXiv_hep-th_0011032_null_branes_review/arXiv_hep-th_0011032_null_branes_review.pdf",
     "pages": 8,
     "abstract": "We recalculate the formulas of the review of null p-branes by Bozhilov. The reference values are computed in PQCF, exactly for the brackets and the BRST charges, and at 400 bits for the rest. Of 323 formulas compared, 282 agree with the paper. Sections 4 to 6 repeat earlier papers of the author, with the same formulas and the same few mistakes. New is the check of Section 3, which reviews the work of others: 61 of 79 formulas there and in Section 2 agree, and the other 18 agree after a correction. Among these are the sign in the conformal boost, two signs in the action with an auxiliary metric, one term of a BRST charge, a factor D in the expansion of a universe filled with null branes, and the solution for a membrane in a tensor field. The conclusions of the review are not affected. The central steps are also proved in Lean 4.",
     "keywords": [
@@ -1475,7 +1475,7 @@
       "cite": "P. Bozhilov. Exact String Solutions in Nontrivial Backgrounds. Phys.Rev. D65 (2002) 026004.",
       "url": "https://arxiv.org/abs/hep-th/0103154"
     },
-    "file": "strings/arXiv_hep-th_0103154_strings_D_strings.pdf",
+    "file": "strings/arXiv_hep-th_0103154_strings_D_strings/arXiv_hep-th_0103154_strings_D_strings.pdf",
     "pages": 8,
     "abstract": "We recalculate the exact solutions for strings and D-strings in backgrounds with Killing vectors and a B field, with their examples, published by Bozhilov. The reference values are computed in PQCF from the gauge-fixed Lagrangians, in a background without further symmetry, and from the metrics of the examples. Of 134 comparisons, 118 agree with the paper, among them the general solutions with and without B field and for the D-string. Eleven others have corrected forms that agree. They concern a constraint, a term for two isometries, and details of the examples: signs, a power, and the B field of a fundamental string, which as printed does not solve the field equations. Coordinates that the examples keep fixed must solve their own equations of motion: angles must be π/2, and a D-string in AdS₅ cannot stay at a fixed radius while it moves in θ. The central steps are also proved in Lean 4.",
     "keywords": [
@@ -1502,7 +1502,7 @@
       "cite": "P. Bozhilov. Exact Brane Solutions in Curved Backgrounds (2001).",
       "url": "https://arxiv.org/abs/hep-th/0108162"
     },
-    "file": "strings/arXiv_hep-th_0108162_exact_branes.pdf",
+    "file": "strings/arXiv_hep-th_0108162_exact_branes/arXiv_hep-th_0108162_exact_branes.pdf",
     "pages": 6,
     "abstract": "We recalculate the exact solutions for null branes and strings in curved backgrounds that Bozhilov reviewed and extended in a talk. The reference values are computed in PQCF from the Lagrangians, the metrics and numerical integrals. Of 74 formulas compared, 68 agree with the paper, among them the constraint algebra, the BRST charge, the solutions with isometries and the new solution for a string with tension in the Kerr metric. Five others have corrected forms that agree: the position of an index in the equation of motion, a factor in a constraint and the sign of a series for the Kasner metric. We also find that a fixed angle in the Kerr metric is possible only for special values. The central steps are also proved in Lean 4.",
     "keywords": [
@@ -1530,7 +1530,7 @@
       "cite": "P. Bozhilov. Exact String Solutions and the Open String - D-Brane System in Non-Constant Background Fields I (2001).",
       "url": "https://arxiv.org/abs/hep-th/0111103"
     },
-    "file": "strings/arXiv_hep-th_0111103_open_string_fields.pdf",
+    "file": "strings/arXiv_hep-th_0111103_open_string_fields/arXiv_hep-th_0111103_open_string_fields.pdf",
     "pages": 7,
     "abstract": "We recalculate the exact string solutions in non-constant background fields, and their use for an open string on a D-brane, published by Bozhilov. The reference values are computed in PQCF from the Lagrangian of the string, in a background without further symmetry. Of 96 formulas compared, 90 agree with the paper, among them the solutions, the constraints and all Poisson brackets. The other six have corrected forms that agree: a sign for one of the two directions in an example, and the boundary conditions, which hold only if the metric does not mix the directions along and across the brane. We also find that the new solutions need constant ratios of the velocities, which restricts the background. The central steps are also proved in Lean 4.",
     "keywords": [
@@ -1558,7 +1558,7 @@
       "cite": "P. Bozhilov. Probe Branes Dynamics in Nonconstant Background Fields (2002).",
       "url": "https://arxiv.org/abs/hep-th/0206253"
     },
-    "file": "strings/arXiv_hep-th_0206253_mirage_branes.pdf",
+    "file": "strings/arXiv_hep-th_0206253_mirage_branes/arXiv_hep-th_0206253_mirage_branes.pdf",
     "pages": 6,
     "abstract": "We recalculate the dynamics of probe branes in background fields that are not constant, and its use in mirage cosmology, published by Bozhilov. The reference values are computed in PQCF from one Lagrangian for the membrane and the D2-brane, in a background without any special form. Of 45 formulas compared, 43 agree with the paper, among them all results for p-branes, the first integrals and the four metrics on the brane. The other two show one mistake in the D-brane action without a square root: it must contain det(G(ij) + F(ij)) and not det G(ij). The two differ when the total field along the brane is not zero, and then the potentials and one component of the metric change. The central steps are also proved in Lean 4.",
     "keywords": [
@@ -1585,7 +1585,7 @@
       "cite": "P. Bozhilov. Probe Branes Dynamics: Exact Solutions in General Backgrounds. Nucl.Phys. B656 (2003) 199-225.",
       "url": "https://arxiv.org/abs/hep-th/0211181"
     },
-    "file": "strings/arXiv_hep-th_0211181_probe_branes.pdf",
+    "file": "strings/arXiv_hep-th_0211181_probe_branes/arXiv_hep-th_0211181_probe_branes.pdf",
     "pages": 7,
     "abstract": "We recalculate the dynamics of probe p-branes and Dp-branes in general backgrounds, published by Bozhilov. The reference values are computed in PQCF from one Lagrangian for the membrane and the D2-brane, in a background without any special form. Of 116 formulas compared, 112 agree with the paper, among them all results for p-branes and the explicit solutions. The other four agree after a correction. The main one concerns the D-brane action without a square root: it must contain det(G(ij) + F(ij)) and not det G(ij), and the two differ when the total field along the brane is not zero. One term in the linear gauge has the wrong sign, in the energy and in the potential. The solutions with one varying coordinate need a further condition. The central steps are also proved in Lean 4.",
     "keywords": [
@@ -1612,7 +1612,7 @@
       "cite": "D. Aleksandrova, P. Bozhilov. On the Classical String Solutions and String/Field Theory Duality. JHEP 0308 (2003) 018.",
       "url": "https://arxiv.org/abs/hep-th/0307113"
     },
-    "file": "strings/arXiv_hep-th_0307113_classical_strings_duality.pdf",
+    "file": "strings/arXiv_hep-th_0307113_classical_strings_duality/arXiv_hep-th_0307113_classical_strings_duality.pdf",
     "pages": 6,
     "abstract": "We recalculate the exact string solutions in backgrounds with isometries and a 2-form field, and their examples in AdS₅ × S⁵, published by Aleksandrova and Bozhilov. The reference values are computed in PQCF from the Polyakov Lagrangian, in a background without further symmetry and in the metrics of the examples. Of 88 formulas compared, 83 agree with the paper, among them all effective potentials and general solutions. Three others have corrected forms that agree: a sign in an equation of motion, and a term with the energy in a tensionless limit. The last two show that the energy is not conserved in the examples with t = τ and a constant worldsheet metric, unless the radius is constant. The central steps are also proved in Lean 4.",
     "keywords": [
@@ -1639,7 +1639,7 @@
       "cite": "D. Aleksandrova, P. Bozhilov. On the Classical String Solutions and String/Field Theory Duality II. Int.J.Mod.Phys. A19 (2004) 4475-4502.",
       "url": "https://arxiv.org/abs/hep-th/0308087"
     },
-    "file": "strings/arXiv_hep-th_0308087_classical_strings_duality_II.pdf",
+    "file": "strings/arXiv_hep-th_0308087_classical_strings_duality_II/arXiv_hep-th_0308087_classical_strings_duality_II.pdf",
     "pages": 8,
     "abstract": "We recalculate the exact string solutions that depend on σ, in backgrounds with isometries and a 2-form field, and their four examples, published by Aleksandrova and Bozhilov. The reference values are computed in PQCF from the Polyakov Lagrangian, in a background without further symmetry and in the metrics of the examples. Of 161 formulas compared, 153 agree with the paper: the general solutions, the strings in AdS₅ and AdS₃, and the integrals of the new solutions. Six others, all for the string in the AdS₅ black hole, have corrected forms that agree. The last two concern the string in AdS₅ × S⁵: its constants of the motion are constant only if some parameters vanish, and then three of the nine R-charges are zero. The central steps are also proved in Lean 4.",
     "keywords": [
@@ -1667,7 +1667,7 @@
       "cite": "P. Bozhilov. M2-brane Solutions in AdS₇ × S⁴. JHEP 0310 (2003) 032.",
       "url": "https://arxiv.org/abs/hep-th/0309215"
     },
-    "file": "strings/arXiv_hep-th_0309215_M2_AdS7_S4.pdf",
+    "file": "strings/arXiv_hep-th_0309215_M2_AdS7_S4/arXiv_hep-th_0309215_M2_AdS7_S4.pdf",
     "pages": 6,
     "abstract": "We recalculate the M2-brane solutions on AdS₇ × S⁴ and the general formulas behind them, published by Bozhilov. The reference values are computed in PQCF from the membrane action, its momenta and its Euler-Lagrange equations. Of 103 formulas compared, 98 agree with the paper, among them the solutions in general gauges, except for a sign in (3.24), and all formulas of the appendix that we compared. In addition, three relations need the factor 1/(2π)² with the energy. The solutions in linear gauges have a problem of principle: their energy, treated as constant, changes as the membrane moves. The central steps are also proved in Lean 4.",
     "keywords": [
@@ -1693,7 +1693,7 @@
       "cite": "P. Bozhilov. On the Open String Ending on D-brane (2003).",
       "url": "https://arxiv.org/abs/hep-th/0312093"
     },
-    "file": "strings/arXiv_hep-th_0312093_open_string_dbrane.pdf",
+    "file": "strings/arXiv_hep-th_0312093_open_string_dbrane/arXiv_hep-th_0312093_open_string_dbrane.pdf",
     "pages": 8,
     "abstract": "We recalculate the solutions for an open string on a D-brane in external fields, and the constraint algebra that contains the condition for them, published by Bozhilov. The reference values are computed in PQCF from the Lagrangian of the string and by a Legendre transform, in a background without further symmetry. Of 131 formulas compared, 116 agree with the paper, among them the solutions, their example and all Poisson brackets. Fourteen others have corrected forms that agree. Most of them have one reason: the effective 2-form field that the new constraint produces is not antisymmetric, as the paper assumes. We give the Lagrangian and the equations of motion that hold in general. The printed ones are right for a constant 2-form, and to first order in the new multipliers. The central steps are also proved in Lean 4.",
     "keywords": [
@@ -1721,7 +1721,7 @@
       "cite": "P. Bozhilov. String Solutions in General Backgrounds (2005).",
       "url": "https://arxiv.org/abs/hep-th/0503026"
     },
-    "file": "strings/arXiv_hep-th_0503026_strings_general_backgrounds.pdf",
+    "file": "strings/arXiv_hep-th_0503026_strings_general_backgrounds/arXiv_hep-th_0503026_strings_general_backgrounds.pdf",
     "pages": 7,
     "abstract": "We recalculate the reduction of string dynamics in backgrounds with a metric and a 2-form field that have isometries, and the exact solutions that follow, published by Bozhilov. The reference values are computed in PQCF from the Polyakov Lagrangian, in a background without further symmetry. Of 132 formulas compared, 130 agree with the paper: all constraints, momenta, effective potentials, reduced equations and solutions, for the dependence on τ and on σ, and for tensionless strings. The other two rows come from one wrong sign, in an equation of motion that is not used later. The central steps are also proved in Lean 4.",
     "keywords": [
@@ -1748,7 +1748,7 @@
       "cite": "P. Bozhilov. Membrane solutions in M-theory. JHEP 0508 (2005) 087.",
       "url": "https://arxiv.org/abs/hep-th/0507149"
     },
-    "file": "strings/arXiv_hep-th_0507149_membrane_solutions.pdf",
+    "file": "strings/arXiv_hep-th_0507149_membrane_solutions/arXiv_hep-th_0507149_membrane_solutions.pdf",
     "pages": 6,
     "abstract": "We recalculate the reduction of membrane dynamics in a generic background and the exact solutions on AdS₄ × S⁷, published by Bozhilov. The reference values are computed in PQCF from the membrane action, its momenta and its Euler-Lagrange equations. Of 57 formulas compared, 51 agree with the paper: the reduced Lagrangian, the momenta, the equations of motion, and the general solution with its trajectory. Corrections are needed for a sign in (2.20), the moduli of two solutions with one Jacobi function, and the energy of the general solution. The central steps are also proved in Lean 4.",
     "keywords": [
@@ -1774,9 +1774,9 @@
       "cite": "P. Bozhilov. Exact rotating membrane solutions on a G₂ manifold and their semiclassical limits. JHEP 0603, 001 (2006).",
       "url": "https://arxiv.org/abs/hep-th/0511253"
     },
-    "file": "strings/arXiv_hep-th_0511253_membranes_g2.pdf",
-    "pages": 8,
-    "abstract": "We recalculate the exact rotating membranes on a manifold of G₂ holonomy and their energy-charge relations, published by Bozhilov. The reference values are computed in PQCF from the metric, the constraints and integrals over the radius. Of 173 formulas compared, 146 agree with the paper. This includes the exact solutions, apart from two misprints, all exact momenta and the relations (4.11), (4.19), (4.27) and (4.48). Two results change in kind. In (4.34) the term next to the leading one is positive, not negative. In (4.40) to (4.43) the difference E − K grows as ln K and is not constant. The central steps are also proved in Lean 4.",
+    "file": "strings/arXiv_hep-th_0511253_membranes_g2/arXiv_hep-th_0511253_membranes_g2.pdf",
+    "pages": 9,
+    "abstract": "We recalculate the exact rotating membranes on a manifold of G₂ holonomy and their energy-charge relations, published by Bozhilov. The reference values are computed in PQCF from the metric, the constraints and integrals over the radius. Of 181 comparisons, 152 agree with the paper. This includes the exact solutions, apart from two misprints, all exact momenta and the relations (4.11), (4.19), (4.27) and (4.48). Two results change in kind. In (4.34) the term next to the leading one is positive, not negative. In (4.40) to (4.43) the difference E − K grows as ln K and is not constant. The fifth and sixth membrane satisfy the constraints but not the equations of motion of the constant angles θ and θ*. The central steps are also proved in Lean 4.",
     "keywords": [
       "M-theory",
       "G2 holonomy",
@@ -1801,9 +1801,9 @@
       "cite": "P. Bozhilov. Rotating strings and D2-branes in type IIA reduction of M-theory on G₂ manifold and their semiclassical limits. JHEP 0608, 029 (2006).",
       "url": "https://arxiv.org/abs/hep-th/0605157"
     },
-    "file": "strings/arXiv_hep-th_0605157_strings_d2_branes_g2.pdf",
-    "pages": 7,
-    "abstract": "We recalculate the rotating strings and D2-branes in the type IIA reduction of M-theory on a G₂ manifold, published by Bozhilov. The reference values are computed in PQCF from the ten-dimensional metric, the constraints and integrals over the radius. Of 103 formulas compared, 89 agree with the paper, among them all leading energy-charge relations of the strings and those of the D2-branes wound on the angles. The limit of the energy of the first D2-brane has the factor 2/3 in place of 2√3. As a result, 2³/3⁵ must be 2³·3 in (5.8), (5.22) and their analogue. The central steps are also proved in Lean 4.",
+    "file": "strings/arXiv_hep-th_0605157_strings_d2_branes_g2/arXiv_hep-th_0605157_strings_d2_branes_g2.pdf",
+    "pages": 8,
+    "abstract": "We recalculate the rotating strings and D2-branes in the type IIA reduction of M-theory on a G₂ manifold, published by Bozhilov. The reference values are computed in PQCF from the ten-dimensional metric, the constraints and integrals over the radius. Of 128 comparisons, 101 agree with the paper, among them all leading energy-charge relations of the strings and those of the D2-branes wound on the angles. The limit of the energy of the first D2-brane has the factor 2/3 in place of 2√3. As a result, 2³/3⁵ must be 2³·3 in (5.8), (5.22) and their analogue. The angles that the paper keeps constant are not free: their own equations of motion allow only special values, mostly multiples of π/2. The central steps are also proved in Lean 4.",
     "keywords": [
       "M-theory",
       "G2 holonomy",
@@ -1828,7 +1828,7 @@
       "cite": "P. Bozhilov, R. C. Rashkov. Magnon-Like Dispersion Relation from M-Theory. Nucl. Phys. B768, 193 (2007).",
       "url": "https://arxiv.org/abs/hep-th/0607116"
     },
-    "file": "strings/arXiv_hep-th_0607116_magnon_M_theory.pdf",
+    "file": "strings/arXiv_hep-th_0607116_magnon_M_theory/arXiv_hep-th_0607116_magnon_M_theory.pdf",
     "pages": 6,
     "abstract": "We recalculate the rotating membranes of Bozhilov and Rashkov. The reference values are computed in PQCF at more than 390 bits, from the membrane action and from integrals over the worldvolume. The main result, a membrane on AdS₄ × S⁷ with the dispersion relation of a giant magnon with two angular momenta, agrees with the paper, and so do the three relations for strings. In the appendix on AdS₇ × S⁴ the energy and spins are half of what they should be, and the energy-charge relation (A.11) has the wrong sign and coefficient. The corrected relation is of the known form E − S ~ S^(1/3), which the paper says it is not. The solutions of the second part of the appendix do not satisfy their own condition r₁² − r₂² = 1.",
     "keywords": [
@@ -1854,7 +1854,7 @@
       "cite": "P. Bozhilov. A note on two-spin magnon-like energy-charge relations from M-theory viewpoint (2006).",
       "url": "https://arxiv.org/abs/hep-th/0612175"
     },
-    "file": "strings/arXiv_hep-th_0612175_two_spin_membranes.pdf",
+    "file": "strings/arXiv_hep-th_0612175_two_spin_membranes/arXiv_hep-th_0612175_two_spin_membranes.pdf",
     "pages": 5,
     "abstract": "We recalculate the membrane configurations of Bozhilov whose energy and two angular momenta satisfy relations like those of giant magnons. The reference values are computed in PQCF at more than 390 bits, from the membrane action and from integrals over the worldvolume. All 19 formulas compared agree with the paper: the equation of motion, both solutions, the charges, the three energy-charge relations and the four examples in S⁷. The energy-charge relation is also proved in Lean 4 for all parameters.",
     "keywords": [
@@ -1880,7 +1880,7 @@
       "cite": "P. Bozhilov. Tensionless branes and the null string critical dimension. Mod. Phys. Lett. A13, 2571 (1998).",
       "url": "https://arxiv.org/abs/hep-th/9711136"
     },
-    "file": "strings/arXiv_hep-th_9711136_null_string_dimension.pdf",
+    "file": "strings/arXiv_hep-th_9711136_null_string_dimension/arXiv_hep-th_9711136_null_string_dimension.pdf",
     "pages": 7,
     "abstract": "We recalculate the quantisation of tensionless branes published by Bozhilov. The Poisson brackets are computed exactly in PQCF, with anticommuting ghost fields, and the central terms from the two-point functions of the vacuum. Of 58 formulas compared, 54 agree with the paper, among them the BRST charge, the solution of the equations of motion and the algebra of the Fourier modes. The critical dimension 26 of the null string and the number 25 + p for a subalgebra are confirmed, and so is the result that the full algebra of a brane allows no such term. With the vacuum as printed, the central terms and one constant have the opposite sign; exchanging the two vacuum states repairs this. The algebra proposed for several supersymmetries violates a Jacobi identity. The central steps are also proved in Lean 4.",
     "keywords": [
@@ -1907,7 +1907,7 @@
       "cite": "P. Bozhilov. N=1, D=10 Tensionless Superbranes I. Phys.Lett. B440 (1998) 35-42.",
       "url": "https://arxiv.org/abs/hep-th/9806134"
     },
-    "file": "strings/arXiv_hep-th_9806134_superbranes_BRST.pdf",
+    "file": "strings/arXiv_hep-th_9806134_superbranes_BRST/arXiv_hep-th_9806134_superbranes_BRST.pdf",
     "pages": 6,
     "abstract": "We recalculate the Hamiltonian formulation of tensionless superbranes with one supersymmetry in ten dimensions, published by Bozhilov. All brackets are computed exactly in PQCF, with anticommuting fields, explicit σ-matrices and rational harmonic variables. Of 70 formulas compared, 61 agree with the paper as printed, and the other nine agree after a correction. The main one concerns a product of two σ-matrices, which is antisymmetrised in the paper. The full product is needed in one bracket, in the BRST charge and in two of its ghost parts. With this change, the charge squares to zero, and it is of first rank, as the paper states. Without it, it does not. Two further signs do not fit the paper’s own conventions. The central steps are also proved in Lean 4.",
     "keywords": [
@@ -1935,7 +1935,7 @@
       "cite": "P. Bozhilov. N=1, D=10 Tensionless Superbranes II. Phys.Lett. B454 (1999) 27-30.",
       "url": "https://arxiv.org/abs/hep-th/9901153"
     },
-    "file": "strings/arXiv_hep-th_9901153_superbranes_action.pdf",
+    "file": "strings/arXiv_hep-th_9901153_superbranes_action/arXiv_hep-th_9901153_superbranes_action.pdf",
     "pages": 5,
     "abstract": "We recalculate the action, the symmetries and the classical solutions of tensionless superbranes with one supersymmetry in ten dimensions, published by Bozhilov. The calculation in PQCF is exact and uses anticommuting fields and explicit σ-matrices. All 39 formulas compared agree with the paper as printed. They include the equations of motion, the solution for constant multipliers and the solution for a string with any multipliers, the invariance under supersymmetry, diffeomorphisms and κ-transformations, the algebra of two κ-transformations on the equations of motion, and the stress tensor. The central steps are also proved in Lean 4.",
     "keywords": [
@@ -1962,7 +1962,7 @@
       "cite": "P. Bozhilov. D=10 Chiral Tensionless Super p-Branes. Mod.Phys.Lett. A14 (1999) 1335-1347.",
       "url": "https://arxiv.org/abs/hep-th/9901160"
     },
-    "file": "strings/arXiv_hep-th_9901160_chiral_superbranes.pdf",
+    "file": "strings/arXiv_hep-th_9901160_chiral_superbranes/arXiv_hep-th_9901160_chiral_superbranes.pdf",
     "pages": 7,
     "abstract": "We recalculate the theory of tensionless superbranes with several supersymmetries of the same chirality in ten dimensions, published by Bozhilov. The calculation in PQCF is exact. It uses anticommuting fields, explicit σ-matrices and rational harmonic variables, for two supersymmetries. Of 104 formulas compared, 95 agree with the paper as printed, among them the action, all its symmetries and both solutions of the equations of motion. The other nine agree after a correction. The main one is a product of two σ-matrices in one bracket, which must not be antisymmetrised. It also enters the BRST charge, which squares to zero only with this change. Two further signs do not fit the paper’s own conventions. The central steps are also proved in Lean 4.",
     "keywords": [
@@ -1990,7 +1990,7 @@
       "cite": "P. Bozhilov. Null Branes in Curved Backgrounds. Phys.Rev. D60 (1999) 125011.",
       "url": "https://arxiv.org/abs/hep-th/9904208"
     },
-    "file": "strings/arXiv_hep-th_9904208_null_branes_curved.pdf",
+    "file": "strings/arXiv_hep-th_9904208_null_branes_curved/arXiv_hep-th_9904208_null_branes_curved.pdf",
     "pages": 6,
     "abstract": "We recalculate the classical theory of null branes in curved backgrounds, and the exact solutions for a null membrane in five spacetimes, published by Bozhilov. The reference values are computed in PQCF from the Lagrangian and the metrics. Of 95 formulas compared, 84 agree with the paper, among them the constraint algebra, the BRST charge and all first integrals. Ten others have corrected forms that agree: the integrals for two coordinates have the wrong sign relative to τ, except for Taub-NUT spacetime. We also find that the solutions with constant θ hold only for special angles, and list them. The central steps are also proved in Lean 4.",
     "keywords": [
@@ -2018,7 +2018,7 @@
       "cite": "P. Bozhilov, B. Dimitrov. Null Strings and Membranes in Demianski-Newman Background. Phys.Lett. B472 (2000) 54-58.",
       "url": "https://arxiv.org/abs/hep-th/9909092"
     },
-    "file": "strings/arXiv_hep-th_9909092_demianski_newman.pdf",
+    "file": "strings/arXiv_hep-th_9909092_demianski_newman/arXiv_hep-th_9909092_demianski_newman.pdf",
     "pages": 5,
     "abstract": "We recalculate the solutions for null strings and membranes in the Demianski-Newman background, published by Bozhilov and Dimitrov. The reference values are computed in PQCF from the Lagrangian and the metric. Of 37 formulas compared, 33 agree with the paper, among them the equations of motion, the constraint algebra and the first integrals. The metric has a misprint: with l² in place of l in one term, its Ricci tensor vanishes, and as printed it does not. In the final integrals, those for t and φ have the wrong sign relative to τ. We also find that the solutions with constant θ hold only for special angles. The central steps are also proved in Lean 4.",
     "keywords": [
@@ -2045,7 +2045,7 @@
       "cite": "P. Bozhilov. Null Branes in String Theory Backgrounds. Phys.Rev. D62 (2000) 105001.",
       "url": "https://arxiv.org/abs/hep-th/9911210"
     },
-    "file": "strings/arXiv_hep-th_9911210_null_branes_strings.pdf",
+    "file": "strings/arXiv_hep-th_9911210_null_branes_strings/arXiv_hep-th_9911210_null_branes_strings.pdf",
     "pages": 6,
     "abstract": "We recalculate the exact solutions for null branes in string theory backgrounds, published by Bozhilov. The reference values are computed in PQCF from the Lagrangian, the conserved momenta and numerical integrals. Of 40 formulas compared, 36 agree with the paper, among them the reduction with isometries, the general solution for many dimensions and the brane coordinates in the field of a 5-brane. Three others have corrected forms that agree: a sign in the solution for few dimensions when h is negative, and the constant in the time of the 5-brane solution, for which we give a simpler expression. A formula with a matrix exponential holds only if the matrices commute. The central steps are also proved in Lean 4.",
     "keywords": [

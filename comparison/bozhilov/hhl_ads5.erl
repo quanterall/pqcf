@@ -1,6 +1,6 @@
 %% The structure constants of finite-size giant magnons on AdS5 x S5 and its TsT deformation, two heavy states and one
 %% light one: arXiv:1105.3084, 1106.5656, 1107.2645, 1108.3812, 1212.3485, 1304.2139. Printed formulas from
-%% formulas/ID.config; reference: the worldsheet integrals of bz:vertex and the conditions on the charges.
+%% formulas.config in the folder of the paper; reference: the worldsheet integrals of bz:vertex and the conditions on the charges.
 %% c_Delta = 1 throughout. Closed forms at v = 3/10, u = 2/5, W = 19/20 and, deformed, K = 1/50, g = 1/5; one spin: u = 0,
 %% W = 81/100. Expansions at the points in points/0 and twisted/0 with eps = 2^-60: the coefficient of eps is
 %% (exact - leading term)/eps, the next order changes it by a relative 1e-14 or so.

@@ -2,7 +2,8 @@
 
 Each formula is read from the paper's LaTeX source and compared with a calculation that does not use it: the worldsheet
 integral, the conserved charges, or the exact value at a small ε. The integrals and formulas are computed in Rust (`pq_mpk`)
-at 400 bits. The reports, with the corrected formulas, are in [docs/reports/strings](../../docs/reports/strings).
+at 400 bits. Each paper has its own folder in [docs/reports/strings](../../docs/reports/strings/README.md), with the report, the formulas
+that are compared, the output and the commands. Here are the programs, which serve several papers.
 
 ```sh
 docker build -t pqcf-dev . && sh comparison/bozhilov/run.sh > out.txt               # all papers, about five minutes after the build
@@ -40,8 +41,8 @@ LEAN_CHECK_SRC=../erlang-lean4 sh examples/lean/certify_all.sh magnon_algebra.le
 | [0708.0325](https://arxiv.org/abs/0708.0325) | 33 | 28 | a square root in ū; the prefactor of an arccos; 1/cos γ in J₁; √(1 − a²) in two formulas of Section 4 |
 | [0706.1443](https://arxiv.org/abs/0706.1443) | 47 | 46 | ∂/∂t for ∂/∂τ in (2.8) |
 | [0711.1524](https://arxiv.org/abs/0711.1524) | 15 | 15 | none |
-| [hep-th/0511253](https://arxiv.org/abs/hep-th/0511253) | 173 | 146 | the energy-charge relations (4.34) and (4.40)–(4.43); limits of the eighth membrane; the prefactor in (2.5); a factor 2 between momenta and (3.14) |
-| [hep-th/0605157](https://arxiv.org/abs/hep-th/0605157) | 103 | 89 | 2³·3 for 2³/3⁵ in (5.8), (5.22); the next term (4.31); a square in (4.21); a sign in v₊, v₋; r₁ of the fourth D2-brane |
+| [hep-th/0511253](https://arxiv.org/abs/hep-th/0511253) | 181 | 152 | the fifth and sixth membrane are not solutions; the energy-charge relations (4.34) and (4.40)–(4.43); limits of the eighth membrane; the prefactor in (2.5); a factor 2 between momenta and (3.14) |
+| [hep-th/0605157](https://arxiv.org/abs/hep-th/0605157) | 128 | 101 | the constant angles are not free; 2³·3 for 2³/3⁵ in (5.8), (5.22); the next term (4.31); a square in (4.21); a sign in v₊, v₋; r₁ of the fourth D2-brane |
 | [hep-th/0507149](https://arxiv.org/abs/hep-th/0507149) | 57 | 51 | a sign in (2.20); the moduli of two solutions; a factor 2 and an incomplete integral in the energy of the general solution |
 | [hep-th/0309215](https://arxiv.org/abs/hep-th/0309215) | 103 | 98 | a sign in (3.24); 1/(2π)² with E in three relations; the energy in linear gauges is not constant |
 | [1204.1322](https://arxiv.org/abs/1204.1322) | 53 | 49 | a term with log b in (2.12); an inverse factor in (2.10); the sign of the off-diagonal components in (3.19) |
@@ -63,13 +64,13 @@ LEAN_CHECK_SRC=../erlang-lean4 sh examples/lean/certify_all.sh magnon_algebra.le
 | [hep-th/0211181](https://arxiv.org/abs/hep-th/0211181) | 116 | 112 | D-brane action: det(Gᵢⱼ + 𝓕ᵢⱼ) for det Gᵢⱼ (2.12), and in all formulas that follow; the sign of the term with κ and b in the energy and potential of the linear gauge |
 | [hep-th/0206253](https://arxiv.org/abs/hep-th/0206253) | 45 | 43 | the same determinant |
 | [hep-th/0011032](https://arxiv.org/abs/hep-th/0011032) | 323 | 282 | the review: Sections 4 to 6 as in hep-th/9711136, 9904208, 9901160; in Section 3 the conformal boost, the auxiliary metric, one BRST term, the scale factor, the membrane in a tensor field |
-| [1507.06762](https://arxiv.org/abs/1507.06762) | 946 | 838 | the thesis: the formulas of 30 of the papers above, with the same differences; ½ in (4.5) of 1005.2508 is corrected, but A₂₁ then needs Λ = 1/2 |
+| [1507.06762](https://arxiv.org/abs/1507.06762) | 975 | 854 | the thesis: the formulas of 30 of the papers above, with the same differences; ½ in (4.5) of 1005.2508 is corrected, but A₂₁ then needs Λ = 1/2 |
 
 - `check.escript` runs the program of each family of papers: `hhl_ads5.erl` for the first six, `eta_magnons.erl` for the next four,
   `magnons_fs.erl` for the four after them, `nr_strings.erl` for the three after them, `magnons_spikes.erl` for the four after them, `membranes.erl` for the four after them, `chains.erl` for the two after them, `g2_branes.erl` for the two after them, `m2_branes.erl` for the two after them, `wzw.erl` for 1204.1322, `probe_strings.erl` for hep-th/0008006, `strings_d.erl` for hep-th/0103154, `strings_b.erl` for hep-th/0503026, `duality.erl` for hep-th/0307113 and hep-th/0308087, `open_strings.erl` for hep-th/0111103 and hep-th/0312093, `null_branes.erl` for the four after them, `nullquant.erl` for hep-th/9711136 and `superbranes.erl` for the three after it, both with the exact algebra of `superalg.erl` (`pq_grass`), `probe_branes.erl` for the last two, `review_branes.erl` for hep-th/0011032 (it also runs `nullquant.erl`, `null_branes.erl` and `superbranes.erl` on the formulas of the review), `thesis.erl` for 1507.06762 (it runs the programs of 30 papers on the formulas of the thesis; `thesis_rows.config` lists the comparisons that concern the thesis, and `thesis_rows.escript` finds them); `bz.erl` has the shared parts.
-- `formulas/ID.config`: the formulas, as LaTeX and as `pq_mpk` trees. `extract.py` makes them from the sources with `rules/`,
+- `formulas.config` in the folder of a paper: the formulas, as LaTeX and as `pq_mpk` trees. `extract.py` makes them from the sources with `rules/`,
   which names the place of each formula and the small changes made to read it; `einstein.py` writes out sums over repeated indices. `labels.config` has the printed equation numbers.
-- `results/ID.txt`: the output, with `_` for the `/` in old identifiers; `results/lean.txt`: lean-check's verdicts.
-- `tools/levels_lean.py` writes `magnon_levels.lean`.
+- `results.txt` in the folder of a paper: the output. `results/lean.txt`, here: lean-check's verdicts.
+- `tools/levels_lean.py` writes `magnon_levels.lean`; `tools/folders.py` writes the README of each paper's folder and their index.
 
 `pq_mpk` gives numbers, and `pq_grass` exact values for fixed fields; both are not proofs. What the certificates prove is written at the head of each file.

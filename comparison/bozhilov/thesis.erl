@@ -1,4 +1,4 @@
-%% The thesis 1507.06762 repeats the papers [1] to [30] of its list. Every program of these papers runs again, with the formulas as the thesis prints them (formulas/1507.06762.config, names "ID name").
+%% The thesis 1507.06762 repeats the papers [1] to [30] of its list. Every program of these papers runs again, with the formulas as the thesis prints them (formulas.config in its folder, names "ID name").
 %% Only rows that test formulas of the thesis are kept. select/2 finds them: a row is kept if it changes when the formulas of the thesis are disturbed, and does not change when all others are.
 %% The kept rows are listed in thesis_rows.config:  escript comparison/bozhilov/thesis_rows.escript [ID ...]
 -module(thesis).
@@ -32,9 +32,10 @@ select(P, Dir) ->
     case {Moved(Go(true)), Moved(Go(false))} of
         {T, N} when is_list(T), is_list(N) -> [io:format("    ~ts ~ts~n", [element(1, R), element(2, R)]) || {R, true, true} <- lists:zip3(A, T, N)], {P, length(A), lists:usort([I || {I, {true, false}} <- lists:zip(lists:seq(1, length(A)), lists:zip(T, N))] ++ [I || {I, R} <- lists:zip(lists:seq(1, length(A)), A), lists:any(fun(W) -> string:prefix(element(2, R), W) =/= nomatch end, also(P))])};
         _ -> {P, length(A), error} end.
-%% rows with formulas that the programs contain themselves, and that the thesis prints with the same words: the Luescher term, the polynomial po, and the coordinates that the examples of 0103154 keep fixed
+%% rows with formulas that the programs contain themselves, and that the thesis prints with the same words: the Luescher term, the polynomial po, and the coordinates that 0103154, 0511253 and 0605157 keep fixed
 also("0810.2079") -> ["Luescher term"];
-also("hep-th/0605157") -> ["D2-brane 2: K_rr at the zero v_+"];
+also("hep-th/0605157") -> ["D2-brane 2: K_rr at the zero v_+", "motion:"];
+also("hep-th/0511253") -> ["motion: membrane " ++ N || N <- ["1", "2", "3", "4"]];
 also("hep-th/0103154") -> ["string field: equation", "AdS5, r varies", "AdS5, theta varies"];
 also(_) -> [].
 far(none, _) -> false;

@@ -21,7 +21,7 @@ duality_strings.lean: valid in 5968 ms
   StringDuality.hole_energy valid
   StringDuality.varying_component valid
   StringDuality.rotating_charge valid
-g2_branes.lean: valid in 8244 ms
+g2_branes.lean: valid in 11460 ms
   G2Branes.d_equation valid
   G2Branes.circle_size valid
   G2Branes.turning_points valid
@@ -32,6 +32,10 @@ g2_branes.lean: valid in 8244 ms
   G2Branes.first_d2_relation valid
   G2Branes.eighth_relation valid
   G2Branes.two_momenta valid
+  G2Branes.theta_phi_angle valid
+  G2Branes.fixed_phi valid
+  G2Branes.phi_phi_angles valid
+  G2Branes.wound_theta valid
 m2_branes.lean: valid in 6182 ms
   M2Branes.third_constraint valid
   M2Branes.null_membrane valid
