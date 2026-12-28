@@ -47,7 +47,7 @@ prop_compose_associative() ->
 %% the symbolic unitary evaluated at a binding equals the unitary of the circuit lowered at that binding
 prop_lowering_commutes() ->
     %% at most 6 gates: longer ones reach max_expr_nodes (symbolic_limit, by design)
-    ?FORALL({Is, Vals}, {?SUCHTHAT(L, non_empty(list(passive())), length(L) =< 6), vector(4, angle())},
+    ?FORALL({Is, Vals}, {?LET(N, integer(1, 6), vector(N, passive())), vector(4, angle())},
             begin
                 Syms = [a, b, c, d],
                 %% every angle parameter becomes a + k (a symbol, so lowering has work to do)
