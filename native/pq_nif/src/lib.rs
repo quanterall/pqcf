@@ -2070,6 +2070,20 @@ fn dy_photon_sum<'a>(env: Env<'a>, v: Vec<f64>, bins: usize, lattice: Vec<f64>, 
     }))
 }
 
+/// dy_photon_angle(Par as dy_photon_sum, Cos, [{D, Weight}], [{Node, Weight}], Panels, Turns) -> {ok, Value}: hard photons at one angle of the lepton (dycc.rs)
+#[rustler::nif(schedule = "DirtyCpu")]
+fn dy_photon_angle<'a>(env: Env<'a>, v: Vec<f64>, c: f64, ds: Vec<(f64, f64)>, xs: Vec<(f64, f64)>, panels: usize, turns: usize) -> NifResult<Term<'a>> {
+    let v: [f64; 13] = v.try_into().map_err(|_| rustler::Error::BadArg)?;
+    let p = dycc::Par { s: v[0], m: [v[1], v[2], v[3], v[4]], mw: v[5], gw: v[6], q: [v[7], v[8], v[9], v[10]], cut: v[11], top: v[12], bins: 0 };
+    if !(-1.0..=1.0).contains(&c) || ds.len() * xs.len() * panels * turns > 10_000_000 {
+        return Err(rustler::Error::BadArg);
+    }
+    Ok(guarded(env, || {
+        let s = dycc::at_angle(&p, c, &ds, &xs, panels, turns);
+        if s.is_finite() { (atoms::ok(), s).encode(env) } else { error(env, atoms::non_finite()) }
+    }))
+}
+
 /// nc_photon_sum([s, mq, ml, MZ, GZ, Qq, Ql, QqQl, gqL, gqR, glL, glR, cut, pair], Lattice, N) -> {ok, {Sum, Lattice1}}: N points of the loop of pq_dy_nc (ncpair.rs)
 #[rustler::nif(schedule = "DirtyCpu")]
 fn nc_photon_sum<'a>(env: Env<'a>, v: Vec<f64>, lattice: Vec<f64>, n: u64) -> NifResult<Term<'a>> {

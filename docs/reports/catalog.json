@@ -659,6 +659,32 @@
     "note": "Preprint. Calculated with PQCF; the text was written by an AI system from the calculations and is not yet reviewed by a specialist"
   },
   {
+    "id": "arXiv_hep-ph_0411186_sancscope",
+    "title": "The benchmark tables of SANCscope recalculated: the width of Z → b anti-b and the angular distribution of u anti-d → e⁺ν",
+    "authors": "Quanterall",
+    "date": "2026-12-28",
+    "kind": "Reproduction",
+    "source": {
+      "cite": "A. Andonov, A. Arbuzov, D. Bardin and others. SANCscope – v.1.00. Comput.Phys.Commun.174:481-517 (2006); Erratum-ibid.177:623-624,2007.",
+      "url": "https://arxiv.org/abs/hep-ph/0411186"
+    },
+    "file": "sanc/arXiv_hep-ph_0411186_sancscope.pdf",
+    "pages": 6,
+    "abstract": "The paper describes version 1.00 of the SANC system and gives two benchmark tables for its users. We recalculate both with our own program. The paper does not print the input; we infer it from the numbers, and the two tables turn out to use different masses of the W boson. The decay width of a Z boson into two b quarks agrees in all six printed figures: at lowest order, with virtual and soft photons, and at one loop. For the production of a positron and a neutrino from two quarks, all fifteen lowest-order values agree within one unit of the last figure. The one-loop values at 40 and 120 GeV agree within 0.02 per cent of the lowest order at four of five angles, and within 0.5 and 0.04 per cent at the fifth. At 80 GeV, next to the resonance, ours are lower by a constant 0.08 per cent. The totals of a later SANC paper differ from ours at this energy in the same way. The helicity amplitudes printed for four decays give the known sums over spins; this is proved with Lean 4.",
+    "keywords": [
+      "Z boson decay",
+      "charged-current Drell-Yan process",
+      "electroweak corrections",
+      "angular distribution",
+      "helicity amplitudes",
+      "SANC",
+      "PQCF",
+      "Lean 4",
+      "reproduction"
+    ],
+    "note": "Preprint. Calculated with PQCF; the text was written by an AI system from the calculations and is not yet reviewed by a specialist"
+  },
+  {
     "id": "arXiv_hep-ph_0506110_drell_yan_cc",
     "title": "One-loop corrections to the charged-current Drell-Yan process recalculated: the tables of arXiv:hep-ph/0506110",
     "authors": "Quanterall",

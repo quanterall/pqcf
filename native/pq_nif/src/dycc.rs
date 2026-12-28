@@ -99,6 +99,72 @@ fn point(p: &Par, u: &[f64; 5], channel: usize) -> Option<(f64, V4)> {
     Some((w * 16.0 * PI * PI * m * n(s) / (4.0 * s * s / 3.0), pl))
 }
 
+/// d(hard photons) / d cos of the lepton's angle to the up quark at cos = c, without a Monte Carlo method, relative to the lowest order over all angles in units of
+/// alpha / (4 pi). ds: nodes and weights in d = s - s', the photon's energy times 2 sqrt(s); xs: nodes and weights on (0, 1) for each of the panels in the
+/// logarithm of 1 - beta cos(angle to a charged particle); turns: points in the azimuth.
+/// The sphere of the photon is shared between the directions of lepton, up and down quark by the squares of their collinear factors.
+pub fn at_angle(p: &Par, c: f64, ds: &[(f64, f64)], xs: &[(f64, f64)], panels: usize, turns: usize) -> f64 {
+    let [mu, md, mn, ml] = p.m;
+    let (s, rs, m2, g) = (p.s, p.s.sqrt(), p.mw * p.mw, p.mw * p.gw);
+    let pi = kallen(s, mu * mu, md * md) / (2.0 * rs);
+    let (eu, ed) = ((s + mu * mu - md * md) / (2.0 * rs), (s + md * md - mu * mu) / (2.0 * rs));
+    let (pu, pd) = ([eu, 0.0, 0.0, pi], [ed, 0.0, 0.0, -pi]);
+    let n = (1.0 - c * c).max(0.0).sqrt();
+    // axis, a vector across it, and 1 - velocity
+    let axes = [([n, c], [c, -n], ml * ml / (0.5 * s)), ([0.0, 1.0], [1.0, 0.0], mu * mu / (eu * (eu + pi))), ([0.0, -1.0], [1.0, 0.0], md * md / (ed * (ed + pi)))];
+    let amplitude = Amplitude { kind: 0, heavy: true, compound: false, rs, m: [0.0; 4], gt: 0.0, mw: p.mw, gw: p.gw, c: 1.0, cut: 0.0, charges: Some(p.q), real_products: false };
+    let f = |leg, p, m| Fermion { leg, p, m };
+    let mut total = 0.0;
+    for &(d, wd) in ds {
+        let (e, s1) = (d / (2.0 * rs), s - d);
+        if s1 <= (mn + ml) * (mn + ml) {
+            continue;
+        }
+        let mut sum = 0.0;
+        for (i, (z, x, b)) in axes.iter().enumerate() {
+            let (t0, t1) = (b.ln(), (2.0 - b).ln());
+            for j in 0..panels {
+                for &(u, wu) in xs {
+                    let q = (t0 + (t1 - t0) * (j as f64 + u) / panels as f64).exp();
+                    // 1 - cos of the angle to the axis
+                    let v = ((q - b) / (1.0 - b)).clamp(0.0, 2.0);
+                    let (cg, sg) = (1.0 - v, (v * (2.0 - v)).sqrt());
+                    let mut ring = 0.0;
+                    for k in 0..turns {
+                        // the whole turn: with the W's width the square has a part that is odd across the plane of the pair
+                        let phi = 2.0 * PI * (k as f64 + 0.5) / turns as f64;
+                        let (a, y) = (sg * phi.cos(), sg * phi.sin());
+                        let h = [cg * z[0] + a * x[0], y, cg * z[1] + a * x[1]];
+                        let r = [(h[0] - n) * (h[0] - n) + y * y + (h[2] - c) * (h[2] - c), h[0] * h[0] + y * y + (h[2] - 1.0) * (h[2] - 1.0), h[0] * h[0] + y * y + (h[2] + 1.0) * (h[2] + 1.0)];
+                        let near: [f64; 3] = std::array::from_fn(|m| 1.0 / (if m == i { q } else { axes[m].2 + (1.0 - axes[m].2) * r[m] / 2.0 }).powi(2));
+                        // the lepton's energy: (sqrt(s) - e) E + e cos p = (s' + ml^2 - mn^2) / 2
+                        let cl = 1.0 - if i == 0 { v } else { r[0] / 2.0 };
+                        let (aa, bb, cc) = (rs - e, e * cl, (s1 + ml * ml - mn * mn) / 2.0);
+                        let (den, root) = (aa * aa - bb * bb, cc * cc - ml * ml * (aa * aa - bb * bb));
+                        if root <= 0.0 {
+                            continue;
+                        }
+                        let el = (aa * cc - bb * root.sqrt()) / den;
+                        let q2 = el * el - ml * ml;
+                        if q2 <= 0.0 {
+                            continue;
+                        }
+                        let ql = q2.sqrt();
+                        let (kk, pl) = ([e, e * h[0], e * h[1], e * h[2]], [el, ql * n, 0.0, ql * c]);
+                        let pn = [rs - e - el, -kk[1] - pl[1], -kk[2], -kk[3] - pl[3]];
+                        let m = photon(&amplitude, &p.q, &[f(Leg::In, pu, mu), f(Leg::AntiIn, pd, md), f(Leg::AntiOut, pl, ml), f(Leg::Out, pn, mn)], &kk);
+                        ring += near[i] / (near[0] + near[1] + near[2]) * m * ql / (aa + bb * el / ql).abs();
+                    }
+                    sum += ring * wu * q / (1.0 - b) * (t1 - t0) / panels as f64 * 2.0 * PI / turns as f64;
+                }
+            }
+        }
+        // e de d(photon) / (2 (2 pi)^3) times p^2 dp / (2 E (2 pi)^3) 2 pi delta, over the pair's 1 / (8 pi)
+        total += sum * wd * e / (2.0 * rs) / (2.0 * (2.0 * PI).powi(3)) / (4.0 * (2.0 * PI).powi(3)) * 2.0 * PI * 2.0 * PI * 8.0 * PI;
+    }
+    total * 16.0 * PI * PI * ((s - m2) * (s - m2) + g * g) / (4.0 * s * s / 3.0)
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -132,5 +198,22 @@ mod tests {
         for b in [e, c] {
             assert!((b.iter().sum::<f64>() / t - 1.0).abs() < 1.0e-12);
         }
+    }
+
+    /// over all angles it is the Monte Carlo loop's result
+    #[test]
+    fn angles_add_up() {
+        let p = Par { s: 14400.0, m: [0.5, 0.5, 1.0e-6, 0.5], mw: 80.35, gw: 2.087, q: [2.0 / 3.0, -1.0 / 3.0, 0.0, -1.0], cut: 0.5, top: 1.0e9, bins: 0 };
+        let gauss = |a: f64, b: f64| [(-0.8611363115940526, 0.34785484513745385), (-0.33998104358485626, 0.6521451548625461), (0.33998104358485626, 0.6521451548625461), (0.8611363115940526, 0.34785484513745385)]
+            .map(|(x, w)| ((a + b) / 2.0 + (b - a) / 2.0 * x, (b - a) / 2.0 * w));
+        let (d0, peak) = (2.0 * 0.5 * 120.0, 14400.0 - 80.35 * 80.35);
+        let mut cuts: Vec<f64> = (0..8).map(|j| d0 * (4000.0f64 / d0).powf(j as f64 / 7.0)).collect();
+        cuts.extend([-2000.0, -900.0, -400.0, -180.0, 0.0, 180.0, 400.0, 900.0, 2000.0, 4000.0, 6400.0].map(|x: f64| peak + x));
+        let ds: Vec<(f64, f64)> = cuts.windows(2).flat_map(|w| gauss(w[0], w[1])).collect();
+        let xs = gauss(0.0, 1.0);
+        let all: f64 = (0..4).flat_map(|j| gauss(-1.0 + 0.5 * j as f64, -0.5 + 0.5 * j as f64)).map(|(c, w)| w * at_angle(&p, c, &ds, &xs, 4, 12)).sum();
+        let n = 400_000;
+        let t = sum(&p, &mut [0.1, 0.2, 0.3, 0.4, 0.5], n).0 / n as f64;
+        assert!((all / t - 1.0).abs() < 0.01, "{all} {t}");
     }
 }

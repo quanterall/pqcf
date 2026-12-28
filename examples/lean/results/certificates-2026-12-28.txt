@@ -135,3 +135,15 @@ qcd_pair.lean: valid in 10332 ms
   PqcfQcdPair.top_logarithm valid
 
 summary: 1 of 1 certificates valid
+
+sancscope.lean: valid in 5898 ms
+  PqcfSancscope.z_born valid
+  PqcfSancscope.z_dipole valid
+  PqcfSancscope.w_born valid
+  PqcfSancscope.top_born valid
+  PqcfSancscope.top_lepton valid
+  PqcfSancscope.charged_total valid
+  PqcfSancscope.share_total valid
+  PqcfSancscope.widths valid
+
+summary: 1 of 1 certificates valid

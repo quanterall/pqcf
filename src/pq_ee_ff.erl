@@ -8,7 +8,7 @@
 %% Options: rs (GeV), cos (a number or a list; then the results are lists), f (t, b, tau, mu, e, nu, u, d), masses, la (the photon's mass,
 %% GeV), parts, gz (the Z's width in the lowest order, GeV), soft (largest energy of soft photons, GeV), conversion (pb GeV^2).
 -module(pq_ee_ff).
--export([parameters/1, amplitude/1, form_factors/1, cross_section/1, improved/1, running/2, soft/2]).
+-export([fields/6, parameters/1, amplitude/1, form_factors/1, cross_section/1, improved/1, running/2, soft/2]).
 -import(pq_ee_int, [add/2, sub/2, mul/2, sc/2, dv/2, sum/1]).
 -import(pq_ee_vertex, [pad/2, psc/2]).
 

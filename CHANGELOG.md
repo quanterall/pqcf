@@ -50,6 +50,10 @@ the public API is additive.
   - **Result**: 55 values agree with mpmath to 48 digits. Needed to check the giant-magnon structure constants of
     [arXiv:1712.04816](https://arxiv.org/abs/1712.04816), whose appendix has three misprints in the reductions of F1.
   - **Certificate**: `elliptic.lean`, the corrected reductions.
+- **`pq_z_ff`: the width of Z → f f̄ at one loop** with all masses, electroweak and with photons, and **`pq_dy_cc:angle/2`: u d̄ → ν l⁺ at a fixed angle**
+  with photons integrated without a Monte Carlo method (Rust, `pq_nif:dy_photon_angle/6`). Against both benchmark tables of
+  [SANCscope](https://arxiv.org/abs/hep-ph/0411186): the widths agree in all six figures; the angular distribution to 0.02 % of the lowest order at 40
+  and 120 GeV but for cos θ = 0.9, and it is 0.08 % lower at 80 GeV, where the total of hep-ph/0506110 differs in the same way.
 - **`pq_qcd_pair`: gluon corrections to decays into two quarks** with all masses, W → q q̄', Z → q q̄, H → q q̄, and `top/3` for t → bW, without a
   Monte Carlo integral.
   - **Comparison**: `comparison/sanc/qcd.escript`, arXiv:hep-ph/0610268. The decays of W and Z agree. The paper's correction to t → bW, −7.32 %, should be
