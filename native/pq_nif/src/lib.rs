@@ -25,6 +25,7 @@ pub mod mfactor;
 pub mod mgcd;
 pub mod mpreal;
 mod ncpair;
+mod zgamma;
 pub mod num;
 pub mod perm;
 pub mod polymul;
@@ -2080,6 +2081,21 @@ fn nc_photon_sum<'a>(env: Env<'a>, v: Vec<f64>, lattice: Vec<f64>, n: u64) -> Ni
     }
     Ok(guarded(env, || {
         let s = ncpair::sum(&p, &mut x, n);
+        if s.is_finite() { (atoms::ok(), (s, x.to_vec())).encode(env) } else { error(env, atoms::non_finite()) }
+    }))
+}
+
+/// z_gamma_sum(Kind, [rs, m, MZ, alpha, gL, gR, cut, cos_max], Lattice, N) -> {ok, {Sum, Lattice1}}: N points of the loop of pq_z_gamma (zgamma.rs)
+#[rustler::nif(schedule = "DirtyCpu")]
+fn z_gamma_sum<'a>(env: Env<'a>, kind: u8, v: Vec<f64>, lattice: Vec<f64>, n: u64) -> NifResult<Term<'a>> {
+    let v: [f64; 8] = v.try_into().map_err(|_| rustler::Error::BadArg)?;
+    let p = zgamma::Par { kind, rs: v[0], m: v[1], mz: v[2], alpha: v[3], g: (v[4], v[5]), cut: v[6], cos_max: v[7] };
+    let mut x: [f64; 5] = lattice.try_into().map_err(|_| rustler::Error::BadArg)?;
+    if kind > 2 || n > 10_000_000 || !x.iter().all(|y| (0.0..1.0).contains(y)) {
+        return Err(rustler::Error::BadArg);
+    }
+    Ok(guarded(env, || {
+        let s = zgamma::sum(&p, &mut x, n);
         if s.is_finite() { (atoms::ok(), (s, x.to_vec())).encode(env) } else { error(env, atoms::non_finite()) }
     }))
 }
