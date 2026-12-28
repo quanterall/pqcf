@@ -67,3 +67,17 @@ narrow_test_() ->
         O = #{gw => 0.02141, cut => 1.0e-7, points => 200000, nodes => {4, 3, 5}}, #{delta := {D, E}} = pq_top_weak:width(O), #{sum := S} = pq_top_weak:cascade(#{}),
         near(100 * (D + pq_top_weak:log_shift(1, O)), 100 * S, 0.02 + 400 * E)
     end}.
+
+%% https://arxiv.org/abs/hep-ph/0703043: the scheme with the Fermi constant, table 8
+fermi_test() ->
+    {F, Dr} = pq_top_weak:fermi(#{}), ?assert(abs(pq_top_weak:born(#{}) * F * F - 0.16018) < 1.0e-5), ?assert(abs(1.4800 * F - 1.5321) < 1.0e-4), ?assert(abs(4.495 - 100 * Dr - 1.64) < 0.01).
+
+%% photons with all masses: the slope in the least energy and the CompHEP propagators of table 2 for a tau lepton
+photons_test_() ->
+    {timeout, 60, fun() ->
+        Rust = try pq_nif:nif_version() of _ -> true catch error:_ -> false end,
+        [begin
+             G = fun(E, R) -> element(1, pq_top_weak:photons(#{ml => 1.77699, e_min => E, real_products => R, points => 100000})) end, X = G(1.0, false),
+             ?assert(abs(G(1.0e-4, false) / X / (3.4525 / 0.8582) - 1) < 0.01), ?assert(abs(G(1.0, true) / X - 0.6982 / 0.8582) < 0.004)
+         end || Rust]
+    end}.

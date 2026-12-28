@@ -17,6 +17,7 @@ published values and the input; their output is in `results`. A report on each p
 | [arXiv:2506.09700](https://arxiv.org/abs/2506.09700), c̄c → gγg | `prompt.escript` | [prompt.md](results/prompt.md) |
 | [arXiv:hep-ph/0407203](https://arxiv.org/abs/hep-ph/0407203), neutrino deep inelastic scattering | `nu_dis.escript` | [nu_dis.md](results/nu_dis.md) |
 | [arXiv:hep-ph/0506110](https://arxiv.org/abs/hep-ph/0506110), charged-current Drell-Yan process | `dy_cc.escript` | [dy_cc.md](results/dy_cc.md) |
+| [arXiv:hep-ph/0703043](https://arxiv.org/abs/hep-ph/0703043), t → b l ν | `top_lnu.escript` | [top_lnu.md](results/top_lnu.md) |
 
 ```sh
 rebar3 compile
@@ -27,6 +28,7 @@ escript comparison/sanc/sabs.escript
 escript comparison/sanc/prompt.escript
 escript comparison/sanc/jfun.escript
 escript comparison/sanc/top_weak.escript                  # 4 minutes; 1 as argument: 2 minutes with larger errors
+escript comparison/sanc/top_lnu.escript                   # 1 minute; one part: born, complete, cascade or hard
 escript comparison/sanc/dy_cc.escript                     # 2 minutes; one part: total, resonance, hard or bins
 escript comparison/sanc/nu_dis.escript                    # 2 minutes; one part: photons, powers, sums, logs, couplings, figures or scheme
 escript comparison/sanc/single_top.escript                # 6 minutes; one part: born, s, bu, bd, gmu, width, hard or slopes
@@ -36,11 +38,13 @@ escript comparison/sanc/renesance.escript bhabha 8        # 5 minutes; "bhabha 2
 ```
 
 Monte Carlo runs use the Rust library when it is built (`native/build.sh`, by `rebar3 compile` where cargo is installed) and are 12 to 40 times
-slower without it, with the same digits. `top_weak.escript`, `single_top.escript`, `nu_dis.escript` and `dy_cc.escript` need the library: `pq_ibp`, which reduces
+slower without it, with the same digits. `top_weak.escript`, `single_top.escript`, `nu_dis.escript`, `dy_cc.escript` and `top_lnu.escript` need the library: `pq_ibp`, which reduces
 their diagrams, has no version in Erlang.
 
 ## Findings
 
+- **hep-ph/0703043, complete correction**: 7.47 %; PQCF and the later [0903.1533](https://arxiv.org/abs/0903.1533) have 7.00 % with the same input. The difference is 2α/π.
+- **hep-ph/0703043, table 2** (hard photons) fits a tau lepton, not a muon; the paper does not name the lepton.
 - **hep-ph/0506110, table 2**: the α(0) results belong to 66 MeV for the light quarks in the vacuum polarisation, not the 4.85 MeV of the input the paper refers to;
   these give 1.35 % more.
 - **hep-ph/0506110 at 80 GeV**: 2.48 %, PQCF 2.41 %, [hep-ph/0109062](https://arxiv.org/abs/hep-ph/0109062) 2.42 %. All other energies agree. Compared with arXiv version 2; the journal's erratum of 2007 was not available.

@@ -24,6 +24,8 @@ pub struct Par {
     pub cut: f64,
     /// a photon instead of the gluon: the charges of top, bottom, up, down (or the leptons); the W radiates as well
     pub charges: Option<[f64; 4]>,
+    /// products of two different propagators of the W without the part (M G)^2, as in https://arxiv.org/abs/hep-ph/0703043, eq. for CompHEP
+    pub real_products: bool,
 }
 
 pub struct Fermion {
@@ -200,8 +202,32 @@ pub fn photon(p: &Par, q: &[f64; 4], l: &[Fermion; 4], k: &V4) -> f64 {
         let axes: [V4; 4] = std::array::from_fn(|i| std::array::from_fn(|j| if i == j { 1.0 } else { 0.0 }));
         photon_with(p, q, l, k, &axes[1..]) - photon_with(p, q, l, k, &axes[..1])
     } else {
-        photon_with(p, q, l, k, &pols(k))
+        photon_with(p, q, l, k, &pols(k)) - if p.real_products { width_product(p, q, l, k) } else { 0.0 }
     }
+}
+
+/// what 1 / (z0 z1*) = (x0 x1 + (M G)^2 + i ...) / (|z0| |z1|)^2 loses without (M G)^2, between emission before and after the W. The two parts are not
+/// conserved by themselves: - g for the sum over polarisations, as in Feynman's gauge
+fn width_product(p: &Par, q: &[f64; 4], l: &[Fermion; 4], k: &V4) -> f64 {
+    let sg = |f: &Fermion| if f.leg == Leg::In || f.leg == Leg::AntiIn { -1.0 } else { 1.0 };
+    let q1: V4 = std::array::from_fn(|i| sg(&l[3]) * l[3].p[i] + sg(&l[2]) * l[2].p[i]);
+    let q0: V4 = std::array::from_fn(|i| q1[i] + k[i]);
+    let n = |v: &V4| (dot(v, v) - p.mw * p.mw).powi(2) + (p.mw * p.gw).powi(2);
+    let (top, pair) = (line(&l[0], &l[1]), line(&l[2], &l[3]));
+    let mut o = 0.0;
+    for i in 0..4 {
+        let e: V4 = std::array::from_fn(|j| if i == j { 1.0 } else { 0.0 });
+        let a = emitting(p, &l[0], &l[1], k, &e, (q[0], q[1]));
+        let b = emitting(p, &l[2], &l[3], k, &e, (q[3], q[2]));
+        let sign = if i == 0 { -1.0 } else { 1.0 };
+        for (x, xe) in top.iter().zip(&a) {
+            for (y, ye) in pair.iter().zip(&b) {
+                let (u, v) = (mink(xe, y), mink(x, ye));
+                o += sign * 2.0 * (u.0 * v.0 + u.1 * v.1);
+            }
+        }
+    }
+    o * (p.mw * p.gw).powi(2) / (n(&q0) * n(&q1))
 }
 
 /// for the polarisations es, in the unitary gauge, with M^2 - i M G in every propagator of the W, so that its width leaves the current conserved
@@ -483,7 +509,7 @@ mod tests {
     fn photon_current_is_conserved() {
         let m = [174.2, 4.7, 0.062, 0.083];
         for (q, u) in [([2.0 / 3.0, -1.0 / 3.0, 2.0 / 3.0, -1.0 / 3.0], 0.3), ([2.0 / 3.0, -1.0 / 3.0, 0.0, -1.0], 0.7)] {
-            let p = Par { kind: 0, heavy: true, compound: false, rs: 0.0, m, gt: 0.0, mw: 80.403, gw: 2.141, c: 1.0, cut: 0.1, charges: Some(q) };
+            let p = Par { kind: 0, heavy: true, compound: false, rs: 0.0, m, gt: 0.0, mw: 80.403, gw: 2.141, c: 1.0, cut: 0.1, charges: Some(q), real_products: false };
             let (s, s1) = (90.0f64 * 90.0, 80.0f64 * 80.0);
             let (rs, kt) = (s.sqrt(), kallen(m[0] * m[0], m[1] * m[1], s));
             let pz = kt / (2.0 * m[0]);

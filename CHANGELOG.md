@@ -47,6 +47,10 @@ the public API is additive.
   - **Result**: 55 values agree with mpmath to 48 digits. Needed to check the giant-magnon structure constants of
     [arXiv:1712.04816](https://arxiv.org/abs/1712.04816), whose appendix has three misprints in the reductions of F1.
   - **Certificate**: `elliptic.lean`, the corrected reductions.
+- **`pq_top_weak:photons/1`, `fermi/1`**: t → b l ν with a photon above an energy, with all masses, and the scheme with the Fermi constant. Option
+  `real_products` for W propagators without their width in products, as in CompHEP.
+  - **Comparison**: `comparison/sanc/top_lnu.escript` with arXiv:hep-ph/0703043. The two single decays agree; the complete correction there is higher by 2α/π.
+  - **Certificate**: `top_lnu.lean`.
 - **`pq_dy_cc`: the charged-current Drell-Yan process u d̄ → ν l⁺ with the one-loop electroweak correction**, for free quarks: `correction/1` (quark masses or
   MS-bar), `spectrum/2` and `hard/1` (the closed formula for hard photons of arXiv:hep-ph/0506110), `photons/1` (the same by a loop in Rust, `dy_photon_sum/4`,
   also in bins), the W's width in the logarithms, Fermi constant or α(0).

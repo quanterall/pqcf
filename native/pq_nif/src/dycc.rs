@@ -92,7 +92,7 @@ fn point(p: &Par, u: &[f64; 5], channel: usize) -> Option<(f64, V4)> {
         _ => b / (a + b) / (flat + peak),
     };
     let f = |leg, p, m| Fermion { leg, p, m };
-    let amplitude = Amplitude { kind: 0, heavy: true, compound: false, rs, m: [0.0; 4], gt: 0.0, mw: p.mw, gw: p.gw, c: 1.0, cut: 0.0, charges: Some(p.q) };
+    let amplitude = Amplitude { kind: 0, heavy: true, compound: false, rs, m: [0.0; 4], gt: 0.0, mw: p.mw, gw: p.gw, c: 1.0, cut: 0.0, charges: Some(p.q), real_products: false };
     let m = photon(&amplitude, &p.q, &[f(Leg::In, pu, mu), f(Leg::AntiIn, pd, md), f(Leg::AntiOut, pl, ml), f(Leg::Out, pn, mn)], &k);
     // phase space over that of the pair at s alone, e^2 = (4 pi)^2 alpha / (4 pi); the lowest order's sum of squares is 16 (u.l)^2 -> 4 s^2 / 3 over the angles
     let w = d / (8.0 * PI * s) * wc / 2.0 * (kf / s1) * wl / 2.0 / (2.0 * PI) * share * w0 * w1 * w2;

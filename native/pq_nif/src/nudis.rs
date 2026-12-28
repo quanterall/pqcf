@@ -40,7 +40,7 @@ pub fn sum(p: &Par, x: &mut [f64; 3], n: u64) -> f64 {
 
 fn amplitude(p: &Par) -> (Amplitude, [f64; 4]) {
     let q = if p.neutral { if p.anti { [p.q, p.q, 0.0, 0.0] } else { [0.0, 0.0, p.q, p.q] } } else if p.anti { [p.q, p.q - 1.0, 0.0, -1.0] } else { [0.0, -1.0, p.q + 1.0, p.q] };
-    (Amplitude { kind: 0, heavy: true, compound: false, rs: 0.0, m: [0.0; 4], gt: 0.0, mw: p.mw, gw: 0.0, c: 1.0, cut: 0.0, charges: Some(q) }, q)
+    (Amplitude { kind: 0, heavy: true, compound: false, rs: 0.0, m: [0.0; 4], gt: 0.0, mw: p.mw, gw: 0.0, c: 1.0, cut: 0.0, charges: Some(q), real_products: false }, q)
 }
 
 /// neutrino, quark, lepton and the system of mass^2 x in the centre of mass
