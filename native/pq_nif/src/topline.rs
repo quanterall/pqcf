@@ -271,6 +271,43 @@ fn photon_with(p: &Par, q: &[f64; 4], l: &[Fermion; 4], k: &V4, es: &[V4]) -> f6
     o
 }
 
+/// u antid -> W -> l nu gamma with the photon from the decay of a W of mass^2 q0^2 alone, which is conserved by itself: |A|^2 summed, without the propagator of
+/// this W, e^2 and couplings. l as in photon, charges of the fermion l[3] and of l[2], whose difference is the W's
+pub fn decay_photon(q: (f64, f64), l: &[Fermion; 4], k: &V4) -> f64 {
+    decay_with(q, l, k, &pols(k))
+}
+
+fn decay_with(q: (f64, f64), l: &[Fermion; 4], k: &V4, es: &[V4]) -> f64 {
+    let q1: V4 = std::array::from_fn(|i| l[3].p[i] + l[2].p[i]);
+    let q0: V4 = std::array::from_fn(|i| q1[i] + k[i]);
+    let (m2, s1) = (dot(&q0, &q0), dot(&q1, &q1));
+    let p = Par { kind: 0, heavy: true, compound: false, rs: m2.sqrt(), m: [0.0; 4], gt: 0.0, mw: m2.sqrt(), gw: 0.0, c: 1.0, cut: 0.0, charges: None, real_products: false };
+    let project = |j: &Cur, v: &V4| -> Cur {
+        let v = real(v);
+        let z = mink(&v, j);
+        plus(j, (-z.0 / m2, -z.1 / m2), &v)
+    };
+    let (top, pair) = (line(&l[0], &l[1]).map(|j| project(&j, &q0)), line(&l[2], &l[3]).map(|j| project(&j, &q1)));
+    let mut o = 0.0;
+    for e in es {
+        let b = emitting(&p, &l[2], &l[3], k, e, q);
+        let ec = real(e);
+        let eq = 2.0 * dot(e, &q1) + dot(e, k);
+        let (kq, kp): (V4, V4) = (std::array::from_fn(|i| k[i] - q1[i]), std::array::from_fn(|i| -k[i] - q0[i]));
+        let (kq, kp) = (real(&kq), real(&kp));
+        for x in &top {
+            for (y, ye) in pair.iter().zip(&b) {
+                let v = [mink(x, y), mul(mink(&ec, y), mink(&kq, x)), mul(mink(&ec, x), mink(&kp, y))];
+                let d = (q.1 - q.0) / (s1 - m2);
+                let a = mink(x, ye);
+                let (re, im) = (a.0 + d * (eq * v[0].0 + v[1].0 + v[2].0), a.1 + d * (eq * v[0].1 + v[1].1 + v[2].1));
+                o += re * re + im * im;
+            }
+        }
+    }
+    o
+}
+
 /// a line's currents with a photon, charges of the incoming and of the outgoing fermion; z / (z + i mt Gt) for the propagator of the top quark
 fn emitting(p: &Par, a: &Fermion, b: &Fermion, k: &V4, e: &V4, q: (f64, f64)) -> [Cur; 4] {
     let (s1, s2) = (if a.leg == Leg::In { -1.0 } else { 1.0 }, if b.leg == Leg::Out { 1.0 } else { -1.0 });
@@ -522,6 +559,21 @@ pub fn pols(k: &V4) -> [V4; 2] {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    /// the photon's current of the decay alone is conserved
+    #[test]
+    fn decay_current_is_conserved() {
+        let (s, s1, ml) = (85.0f64 * 85.0, 60.0f64 * 60.0, 0.10566);
+        let e = (s - s1) / (2.0 * s.sqrt());
+        let k = [e, 0.6 * e, 0.0, 0.8 * e];
+        let pq = [s.sqrt() - e, -k[1], 0.0, -k[3]];
+        let (pl, pn) = split(&pq, s1, &k, (ml, 1.0e-4), 0.3, 1.1);
+        let h = s.sqrt() / 2.0;
+        let f = |leg, p, m| Fermion { leg, p, m };
+        let l = [f(Leg::In, [h, 0.0, 0.0, h], 1.0e-4), f(Leg::AntiIn, [h, 0.0, 0.0, -h], 1.0e-4), f(Leg::AntiOut, pl, ml), f(Leg::Out, pn, 1.0e-4)];
+        let (a, b) = (decay_with((-1.0, 0.0), &l, &k, &[k]) / (e * e), decay_photon((-1.0, 0.0), &l, &k));
+        assert!(b > 0.0 && a < 1.0e-9 * b, "{a} {b}");
+    }
 
     /// with k in the place of the polarisation the amplitude vanishes, also next to the resonance and with a width
     #[test]
