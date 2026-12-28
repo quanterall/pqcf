@@ -1,0 +1,280 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[utf8]{inputenc}\usepackage[T1]{fontenc}\usepackage{lmodern}\usepackage{mathptmx}\usepackage{textcomp}\makeatletter\begingroup\catcode39=13 \gdef\straight{\catcode39=13 \def'{\textquotesingle}}\endgroup\g@addto@macro\@noligs{\straight}\makeatother\usepackage[margin=2.2cm]{geometry}
+\usepackage{amsmath,amssymb,booktabs,longtable,array,xcolor}\usepackage[font=small,labelfont=bf]{caption}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\setlength{\emergencystretch}{3em}
+\title{\textbf{Null branes in string theory backgrounds, recalculated and checked with Lean 4: the formulas of hep-th/9911210}}
+\author{Quanterall}
+\date{2026-12-28\\ \small Preprint. Calculated with PQCF; the text was written by an AI system from the calculations and is not yet reviewed by a specialist}
+\begin{document}\maketitle
+\begin{abstract}
+We recalculate the exact solutions for null branes in string theory backgrounds, published by Bozhilov \cite{p1}. The reference values are computed in PQCF from the Lagrangian, the conserved momenta and numerical integrals. Of 40 formulas compared, 36 agree with the paper, among them the reduction with isometries, the general solution for many dimensions and the brane coordinates in the field of a 5-brane. Three others have corrected forms that agree: a sign in the solution for few dimensions when h is negative, and the constant in the time of the 5-brane solution, for which we give a simpler expression. A formula with a matrix exponential holds only if the matrices commute. The central steps are also proved in Lean 4.
+\end{abstract}
+\noindent\textbf{Keywords:} null branes, tensionless branes, solitonic 5-brane, Appell functions, exact solutions, isometries, PQCF, Rust, Lean 4, reproduction
+
+\section{Introduction}
+When the tension of a string or brane goes to zero, it becomes a null brane \cite{p2} \cite{p3}. Each of its points then moves along a null geodesic, and constraints keep the points together. They can be seen as a limit of strong gravity or of high energy. Their quantum theory is treated in \cite{p2} \cite{p4}, and supersymmetric versions in \cite{p5} \cite{p6} \cite{p7}.
+
+
+The paper \cite{p1} looks for exact solutions in the backgrounds of string theory. Earlier solutions were for four dimensions \cite{p8} \cite{p9}. Here the metric may have any dimension. It has two isometries q and s, further isometries \ensuremath{\alpha}, and depends on the other coordinates. One general solution is given for many dimensions, and one for few. The example is a null brane in the field of a solitonic brane \cite{p10}, and for the 5-brane in ten dimensions the integrals are done explicitly. For membranes in a cosmological setting see \cite{p11}.
+
+
+\section{What is compared}
+\begin{itemize}
+\item \textbf{Compared}: the Lagrangian, the equations of motion and constraints; the reduction with the isometries, (11) to (17); the first integrals (21) and (22), for two coordinates k; the solutions (24) and (25); the solitonic brane (26); the 5-brane (27), with its functions F\ensuremath{_{1}}, F\ensuremath{_{2}} and \ensuremath{_{2}}F\ensuremath{_{1}}; the formulas for a string with tension in the last section.
+\item \textbf{Not compared}: the static solutions, which are only described in the last section, and the remarks on applications.
+\item \textbf{Signs}: we take the upper sign of ±.
+\end{itemize}
+
+\section{Method}
+\textbf{The formulas} are read by a program from the LaTeX source of the paper, so that a printed coefficient cannot be mistyped here. The few changes needed to read them are listed in the file of rules.
+
+
+\textbf{The reference values} do not use the paper's reduced formulas. The Lagrangian of the null brane is evaluated on three tangent vectors, for a membrane. The momenta and constraints are its derivatives, and the equations of motion its Euler-Lagrange equations.
+
+
+\textbf{The calculation runs in Rust}, in the kernel pq\_mpk of PQCF \cite{p12}. It evaluates the integrands and the printed formulas, with the elliptic and hypergeometric functions, at arbitrary precision. Erlang only organises the work.
+
+
+\textbf{The generic background.} It has five coordinates, and three of them are isometries. All components of the metric are nonzero polynomials in the other two, with rational coefficients. The index sums of the paper are written out by the file einstein.py. The multipliers depend on \ensuremath{\tau} and \ensuremath{\sigma}, where the paper allows it.
+
+
+\textbf{The reduction.} The blocks (q, s) and \ensuremath{\alpha} have general metrics that depend on two coordinates. The velocities follow from the constant momenta, and the radial velocity from the null condition.
+
+
+\textbf{The 5-brane.} The reference values are integrals from r\ensuremath{_{0}} to r. In the printed result, the first variable of F\ensuremath{_{2}} is larger than 1. There the series does not converge, and the function has a cut. We use an integral for F\ensuremath{_{2}} and take its real part, which is the same on both sides of the cut. The last \ensuremath{_{2}}F\ensuremath{_{1}} in (27) is treated in the same way.
+
+
+\textbf{Lean 4} \cite{p13} is a proof assistant: its small kernel checks every step of a proof. The certificates use its library Mathlib \cite{p14} and were checked with lean-check \cite{p15}.
+
+
+\section{Results}
+36 of the 40 comparisons agree with the paper as printed. Three others have a corrected form that agrees. The fourth shows when a formula with an exponential function is right.
+
+{\small\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.070\textwidth}>{\raggedright\arraybackslash}p{0.400\textwidth}>{\raggedright\arraybackslash}p{0.160\textwidth}>{\raggedright\arraybackslash}p{0.160\textwidth}>{\raggedright\arraybackslash}p{0.090\textwidth}@{}}
+\caption{S.: section without equation numbers. For zeros, the printed side is the claim. The free index of the equations of motion is 0 or 1. For (25), h \ensuremath{<} 0 and h \ensuremath{>} 0 are two metrics.}\\\toprule
+\textbf{eq.} & \textbf{quantity} & \textbf{printed form} & \textbf{reference value} & \textbf{verdict} \\\midrule
+\endfirsthead\toprule
+\textbf{eq.} & \textbf{quantity} & \textbf{printed form} & \textbf{reference value} & \textbf{verdict} \\\midrule
+\endhead\bottomrule\endfoot
+{}1 & Lagrangian by V & 1.5286434 & 1.5286434 & agrees \\
+{}2 & Lagrangian by the multipliers & 1.5286434 & 1.5286434 & agrees \\
+{}3 & equation of motion of X\ensuremath{^{0}}, varying multipliers & 0.16375901 & 0.16375901 & agrees \\
+{}3 & equation of motion of X¹, varying multipliers & \ensuremath{-}0.17238609 & \ensuremath{-}0.17238609 & agrees \\
+{}4 & constraint of the first multiplier & 5.4400295 & 5.4400295 & agrees \\
+{}5 & constraint of the multiplier with index 1 & \ensuremath{-}3.3693377 & \ensuremath{-}3.3693377 & agrees \\
+{}6 & equation of motion of X\ensuremath{^{0}}, constant multipliers & 0.46784502 & 0.46784502 & agrees \\
+{}6 & equation of motion of X¹, constant multipliers & \ensuremath{-}0.076554904 & \ensuremath{-}0.076554904 & agrees \\
+{}11 & second constraint on the ansatz & 1.1535131 & 1.1535131 & agrees \\
+{}12 & dy(q)/d\ensuremath{\tau} & 0.64248219 & 0.64248219 & agrees \\
+{}12 & dy(s)/d\ensuremath{\tau} & 0.39375749 & 0.39375749 & agrees \\
+{}13 & the integrand of H, by d ln h & 0.0101083 & 0.0101083 & agrees \\
+{}14 & C² G/h & \ensuremath{-}0.1699732 & \ensuremath{-}0.1699732 & agrees \\
+{}16 & the force on y¹ & \ensuremath{-}0.059629999 & \ensuremath{-}0.059629999 & agrees \\
+{}17 & equation of motion for y¹ & 2.5034 & 2.5034 & agrees \\
+{}22 & the constraint on (21), (22), for two coordinates k & \ensuremath{-}0.024477992 & \ensuremath{-}0.024477992 & agrees \\
+{}24 & W\ensuremath{_{0}}, from the constraint & 0.21659186 & 0.21659186 & agrees \\
+{}24 & dy(q)/dy(r) & 1.3805115 & 1.3805115 & agrees \\
+{}24 & dy(s)/dy(r) & 0.84607285 & 0.84607285 & agrees \\
+{}24 & d\ensuremath{\tau}/dy(r) & 2.1487156 & 2.1487156 & agrees \\
+{}25 & dy(q)/dy(r), h \ensuremath{<} 0 & \ensuremath{-}1.8595361 & 1.8595361 & differs \\
+{}25 & dy(s)/dy(r), h \ensuremath{<} 0 & \ensuremath{-}0.022591639 & 0.022591639 & differs \\
+{}25 & d\ensuremath{\tau}/dy(r), h \ensuremath{<} 0 & 0.91820328 & 0.91820328 & agrees \\
+{}25 & dy(q)/dy(r), h \ensuremath{>} 0 & \ensuremath{-}0.67938554 & \ensuremath{-}0.67938554 & agrees \\
+{}25 & dy(s)/dy(r), h \ensuremath{>} 0 & 1.0422392 & 1.0422392 & agrees \\
+{}25 & d\ensuremath{\tau}/dy(r), h \ensuremath{>} 0 & 0.87174944 & 0.87174944 & agrees \\
+{}S.4 & string: U\ensuremath{_{0}}, from the constraint & 0.2111049 & 0.2111049 & agrees \\
+{}S.4 & string: dy(q)/dy(r) & 1.1081425 & 1.1081425 & agrees \\
+{}S.4 & string: dy(s)/dy(r) & 0.61516874 & 0.61516874 & agrees \\
+{}15 & dy(\ensuremath{\alpha})/d\ensuremath{\tau}, one coordinate or a diagonal metric & 0.66666667 & 0.66666667 & agrees \\
+{}15 & dy(\ensuremath{\alpha})/d\ensuremath{\tau}, a metric that is not diagonal & 0.60038576 & 0.59139785 & differs \\
+{}26 & dy\ensuremath{^{0}}/dr & 1.230991 & 1.230991 & agrees \\
+{}26 & dy¹/dr & 0.1953954 & 0.1953954 & agrees \\
+{}26 & dy³/dr & 0.21981982 & 0.21981982 & agrees \\
+{}26 & d\ensuremath{\phi}/dr & 0.12514575 & 0.12514575 & agrees \\
+{}26 & d\ensuremath{\tau}/dr & 0.52195979 & 0.52195979 & agrees \\
+{}27 & 5-brane: y(\ensuremath{\mu})(r) \ensuremath{-} y(\ensuremath{\mu})(r\ensuremath{_{0}}) & 0.58780854 & 0.58780854 & agrees \\
+{}27 & 5-brane: \ensuremath{\phi}(r) \ensuremath{-} \ensuremath{\phi}(r\ensuremath{_{0}}) & 0.12638131 & 0.12638131 & agrees \\
+{}27 & 5-brane: \ensuremath{\tau}(2r) \ensuremath{-} \ensuremath{\tau}(r), the term with F\ensuremath{_{2}} & 1.1241463 & 1.1241463 & agrees \\
+{}27 & 5-brane: \ensuremath{\tau}(r) \ensuremath{-} \ensuremath{\tau}(r\ensuremath{_{0}}) & \ensuremath{-}1.2088301 & 0.52401385 & differs \\
+\end{longtable}}
+
+\section{The corrections}
+\textbf{The solution (25).} It is written with the root of \ensuremath{-}g(rr)/(G h). For this, 1/h was combined with the root of h/G, which is right only for h \ensuremath{>} 0. For h \ensuremath{<} 0, y(q) and y(s) have the wrong sign relative to \ensuremath{\tau}. When q or s is the time coordinate, as for a black hole, h is negative. The solution (24) has 1/h outside the root and is right for both signs.
+
+
+\textbf{The time of the 5-brane.} In (27), y(\ensuremath{\mu}) and \ensuremath{\phi} are right. For \ensuremath{\tau}, the term with F\ensuremath{_{2}} has the right dependence on r. But the constant terms do not cancel it at r = r\ensuremath{_{0}}. For the parameters of our test, the printed result is \ensuremath{-}1.2088, and the integral is 0.5240. The result is simpler with F\ensuremath{_{1}} at both ends:
+
+
+\ensuremath{\tau} \ensuremath{-} \ensuremath{\tau}\ensuremath{_{0}} = ±2 (k\ensuremath{_{6}}³/(C²E²))\textasciicircum{}(1/4) \{\ensuremath{\surd}r F\ensuremath{_{1}}(1/4, 1/2, \ensuremath{-}3/4; 5/4; \ensuremath{-}r²/C, \ensuremath{-}r²/k\ensuremath{_{6}}) \ensuremath{-} \ensuremath{\surd}r\ensuremath{_{0}} F\ensuremath{_{1}}(1/4, 1/2, \ensuremath{-}3/4; 5/4; \ensuremath{-}r\ensuremath{_{0}}²/C, \ensuremath{-}r\ensuremath{_{0}}²/k\ensuremath{_{6}})\}.
+
+
+This agrees with the integral. An additive constant in \ensuremath{\tau} has no physical effect, so the solution itself stays valid. Only \ensuremath{\tau}\ensuremath{_{0}} is then not the value at r\ensuremath{_{0}}.
+
+
+\section{Two conditions}
+\textbf{Several coordinates \ensuremath{\alpha}.} The velocities of y(\ensuremath{\alpha}) are printed as an exponential of \ensuremath{-}\ensuremath{\int}g\ensuremath{^{-}}¹dg. For one coordinate, or a diagonal metric, this is right. For a general matrix, g and its derivative do not commute, and the formula fails, as the table shows for a 2 × 2 example. The formula that always holds is g(\ensuremath{\alpha}\ensuremath{\beta}) dy(\ensuremath{\beta})/d\ensuremath{\tau} = constant. In the paper's example the metric is diagonal.
+
+
+\textbf{Coordinates that are kept fixed.} For (24) and (25), all coordinates y(k) are constant. Their equations of motion then require that g(rr)(C²G/h + V) has a vanishing derivative by y(k) at the chosen point. This is not stated in the paper. For the solitonic brane it holds, because this quantity does not depend on the fixed angles. For black holes it usually selects the equatorial plane, see the report on \cite{p8}.
+
+
+\section{What Lean 4 certifies}
+{\small\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.220\textwidth}>{\raggedright\arraybackslash}p{0.660\textwidth}@{}}
+\caption{The theorems of null\_branes.lean that concern this paper. All are valid.}\\\toprule
+\textbf{theorem} & \textbf{content} \\\midrule
+\endfirsthead\toprule
+\textbf{theorem} & \textbf{content} \\\midrule
+\endhead\bottomrule\endfoot
+{}first\_integrals & The momenta of x\ensuremath{^{0}} and x³ are \ensuremath{-}C\ensuremath{_{1}}C³ and C\ensuremath{_{1}}C\ensuremath{^{0}} \\
+{}kinetic\_term & Their part of the null condition is C\ensuremath{_{1}}²G/h \\
+{}time\_sign & In flat space, dt/dr is C³/w and not \ensuremath{-}C³/w \\
+{}fixed\_coordinate & A coordinate y can be fixed only if g(rr)V does not change with y \\
+{}equatorial & Flat, de Sitter, Schwarzschild: \ensuremath{\theta}\ensuremath{_{0}} = \ensuremath{\pi}/2, or no angular momentum \\
+{}kerr\_cone & Kerr: \ensuremath{\theta}\ensuremath{_{0}} = \ensuremath{\pi}/2, or (a C³ sin²\ensuremath{\theta}\ensuremath{_{0}})² = (C\ensuremath{^{0}})² \\
+\end{longtable}}
+\textbf{What is assumed.} The integrals of the 5-brane and the matrix example are checked numerically and not in Lean.
+
+
+\section{Limitations}
+\begin{itemize}
+\item Agreement shows that a formula follows from the action of the brane. We do not ask if the background fields solve the equations of supergravity.
+\item The numerical comparison is made at the parameters listed below. It is strong evidence for a formula, not a proof. What is proved for all parameters is listed in the section on Lean.
+\item The differences, where there are any, have not been discussed with the author.
+\item The text was written by an AI system from the calculations and has not been reviewed by a specialist.
+\end{itemize}
+
+\section{How to reproduce the results}
+\subsection{What you need}
+
+A Linux machine, x86\_64 or aarch64, with git and Docker. The numbers need about 3 GB of disk and 4 GB of memory. The Lean certificates need about 12 GB more disk and 8 GB of memory. No Mathematica, Maple or Python is needed.
+
+
+{\footnotesize\begin{verbatim}
+git clone https://github.com/quanterall/pqcf.git
+git clone https://github.com/quanterall/erlang-lean4.git
+cd pqcf
+ls comparison/bozhilov/null_branes.erl examples/lean/certificates/null_branes.lean
+\end{verbatim}}
+
+
+The last command must list both files. If it does not, the copy is older than this report. All further commands are run in the folder pqcf.
+
+
+\subsection{The numbers}
+
+{\footnotesize\begin{verbatim}
+docker build -t pqcf-dev .
+sh comparison/bozhilov/run.sh hep-th/9911210 > out.txt
+diff out.txt comparison/bozhilov/results/hep-th_9911210.txt
+\end{verbatim}}
+
+
+The first command takes a few minutes, once. The second builds PQCF with its Rust library in a container without network, on a copy of the source, and runs the check: under a minute here, of which a few seconds are the calculation. There are no random numbers, so only the last line, the time, may differ. The line before it must be:
+
+
+{\footnotesize\begin{verbatim}
+summary hep-th/9911210: 40 comparisons; printed form agrees in 36,
+         differs in 4; of 3 corrected forms 3 agree
+\end{verbatim}}
+
+
+(on one line). CPUS (6), MEMORY (4g) and PQCF\_IMAGE (pqcf-dev) are environment variables that change the limits and the image; the defaults are in brackets. Without Docker, Erlang/OTP 27, rebar3 and Rust are needed:
+
+
+{\footnotesize\begin{verbatim}
+rebar3 compile
+escript comparison/bozhilov/check.escript hep-th/9911210
+\end{verbatim}}
+
+
+The check stops with an error if the Rust library is missing. It does not fall back to slower code.
+
+
+\subsection{Input parameters}
+{\small\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.360\textwidth}>{\raggedright\arraybackslash}p{0.520\textwidth}@{}}
+\caption{The parameters, and where they are set.}\\\toprule
+\textbf{quantity} & \textbf{value and place} \\\midrule
+\endfirsthead\toprule
+\textbf{quantity} & \textbf{value and place} \\\midrule
+\endhead\bottomrule\endfoot
+{}generic background & gmn/1 in m2\_branes.erl, at x¹, x² = 3/7, 5/9 \\
+{}point and multipliers & \ensuremath{\tau}, \ensuremath{\sigma}¹, \ensuremath{\sigma}² = 1/2, 2/3, 1/4; \ensuremath{\lambda}\ensuremath{^{0}}, \ensuremath{\lambda}¹, \ensuremath{\lambda}² are linear functions: q0/0, lv/1 \\
+{}fields & polynomials of second degree: xf/1 \\
+{}blocks (q, s), \ensuremath{\alpha}, i & polynomials: bl/1; constants C, C(q), C(s) = 3/2, 4/5, 2/3: k3/0 \\
+{}string with tension & \ensuremath{\lambda}\ensuremath{^{0}}, T = 2/3, 1/8: integrands/1 \\
+{}matrix example & rows (2 + t, t²/2) and (t²/2, 3 \ensuremath{-} t/3), t from 0 to 1: ordered/0 \\
+{}solitonic brane & d, d = 3, 4; k = 5/3; r = 7/4; constants ce/0 \\
+{}5-brane & E, C\ensuremath{^{9}}, k\ensuremath{_{6}} = 19/10, 7/10, 3; r\ensuremath{_{0}}, r = 4/5, 13/10: fivebrane/1 \\
+{}precision & 150 bits for the integrals (P), 400 bits for the formulas (W), in bz.erl \\
+{}agreement & relative difference below 1e-30 for closed forms, 1e-6 for coefficients of \ensuremath{\epsilon}: row and erow in bz.erl \\
+\end{longtable}}
+Files without a folder are in comparison/bozhilov. Other values can be put in; they must be exact, for example \{3, 10\} for 3/10.
+
+
+\subsection{Reading the output}
+
+Each line has the equation, the quantity, the printed form's value, the reference value and the verdict, with the relative difference in brackets. If the printed form differs, the value of the corrected form and its verdict follow. For example (shortened):
+
+
+{\footnotesize\begin{verbatim}
+(27) 5-brane: tau(r) - tau_0 -1.208830083 0.5240138474 DIFFERS
+       corrected 0.5240138474 agrees
+\end{verbatim}}
+
+
+\subsection{The Lean 4 certificates}
+
+{\footnotesize\begin{verbatim}
+docker build -t lean-check ../erlang-lean4/docker
+LEAN_CHECK_SRC=../erlang-lean4 \
+  sh examples/lean/certify_all.sh \
+  null_branes.lean
+\end{verbatim}}
+
+
+The image takes 15 to 30 minutes to build the first time. The check takes one to two minutes. LEAN\_CHECK\_SRC is the folder of erlang-lean4; LEAN\_CHECK\_MEMORY (8g) is the memory limit. Every theorem must be reported as valid, and the last line must say that all certificates are valid. The script writes the verdicts to examples/lean/results/certificates-DATE.txt and overwrites a file of that name. Our output is in comparison/bozhilov/results/lean.txt.
+
+
+A valid verdict means that Lean accepts the proof of the statement in the file. Whether the statement is the formula of the paper has to be judged by reading it; the comment before each theorem names its equation.
+
+
+\subsection{Versions}
+{\small\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.360\textwidth}>{\raggedright\arraybackslash}p{0.520\textwidth}@{}}
+\caption{What our run used.}\\\toprule
+\textbf{program} & \textbf{version} \\\midrule
+\endfirsthead\toprule
+\textbf{program} & \textbf{version} \\\midrule
+\endhead\bottomrule\endfoot
+{}PQCF & the change that adds this report, with the kernel pq\_mpk \\
+{}Erlang/OTP, Rust & 27, 1.90.0 \\
+{}erlang-lean4 & commit 43fd20e \\
+{}Lean, Mathlib & 4.36.0, commit fc4f59e of Mathlib \\
+{}machine & aarch64, 20 cores, of which at most 6 were used \\
+\end{longtable}}
+The program, the formulas and the full output are in the folder comparison/bozhilov \cite{p16}.
+
+
+\section{Conclusion}
+The reduction, the first integrals and the solution (24) for many dimensions are right, and so are the coordinates of the explicit 5-brane solution. The solution (25) needs a sign for h \ensuremath{<} 0. The constant in the time of the 5-brane is wrong, and we give a simpler form. The exponential for y(\ensuremath{\alpha}) needs matrices that commute.
+
+
+\begin{thebibliography}{99}\small
+\bibitem{p1} P. Bozhilov. Null Branes in String Theory Backgrounds. Phys.Rev. D62 (2000) 105001. \href{https://arxiv.org/abs/hep-th/9911210}{arXiv:hep-th/9911210}.
+\bibitem{p2} J. Isberg, U. Lindström, B. Sundborg, G. Theodoridis. Classical and Quantized Tensionless Strings. Nucl.Phys. B411 (1994) 122-156. \href{https://arxiv.org/abs/hep-th/9307108}{arXiv:hep-th/9307108}.
+\bibitem{p3} P. Saltsidis. Tensionless p-branes with manifest conformal invariance. Phys.Lett. B401 (1997) 21-29. \href{https://arxiv.org/abs/hep-th/9702081}{arXiv:hep-th/9702081}.
+\bibitem{p4} P. Bozhilov. Tensionless branes and the null string critical dimension. Mod. Phys. Lett. A13, 2571 (1998). \href{https://arxiv.org/abs/hep-th/9711136}{arXiv:hep-th/9711136}.
+\bibitem{p5} P. Bozhilov. N=1, D=10 Tensionless Superbranes I. Phys.Lett. B440 (1998) 35-42. \href{https://arxiv.org/abs/hep-th/9806134}{arXiv:hep-th/9806134}.
+\bibitem{p6} P. Bozhilov. N=1, D=10 Tensionless Superbranes II. Phys.Lett. B454 (1999) 27-30. \href{https://arxiv.org/abs/hep-th/9901153}{arXiv:hep-th/9901153}.
+\bibitem{p7} P. Bozhilov. D=10 Chiral Tensionless Super p-Branes. Mod.Phys.Lett. A14 (1999) 1335-1347. \href{https://arxiv.org/abs/hep-th/9901160}{arXiv:hep-th/9901160}.
+\bibitem{p8} P. Bozhilov. Null Branes in Curved Backgrounds. Phys.Rev. D60 (1999) 125011. \href{https://arxiv.org/abs/hep-th/9904208}{arXiv:hep-th/9904208}.
+\bibitem{p9} P. Bozhilov, B. Dimitrov. Null Strings and Membranes in Demianski-Newman Background. Phys.Lett. B472 (2000) 54-58. \href{https://arxiv.org/abs/hep-th/9909092}{arXiv:hep-th/9909092}.
+\bibitem{p10} M. J. Duff, R. R. Khuri, J. X. Lu. String Solitons. Phys. Rept. 259, 213 (1995). \href{https://arxiv.org/abs/hep-th/9412184}{arXiv:hep-th/9412184}.
+\bibitem{p11} S. N. Roshchupkin, A. A. Zheltukhin. On a Possibility of Membrane Cosmology (1996). \href{https://arxiv.org/abs/hep-th/9607119}{arXiv:hep-th/9607119}.
+\bibitem{p12} Quanterall. PQCF, exact and numerical calculation in Erlang and Rust. \href{https://github.com/quanterall/pqcf}{github.com/quanterall/pqcf}.
+\bibitem{p13} L. de Moura, S. Ullrich. The Lean 4 theorem prover and programming language. Automated Deduction, CADE 28, 625 (2021). \href{https://doi.org/10.1007/978-3-030-79876-5\_37}{doi:10.1007/978-3-030-79876-5\_37}.
+\bibitem{p14} The mathlib Community. The Lean mathematical library. Proc. 9th ACM SIGPLAN Int. Conf. on Certified Programs and Proofs, 367 (2020). \href{https://doi.org/10.1145/3372885.3373824}{doi:10.1145/3372885.3373824}.
+\bibitem{p15} Quanterall. lean-check: Lean 4 proof checking for Erlang/OTP. \href{https://github.com/quanterall/erlang-lean4}{github.com/quanterall/erlang-lean4}.
+\bibitem{p16} Quanterall. PQCF's checks of P. Bozhilov's papers: programs, formulas and output. \href{https://github.com/quanterall/pqcf/blob/main/comparison/bozhilov/README.md}{comparison/bozhilov}.
+\end{thebibliography}
+\end{document}

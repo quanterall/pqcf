@@ -3,7 +3,7 @@
 -module(probe_strings).
 -export([ids/0, run/2]).
 -export([gg/3, up/2, gammas/1, nm/2, lift/1, ya/1, ix/0, nth/2, fld/1, dv/3]).           % also for strings_b.erl
--export([action/1, ansatz/1, particle/1, diagonal/1, solution/1, kasner/1, cp/0, v0/0, w0/0, am/0, pr/0]).    % also for strings_d.erl
+-export([action/1, ansatz/1, particle/1, particle/2, diagonal/1, solution/1, solution/2, kasner/1, cp/0, v0/0, w0/0, am/0, pr/0]).    % also for strings_d.erl
 -import(bz, [f/1, a/2, s/2, m/2, m/1, sum/1, d/2, r/1, n/1, sq/1, ip/2, ev/2, q/6, grad/3, row/4, row/5, erow/4]).
 -import(m2_branes, [gmn/1, tens/1, cramer/2, add/2, sc/2, e/2, df/1, pt/0, mg/1, g/2]).
 ids() -> ["hep-th/0008006"].
@@ -80,8 +80,9 @@ ve(Y, V, {Lz, _, T}) -> Vl = lift(ya(V)), G = gmn(Y), M3 = [lists:sublist(R, 3) 
 accel(Y, V, Pr) -> W = ya(w0()), F = fun(H) -> lists:sublist(ve(add(Y, add(sc(H, V), sc(d(sq(H), 2), W))), lift(add(V, sc(H, W))), Pr), 3) end, [df(fun(H) -> nth(I, F(H)) end) || I <- [1, 2, 3]] ++ W.
 env3(Y, Pr) -> mg([tens(Y), par(Pr), nm("Cp", cp()), nm("Am", am())]).
 hh(E, Y, Pr) -> N = env3(Y, Pr), H = fun(K) -> E("h_" ++ K, N) end, {H("a1b1"), H("a1b2"), H("a2b2"), E("V", N)}.
-particle(E) ->
-    Y = pt(), {Lz, L1, T} = Pr = pr(), W = m([2, Lz, T]), C = cp(), Va = ya(v0()), Wa = ya(w0()), At = fun(H) -> add(Y, add(sc(H, Va), sc(d(sq(H), 2), Wa))) end, Vt = fun(H) -> add(Va, sc(H, Wa)) end,
+particle(E) -> particle(E, pr()).
+particle(E, {Lz, L1, T} = Pr) ->
+    Y = pt(), W = m([2, Lz, T]), C = cp(), Va = ya(v0()), Wa = ya(w0()), At = fun(H) -> add(Y, add(sc(H, Va), sc(d(sq(H), 2), Wa))) end, Vt = fun(H) -> add(Va, sc(H, Wa)) end,
     %% 2 l0 times the Euler-Lagrange expression along a path: velocities U(H), at the ansatz
     El = fun(U, K) -> P = fun(H) -> half(fun(Q) -> lag(At(H), add(add(U(H), sc(a(L1, W), C)), sc(Q, e(K, 5))), C, Pr) end) end, X0 = add(U(f(0)), sc(a(L1, W), C)),
         m([2, Lz, s(df(P), case K > 3 of true -> df(fun(H) -> lag(add(Y, sc(H, e(K - 3, 2))), X0, C, Pr) end); false -> 0 end)]) end,
@@ -112,8 +113,9 @@ diagonal(E) ->
     [row("(emat)", "equation of motion for diagonal h_ab, a = 1", E("emat_a1", N), m([H1, V1, El]))].
 
 %%% (18): y^2 fixed. The derivatives by X^1 of the solution against the velocities from the first integrals and the constraint
-solution(E) ->
-    Y = pt(), {Lz, _, T} = Pr = pr(), W = m([2, Lz, T]), {H11, _, _, V} = hh(E, Y, Pr), Yd = r(n(d(V, H11))), Vs = ve(Y, lift([Yd, f(0)]), Pr), N = mg([env3(Y, Pr), #{"h_11" => H11, "Vv" => V}]),
+solution(E) -> solution(E, pr()).
+solution(E, {Lz, _, T} = Pr) ->
+    Y = pt(), W = m([2, Lz, T]), {H11, _, _, V} = hh(E, Y, Pr), Yd = r(n(d(V, H11))), Vs = ve(Y, lift([Yd, f(0)]), Pr), N = mg([env3(Y, Pr), #{"h_11" => H11, "Vv" => V}]),
     [row("(esec)", "dX^" ++ [I] ++ "/dX^A at fixed lambda^1 tau + sigma", n(E("X_mu" ++ [I], N)), d(a(nth(K, Vs), m(W, nth(K, cp()))), Yd)) || {I, K} <- [{$0, 1}, {$3, 2}, {$4, 3}]] ++
     [row("(esec)", "dtau/dX^A", E("tau", N), d(1, Yd)), row("(esec)", "the constraint on this solution", f(0), gg(Y, Vs, Vs))].
 

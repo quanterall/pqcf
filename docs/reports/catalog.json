@@ -1303,6 +1303,34 @@
     "note": "Preprint. Calculated with PQCF; the text was written by an AI system from the calculations and is not yet reviewed by a specialist"
   },
   {
+    "id": "arXiv_hep-th_0108162_exact_branes",
+    "title": "Exact brane solutions in curved backgrounds, recalculated and checked with Lean 4: the formulas of hep-th/0108162",
+    "authors": "Quanterall",
+    "date": "2026-12-28",
+    "kind": "Reproduction",
+    "source": {
+      "cite": "P. Bozhilov. Exact Brane Solutions in Curved Backgrounds (2001).",
+      "url": "https://arxiv.org/abs/hep-th/0108162"
+    },
+    "file": "strings/arXiv_hep-th_0108162_exact_branes.pdf",
+    "pages": 6,
+    "abstract": "We recalculate the exact solutions for null branes and strings in curved backgrounds that Bozhilov reviewed and extended in a talk. The reference values are computed in PQCF from the Lagrangians, the metrics and numerical integrals. Of 74 formulas compared, 68 agree with the paper, among them the constraint algebra, the BRST charge, the solutions with isometries and the new solution for a string with tension in the Kerr metric. Five others have corrected forms that agree: the position of an index in the equation of motion, a factor in a constraint and the sign of a series for the Kasner metric. We also find that a fixed angle in the Kerr metric is possible only for special values. The central steps are also proved in Lean 4.",
+    "keywords": [
+      "null branes",
+      "string theory",
+      "exact solutions",
+      "Kasner metric",
+      "Kerr metric",
+      "BRST charge",
+      "isometries",
+      "PQCF",
+      "Rust",
+      "Lean 4",
+      "reproduction"
+    ],
+    "note": "Preprint. Calculated with PQCF; the text was written by an AI system from the calculations and is not yet reviewed by a specialist"
+  },
+  {
     "id": "arXiv_hep-th_0111103_open_string_fields",
     "title": "Exact string solutions and the open string on a D-brane in non-constant fields, recalculated and checked with Lean 4: the formulas of hep-th/0111103",
     "authors": "Quanterall",
@@ -1595,6 +1623,88 @@
       "Lean 4",
       "reproduction",
       "giant magnons"
+    ],
+    "note": "Preprint. Calculated with PQCF; the text was written by an AI system from the calculations and is not yet reviewed by a specialist"
+  },
+  {
+    "id": "arXiv_hep-th_9904208_null_branes_curved",
+    "title": "Null branes in curved backgrounds, recalculated and checked with Lean 4: the formulas of hep-th/9904208",
+    "authors": "Quanterall",
+    "date": "2026-12-28",
+    "kind": "Reproduction",
+    "source": {
+      "cite": "P. Bozhilov. Null Branes in Curved Backgrounds. Phys.Rev. D60 (1999) 125011.",
+      "url": "https://arxiv.org/abs/hep-th/9904208"
+    },
+    "file": "strings/arXiv_hep-th_9904208_null_branes_curved.pdf",
+    "pages": 6,
+    "abstract": "We recalculate the classical theory of null branes in curved backgrounds, and the exact solutions for a null membrane in five spacetimes, published by Bozhilov. The reference values are computed in PQCF from the Lagrangian and the metrics. Of 95 formulas compared, 84 agree with the paper, among them the constraint algebra, the BRST charge and all first integrals. Ten others have corrected forms that agree: the integrals for two coordinates have the wrong sign relative to τ, except for Taub-NUT spacetime. We also find that the solutions with constant θ hold only for special angles, and list them. The central steps are also proved in Lean 4.",
+    "keywords": [
+      "null branes",
+      "tensionless strings",
+      "constraint algebra",
+      "BRST charge",
+      "Kerr metric",
+      "Taub-NUT metric",
+      "exact solutions",
+      "PQCF",
+      "Rust",
+      "Lean 4",
+      "reproduction"
+    ],
+    "note": "Preprint. Calculated with PQCF; the text was written by an AI system from the calculations and is not yet reviewed by a specialist"
+  },
+  {
+    "id": "arXiv_hep-th_9909092_demianski_newman",
+    "title": "Null strings and membranes in the Demianski-Newman background, recalculated and checked with Lean 4: the formulas of hep-th/9909092",
+    "authors": "Quanterall",
+    "date": "2026-12-28",
+    "kind": "Reproduction",
+    "source": {
+      "cite": "P. Bozhilov, B. Dimitrov. Null Strings and Membranes in Demianski-Newman Background. Phys.Lett. B472 (2000) 54-58.",
+      "url": "https://arxiv.org/abs/hep-th/9909092"
+    },
+    "file": "strings/arXiv_hep-th_9909092_demianski_newman.pdf",
+    "pages": 5,
+    "abstract": "We recalculate the solutions for null strings and membranes in the Demianski-Newman background, published by Bozhilov and Dimitrov. The reference values are computed in PQCF from the Lagrangian and the metric. Of 37 formulas compared, 33 agree with the paper, among them the equations of motion, the constraint algebra and the first integrals. The metric has a misprint: with l² in place of l in one term, its Ricci tensor vanishes, and as printed it does not. In the final integrals, those for t and φ have the wrong sign relative to τ. We also find that the solutions with constant θ hold only for special angles. The central steps are also proved in Lean 4.",
+    "keywords": [
+      "null strings",
+      "null membranes",
+      "Demianski-Newman metric",
+      "NUT parameter",
+      "Kerr metric",
+      "constraint algebra",
+      "PQCF",
+      "Rust",
+      "Lean 4",
+      "reproduction"
+    ],
+    "note": "Preprint. Calculated with PQCF; the text was written by an AI system from the calculations and is not yet reviewed by a specialist"
+  },
+  {
+    "id": "arXiv_hep-th_9911210_null_branes_strings",
+    "title": "Null branes in string theory backgrounds, recalculated and checked with Lean 4: the formulas of hep-th/9911210",
+    "authors": "Quanterall",
+    "date": "2026-12-28",
+    "kind": "Reproduction",
+    "source": {
+      "cite": "P. Bozhilov. Null Branes in String Theory Backgrounds. Phys.Rev. D62 (2000) 105001.",
+      "url": "https://arxiv.org/abs/hep-th/9911210"
+    },
+    "file": "strings/arXiv_hep-th_9911210_null_branes_strings.pdf",
+    "pages": 6,
+    "abstract": "We recalculate the exact solutions for null branes in string theory backgrounds, published by Bozhilov. The reference values are computed in PQCF from the Lagrangian, the conserved momenta and numerical integrals. Of 40 formulas compared, 36 agree with the paper, among them the reduction with isometries, the general solution for many dimensions and the brane coordinates in the field of a 5-brane. Three others have corrected forms that agree: a sign in the solution for few dimensions when h is negative, and the constant in the time of the 5-brane solution, for which we give a simpler expression. A formula with a matrix exponential holds only if the matrices commute. The central steps are also proved in Lean 4.",
+    "keywords": [
+      "null branes",
+      "tensionless branes",
+      "solitonic 5-brane",
+      "Appell functions",
+      "exact solutions",
+      "isometries",
+      "PQCF",
+      "Rust",
+      "Lean 4",
+      "reproduction"
     ],
     "note": "Preprint. Calculated with PQCF; the text was written by an AI system from the calculations and is not yet reviewed by a specialist"
   }
