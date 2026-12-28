@@ -1,6 +1,6 @@
 %% Finite-size giant magnons and their dispersion relations: arXiv:1005.2508 (S3 with twisted boundary conditions; its constant Lambda is 1/2), 1106.3686
 %% (gamma-deformed RP3 in CP3), 0810.2079 (CP3, with the Luescher term), 1711.09252 (Schroedinger space). Printed formulas from
-%% formulas/ID.config; reference: Virasoro constraints, momentum densities from the metric, and their integrals.
+%% formulas.config in the folder of the paper; reference: Virasoro constraints, momentum densities from the metric, and their integrals.
 %% Units: alpha = 1, beta = -v, the frequency of the large angular momentum is 1 (0810.2079: kappa = 2 w; 1711.09252: omega = 1).
 -module(magnons_fs).
 -export([ids/0, run/2, solve/4]).

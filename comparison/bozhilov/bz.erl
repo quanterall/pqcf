@@ -1,5 +1,5 @@
 %% Shared by the checks of P. Bozhilov's papers: arithmetic at ?W bits, the evaluation of a formula read from the
-%% paper's LaTeX (formulas/ID.config, made by extract.py), the giant magnons' roots, charges and moments, the solution
+%% paper's LaTeX (formulas.config in the folder of the paper, made by extract.py), the giant magnons' roots, charges and moments, the solution
 %% of the conditions on (v, u, W, K), and the table of results.
 -module(bz).
 -compile([export_all, nowarn_export_all]).
@@ -53,7 +53,7 @@ q(T, X, Env, Lo, Hi, Br) -> pq_mpk:integrate(T, X, Env, f(Lo), f(Hi), Br, ?P, ?R
 
 %%% formulas from the LaTeX
 load(Dir, Id) ->
-    {ok, L} = file:consult(filename:join([Dir, "formulas", Id ++ ".config"])),
+    [F0] = filelib:wildcard(filename:join([Dir, "../../docs/reports/strings", "arXiv_" ++ Id ++ "_*", "formulas.config"])), {ok, L} = file:consult(F0),
     T = maps:from_list([{N, A} || {N, _Tex, A} <- L]), case get(instead) of undefined -> T; F -> F(T) end.       % thesis.erl puts the formulas of another text here
 %% in Rust (pq_mpk); Gamma, Legendre's polynomials, Appell's F1 and inverse sines, which the kernel does not have, first, as numbers
 ev(T, E) -> pq_mpk:eval(prep(T, E), E, ?W, ?RUST).

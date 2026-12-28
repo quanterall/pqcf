@@ -2,7 +2,7 @@
 
 C. Ahn and P. Bozhilov, [arXiv:1712.04816](https://arxiv.org/abs/1712.04816), v2. Each closed form and each finite-size
 expansion is compared with its defining worldsheet integral (`pq_quad`, `pq_mp`). The report, with the corrected formulas:
-[docs/reports/strings/arXiv_1712.04816_HHL.md](../../docs/reports/strings/arXiv_1712.04816_HHL.md).
+[docs/reports/strings/arXiv_1712.04816_HHL](../../docs/reports/strings/arXiv_1712.04816_HHL).
 
 ```sh
 docker build -t pqcf-dev . && sh comparison/hhl/run.sh > hhl.txt            # about 35 s after the build

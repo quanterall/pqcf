@@ -1,4 +1,4 @@
-%% The thesis 1507.06762 repeats the papers [1] to [30] of its list. Every program of these papers runs again, with the formulas as the thesis prints them (formulas/1507.06762.config, names "ID name").
+%% The thesis 1507.06762 repeats the papers [1] to [30] of its list. Every program of these papers runs again, with the formulas as the thesis prints them (formulas.config in its folder, names "ID name").
 %% Only rows that test formulas of the thesis are kept. select/2 finds them: a row is kept if it changes when the formulas of the thesis are disturbed, and does not change when all others are.
 %% The kept rows are listed in thesis_rows.config:  escript comparison/bozhilov/thesis_rows.escript [ID ...]
 -module(thesis).
