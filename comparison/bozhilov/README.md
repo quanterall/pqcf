@@ -8,7 +8,7 @@ at 400 bits. The reports, with the corrected formulas, are in [docs/reports/stri
 docker build -t pqcf-dev . && sh comparison/bozhilov/run.sh > out.txt               # all papers, about five minutes after the build
 sh comparison/bozhilov/run.sh 1212.3485                                             # one paper
 rebar3 compile && escript comparison/bozhilov/check.escript 1212.3485               # without Docker; needs Rust
-LEAN_CHECK_SRC=../erlang-lean4 sh examples/lean/certify_all.sh magnon_algebra.lean magnon_primary1.lean magnon_levels.lean magnon_eta.lean magnon_dispersion.lean string_reductions.lean magnon_spikes.lean membranes.lean spin_chains.lean g2_branes.lean m2_branes.lean wzw_strings.lean bfield_strings.lean duality_strings.lean open_strings.lean null_branes.lean superbranes.lean
+LEAN_CHECK_SRC=../erlang-lean4 sh examples/lean/certify_all.sh magnon_algebra.lean magnon_primary1.lean magnon_levels.lean magnon_eta.lean magnon_dispersion.lean string_reductions.lean magnon_spikes.lean membranes.lean spin_chains.lean g2_branes.lean m2_branes.lean wzw_strings.lean bfield_strings.lean duality_strings.lean open_strings.lean null_branes.lean superbranes.lean probe_branes.lean
 ```
 
 | paper | comparisons | agree as printed | corrected |
@@ -60,9 +60,11 @@ LEAN_CHECK_SRC=../erlang-lean4 sh examples/lean/certify_all.sh magnon_algebra.le
 | [hep-th/9806134](https://arxiv.org/abs/hep-th/9806134) | 70 | 61 | σᵃσᵇ for σᵃᵇ in one bracket, in Ω and in two ghost parts; two signs that do not fit the Appendix |
 | [hep-th/9901153](https://arxiv.org/abs/hep-th/9901153) | 39 | 39 | none |
 | [hep-th/9901160](https://arxiv.org/abs/hep-th/9901160) | 104 | 95 | as in hep-th/9806134 |
+| [hep-th/0211181](https://arxiv.org/abs/hep-th/0211181) | 116 | 112 | D-brane action: det(Gᵢⱼ + 𝓕ᵢⱼ) for det Gᵢⱼ (2.12), and in all formulas that follow; the sign of the term with κ and b in the energy and potential of the linear gauge |
+| [hep-th/0206253](https://arxiv.org/abs/hep-th/0206253) | 45 | 43 | the same determinant |
 
 - `check.escript` runs the program of each family of papers: `hhl_ads5.erl` for the first six, `eta_magnons.erl` for the next four,
-  `magnons_fs.erl` for the four after them, `nr_strings.erl` for the three after them, `magnons_spikes.erl` for the four after them, `membranes.erl` for the four after them, `chains.erl` for the two after them, `g2_branes.erl` for the two after them, `m2_branes.erl` for the two after them, `wzw.erl` for 1204.1322, `probe_strings.erl` for hep-th/0008006, `strings_d.erl` for hep-th/0103154, `strings_b.erl` for hep-th/0503026, `duality.erl` for hep-th/0307113 and hep-th/0308087, `open_strings.erl` for hep-th/0111103 and hep-th/0312093, `null_branes.erl` for the four after them, `nullquant.erl` for hep-th/9711136 and `superbranes.erl` for the last three, both with the exact algebra of `superalg.erl` (`pq_grass`); `bz.erl` has the shared parts.
+  `magnons_fs.erl` for the four after them, `nr_strings.erl` for the three after them, `magnons_spikes.erl` for the four after them, `membranes.erl` for the four after them, `chains.erl` for the two after them, `g2_branes.erl` for the two after them, `m2_branes.erl` for the two after them, `wzw.erl` for 1204.1322, `probe_strings.erl` for hep-th/0008006, `strings_d.erl` for hep-th/0103154, `strings_b.erl` for hep-th/0503026, `duality.erl` for hep-th/0307113 and hep-th/0308087, `open_strings.erl` for hep-th/0111103 and hep-th/0312093, `null_branes.erl` for the four after them, `nullquant.erl` for hep-th/9711136 and `superbranes.erl` for the three after it, both with the exact algebra of `superalg.erl` (`pq_grass`), `probe_branes.erl` for the last two; `bz.erl` has the shared parts.
 - `formulas/ID.config`: the formulas, as LaTeX and as `pq_mpk` trees. `extract.py` makes them from the sources with `rules/`,
   which names the place of each formula and the small changes made to read it; `einstein.py` writes out sums over repeated indices. `labels.config` has the printed equation numbers.
 - `results/ID.txt`: the output, with `_` for the `/` in old identifiers; `results/lean.txt`: lean-check's verdicts.
