@@ -17,6 +17,7 @@ pub mod fockstate;
 pub mod gaussian;
 pub mod gbs;
 pub mod gpu;
+pub mod grass;
 pub mod hcount;
 pub mod hafnian;
 pub mod mesh;
@@ -2116,6 +2117,59 @@ fn mp_integrate<'a>(
         let q = mpreal::Quad { prog: &prog, slots, p, max_level, threads: o.threads, cancel: &cancel };
         mp_out(env, q.integrate(&pts))
     }))
+}
+
+/// An element of a Grassmann algebra (grass.rs; pq_grass).
+pub struct GrassRes(grass::Grass);
+
+#[rustler::resource_impl]
+impl rustler::Resource for GrassRes {}
+
+type RawGrass = (u64, rustler::BigInt, rustler::BigInt);
+
+/// grass_new(Degree, Denominator, [{Key, Re, Im}]) -> Resource: equal keys are summed
+#[rustler::nif(schedule = "DirtyCpu")]
+fn grass_new(deg: u32, den: rustler::BigInt, terms: Vec<RawGrass>) -> NifResult<ResourceArc<GrassRes>> {
+    if deg > grass::MAX_DEG || den == rustler::BigInt::from(0) {
+        return Err(rustler::Error::BadArg);
+    }
+    Ok(ResourceArc::new(GrassRes(grass::Grass::new(deg, den, terms))))
+}
+
+/// grass_terms(A) -> {Degree, Denominator, [{Key, Re, Im}]}, sorted by the key
+#[rustler::nif(schedule = "DirtyCpu")]
+fn grass_terms(a: ResourceArc<GrassRes>) -> (u32, rustler::BigInt, Vec<RawGrass>) {
+    (a.0.deg, a.0.den.clone(), a.0.terms.clone())
+}
+
+#[rustler::nif]
+fn grass_is_zero(a: ResourceArc<GrassRes>) -> bool {
+    a.0.terms.is_empty()
+}
+
+/// grass_dot(As, Bs) -> Resource: the sum of the products A_i B_i
+#[rustler::nif(schedule = "DirtyCpu")]
+fn grass_dot(a: Vec<ResourceArc<GrassRes>>, b: Vec<ResourceArc<GrassRes>>) -> NifResult<ResourceArc<GrassRes>> {
+    if a.len() != b.len() {
+        return Err(rustler::Error::BadArg);
+    }
+    let pairs: Vec<_> = a.iter().zip(&b).map(|(x, y)| (&x.0, &y.0)).collect();
+    Ok(ResourceArc::new(GrassRes(grass::dot(&pairs))))
+}
+
+/// grass_diff(A, J) -> Resource: the derivative by the commuting variable J = 1 .. 4
+#[rustler::nif(schedule = "DirtyCpu")]
+fn grass_diff(a: ResourceArc<GrassRes>, j: u32) -> NifResult<ResourceArc<GrassRes>> {
+    if !(1..=4).contains(&j) {
+        return Err(rustler::Error::BadArg);
+    }
+    Ok(ResourceArc::new(GrassRes(a.0.diff(j))))
+}
+
+/// grass_part(A, Mask, Right) -> Resource: the coefficient of the product of the generators in Mask
+#[rustler::nif(schedule = "DirtyCpu")]
+fn grass_part(a: ResourceArc<GrassRes>, gens: u64, right: bool) -> ResourceArc<GrassRes> {
+    ResourceArc::new(GrassRes(a.0.part(gens, right)))
 }
 
 rustler::init!("pq_nif");
