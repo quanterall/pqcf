@@ -24,3 +24,17 @@ nu_dis.lean: valid in 5828 ms
   PqcfNuDis.scheme valid
 
 summary: 1 of 1 certificates valid
+
+dy_cc.lean: valid in 5030 ms
+  PqcfDyCc.splitting valid
+  PqcfDyCc.printed_pole valid
+  PqcfDyCc.charges valid
+  PqcfDyCc.averages valid
+  PqcfDyCc.resonant_logarithm valid
+  PqcfDyCc.soft_limit valid
+  PqcfDyCc.classical_current valid
+  PqcfDyCc.other_sign valid
+  PqcfDyCc.lowest_order valid
+  PqcfDyCc.table_two valid
+
+summary: 1 of 1 certificates valid
