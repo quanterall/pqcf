@@ -1260,7 +1260,7 @@
     },
     "file": "strings/arXiv_1507.06762_thesis/arXiv_1507.06762_thesis.pdf",
     "pages": 8,
-    "abstract": "We recalculate the formulas of the thesis of Bozhilov, which collects the results of 30 papers. Of its 1001 displayed equations, 947 stand word for word in the papers. For 811 formulas read from the thesis, we make 946 comparisons with reference values computed in PQCF: 838 agree as printed. For 101 of the other 108, a corrected form agrees. The differences are those of the papers, and the thesis repeats them. One example, a D-string at a fixed radius of AdS₅, is not a solution. One misprint is corrected in the thesis: a factor 1/2 in the relation between the angles of a magnon in a TsT-transformed background. But the new form requires another value of a constant than a formula next to it. This is the only new difference. The step and the conditions for fixed coordinates are proved in Lean 4.",
+    "abstract": "We recalculate the formulas of the thesis of Bozhilov, which collects the results of 30 papers. Of its 1001 displayed equations, 947 stand word for word in the papers. For 811 formulas read from the thesis, we make 975 comparisons with reference values computed in PQCF: 854 agree as printed. For 101 of the other 121, a corrected form agrees. The differences are those of the papers, and the thesis repeats them. Many angles that are kept constant are not free, and one example, a D-string at a fixed radius of AdS₅, is not a solution. One misprint is corrected in the thesis: a factor 1/2 in the relation between the angles of a magnon in a TsT-transformed background. But the new form requires another value of a constant than a formula next to it. This is the only new difference. The step and the conditions for fixed coordinates are proved in Lean 4.",
     "keywords": [
       "p-branes",
       "D-branes",
@@ -1748,8 +1748,8 @@
       "url": "https://arxiv.org/abs/hep-th/0511253"
     },
     "file": "strings/arXiv_hep-th_0511253_membranes_g2/arXiv_hep-th_0511253_membranes_g2.pdf",
-    "pages": 8,
-    "abstract": "We recalculate the exact rotating membranes on a manifold of G₂ holonomy and their energy-charge relations, published by Bozhilov. The reference values are computed in PQCF from the metric, the constraints and integrals over the radius. Of 173 formulas compared, 146 agree with the paper. This includes the exact solutions, apart from two misprints, all exact momenta and the relations (4.11), (4.19), (4.27) and (4.48). Two results change in kind. In (4.34) the term next to the leading one is positive, not negative. In (4.40) to (4.43) the difference E − K grows as ln K and is not constant. The central steps are also proved in Lean 4.",
+    "pages": 9,
+    "abstract": "We recalculate the exact rotating membranes on a manifold of G₂ holonomy and their energy-charge relations, published by Bozhilov. The reference values are computed in PQCF from the metric, the constraints and integrals over the radius. Of 181 comparisons, 152 agree with the paper. This includes the exact solutions, apart from two misprints, all exact momenta and the relations (4.11), (4.19), (4.27) and (4.48). Two results change in kind. In (4.34) the term next to the leading one is positive, not negative. In (4.40) to (4.43) the difference E − K grows as ln K and is not constant. The fifth and sixth membrane satisfy the constraints but not the equations of motion of the constant angles θ and θ*. The central steps are also proved in Lean 4.",
     "keywords": [
       "M-theory",
       "G2 holonomy",
@@ -1775,8 +1775,8 @@
       "url": "https://arxiv.org/abs/hep-th/0605157"
     },
     "file": "strings/arXiv_hep-th_0605157_strings_d2_branes_g2/arXiv_hep-th_0605157_strings_d2_branes_g2.pdf",
-    "pages": 7,
-    "abstract": "We recalculate the rotating strings and D2-branes in the type IIA reduction of M-theory on a G₂ manifold, published by Bozhilov. The reference values are computed in PQCF from the ten-dimensional metric, the constraints and integrals over the radius. Of 103 formulas compared, 89 agree with the paper, among them all leading energy-charge relations of the strings and those of the D2-branes wound on the angles. The limit of the energy of the first D2-brane has the factor 2/3 in place of 2√3. As a result, 2³/3⁵ must be 2³·3 in (5.8), (5.22) and their analogue. The central steps are also proved in Lean 4.",
+    "pages": 8,
+    "abstract": "We recalculate the rotating strings and D2-branes in the type IIA reduction of M-theory on a G₂ manifold, published by Bozhilov. The reference values are computed in PQCF from the ten-dimensional metric, the constraints and integrals over the radius. Of 128 comparisons, 101 agree with the paper, among them all leading energy-charge relations of the strings and those of the D2-branes wound on the angles. The limit of the energy of the first D2-brane has the factor 2/3 in place of 2√3. As a result, 2³/3⁵ must be 2³·3 in (5.8), (5.22) and their analogue. The angles that the paper keeps constant are not free: their own equations of motion allow only special values, mostly multiples of π/2. The central steps are also proved in Lean 4.",
     "keywords": [
       "M-theory",
       "G2 holonomy",

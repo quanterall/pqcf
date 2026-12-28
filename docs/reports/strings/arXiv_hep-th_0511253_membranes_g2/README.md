@@ -20,6 +20,6 @@ diff out.txt docs/reports/strings/arXiv_hep-th_0511253_membranes_g2/results.txt 
 LEAN_CHECK_SRC=../erlang-lean4 sh examples/lean/certify_all.sh g2_branes.lean
 ```
 
-Result: 173 comparisons; printed form agrees in 146, differs in 27; of 26 corrected forms 26 agree.
+Result: 181 comparisons; printed form agrees in 152, differs in 29; of 26 corrected forms 26 agree.
 
 The report has the details, in the section "How to reproduce the results".

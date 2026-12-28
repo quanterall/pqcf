@@ -103,6 +103,31 @@ S.5          D2-brane 3: ratio of the sides                                  729
 (5.22)       D2-brane 5: ratio of the sides                                  729.0000000        1.000000000  DIFFERS  corrected 1.0000000000 agrees  (1.0e-12)
 S.5          D2-brane 6, limit: r_1                                       1.09951163e+12     1.09951163e+12  agrees  (2.1e-13)
 (5.25)       D2-brane 6: E^2(P, P_phi)                                    9.58527269e+47     9.58527269e+47  agrees  (6.3e-13)
-summary hep-th/0605157: 103 comparisons; printed form agrees in 89, differs in 14; of 14 corrected forms 14 agree
+S.4          motion: string (t1,t2): psi = 7/10                                        0       0.1197483193  DIFFERS  (1.0e+0)
+S.4          motion: string (t1,t2): psi = 0                                           0                  0  agrees  (1.0e-99)
+S.4          motion: string (t1,f2): psi = 7/10, t2 = 6/5                              0       0.1550252997  DIFFERS  (1.0e+0)
+S.4          motion: string (t1,f2): psi = 0, t2 = pi/2                                0       0.1858817628  DIFFERS  (1.0e+0)
+S.4          motion: string (t1,f2): psi = t2 = pi/2                                   0                  0  agrees  (1.0e-99)
+S.4          motion: string (f1,f2): psi = 0, t = 4/5, 6/5                             0       0.1101878793  DIFFERS  (1.0e+0)
+S.4          motion: string (f1,f2): psi = 0, t = pi/2                                 0                  0  agrees  (1.0e-99)
+S.4          motion: string (f1,f2): psi = 7/10, t -> 0                                0                  0  agrees  (1.0e-99)
+S.4          motion: string (t1,psi+f2): t2 -> 0                                       0       0.5211577787  DIFFERS  (1.0e+0)
+S.5          motion: D2-brane (t1,t2): psi = 7/10                                      0       0.4092919224  DIFFERS  (1.0e+0)
+S.5          motion: D2-brane (t1,t2): psi = 0                                         0                  0  agrees  (1.0e-99)
+S.5          motion: D2-brane (t1,f2): psi = 7/10, t2 = 6/5                            0       0.5298663336  DIFFERS  (1.0e+0)
+S.5          motion: D2-brane (t1,f2): psi = 0, t2 = pi/2                              0       0.6353317061  DIFFERS  (1.0e+0)
+S.5          motion: D2-brane (t1,f2): psi = t2 = pi/2                                 0                  0  agrees  (1.0e-99)
+S.5          motion: D2-brane (f1,f2): psi = 0, t = 4/5, 6/5                           0       0.3766149637  DIFFERS  (1.0e+0)
+S.5          motion: D2-brane (f1,f2): psi = 0, t = pi/2                               0                  0  agrees  (1.0e-99)
+S.5          motion: D2-brane (f1,f2): psi = 7/10, t -> 0                              0                  0  agrees  (1.0e-99)
+S.5          motion: D2-brane 2: psi = 7/10                                            0        29.57934058  DIFFERS  (1.0e+0)
+S.5          motion: D2-brane 2: psi = 0                                               0                  0  agrees  (1.0e-99)
+S.5          motion: D2-brane 4: psi = 0, t2 = 6/5                                     0       0.1573833237  DIFFERS  (1.0e+0)
+S.5          motion: D2-brane 4: psi = 0, t2 = pi/2                                    0                  0  agrees  (1.0e-99)
+S.5          motion: D2-brane 4: psi = 0, t2 -> 0                                      0                  0  agrees  (1.0e-99)
+S.5          motion: D2-brane 6: psi = 0, t = 6/5                                      0        84.17180953  DIFFERS  (1.0e+0)
+S.5          motion: D2-brane 6: psi = 7/10, t = pi/2                                  0        82.45013435  DIFFERS  (1.0e+0)
+S.5          motion: D2-brane 6: psi = 0, t = pi/2                                     0                  0  agrees  (1.0e-99)
+summary hep-th/0605157: 128 comparisons; printed form agrees in 101, differs in 27; of 14 corrected forms 14 agree
 
-time: 4.7 s
+time: 7.6 s

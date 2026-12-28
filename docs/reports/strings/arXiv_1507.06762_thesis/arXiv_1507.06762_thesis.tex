@@ -8,7 +8,7 @@
 \date{2026-12-28\\ \small Preprint. Calculated with PQCF; the text was written by an AI system from the calculations and is not yet reviewed by a specialist}
 \begin{document}\maketitle
 \begin{abstract}
-We recalculate the formulas of the thesis of Bozhilov \cite{p1}, which collects the results of 30 papers. Of its 1001 displayed equations, 947 stand word for word in the papers. For 811 formulas read from the thesis, we make 946 comparisons with reference values computed in PQCF: 838 agree as printed. For 101 of the other 108, a corrected form agrees. The differences are those of the papers, and the thesis repeats them. One example, a D-string at a fixed radius of AdS\ensuremath{_{5}}, is not a solution. One misprint is corrected in the thesis: a factor 1/2 in the relation between the angles of a magnon in a TsT-transformed background. But the new form requires another value of a constant than a formula next to it. This is the only new difference. The step and the conditions for fixed coordinates are proved in Lean 4.
+We recalculate the formulas of the thesis of Bozhilov \cite{p1}, which collects the results of 30 papers. Of its 1001 displayed equations, 947 stand word for word in the papers. For 811 formulas read from the thesis, we make 975 comparisons with reference values computed in PQCF: 854 agree as printed. For 101 of the other 121, a corrected form agrees. The differences are those of the papers, and the thesis repeats them. Many angles that are kept constant are not free, and one example, a D-string at a fixed radius of AdS\ensuremath{_{5}}, is not a solution. One misprint is corrected in the thesis: a factor 1/2 in the relation between the angles of a magnon in a TsT-transformed background. But the new form requires another value of a constant than a formula next to it. This is the only new difference. The step and the conditions for fixed coordinates are proved in Lean 4.
 \end{abstract}
 \noindent\textbf{Keywords:} p-branes, D-branes, AdS/CFT correspondence, giant magnons, finite-size corrections, three-point functions, G\ensuremath{_{2}} holonomy, PQCF, Rust, Lean 4, reproduction
 
@@ -44,19 +44,19 @@ A program compared the text of the thesis with the text of the papers, without s
 \textbf{The calculation runs in Rust}, in the kernel pq\_mpk of PQCF \cite{p38}. It evaluates the integrands and the printed formulas, with the elliptic and hypergeometric functions, at arbitrary precision. Erlang only organises the work.
 
 
-\textbf{The choice of comparisons.} Each program also makes comparisons that do not concern the thesis. To find those that do, every formula of the thesis was changed by a small relative amount, a different one for each formula. A comparison is kept if its result changes. Then all other formulas were changed. A comparison that also depends on them is left out. With twelve rows added by hand, there are 946 comparisons. The twelve are formulas or conditions that the programs contain themselves: five for the Lüscher term, one for a polynomial in the D2-brane solution, and six for coordinates that are kept fixed.
+\textbf{The choice of comparisons.} Each program also makes comparisons that do not concern the thesis. To find those that do, every formula of the thesis was changed by a small relative amount, a different one for each formula. A comparison is kept if its result changes. Then all other formulas were changed. A comparison that also depends on them is left out. With 41 rows added by hand, there are 975 comparisons. The 41 are formulas or conditions that the programs contain themselves: five for the Lüscher term, one for a polynomial in the D2-brane solution, and 35 for the equations of motion of coordinates that are kept fixed.
 
 
 \textbf{Lean 4} \cite{p39} is a proof assistant: its small kernel checks every step of a proof. The certificates use its library Mathlib \cite{p40} and were checked with lean-check \cite{p41}.
 
 
 \section{Results}
-838 of the 946 comparisons agree with the thesis as printed. For 101 of the other 108, a corrected form agrees. The last seven are the Ricci tensor for the metric of no. 1, five equations of motion of coordinates that are kept fixed, and one ratio of terms in (4.40) of no. 9, where the corrected relation is tested in the next rows.
+854 of the 975 comparisons agree with the thesis as printed. For 101 of the other 121, a corrected form agrees. The last 20 are the Ricci tensor for the metric of no. 1, 18 equations of motion of coordinates that are kept fixed, and one ratio of terms in (4.40) of no. 9, where the corrected relation is tested in the next rows.
 
 
 \begin{itemize}
 \item \textbf{Section 2}: 151 of 171 agree.
-\item \textbf{Section 3}: 532 of 593.
+\item \textbf{Section 3}: 548 of 622.
 \item \textbf{Section 4}: 155 of 182.
 \end{itemize}
 {\small\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.050\textwidth}>{\raggedright\arraybackslash}p{0.140\textwidth}>{\raggedright\arraybackslash}p{0.360\textwidth}>{\raggedright\arraybackslash}p{0.100\textwidth}>{\raggedright\arraybackslash}p{0.090\textwidth}>{\raggedright\arraybackslash}p{0.080\textwidth}@{}}
@@ -73,8 +73,8 @@ A program compared the text of the thesis with the text of the papers, without s
 {}6 & hep-th/0308087 & membranes, general gauges & 2 & 2 & 3 \\
 {}7 & hep-th/0309215 & M2-branes on AdS\ensuremath{_{7}} × S\ensuremath{^{4}} & 14 & 13 & 3 \\
 {}8 & hep-th/0507149 & membrane solutions & 11 & 8 & 3 \\
-{}9 & hep-th/0511253 & membranes on G\ensuremath{_{2}} manifolds & 110 & 93 & 3 \\
-{}10 & hep-th/0605157 & strings and D2-branes on G\ensuremath{_{2}} manifolds & 56 & 44 & 3 \\
+{}9 & hep-th/0511253 & membranes on G\ensuremath{_{2}} manifolds & 114 & 97 & 3 \\
+{}10 & hep-th/0605157 & strings and D2-branes on G\ensuremath{_{2}} manifolds & 81 & 56 & 3 \\
 {}11 & hep-th/0612175 & membrane magnons on AdS\ensuremath{_{4}} × S\ensuremath{^{7}} & 14 & 14 & 3 \\
 {}12 & 0704.3082 & membranes as an integrable system & 9 & 9 & 3 \\
 {}13 & 0706.1443 & membranes and spin chains & 3 & 3 & 3 \\
@@ -100,7 +100,7 @@ Papers without a difference: no. 5, no. 6, no. 11 to no. 14, no. 16, no. 23, no.
 
 
 \section{The mistakes that remain}
-All differences except one are in the papers too, and the thesis repeats them unchanged. Our reports on the papers explain each of them. The conditions for fixed coordinates in no. 3 and no. 10 were found during this work. We have added them to the two reports. The tables count a mistake once, also if it causes several differences.
+All differences except one are in the papers too, and the thesis repeats them unchanged. Our reports on the papers explain each of them. The conditions for fixed coordinates in no. 3 and no. 10 were found during this work and are in the two reports. The tables count a mistake once, also if it causes several differences.
 
 {\small\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.170\textwidth}>{\raggedright\arraybackslash}p{0.360\textwidth}>{\raggedright\arraybackslash}p{0.360\textwidth}@{}}
 \caption{Section 2. The place is the number of the paper in Table 1, and the equation there.}\\\toprule
@@ -135,6 +135,7 @@ All differences except one are in the papers too, and the thesis repeats them un
 {}no. 9 (4.35) & limits of \ensuremath{\sigma}(r) & the forms in our report on that paper \\
 {}no. 9 (4.40) to (4.43) & (3/l)², and a next term without a logarithm & (3/2l)², and a logarithm of P\ensuremath{_{+}} \\
 {}no. 9 (4.45), and the limit after it & \ensuremath{\Delta}r in the prefactor; F with four parameters b & \ensuremath{\Delta}r\ensuremath{_{1}}; F with b = (\ensuremath{-}1/2, \ensuremath{-}1/2, 1/2) \\
+{}no. 10 all solutions & constant angles are free & special values only, see below \\
 {}no. 10 (4.21) & (1 + \ensuremath{\Delta}r\ensuremath{_{1}}/3l) & (1 + \ensuremath{\Delta}r\ensuremath{_{1}}/3l)² \\
 {}no. 10 polynomial for v\ensuremath{_{+}}, v\ensuremath{_{-}} & linear term \ensuremath{-}2l & +2l; enters (5.10), (5.11) and two integrals \\
 {}no. 10 after (5.7), (5.8), (5.22) & 2/3 in the energy; 2³/3\ensuremath{^{5}} in three relations & 2\ensuremath{\surd}3; 2³·3 \\
@@ -179,10 +180,9 @@ In many solutions, one coordinate varies, some depend linearly on time, and othe
 \item \textbf{Null branes, no. 1.} The angle \ensuremath{\theta}\ensuremath{_{0}} is not free.
 \item \textbf{Strings and D-strings, no. 3.} In the field of a fundamental string, and in AdS\ensuremath{_{5}} with varying r, the fixed angles must be \ensuremath{\pi}/2.
 \item \textbf{The D-string in AdS\ensuremath{_{5}} that moves in \ensuremath{\theta} at fixed r\ensuremath{_{0}}, no. 3.} The equation of motion of r cannot be satisfied while \ensuremath{\theta} changes. The example satisfies the constraints, but it is not a solution.
-\item \textbf{Rotation in \ensuremath{\theta}\ensuremath{_{1}} and \ensuremath{\theta}\ensuremath{_{2}} on a G\ensuremath{_{2}} manifold, no. 10.} The thesis keeps \ensuremath{\psi}\ensuremath{_{1}} at any value \ensuremath{\psi}\ensuremath{_{1}}\ensuremath{^{0}}. Its equation of motion requires sin \ensuremath{\psi}\ensuremath{_{1}}\ensuremath{^{0}} = 0. The final relations between energy and momenta do not contain \ensuremath{\psi}\ensuremath{_{1}}\ensuremath{^{0}}.
+\item \textbf{Strings and D2-branes on a G\ensuremath{_{2}} manifold, no. 10.} The thesis treats the constant angles as free. With rotation in \ensuremath{\theta}\ensuremath{_{1}} and \ensuremath{\theta}\ensuremath{_{2}}, only \ensuremath{\psi}\ensuremath{_{1}}\ensuremath{^{0}} = 0 or \ensuremath{\pi} is allowed. With rotation in \ensuremath{\theta}\ensuremath{_{1}} and \ensuremath{\phi}\ensuremath{_{2}}, it is \ensuremath{\theta}\ensuremath{_{2}}\ensuremath{^{0}} = \ensuremath{\pi}/2 and \ensuremath{\psi}\ensuremath{_{1}}\ensuremath{^{0}} = ±\ensuremath{\pi}/2. With rotation in \ensuremath{\phi}\ensuremath{_{1}} and \ensuremath{\phi}\ensuremath{_{2}}, both \ensuremath{\theta}\ensuremath{^{0}} are \ensuremath{\pi}/2, or both are 0 or \ensuremath{\pi}. The energy-charge relations with other angles are right as integrals but do not belong to solutions. Our report on that paper has a table of all cases.
+\item \textbf{Membranes on a G\ensuremath{_{2}} manifold, no. 9.} The four embeddings that the thesis repeats solve all equations of motion.
 \end{itemize}
-We did not make this check for all other embeddings on G\ensuremath{_{2}} manifolds.
-
 
 \section{One formula corrected, and one new difference}
 The finite-size magnon in the TsT-transformed background \cite{p8} has an angle \ensuremath{\Phi} and a constant \ensuremath{\Lambda}. The paper relates them by
@@ -266,8 +266,8 @@ The first command takes a few minutes, once. The second builds PQCF with its Rus
 
 
 {\footnotesize\begin{verbatim}
-summary 1507.06762: 946 comparisons; printed form agrees in 838,
-         differs in 108; of 101 corrected forms 101 agree
+summary 1507.06762: 975 comparisons; printed form agrees in 854,
+         differs in 121; of 101 corrected forms 101 agree
 \end{verbatim}}
 
 
@@ -346,7 +346,7 @@ The program is in the folder comparison/bozhilov \cite{p42}. The formulas (formu
 
 
 \section{Conclusion}
-The thesis is a faithful collection of the 30 papers. Of the 946 comparisons, 838 agree as printed, and the differences are those of the papers, with one exception. One known misprint is corrected, and this correction does not fit another formula next to it. Readers of the thesis should apply the corrections in the tables above.
+The thesis is a faithful collection of the 30 papers. Of the 975 comparisons, 854 agree as printed, and the differences are those of the papers, with one exception. One known misprint is corrected, and this correction does not fit another formula next to it. Readers of the thesis should apply the corrections in the tables above.
 
 
 \begin{thebibliography}{99}\small

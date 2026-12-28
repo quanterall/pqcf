@@ -5,7 +5,7 @@ Quanterall · 2026-12-27
 
 ## Abstract
 
-We recalculate the exact rotating membranes on a manifold of G₂ holonomy and their energy-charge relations, published by Bozhilov [1]. The reference values are computed in PQCF from the metric, the constraints and integrals over the radius. Of 173 formulas compared, 146 agree with the paper. This includes the exact solutions, apart from two misprints, all exact momenta and the relations (4.11), (4.19), (4.27) and (4.48). Two results change in kind. In (4.34) the term next to the leading one is positive, not negative. In (4.40) to (4.43) the difference E − K grows as ln K and is not constant. The central steps are also proved in Lean 4.
+We recalculate the exact rotating membranes on a manifold of G₂ holonomy and their energy-charge relations, published by Bozhilov [1]. The reference values are computed in PQCF from the metric, the constraints and integrals over the radius. Of 181 comparisons, 152 agree with the paper. This includes the exact solutions, apart from two misprints, all exact momenta and the relations (4.11), (4.19), (4.27) and (4.48). Two results change in kind. In (4.34) the term next to the leading one is positive, not negative. In (4.40) to (4.43) the difference E − K grows as ln K and is not constant. The fifth and sixth membrane satisfy the constraints but not the equations of motion of the constant angles θ and θ*. The central steps are also proved in Lean 4.
 
 **Keywords:** M-theory, G2 holonomy, membranes, type IIA strings, D2-branes, Lauricella functions, PQCF, Rust, Lean 4, reproduction
 
@@ -17,7 +17,7 @@ The paper [1] uses the explicit metric and the method of [12] to get eight types
 
 ## 2. What is compared
 
-- **Compared**: the metric functions; for each of the eight embeddings, the kinetic term, the potential, the turning points, σ(r), the normalization, the momenta in both printed forms, the limits, the energy-charge relations and the limit of σ(r); the limits of small and large charges in Section 5; the rules of Appendix A.
+- **Compared**: the metric functions; for each of the eight embeddings, the kinetic term, the potential, the turning points, σ(r), the normalization, the momenta in both printed forms, the limits, the energy-charge relations and the limit of σ(r); the limits of small and large charges in Section 5; the rules of Appendix A; the equations of motion of all coordinates.
 - **Compared in part**: the sixth embedding, for which the paper prints only the limit.
 - **Not checked**: the relations quoted for other backgrounds in Section 5, and rules 1, 4 and 5 of Appendix A, which follow at once from the definition.
 
@@ -41,7 +41,7 @@ It agrees with the defining series to 45 digits. The function is lauricella/4 in
 
 ## 4. Results
 
-146 of the 173 comparisons agree with the paper as printed. For 26 of the other 27, a corrected form is given, and all 26 agree. The last one is the ratio in (4.40), which the next line of the table corrects.
+152 of the 181 comparisons agree with the paper as printed. For 26 of the other 29, a corrected form is given, and all 26 agree. The last three are the ratio in (4.40), which the next line of the table corrects, and the equations of motion of the fifth and sixth membrane.
 
 **S.: section without equation numbers. θ* and ψ* stand for the θ and ψ with a tilde of the paper. Forms 1 and 2 are the two printed forms of the same quantity.**
 
@@ -220,6 +220,14 @@ It agrees with the defining series to 45 digits. The function is lauricella/4 in
 | S.A | rule 7, n = 2 | 1.1921335 | 1.1921335 | agrees |
 | S.A | rule 8, n = 2 | 0.69301434 | 0.69301434 | agrees |
 | S.A | rule 9 | 1.0162675 | 1.0162675 | agrees |
+| S.4 | motion: membrane 1 | 0 | 0 | agrees |
+| S.4 | motion: membrane 2 | 0 | 0 | agrees |
+| S.4 | motion: membrane 3 | 0 | 0 | agrees |
+| S.4 | motion: membrane 4 | 0 | 0 | agrees |
+| S.4 | motion: membrane 5 | 0 | 5.9303778 | differs |
+| S.4 | motion: membrane 6 | 0 | 34.653409 | differs |
+| S.4 | motion: membrane 7 | 0 | 0 | agrees |
+| S.4 | motion: membrane 8 | 0 | 0 | agrees |
 
 ## 5. The third and seventh membranes: the next term is positive
 
@@ -241,7 +249,17 @@ The same bracket replaces the two terms in (4.42) and (4.43). In (4.40), the len
 
 Hence E − (3/2l)P₊ grows as ln P₊ and is not constant. This is the fourth type of relation in [11], which the paper does not list among those it reproduces. For Λ₀⁻ ≠ 0, (4.48) to (4.51) are right.
 
-## 7. The other corrections
+## 7. The fifth and sixth membrane: two equations of motion fail
+
+The paper solves the constraints and the equation of r. The angles that are kept constant have equations of motion too. We computed the equations of all coordinates on each of the eight solutions, in PQCF and directly from the metric. The rows “motion” of the table give the length of the vector of these equations, which must be 0. For six membranes it is.
+
+The fifth and the sixth membrane are kept at θ = θ* = π/2 and are wound on ψ = ψ* and on φ₋ or φ₊. The metric contains the term
+
+(2l/3)² C² (dψ + dψ* + cos θ dφ + cos θ* dφ*)².
+
+At θ = π/2, cos θ is 0, but its derivative is not. A membrane that is wound on both ψ and φ therefore feels a force along θ, proportional to C² Λ₁ψ Λ₁⁻ (Λ₁ψ Λ₁⁺ for the sixth), which nothing else balances. So these two embeddings satisfy the constraints, but they are not solutions. Their formulas, among them the energy-charge relations in B.1 and B.2, are right only as integrals. The eighth membrane is wound on ψ alone and the seventh on φ₊ and φ₋ alone; both are solutions. Lean proves the force in wound_theta.
+
+## 8. The other corrections
 
 **The remaining differences between the printed formulas and the recalculation.**
 
@@ -263,7 +281,7 @@ Hence E − (3/2l)P₊ grows as ln P₊ and is not constant. This is the fourth 
 
 **The eighth membrane.** The printed prefactor of σ(r) is the inverse of what it should be. With Δr₁ = 27^{1/4} (P₊² + P₋²)^{1/4} (π²T₂l₁₁³lΛ₁ψ)^{−1/2}, the corrected forms in the table hold.
 
-## 8. What Lean 4 certifies
+## 9. What Lean 4 certifies
 
 **The theorems of g2_branes.lean that concern this paper. All are valid.**
 
@@ -275,17 +293,18 @@ Hence E − (3/2l)P₊ grows as ln P₊ and is not constant. This is the fourth 
 | fifth_cubic | The cubic of the fifth membrane, with the ratio of the windings |
 | next_term_positive | The next term of (4.34) and of its analogue in B.3 is positive |
 | eighth_relation | The factor 256/3 follows from the limits |
+| wound_theta | The force along θ on the fifth and sixth membrane is not zero |
 
 **What is assumed.** The limits themselves are checked numerically and not in Lean. The mean 1 − 2ε enters next_term_positive as an assumption, and the limits of E and P enter eighth_relation in the same way.
 
-## 9. Limitations
+## 10. Limitations
 
 - Agreement with the integrals shows that a formula follows from the metric and the ansatz. It does not test the dual gauge theory.
 - The numerical comparison is made at the parameters listed below. It is strong evidence for a formula, not a proof. What is proved for all parameters is listed in the section on Lean.
 - The differences, where there are any, have not been discussed with the author.
 - The text was written by an AI system from the calculations and has not been reviewed by a specialist.
 
-## 10. How to reproduce the results
+## 11. How to reproduce the results
 
 ### What you need
 
@@ -312,8 +331,8 @@ diff out.txt \
 The first command takes a few minutes, once. The second builds PQCF with its Rust library in a container without network, on a copy of the source, and runs the check: under a minute here, of which about a second is the calculation. There are no random numbers, so only the last line, the time, may differ. The line before it must be:
 
 ```sh
-summary hep-th/0511253: 173 comparisons; printed form agrees in 146,
-         differs in 27; of 26 corrected forms 26 agree
+summary hep-th/0511253: 181 comparisons; printed form agrees in 152,
+         differs in 29; of 26 corrected forms 26 agree
 ```
 
 (on one line). CPUS (6), MEMORY (4g) and PQCF_IMAGE (pqcf-dev) are environment variables that change the limits and the image; the defaults are in brackets. Without Docker, Erlang/OTP 27, rebar3 and Rust are needed:
@@ -377,7 +396,7 @@ A valid verdict means that Lean accepts the proof of the statement in the file. 
 
 The program is in the folder comparison/bozhilov [22]. The formulas (formulas.config) and the full output (results.txt) are in the folder of this report.
 
-## 11. Conclusion
+## 12. Conclusion
 
 The exact solutions of the paper are right, apart from two misprints. Among the energy-charge relations, those of the third, the fourth with Λ₀⁻ = 0, the seventh and the eighth membrane need corrections. With them, the solutions show all four types of behaviour known from [11], including the logarithm.
 

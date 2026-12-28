@@ -20,6 +20,6 @@ diff out.txt docs/reports/strings/arXiv_1507.06762_thesis/results.txt        # o
 LEAN_CHECK_SRC=../erlang-lean4 sh examples/lean/certify_all.sh thesis.lean
 ```
 
-Result: 946 comparisons; printed form agrees in 838, differs in 108; of 101 corrected forms 101 agree.
+Result: 975 comparisons; printed form agrees in 854, differs in 121; of 101 corrected forms 101 agree.
 
 The report has the details, in the section "How to reproduce the results".

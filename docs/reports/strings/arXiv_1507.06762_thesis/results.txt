@@ -8,8 +8,8 @@
 [6] hep-th/0308087: 2 comparisons
 [7] hep-th/0309215: 14 comparisons
 [8] hep-th/0507149: 11 comparisons
-[9] hep-th/0511253: 110 comparisons
-[10] hep-th/0605157: 56 comparisons
+[9] hep-th/0511253: 114 comparisons
+[10] hep-th/0605157: 81 comparisons
 [11] hep-th/0612175: 14 comparisons
 [12] 0704.3082: 9 comparisons
 [13] 0706.1443: 3 comparisons
@@ -340,6 +340,10 @@
 [9]S.4.4     limit of sigma(r), first form, if r_2 = 0                    3.25112815e-12     3.25112815e-12  agrees  (2.0e-13)
 [9]S.B.1     V, from G_00                                                   0.2468750000       0.2468750000  agrees  (1.0e-99)
 [9]S.B.4     V, from G_00                                                    1.734375000        1.734375000  agrees  (1.0e-99)
+[9]S.4       motion: membrane 1                                                        0                  0  agrees  (1.0e-99)
+[9]S.4       motion: membrane 2                                                        0                  0  agrees  (1.0e-99)
+[9]S.4       motion: membrane 3                                                        0                  0  agrees  (1.0e-99)
+[9]S.4       motion: membrane 4                                                        0                  0  agrees  (1.0e-99)
 [10](4.7)    xi^1(r)                                                         1.221588870        1.221588870  agrees  (3.4e-46)
 [10](4.8)    E/Lambda_0^0                                                    3.293147341        3.293147341  agrees  (3.1e-46)
 [10](4.10)   I_A                                                             3.644783998        3.644783998  agrees  (1.3e-47)
@@ -396,6 +400,31 @@
 [10](5.22)   D2-brane 5: ratio of the sides                                  729.0000000        1.000000000  DIFFERS  corrected 1.0000000000 agrees  (1.0e-12)
 [10]S.5      D2-brane 6, limit: r_1                                       1.09951163e+12     1.09951163e+12  agrees  (2.1e-13)
 [10](5.25)   D2-brane 6: E^2(P, P_phi)                                    9.58527269e+47     9.58527269e+47  agrees  (6.3e-13)
+[10]S.4      motion: string (t1,t2): psi = 7/10                                        0       0.1197483193  DIFFERS  (1.0e+0)
+[10]S.4      motion: string (t1,t2): psi = 0                                           0                  0  agrees  (1.0e-99)
+[10]S.4      motion: string (t1,f2): psi = 7/10, t2 = 6/5                              0       0.1550252997  DIFFERS  (1.0e+0)
+[10]S.4      motion: string (t1,f2): psi = 0, t2 = pi/2                                0       0.1858817628  DIFFERS  (1.0e+0)
+[10]S.4      motion: string (t1,f2): psi = t2 = pi/2                                   0                  0  agrees  (1.0e-99)
+[10]S.4      motion: string (f1,f2): psi = 0, t = 4/5, 6/5                             0       0.1101878793  DIFFERS  (1.0e+0)
+[10]S.4      motion: string (f1,f2): psi = 0, t = pi/2                                 0                  0  agrees  (1.0e-99)
+[10]S.4      motion: string (f1,f2): psi = 7/10, t -> 0                                0                  0  agrees  (1.0e-99)
+[10]S.4      motion: string (t1,psi+f2): t2 -> 0                                       0       0.5211577787  DIFFERS  (1.0e+0)
+[10]S.5      motion: D2-brane (t1,t2): psi = 7/10                                      0       0.4092919224  DIFFERS  (1.0e+0)
+[10]S.5      motion: D2-brane (t1,t2): psi = 0                                         0                  0  agrees  (1.0e-99)
+[10]S.5      motion: D2-brane (t1,f2): psi = 7/10, t2 = 6/5                            0       0.5298663336  DIFFERS  (1.0e+0)
+[10]S.5      motion: D2-brane (t1,f2): psi = 0, t2 = pi/2                              0       0.6353317061  DIFFERS  (1.0e+0)
+[10]S.5      motion: D2-brane (t1,f2): psi = t2 = pi/2                                 0                  0  agrees  (1.0e-99)
+[10]S.5      motion: D2-brane (f1,f2): psi = 0, t = 4/5, 6/5                           0       0.3766149637  DIFFERS  (1.0e+0)
+[10]S.5      motion: D2-brane (f1,f2): psi = 0, t = pi/2                               0                  0  agrees  (1.0e-99)
+[10]S.5      motion: D2-brane (f1,f2): psi = 7/10, t -> 0                              0                  0  agrees  (1.0e-99)
+[10]S.5      motion: D2-brane 2: psi = 7/10                                            0        29.57934058  DIFFERS  (1.0e+0)
+[10]S.5      motion: D2-brane 2: psi = 0                                               0                  0  agrees  (1.0e-99)
+[10]S.5      motion: D2-brane 4: psi = 0, t2 = 6/5                                     0       0.1573833237  DIFFERS  (1.0e+0)
+[10]S.5      motion: D2-brane 4: psi = 0, t2 = pi/2                                    0                  0  agrees  (1.0e-99)
+[10]S.5      motion: D2-brane 4: psi = 0, t2 -> 0                                      0                  0  agrees  (1.0e-99)
+[10]S.5      motion: D2-brane 6: psi = 0, t = 6/5                                      0        84.17180953  DIFFERS  (1.0e+0)
+[10]S.5      motion: D2-brane 6: psi = 7/10, t = pi/2                                  0        82.45013435  DIFFERS  (1.0e+0)
+[10]S.5      motion: D2-brane 6: psi = 0, t = pi/2                                     0                  0  agrees  (1.0e-99)
 [11](2.9)    K, f = 1, from det G_ij                                        -2.265867878       -2.265867878  agrees  (1.0e-99)
 [11](2.9)    V, from G_00                                                    2.639884800        2.639884800  agrees  (1.0e-99)
 [11](2.10)   M^2: zero of G_00                                              0.6400000000       0.6400000000  agrees  (1.0e-99)
@@ -976,6 +1005,6 @@
 [30]p.12     q=2                                                             1.841195030        1.841195030  agrees  (2.5e-45)
 [30]p.12     q=1, no deformation                                           -0.9393348969      -0.9393348969  agrees  (1.7e-45)
 [30]p.13     q=2, no deformation                                             2.089851031        2.089851031  agrees  (4.8e-46)
-summary 1507.06762: 946 comparisons; printed form agrees in 838, differs in 108; of 101 corrected forms 101 agree
+summary 1507.06762: 975 comparisons; printed form agrees in 854, differs in 121; of 101 corrected forms 101 agree
 
-time: 69.8 s
+time: 55.4 s
