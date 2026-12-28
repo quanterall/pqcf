@@ -7,6 +7,7 @@ use std::f64::consts::PI;
 
 const STEP: f64 = 1.1347241384015194;
 
+#[derive(Clone)]
 pub struct Par {
     pub s: f64,
     /// masses of the quark and the lepton
@@ -29,7 +30,7 @@ impl Par {
         let z = self.c[1 + i] * self.c[3 + j] / (d * d + g * g);
         (self.c[0] / x + z * d, -z * g)
     }
-    fn strength(&self, x: f64) -> f64 {
+    pub fn strength(&self, x: f64) -> f64 {
         (0..4).map(|h| self.exchange(x, h / 2, h % 2)).map(|a| a.0 * a.0 + a.1 * a.1).sum()
     }
 }
@@ -93,7 +94,7 @@ fn point(p: &Par, u: &[f64; 5], channel: usize) -> f64 {
     w * 16.0 * PI * PI * squared(p, s1, &[q1, q2], &[l1, l2], &k) / (4.0 * s * s / 3.0 * p.strength(s))
 }
 
-fn squared(p: &Par, s1: f64, q: &[V4; 2], l: &[V4; 2], k: &V4) -> f64 {
+pub fn squared(p: &Par, s1: f64, q: &[V4; 2], l: &[V4; 2], k: &V4) -> f64 {
     let f = |leg, p, m| Fermion { leg, p, m };
     let (a, b) = (f(Leg::In, q[0], p.m[0]), f(Leg::AntiIn, q[1], p.m[0]));
     let (c, d) = (f(Leg::AntiOut, l[1], p.m[1]), f(Leg::Out, l[0], p.m[1]));

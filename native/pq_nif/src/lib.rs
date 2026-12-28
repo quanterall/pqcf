@@ -32,6 +32,7 @@ pub mod polymul;
 pub mod rpoly;
 pub mod rng;
 mod dycc;
+mod fsr;
 mod nudis;
 mod topline;
 pub mod toronto;
@@ -2081,6 +2082,29 @@ fn dy_photon_angle<'a>(env: Env<'a>, v: Vec<f64>, c: f64, ds: Vec<(f64, f64)>, x
     Ok(guarded(env, || {
         let s = dycc::at_angle(&p, c, &ds, &xs, panels, turns);
         if s.is_finite() { (atoms::ok(), s).encode(env) } else { error(env, atoms::non_finite()) }
+    }))
+}
+
+/// fsr_sum([kind 0 Z | 1 W, ml, M, G, lower, upper mass, cut, pt1, pt2, window lower, upper, cone, limits of both histograms (4)], couplings of the Z to u and
+/// d quarks (5 each), luminosities, Bins, Lattice, N) -> {ok, {{Born1, Born2}, {Photon1, Photon2}, Lattice1}}: the loop of pq_dy_fsr (fsr.rs)
+#[rustler::nif(schedule = "DirtyCpu")]
+fn fsr_sum<'a>(env: Env<'a>, v: Vec<f64>, c: Vec<Vec<f64>>, lum: Vec<Vec<f64>>, bins: usize, lattice: Vec<f64>, n: u64) -> NifResult<Term<'a>> {
+    let v: [f64; 16] = v.try_into().map_err(|_| rustler::Error::BadArg)?;
+    let mut x: [f64; 8] = lattice.try_into().map_err(|_| rustler::Error::BadArg)?;
+    let z = v[0] == 0.0;
+    if n > 10_000_000 || bins == 0 || bins > 1000 || lum.len() != if z { 2 } else { 1 } || lum.iter().any(|t| t.len() < 2) || (z && (c.len() != 2 || c.iter().any(|y| y.len() != 5))) {
+        return Err(rustler::Error::BadArg);
+    }
+    let pair = |c: &Vec<f64>| ncpair::Par { s: 0.0, m: [1.0e-4, v[1]], mz: v[2], gz: v[3], q: [0.0, 1.0], c: std::array::from_fn(|i| c[i]), cut: 0.0, pair: 0.0 };
+    let p = fsr::Par {
+        nc: if z { Some([pair(&c[0]), pair(&c[1])]) } else { None },
+        ml: v[1], mass: v[2], width: v[3], range: [v[4], v[5]], cut: v[6], lum, pt: [v[7], v[8]], window: [v[9], v[10]], cone: v[11],
+        hist: [[v[12], v[13]], [v[14], v[15]]], bins,
+    };
+    Ok(guarded(env, || {
+        let o = fsr::sum(&p, &mut x, n);
+        let ([a, b], [c, d]) = (o.born, o.photon);
+        (atoms::ok(), ((a, b), (c, d), x.to_vec())).encode(env)
     }))
 }
 

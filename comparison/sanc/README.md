@@ -24,6 +24,7 @@ published values and the input; their output is in `results`. A report on each p
 | [arXiv:hep-ph/0506120](https://arxiv.org/abs/hep-ph/0506120), e⁻e⁺ → ZH and H → f f̄ Z | `ffbb.escript` | [ffbb.md](results/ffbb.md) |
 | [arXiv:hep-ph/0610268](https://arxiv.org/abs/hep-ph/0610268), QCD corrections to decays and Drell-Yan | `qcd.escript` | [qcd.md](results/qcd.md) |
 | [arXiv:hep-ph/0411186](https://arxiv.org/abs/hep-ph/0411186), Z → b b̄ and u d̄ → e⁺ν over the angle | `sancscope.escript` | [sancscope.md](results/sancscope.md) |
+| [arXiv:1212.6783](https://arxiv.org/abs/1212.6783), photons from the leptons of Z and W bosons at 7 TeV | `photos.escript` | [photos.md](results/photos.md) |
 | [arXiv:0710.3083](https://arxiv.org/abs/0710.3083), f f̄ → Zγ, Z → μ⁻μ⁺γ, e⁻γ → e⁻Z | `z_gamma.escript` | [z_gamma.md](results/z_gamma.md) |
 
 ```sh
@@ -38,6 +39,7 @@ escript comparison/sanc/eeff.escript                      # 1 to 3 minutes; one 
 escript comparison/sanc/ffbb.escript                      # half a minute, needs the Rust library for the part photons; one part: loops, photons, decay, alpha, hard or four
 escript comparison/sanc/qcd.escript                       # seconds, needs the Rust library for the part top; one part: decays, higgs, top, printed or drell_yan
 escript comparison/sanc/sancscope.escript                 # 1 minute, needs the Rust library for the parts angle and cut; one part: width, input, angle or cut
+escript comparison/sanc/photos.escript cteq6l1_0000.dat   # 5 to 10 minutes, needs the Rust library and the grid of https://lhapdfsets.web.cern.ch/current/cteq6l1.tar.gz; one part: z_mu, z_el, z_calo, w_mu, w_el, w_calo, cutoff, scan_z or scan_w
 escript comparison/sanc/jfun.escript
 escript comparison/sanc/top_weak.escript                  # 4 minutes; 1 as argument: 2 minutes with larger errors
 escript comparison/sanc/z_gamma.escript                   # 4 minutes; one part: born, hard, compton, electron, quarks or decay

@@ -36,6 +36,10 @@ the public API is additive.
 
 ### Added
 
+- **`pq_dy_fsr`: photons from the leptons of Z and W bosons at a proton collider** (`fsr.rs`). Relative corrections to the distributions in the
+  (transverse) mass and in the lepton's transverse momentum, with cuts, the lepton's mass, an optional recombination of electron and photon, and real parton
+  densities. `pq_pdf` reads grids in the format of LHAPDF 6 (the grids are not part of PQCF). Compared with twelve curves of SANC in
+  arXiv:1212.6783 (`comparison/sanc/photos.escript`): all agree within the errors, for an energy between soft and hard photons that the paper does not give.
 - **`pq_grass`: an exact Grassmann algebra, in Rust** (`grass.rs`; decision GR1). Polynomials in up to four commuting
   variables with a cut-off degree, up to 48 anticommuting generators, coefficients in Q(i); sums of products in one call,
   derivatives, coefficients of generators from the left or the right, inverses. Without the library it runs in Erlang,
