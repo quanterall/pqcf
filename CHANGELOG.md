@@ -47,6 +47,12 @@ the public API is additive.
   - **Result**: 55 values agree with mpmath to 48 digits. Needed to check the giant-magnon structure constants of
     [arXiv:1712.04816](https://arxiv.org/abs/1712.04816), whose appendix has three misprints in the reductions of F1.
   - **Certificate**: `elliptic.lean`, the corrected reductions.
+- **`pq_dy_nc`: the neutral-current Drell-Yan process** q q̄ → γ, Z → l⁻l⁺ of free quarks with the complete one-loop electroweak correction, in the
+  schemes with α(0) and the Fermi constant. Hard photons also by a Monte Carlo loop in Rust (`ncpair.rs`).
+  - **New in `pq_cc_oneloop`**: `pair_box/4`, boxes with two neutral or two charged bosons between massless fermions. `pq_ew:self_energy(aa, ..)`.
+  - **Comparison**: `comparison/sanc/dy_nc.escript` with arXiv:0711.0625. All lowest orders agree; the corrections agree with a Higgs boson of 80 GeV, not
+    with the printed 150 GeV.
+  - **Certificate**: `dy_nc.lean`.
 - **`pq_top_weak:photons/1`, `fermi/1`**: t → b l ν with a photon above an energy, with all masses, and the scheme with the Fermi constant. Option
   `real_products` for W propagators without their width in products, as in CompHEP.
   - **Comparison**: `comparison/sanc/top_lnu.escript` with arXiv:hep-ph/0703043. The two single decays agree; the complete correction there is higher by 2α/π.

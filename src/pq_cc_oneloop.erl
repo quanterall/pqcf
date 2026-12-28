@@ -12,7 +12,7 @@
 %% The boxes: both chains are left-handed, and a Fierz transformation of the lowest order's conjugate leaves one trace; its part with
 %% gamma_5 has only three independent momenta and drops out.
 -module(pq_cc_oneloop).
--export([top_vertex/3, light_vertex/3, field/5, w_field/2, by_virtuality/3, two_light_pairs/2, light_triangles/3, photon_boxes/3, z_boxes/3]).
+-export([top_vertex/3, light_vertex/3, field/5, w_field/2, by_virtuality/3, two_light_pairs/2, light_triangles/3, photon_boxes/3, z_boxes/3, pair_box/4]).
 
 -type pair() :: {float(), float()}.
 -type num() :: number() | {integer(), pos_integer()}.
@@ -21,6 +21,7 @@
 -type par() :: #{qt => number(), qb => number(), t := num(), qu := number(), qd := number(), la := num(), mb := num(), ml := num(), model := pq_ew:model()}.
 -export_type([par/0]).
 
+-define(PI, 3.141592653589793).
 -define(QT, (2 / 3)).
 -define(QB, (-1 / 3)).
 
@@ -162,6 +163,23 @@ box(H, L, V, {Cl, Cr}, {S, U, T, B, Ml}) ->
     scale(Sg * (fl(S) - 1) / fl(W),
           sum([scale(C, evaluate(Fam, expand(Fam, Mom, {1, 1, 1, 1}, ast(X), [], Trace(Top, Ls)), {V, Hm, 1, Ml}, Inv, H)) || {C, X, Top} <- Terms])).
 
+%% two neutral or two charged bosons of mass^2 M1 and M2 between two pairs of massless left-handed fermions, both of them in the channel of S > 0;
+%% U < 0: the invariant of the box's other channel. The amplitude over that of one massless boson, 1 / S, without couplings: {pole, {real, imaginary part}}.
+%% direct: the lowest order goes like (S + U)^2; crossed: like U^2.
+-spec pair_box(direct | crossed, num(), num(), {num(), num()}) -> {float(), {float(), float()}}.
+pair_box(Kind, S, U, {M1, M2}) ->
+    Fam = pq_ibp_family:new(#{loops => [k], ext => [pt, pb, pl], vars => [d],
+        props => [{1, [{1, k}], ast(M1)}, {1, [{1, k}, {-1, pt}], ast(0)}, {1, [{1, k}, {-1, pt}, {1, pb}], ast(M2)}, {1, [{1, k}, {-1, pl}], ast(0)}],
+        kin => #{{pt, pt} => ast(0), {pb, pb} => ast(0), {pl, pl} => ast(0), {pt, pb} => ast(half(minus(0, S))), {pt, pl} => ast(half(minus(0, U))), {pb, pl} => ast(minus(0, half(plus(S, U))))}}),
+    Rest = [{1, pt}, {-1, pb}, {-1, pl}], {Pu, Pd} = case Kind of direct -> {[{1, pl}], Rest}; crossed -> {Rest, [{1, pl}]} end,
+    Mom = fun(P) -> maps:get(P, #{pt => [{1, pt}], pb => [{1, pb}], pu => Pu, pd => Pd, kt => [{1, pt}, {-1, k}], kl => [{1, pl}, {-1, k}]}) end,
+    {Sg, Ls} = case Kind of direct -> {1, [{idx, ro}, {vec, kl}, {idx, nu}]}; crossed -> {-1, [{idx, nu}, {vec, kl}, {idx, ro}]} end,
+    Trace = fun(Top, Light) -> [{vec, pb} | Top] ++ [{idx, si}, {vec, pu} | Light] ++ [{vec, pd}, {idx, si}] end,
+    {W, _} = series({add, [X || {_, X} <- expand(Fam, Mom, {0, 0, 0, 0}, ast(1), [], Trace([{idx, nu}, {vec, pt}], [{idx, nu}]))]}, 1),
+    Sum = expand(Fam, Mom, {1, 1, 1, 1}, ast(1), [], Trace([{idx, nu}, {vec, kt}, {idx, ro}, {vec, pt}], Ls)), C = Sg * fl(S) / fl(W),
+    [{P, Re}, {_, Im}] = [evaluate(Fam, Sum, {M1, 0, M2, 0}, #{{1, 2} => 0, {2, 3} => 0, {3, 4} => 0, {1, 4} => 0, {1, 3} => S, {2, 4} => U}, {pair, Part}) || Part <- [1, 2]],
+    {C * P, {C * Re, C * Im}}.
+
 %%% From traces to numbers
 
 %% [{Integral, Coefficient}] of a trace with factors {g, Mu, Nu}, {v, P, Mu}
@@ -211,6 +229,8 @@ power([{{sym, d}, {K, 1}}]) -> K.
 master(L, Ms, Inv, Heavy) ->
     Key = {?MODULE, L, Ms, Inv, Heavy},
     case get(Key) of undefined -> V = master1(L, [element(J, Ms) || J <- L], Ms, Inv, Heavy), put(Key, V), V; V -> V end.
+master1(L, _, {M1, _, M2, _}, Inv, {pair, Part}) ->
+    {P, X} = pair_master(L, fl(M1), fl(M2), fl(maps:get({1, 3}, Inv)), fl(maps:get({2, 4}, Inv))), {if Part =:= 1 -> mp(P); true -> mp(0) end, mp(element(Part, X))};
 master1([_], [M], _, _, _) -> {mp(M), re(pq_oneloop:a0(q(M), ?BITS))};
 master1([I, J], [A, B], _, Inv, _) -> {mp(1), re(pq_oneloop:b0(q(maps:get({I, J}, Inv)), q(A), q(B), ?BITS))};
 master1([I, J, K], [A, B, C], _, Inv, _) -> {mp(0), mp(triangle(maps:get({I, J}, Inv), maps:get({J, K}, Inv), maps:get({I, K}, Inv), A, B, C))};
@@ -225,6 +245,35 @@ master1(L, [V, H, W, M], Ms, Inv, Heavy) ->
         true ->
             {J, _} = pq_oneloop:soft_box(q(P), q(P23), q(P34), q(S), q(H), q(M), q(W), 100), {_, C} = master(lists:delete(3, L), Ms, Inv, Heavy),
             {mp(0), pq_mp:divide(pq_mp:sub(J, C, ?BITS), mp(minus(1, S)), ?BITS)}
+    end.
+
+%% the integrals of pair_box/4: {pole, {real, imaginary part}}, by dispersion in S what has the cut through both bosons
+pair_master([I], M1, M2, _, _) -> M = element(I, {M1, 0.0, M2, 0.0}), if M == 0 -> {0, {0.0, 0.0}}; true -> {M, {M * (1 - math:log(M)), 0.0}} end;
+pair_master([1, 3], M1, M2, S, _) -> D = pow2(S - M1 - M2) - 4 * M1 * M2, {1, {pq_ew:b0(S, M1, M2), case S > pow2(math:sqrt(M1) + math:sqrt(M2)) of true -> ?PI * math:sqrt(D) / S; false -> 0.0 end}};
+pair_master([2, 4], _, _, _, U) -> {1, {pq_ew:b0(U, 0, 0), 0.0}};
+pair_master([I, J], M1, M2, _, _) -> {1, {pq_ew:b0(0, element(I, {M1, 0, M2, 0}), element(J, {M1, 0, M2, 0})), 0.0}};
+pair_master([1, _, 3], M1, M2, S, _) -> {A, B} = dispersion(fun(X, A, B) -> math:log((A + B) * (A + B) * X * X / 4 / M1 / M2) / X end, M1, M2, S), {0, {-A, -B}};
+pair_master([2, 3, 4], _, M2, _, U) -> {0, {massless_corner(U, M2), 0.0}};
+pair_master([1, 2, 4], M1, _, _, U) -> {0, {massless_corner(U, M1), 0.0}};
+pair_master([1, 2, 3, 4], M1, M2, S, U) ->
+    {0, dispersion(fun(X, _, B) -> Y = -4 * B * B * U / X, R = math:sqrt(1 + 16 * M1 * M2 / X / X / Y), 4 * B / X / X * 2 / Y / R * math:log((R + 1) * (R + 1) * Y * X * X / 16 / M1 / M2) end, M1, M2, S)}.
+%% C0(0, 0, U; 0, 0, M), U < 0
+massless_corner(U, M) -> (pq_eps:li2(1 + U / M) - ?PI * ?PI / 6) / -U.
+pow2(X) -> X * X.
+%% the integral of F over X from (m1 + m2)^2 with 1 / (X - S - i 0)
+dispersion(F, M1, M2, S) ->
+    X0 = pow2(math:sqrt(M1) + math:sqrt(M2)), D = pow2(math:sqrt(M1) - math:sqrt(M2)), H = fun(X) -> B = math:sqrt((X - X0) * (X - D)) / X, F(X, 1 - (M1 + M2) / X, B) end,
+    % X = From + Sg exp y
+    Q = fun(K, From, Sg, A, B) ->
+                N = max(4, round(2 * (B - A))), St = (B - A) / N,
+                lists:sum([begin E = math:exp(A + St * (J + (Z + 1) / 2)), St / 2 * W * E * K(From + Sg * E) end || J <- lists:seq(0, N - 1), {Z, W} <- pq_top_gluon:legendre(16)])
+        end,
+    Lo = math:log(X0) - 30, Hi = math:log(max(X0, abs(S))) + 40, All = fun(X) -> H(X) / (X - S) end,
+    if S > X0 ->
+           % the value at S is taken out from the threshold to twice the distance; nodes gather at the threshold and at S
+           W = S - X0, Hs = H(S), P = fun(X) -> (H(X) - Hs) / (X - S) end, Mid = math:log(W / 2),
+           {Q(P, X0, 1, min(Lo, Mid - 25), Mid) + Q(P, S, -1, Mid - 25, Mid) + Q(P, S, 1, Mid - 25, math:log(W)) + Q(All, X0, 1, math:log(2 * W), Hi), ?PI * Hs};
+       true -> {Q(All, X0, 1, Lo, Hi), 0.0}
     end.
 
 photon(M) -> X = fl(M), X > 0 andalso X < 1.0e-9.

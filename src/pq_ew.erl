@@ -35,11 +35,13 @@ fermions(#{mw := Mw} = P) ->
 couplings(Q, I3, #{sw := S, cw := C}) -> {(I3 - S * S * Q) / (S * C), -S / C * Q}.
 
 %% Sigma_T(k2)
--spec self_energy(az | zz | ww, float(), model()) -> pair().
+-spec self_energy(aa | az | zz | ww, float(), model()) -> pair().
 self_energy(az, K, #{sw := S, cw := C, fermions := Fs} = Mo) ->
     C2 = C * C,
     scale(-1, sum([scale(-2 / 3 * N * Q * (Gm + Gp), vector(K, M)) || {N, Q, I, M} <- Fs, Q /= 0, K /= 0, {Gm, Gp} <- [couplings(Q, I, Mo)]] ++
                   [scale(-1 / (3 * S * C), sum([scale((9 * C2 + 0.5) * K + 12 * C2 + 4, b(K, 1.0, 1.0)), scale(2 - 12 * C2, b(0, 1.0, 1.0)), {0.0, K / 3}]))]));
+self_energy(aa, K, #{fermions := Fs}) ->
+    scale(-1, sum([scale(4 / 3 * N * Q * Q, vector(K, M)) || {N, Q, _, M} <- Fs, Q /= 0, K /= 0] ++ [scale(3 * K + 4, b(K, 1.0, 1.0)), scale(-4, b(0, 1.0, 1.0))]));
 self_energy(zz, K, #{sw := S, cw := C, z := Z, h := H, fermions := Fs} = Mo) ->
     C2 = C * C, S2 = S * S,
     scale(-1, sum([sum([scale(2 / 3 * N * (Gm * Gm + Gp * Gp), vector(K, M)), scale(N * M / (2 * S2 * C2), b(K, M, M))])

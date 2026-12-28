@@ -287,6 +287,25 @@ fn emitting(p: &Par, a: &Fermion, b: &Fermion, k: &V4, e: &V4, q: (f64, f64)) ->
     })
 }
 
+/// a line's left- and right-handed currents, for the four pairs of helicities
+pub fn line_both(a: &Fermion, b: &Fermion) -> [[Cur; 2]; 4] {
+    std::array::from_fn(|i| current(&spinor(b.leg, &b.p, b.m, i / 2), &spinor(a.leg, &a.p, a.m, i % 2)))
+}
+
+/// the same with a photon of a fermion of charge q
+pub fn emitting_both(a: &Fermion, b: &Fermion, k: &V4, e: &V4, q: f64) -> [[Cur; 2]; 4] {
+    let (s1, s2) = (if a.leg == Leg::In { -1.0 } else { 1.0 }, if b.leg == Leg::Out { 1.0 } else { -1.0 });
+    let comb = |x: f64, p: &V4, y: f64| -> V4 { std::array::from_fn(|i| x * p[i] + y * k[i]) };
+    let (qa, da) = (comb(-s1, &a.p, -1.0), 2.0 * s1 * dot(&a.p, k));
+    let (qb, db) = (comb(s2, &b.p, 1.0), 2.0 * s2 * dot(&b.p, k));
+    std::array::from_fn(|i| {
+        let (ua, ub) = (spinor(a.leg, &a.p, a.m, i % 2), spinor(b.leg, &b.p, b.m, i / 2));
+        let xa = current(&ub, &propagate(&qa, a.m, da, &slash(e, 1.0, 1.0, &ua)));
+        let xb = current(&propagate(&qb, b.m, db, &slash(e, 1.0, 1.0, &ub)), &ua);
+        std::array::from_fn(|h| std::array::from_fn(|j| q * (xa[h][j] + xb[h][j])))
+    })
+}
+
 fn production(p: &Par, u: &[f64; 5]) -> f64 {
     let [mt, mb, mu, md] = p.m;
     let s = p.rs * p.rs;
@@ -490,7 +509,7 @@ fn radiating(a: &Fermion, b: &Fermion, k: &V4, e: &V4, g: (f64, f64)) -> [Cur; 4
     })
 }
 
-fn pols(k: &V4) -> [V4; 2] {
+pub fn pols(k: &V4) -> [V4; 2] {
     let [e, x, y, z] = *k;
     let t = (x * x + y * y).sqrt();
     if t > 1.0e-12 * e {
