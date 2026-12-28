@@ -37,6 +37,7 @@ the input and what is printed; all these commands were run in a new clone. All r
 | [0711.0625](sanc/arXiv_0711.0625_drell_yan_nc.pdf) | q q̄ → μ⁻μ⁺ | all lowest orders agree with a Z of 91.1876 GeV; the corrections agree with a Higgs boson of about 80 GeV, not with the printed 150 GeV |
 | [0710.3083](sanc/arXiv_0710.3083_z_gamma.pdf) | f f̄ → Zγ, Z → μ⁻μ⁺γ, e⁻γ → e⁻Z | the production of a Z boson and hard photons for muons agree; the paper's corrections of the annihilation are higher, by a hard photon within 1° of the beam |
 | [hep-ph/0702115](sanc/arXiv_hep-ph_0702115_h_gamma.pdf) | e⁻e⁺ → γH, H → μ⁻μ⁺γ, e⁻γ → e⁻H | the printed form factors, the decay and the production agree; the paper's figure of the annihilation does not follow from its formulas, an independent calculation supports PQCF |
+| [hep-ph/0207156](sanc/arXiv_hep-ph_0207156_eeff.pdf) | e⁻e⁺ → f f̄ with all masses | cross sections of top quark pairs agree to seven or eight digits, improved Born cross sections within the rounding; a few signs in the table of form factors are misprinted; a constant imaginary part at 400 GeV is not explained |
 
 ## String theory
 
