@@ -1,4 +1,4 @@
-bfield_strings.lean: valid in 6541 ms
+bfield_strings.lean: valid in 9805 ms
   BfieldStrings.lambda_determinant valid
   BfieldStrings.field_strength_sign valid
   BfieldStrings.compatibility valid
@@ -10,7 +10,7 @@ bfield_strings.lean: valid in 6541 ms
   BfieldStrings.black_string valid
   BfieldStrings.string_flux valid
   BfieldStrings.early_time valid
-duality_strings.lean: valid in 6128 ms
+duality_strings.lean: valid in 9171 ms
   StringDuality.circular_time valid
   StringDuality.separation_constraint valid
   StringDuality.circular_tensionless valid
@@ -21,7 +21,7 @@ duality_strings.lean: valid in 6128 ms
   StringDuality.hole_energy valid
   StringDuality.varying_component valid
   StringDuality.rotating_charge valid
-g2_branes.lean: valid in 6478 ms
+g2_branes.lean: valid in 10010 ms
   G2Branes.d_equation valid
   G2Branes.circle_size valid
   G2Branes.turning_points valid
@@ -32,7 +32,7 @@ g2_branes.lean: valid in 6478 ms
   G2Branes.first_d2_relation valid
   G2Branes.eighth_relation valid
   G2Branes.two_momenta valid
-m2_branes.lean: valid in 5394 ms
+m2_branes.lean: valid in 6101 ms
   M2Branes.third_constraint valid
   M2Branes.null_membrane valid
   M2Branes.first_modulus valid
@@ -43,7 +43,7 @@ m2_branes.lean: valid in 5394 ms
   M2Branes.first_integrals valid
   M2Branes.radial_integral valid
   M2Branes.charges_from_windings valid
-magnon_algebra.lean: valid in 7475 ms
+magnon_algebra.lean: valid in 10153 ms
   MagnonAlgebra.first_integral valid
   MagnonAlgebra.chirel valid
   MagnonAlgebra.chirel_printed_false valid
@@ -57,7 +57,7 @@ magnon_algebra.lean: valid in 7475 ms
   MagnonAlgebra.dilaton_deformed_printed_false valid
   MagnonAlgebra.infinite_size valid
   MagnonAlgebra.levels valid
-magnon_dispersion.lean: valid in 8831 ms
+magnon_dispersion.lean: valid in 11984 ms
   MagnonDispersion.cubic_1005 valid
   MagnonDispersion.vt1_bracket valid
   MagnonDispersion.virasoro01 valid
@@ -68,7 +68,7 @@ magnon_dispersion.lean: valid in 8831 ms
   MagnonDispersion.luescher_prefactor valid
   MagnonDispersion.square_identity valid
   MagnonDispersion.power_correction valid
-magnon_eta.lean: valid in 9827 ms
+magnon_eta.lean: valid in 10957 ms
   MagnonEta.quartic valid
   MagnonEta.one_spin_roots valid
   MagnonEta.chi_m_of_eps valid
@@ -83,7 +83,7 @@ magnon_eta.lean: valid in 9827 ms
   MagnonEta.upr_at_one valid
   MagnonEta.moment_relation valid
   MagnonEta.primary_two valid
-magnon_levels.lean: valid in 80738 ms
+magnon_levels.lean: valid in 61099 ms
   MagnonLevels.moment_step valid
   MagnonLevels.roots valid
   MagnonLevels.charge valid
@@ -124,7 +124,7 @@ magnon_levels.lean: valid in 80738 ms
   MagnonLevels.table valid
   MagnonLevels.delta_step valid
   MagnonLevels.twisted valid
-magnon_primary1.lean: valid in 14019 ms
+magnon_primary1.lean: valid in 8061 ms
   MagnonPrimary.R_pos valid
   MagnonPrimary.deriv_arcsin valid
   MagnonPrimary.deriv_sqrt valid
@@ -135,7 +135,7 @@ magnon_primary1.lean: valid in 14019 ms
   MagnonPrimary.primary1 valid
   MagnonPrimary.primary1_one_spin valid
   MagnonPrimary.pr1u_bracket_pos valid
-magnon_spikes.lean: valid in 14350 ms
+magnon_spikes.lean: valid in 8351 ms
   MagnonSpikes.first_integral valid
   MagnonSpikes.discriminant valid
   MagnonSpikes.phase valid
@@ -145,7 +145,7 @@ magnon_spikes.lean: valid in 14350 ms
   MagnonSpikes.spike_exponent valid
   MagnonSpikes.u2_differs valid
   MagnonSpikes.j2_fixed valid
-membranes.lean: valid in 8688 ms
+membranes.lean: valid in 7700 ms
   Membranes.dispersion valid
   Membranes.constant_multiplier valid
   Membranes.constants valid
@@ -155,7 +155,7 @@ membranes.lean: valid in 8688 ms
   Membranes.second_constraint valid
   Membranes.spike_turning_point valid
   Membranes.spike_charges valid
-null_branes.lean: valid in 8402 ms
+null_branes.lean: valid in 7008 ms
   NullBrane.first_integrals valid
   NullBrane.kinetic_term valid
   NullBrane.time_sign valid
@@ -166,7 +166,7 @@ null_branes.lean: valid in 8402 ms
   NullBrane.kerr_potential valid
   NullBrane.ghost_jacobi valid
   NullBrane.einstein_frame valid
-open_strings.lean: valid in 6351 ms
+open_strings.lean: valid in 6149 ms
   OpenString.null_direction valid
   OpenString.second_example valid
   OpenString.chiral_signs valid
@@ -176,14 +176,26 @@ open_strings.lean: valid in 6351 ms
   OpenString.bracket_zero valid
   OpenString.lambda_speeds valid
   OpenString.effective_field valid
-spin_chains.lean: valid in 8179 ms
+probe_branes.lean: valid in 7674 ms
+  ProbeBrane.lapse_eliminated valid
+  ProbeBrane.born_infeld_determinant valid
+  ProbeBrane.printed_determinant valid
+  ProbeBrane.kappa_inserted valid
+  ProbeBrane.energy_by_momentum valid
+  ProbeBrane.linear_gauge_sign valid
+  ProbeBrane.effective_metric valid
+  ProbeBrane.diagonal_equation valid
+  ProbeBrane.fixed_coordinate valid
+  ProbeBrane.first_integral_r valid
+  ProbeBrane.complete_square valid
+spin_chains.lean: valid in 6352 ms
   SpinChains.metric_tt valid
   SpinChains.string_potential valid
   SpinChains.membrane_determinant valid
   SpinChains.circle_coefficients valid
   SpinChains.lambda_tilde valid
   SpinChains.energy_charge valid
-string_reductions.lean: valid in 31909 ms
+string_reductions.lean: valid in 31510 ms
   StringReductions.subleading_ordinary valid
   StringReductions.printed_differs valid
   StringReductions.cubic_1404 valid
@@ -194,7 +206,7 @@ string_reductions.lean: valid in 31909 ms
   StringReductions.flux_printed valid
   StringReductions.sphere_cubic valid
   StringReductions.polynomial_1611 valid
-superbranes.lean: valid in 8699 ms
+superbranes.lean: valid in 7947 ms
   TensionlessBranes.matter_sum valid
   TensionlessBranes.ghost_sum valid
   TensionlessBranes.critical_dimension valid
@@ -205,7 +217,7 @@ superbranes.lean: valid in 8699 ms
   TensionlessBranes.slash_square valid
   TensionlessBranes.sigma_product valid
   TensionlessBranes.lagrangian_forms valid
-wzw_strings.lean: valid in 7167 ms
+wzw_strings.lean: valid in 7427 ms
   WzwStrings.wronskian_constant valid
   WzwStrings.liouville_reduction valid
   WzwStrings.residue_square valid
@@ -218,4 +230,4 @@ wzw_strings.lean: valid in 7167 ms
   WzwStrings.two_isometries valid
   WzwStrings.radial_first_integral valid
 
-summary: 17 of 17 certificates valid
+summary: 18 of 18 certificates valid

@@ -1412,6 +1412,60 @@
     "note": "Preprint. Calculated with PQCF; the text was written by an AI system from the calculations and is not yet reviewed by a specialist"
   },
   {
+    "id": "arXiv_hep-th_0206253_mirage_branes",
+    "title": "Probe branes and mirage cosmology, recalculated and checked with Lean 4: the formulas of hep-th/0206253",
+    "authors": "Quanterall",
+    "date": "2026-12-28",
+    "kind": "Reproduction",
+    "source": {
+      "cite": "P. Bozhilov. Probe Branes Dynamics in Nonconstant Background Fields (2002).",
+      "url": "https://arxiv.org/abs/hep-th/0206253"
+    },
+    "file": "strings/arXiv_hep-th_0206253_mirage_branes.pdf",
+    "pages": 6,
+    "abstract": "We recalculate the dynamics of probe branes in background fields that are not constant, and its use in mirage cosmology, published by Bozhilov. The reference values are computed in PQCF from one Lagrangian for the membrane and the D2-brane, in a background without any special form. Of 45 formulas compared, 43 agree with the paper, among them all results for p-branes, the first integrals and the four metrics on the brane. The other two show one mistake in the D-brane action without a square root: it must contain det(G(ij) + F(ij)) and not det G(ij). The two differ when the total field along the brane is not zero, and then the potentials and one component of the metric change. The central steps are also proved in Lean 4.",
+    "keywords": [
+      "probe branes",
+      "D-branes",
+      "mirage cosmology",
+      "Dirac-Born-Infeld action",
+      "effective potential",
+      "induced metric",
+      "PQCF",
+      "Rust",
+      "Lean 4",
+      "reproduction"
+    ],
+    "note": "Preprint. Calculated with PQCF; the text was written by an AI system from the calculations and is not yet reviewed by a specialist"
+  },
+  {
+    "id": "arXiv_hep-th_0211181_probe_branes",
+    "title": "Probe branes in general backgrounds, recalculated and checked with Lean 4: the formulas of hep-th/0211181",
+    "authors": "Quanterall",
+    "date": "2026-12-28",
+    "kind": "Reproduction",
+    "source": {
+      "cite": "P. Bozhilov. Probe Branes Dynamics: Exact Solutions in General Backgrounds. Nucl.Phys. B656 (2003) 199-225.",
+      "url": "https://arxiv.org/abs/hep-th/0211181"
+    },
+    "file": "strings/arXiv_hep-th_0211181_probe_branes.pdf",
+    "pages": 7,
+    "abstract": "We recalculate the dynamics of probe p-branes and Dp-branes in general backgrounds, published by Bozhilov. The reference values are computed in PQCF from one Lagrangian for the membrane and the D2-brane, in a background without any special form. Of 116 formulas compared, 112 agree with the paper, among them all results for p-branes and the explicit solutions. The other four agree after a correction. The main one concerns the D-brane action without a square root: it must contain det(G(ij) + F(ij)) and not det G(ij), and the two differ when the total field along the brane is not zero. One term in the linear gauge has the wrong sign, in the energy and in the potential. The solutions with one varying coordinate need a further condition. The central steps are also proved in Lean 4.",
+    "keywords": [
+      "probe branes",
+      "D-branes",
+      "Dirac-Born-Infeld action",
+      "exact solutions",
+      "effective potential",
+      "first integrals",
+      "PQCF",
+      "Rust",
+      "Lean 4",
+      "reproduction"
+    ],
+    "note": "Preprint. Calculated with PQCF; the text was written by an AI system from the calculations and is not yet reviewed by a specialist"
+  },
+  {
     "id": "arXiv_hep-th_0307113_classical_strings_duality",
     "title": "Classical string solutions and the string/field theory duality, recalculated and checked with Lean 4: the formulas of hep-th/0307113",
     "authors": "Quanterall",

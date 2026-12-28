@@ -1,12 +1,13 @@
 """Index notation: norm() writes the tensors of the LaTeX as variables with the indices below, \\Lambda^\\mu_i -> \\La_{\\mu i}, and expand() sums the
 repeated indices of a parsed formula over the ranges R. An index that occurs once is free; its value is given, 'a1b2' for a = 1, b = 2."""
 import re
-R = {**dict.fromkeys(('mu', 'nu', 'rho', 'lambda'), '034'), **dict.fromkeys('abc', '12'), **dict.fromkeys('ij', '12'), **dict.fromkeys('MNLKS', '03412'), **dict.fromkeys('mn', '01'), **dict.fromkeys('PQ', '012'), **dict.fromkeys('ABC', '123'), 'alpha': '0123456789abcdef', 'beta': '0123456789abcdefghijklmnopqrstuv'}
-IDX = re.compile(r'alpha|beta|mu|nu|rho|lambda|[abcijmnMNLKSPQABC]|\d')
+R = {**dict.fromkeys(('mu', 'nu', 'rho', 'lambda'), '034'), **dict.fromkeys('abc', '12'), **dict.fromkeys('ij', '12'), **dict.fromkeys('MNLKS', '03412'), **dict.fromkeys('mn', '01'), **dict.fromkeys('PQ', '012'), **dict.fromkeys('ABC', '123'), **dict.fromkeys('UW', '34'), 'alpha': '0123456789abcdef', 'beta': '0123456789abcdefghijklmnopqrstuv'}
+IDX = re.compile(r'alpha|beta|mu|nu|rho|lambda|[abcijmnMNLKSPQABCUW]|\d')
 TENSORS = {'La', 'la', 'g', 'gi', 'h', 'Zp', 'Zq', 'Yd', 'Yq', 'b', 'Pc', 'Pd', 'K', 'dK', 'Ae', 'dAe', 'dU', 'dh', 'dg', 'G', 'Cp', 'Am', 'Gl', 'Gu', 'Dx', 'Dq', 'Xs', 'Xq', 'Pa', 'Pb', 'Kk', 'gam', 'eps', 'Gh', 'Hh', 'Pm', 'Xm', 'Dd', 'Cv',
            'gI', 'gB', 'Bg', 'Ll', 'Mm', 'Mi', 'Aj', 'AB', 'Dl', 'GM', 'GD', 'HA', 'Fp', 'Fm', 'Fq', 'Fr', 'Dt', 'Az', 'Ak', 'Bk', 'Kj', 'Sj', 'Rj', 'Kl', 'Sl', 'Rl', 'dKj', 'dSj', 'dRj', 'Mj', 'Nj', 'Ml', 'Nl',
            'Vd', 'dI', 'Ph', 'dPz', 'dP', 'eh', 'dez', 'dE', 'Fz', 'Fe', 'Sv',
-           'Tj', 'Th', 'eA', 'dA', 'PA', 'dPA', 'se', 'Xs', 'pau', 'Io', 'Ip', 'Im', 'eo', 'ep', 'em', 'Po', 'Pp', 'Pq', 'jo', 'VYY', 'Vq', 'dVq'}
+           'Tj', 'Th', 'eA', 'dA', 'PA', 'dPA', 'se', 'Xs', 'pau', 'Io', 'Ip', 'Im', 'eo', 'ep', 'em', 'Po', 'Pp', 'Pq', 'jo', 'VYY', 'Vq', 'dVq',
+           'bt', 'Bp', 'Dm', 'Hl', 'Fo', 'ka', 'Gw', 'Gj', 'Gi', 'Bw', 'dAn'}
 X = r'(\\mu|\\nu|\\rho|\\lambda|\w)'
 def norm(t):
     t = re.sub(r'([_^])\{%s\}' % X, r'\1\2 ', t)
@@ -36,11 +37,11 @@ def expand(t, val):
     if k == 'n': return t
     if k == 'v': b, i = ind(t[1]); return ('v', b + '_' + ''.join(val.get(x, x) for x in i)) if i else t
     if k == 'f' and t[1] == 'det':
-        p, q = sorted(idx(t[2][0]) - set(val)); e = lambda x, y: expand(t[2][0], {**val, p: x, q: y}); return ('-', ('*', e('1', '1'), e('2', '2')), ('*', e('1', '2'), e('2', '1')))
+        p, q = sorted(idx(t[2][0]) - set(val)); e = lambda x, y: expand(t[2][0], {**val, p: x, q: y}); u, w = R[p]; return ('-', ('*', e(u, u), e(w, w)), ('*', e(u, w), e(w, u)))
     if k == 'f': return (k, t[1], [expand(x, val) for x in t[2]])
     if k == '*':
         c = sorted(idx(t[1]) & idx(t[2])); L = [val]
         for x in c: L = [{**v, x: y} for v in L for y in R[x]]
         return add([(k, expand(t[1], v), expand(t[2], v)) for v in L])
     return (k, expand(t[1], val), expand(t[2], val))
-def free(s): return dict(re.findall(r'(alpha|beta|mu|nu|[abcijMNLKSPQABC])=?(\d)', s))
+def free(s): return dict(re.findall(r'(alpha|beta|mu|nu|[abcijMNLKSPQABCUW])=?(\d)', s))

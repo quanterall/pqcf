@@ -62,13 +62,15 @@ def main(d, ids):
         for pid, rules in m.RULES.items():
             if ids and pid not in ids: continue
             t = open(f'{d}/{pid.replace("/", "_")}.txt', encoding='utf8').read(); out = []
-            if getattr(m, 'FLAT', False): t = re.sub(r'\s+', ' ', t)          # the rules of this file are written with single spaces
+            if getattr(m, 'FLAT', False): t = re.sub(r'\s+', ' ', getattr(m, 'PRE', str)(t))          # the rules of this file are written with single spaces
             for name, after, start, end, *rep in rules:
                 try:
                     s = cut(t, after, start, end); val = None
                     for a, b in (rep[0] if rep else []):
                         if a == '#sums': s = sums(s); continue
                         if a == '#over': s = over(s); continue
+                        if a == '#fn': s = b(s); continue                                             # a function of the rules file
+                        if a == '#idx': val = einstein.free(b); continue                              # as #ein, for names that are written already
                         if a == '#ein': s = einstein.norm(s); val = einstein.free(b); continue       # tensors, with the values of the free indices
                         if a[0] == '~': s = re.sub(r'\s*'.join(re.escape(c) for c in a[1:] if not c.isspace()), lambda _: b, s); continue   # optional, any spacing
                         if a[0] == '?': a = a[1:]                   # optional
