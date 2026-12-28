@@ -100,3 +100,15 @@ h_gamma.lean: valid in 10659 ms
   PqcfHGamma.sum_gap valid
 
 summary: 1 of 1 certificates valid
+
+ee_ff.lean: valid in 4337 ms
+  PqcfEeFf.vector_distribution valid
+  PqcfEeFf.transverse valid
+  PqcfEeFf.path valid
+  PqcfEeFf.partial_fractions valid
+  PqcfEeFf.residues valid
+  PqcfEeFf.from_amplitudes valid
+  PqcfEeFf.product_against_sum valid
+  PqcfEeFf.sign_of_ll valid
+
+summary: 1 of 1 certificates valid

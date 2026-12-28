@@ -31,6 +31,9 @@ the public API is additive.
   other published result changed: walls, Sakai-Sugimoto, the brane, the Weyl anomaly, Gubser-Nellore and the IHQCD
   quick check were rerun.
 
+- **`pq_top_weak:soft/3` lost digits for very light particles**: its sum ended too early when a mass² is far below the scalar product. For an
+  electron at 400 to 1000 GeV the error was 1e-5 to 2e-4 of the cross section. The range is now wider for a ratio below 1e-7.
+
 ### Added
 
 - **`pq_grass`: an exact Grassmann algebra, in Rust** (`grass.rs`; decision GR1). Polynomials in up to four commuting
@@ -47,6 +50,10 @@ the public API is additive.
   - **Result**: 55 values agree with mpmath to 48 digits. Needed to check the giant-magnon structure constants of
     [arXiv:1712.04816](https://arxiv.org/abs/1712.04816), whose appendix has three misprints in the reductions of F1.
   - **Certificate**: `elliptic.lean`, the corrected reductions.
+- **`pq_ee_ff`: a pair of massive fermions in e⁻e⁺ annihilation** at one loop, electroweak and with photons: the six complex form factors, dσ/dcos θ
+  with soft photons, and the improved Born approximation, for quarks, leptons and neutrinos. `pq_ee_vertex` has the vertices of a photon or a Z
+  boson with all masses, `pq_ee_box` the boxes with any two of γ, Z, W, `pq_ee_int` fast complex integrals. Table by table against
+  arXiv:hep-ph/0207156 in `comparison/sanc/eeff.escript`. No Rust library is needed.
 - **`pq_h_gamma`: a lepton pair, a Higgs boson and a photon** at one loop in all three regions: e⁻e⁺ → γH, e⁻γ → e⁻H and H → μ⁻μ⁺γ, the decay with
   its lowest order and the interference, also through a Z resonance. Complex integrals for any signs of the invariants; sums over the spins with the
   lepton's mass in closed form. `comparison/sanc/h_gamma_diagrams.erl` writes `pq_h_gamma_table`; no Rust library is needed.

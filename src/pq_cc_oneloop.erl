@@ -13,6 +13,8 @@
 %% gamma_5 has only three independent momenta and drops out.
 -module(pq_cc_oneloop).
 -export([top_vertex/3, light_vertex/3, field/5, w_field/2, by_virtuality/3, two_light_pairs/2, light_triangles/3, photon_boxes/3, z_boxes/3, pair_box/4]).
+%% exact rationals and the reduction of a trace, for modules with other diagrams
+-export([q/1, fl/1, ast/1, plus/2, minus/2, half/1, expand/6, series/2, b1/3, db1/3, db0/3]).
 
 -type pair() :: {float(), float()}.
 -type num() :: number() | {integer(), pos_integer()}.

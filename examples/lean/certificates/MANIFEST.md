@@ -80,6 +80,10 @@ of its row says which results are numerical, and how they are checked instead.
 | pq_qcd | partial | | beta and gamma_m coefficients exact [planned: polynomial identities from pq_lie invariants]; the running is numerical |
 | pq_oneloop | numerical | | one-loop integrals to arbitrary precision |
 | pq_ee_born | partial | ee_born.lean | lowest-order e+ e- and e- e- scattering: the dependence on both polarisations, the electron's Z couplings, the photon-exchange angular dependences, the boson pairs' partial fractions and antiderivative, the H Z angular integral; the cross sections are double precision, checked against closed forms and the Born columns of seven SANC papers |
+| pq_ee_ff | partial | ee_ff.lean | the sum over spins and its kinematics, the form factors from the amplitudes, products against sums of couplings, the sign question of table 1 of arXiv:hep-ph/0207156; diagrams and integrals are not certified |
+| pq_ee_int | partial | ee_ff.lean | the path's end point, the partial fractions and residues of the inner integral; the numerical integration is tested against pq_oneloop |
+| pq_ee_vertex | numerical | - | massive vertices by pq_dirac and pq_ibp; tested by the cancellation of the poles, equal dipole terms and published form factors |
+| pq_ee_box | numerical | - | tensor reduction in floats; tested through pq_ee_ff |
 | pq_ee_weak | partial | ee_weak.lean | the coupling left by the photon-Z mixing, the box with three W: Feynman parameters, threshold factor, roots and partial fractions; the polarised corrections' relation; the one-loop coefficients are tested by the cancellation of the poles and the decoupling at low energy |
 | pq_ee_weak_table | numerical | - | generated coefficients of pq_ee_weak, by pq_dirac and pq_ibp |
 | pq_ee_weak_gz | partial | ee_weak_gz.lean | the poles of counterterms and loops cancel for both helicities, any sw^2 and fermion masses; the triangles' anomaly cancels in a family; the helicities' mean; the loops are tested by SANC's table |

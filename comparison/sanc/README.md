@@ -20,6 +20,7 @@ published values and the input; their output is in `results`. A report on each p
 | [arXiv:hep-ph/0703043](https://arxiv.org/abs/hep-ph/0703043), t → b l ν | `top_lnu.escript` | [top_lnu.md](results/top_lnu.md) |
 | [arXiv:0711.0625](https://arxiv.org/abs/0711.0625), q q̄ → μ⁻μ⁺ | `dy_nc.escript` | [dy_nc.md](results/dy_nc.md) |
 | [arXiv:hep-ph/0702115](https://arxiv.org/abs/hep-ph/0702115), e⁻e⁺ → γH, H → μ⁻μ⁺γ, e⁻γ → e⁻H | `h_gamma.escript` | [h_gamma.md](results/h_gamma.md) |
+| [arXiv:hep-ph/0207156](https://arxiv.org/abs/hep-ph/0207156), e⁻e⁺ → f f̄ with all masses | `eeff.escript` | [eeff.md](results/eeff.md) |
 | [arXiv:0710.3083](https://arxiv.org/abs/0710.3083), f f̄ → Zγ, Z → μ⁻μ⁺γ, e⁻γ → e⁻Z | `z_gamma.escript` | [z_gamma.md](results/z_gamma.md) |
 
 ```sh
@@ -30,6 +31,7 @@ escript comparison/sanc/tau_factory.escript
 escript comparison/sanc/sabs.escript
 escript comparison/sanc/prompt.escript
 escript comparison/sanc/h_gamma.escript                   # 20 seconds; one part: amplitude, annihilation, born, decay, resonance or production
+escript comparison/sanc/eeff.escript                      # 1 to 3 minutes; one part: form_factors, improved, total, top or cross_sections
 escript comparison/sanc/jfun.escript
 escript comparison/sanc/top_weak.escript                  # 4 minutes; 1 as argument: 2 minutes with larger errors
 escript comparison/sanc/z_gamma.escript                   # 4 minutes; one part: born, hard, compton, electron, quarks or decay
