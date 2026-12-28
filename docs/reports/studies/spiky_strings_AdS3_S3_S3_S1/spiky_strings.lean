@@ -39,6 +39,20 @@ theorem same_shape (q a a0 p1 p2 k : ℝ) (hq : 1 - q ^ 2 ≠ 0) (h0 : a0 ≠ 0)
   field_simp
   linear_combination ((1 - q ^ 2) * (1 - a ^ 2) ^ 2 * (a ^ 2 - q ^ 2)) * hk - (k * (1 - a ^ 2) ^ 2 * (a ^ 2 - q ^ 2)) * e
 
+/-- arXiv:1311.1794, (2.5), maps a string without flux to one with flux by σ± → (1±q)σ±, which turns a₀ into (a₀+q)/(1+a₀q). This a is not
+the one of same_shape, except for a₀ = 0, q = 0 or a₀q = -2: the map does not keep the shape -/
+theorem known_map (q a0 : ℝ) (hq : 1 - q ^ 2 ≠ 0) (h0 : 1 - a0 ^ 2 ≠ 0) (h : 1 + a0 * q ≠ 0) :
+    1 - ((a0 + q) / (1 + a0 * q)) ^ 2 = (1 - q ^ 2) * (1 - a0 ^ 2) / (1 + a0 * q) ^ 2 ∧
+      (1 - ((a0 + q) / (1 + a0 * q)) ^ 2 = (1 - q ^ 2) * (1 - a0 ^ 2) ↔ a0 * q * (2 + a0 * q) = 0) := by
+  have e : 1 - ((a0 + q) / (1 + a0 * q)) ^ 2 = (1 - q ^ 2) * (1 - a0 ^ 2) / (1 + a0 * q) ^ 2 := by field_simp; ring
+  refine ⟨e, ?_⟩
+  rw [e, div_eq_iff (pow_ne_zero 2 h)]
+  constructor
+  · intro k
+    have : (1 - q ^ 2) * (1 - a0 ^ 2) * (a0 * q * (2 + a0 * q)) = 0 := by linear_combination -k
+    exact (mul_eq_zero.mp this).resolve_left (mul_ne_zero hq h0)
+  · intro k; linear_combination (-(1 - q ^ 2) * (1 - a0 ^ 2)) * k
+
 /-- a sharp spike, X_σ = 0, needs f₁' = f₂' = ψ' = 0 there: with a winding on S¹ (ψ' = m ≠ 0) there is none -/
 theorem spike_conditions (T F1 F2 P g x : ℝ) (hT : 0 ≤ T) (hg : 0 < g) (h0 : 0 < x) (h1 : x < 1)
     (h : T + (1 - x) * F1 ^ 2 + x * F2 ^ 2 + g * P ^ 2 = 0) : T = 0 ∧ F1 = 0 ∧ F2 = 0 ∧ P = 0 := by

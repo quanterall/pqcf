@@ -9,7 +9,7 @@ The rigid strings with N arcs of [arXiv:2209.07379](https://arxiv.org/abs/2209.0
 | [spiky.erl](spiky.erl) | the program; [check.escript](check.escript) starts it, [run.sh](run.sh) runs it in a container |
 | [results.txt](results.txt) | the output: constants and charges of eleven closed strings, and 199 comparisons |
 | [formulas.config](formulas.config) | 27 formulas of 2209.07379 and hep-th/0607044, read from the LaTeX sources by [extract.py](extract.py) |
-| [spiky_strings.lean](spiky_strings.lean) | the Lean 4 certificate, 14 theorems; [lean.sh](lean.sh) checks it, [lean.txt](lean.txt) is the output |
+| [spiky_strings.lean](spiky_strings.lean) | the Lean 4 certificate, 15 theorems; [lean.sh](lean.sh) checks it, [lean.txt](lean.txt) is the output |
 
 Run it, in the main folder of PQCF:
 

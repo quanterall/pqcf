@@ -5,7 +5,7 @@ Quanterall · 2026-12-28
 
 ## Abstract
 
-The paper [1] constructs rigid strings with N spikes on S³ × S¹ in AdS₃ × S³ × S³ × S¹ without NS-NS flux, and concludes that an angular momentum on S¹ rounds the spikes. In a first integral, the terms with the constants of motion have the wrong sign, and the roots are chosen where the variable has no value on the sphere. We solve the problem again, for any NS-NS flux q. The string moves between two roots of a cubic inside the sphere. For given roots and winding numbers all other constants follow in closed form. Three results follow. First, a sharp spike needs zero winding on S¹, while momentum on S¹ does not matter: we give a closed string with J ≠ 0 and sharp spikes. Second, the shape of the string at fixed time does not depend on the flux; only its motion does, with 1 − α₂² = (1 − q²)(1 − a₀²). Third, without winding of φ₃, sharp spikes require J₂ = 0 if q = 0, but not if q ≠ 0. We compute eleven closed strings in PQCF and check them against the string equations. Of 199 comparisons, 191 agree; the other eight are formulas of the paper, whose corrected forms agree. Lean 4 certifies the algebra in 14 theorems.
+The paper [1] constructs rigid strings with N spikes on S³ × S¹ in AdS₃ × S³ × S³ × S¹ without NS-NS flux, and concludes that an angular momentum on S¹ rounds the spikes. In a first integral, the terms with the constants of motion have the wrong sign, and the roots are chosen where the variable has no value on the sphere. We solve the problem again, for any NS-NS flux q. The string moves between two roots of a cubic inside the sphere. For given roots and winding numbers all other constants follow in closed form. Three results follow. First, a sharp spike needs zero winding on S¹, while momentum on S¹ does not matter: we give a closed string with J ≠ 0 and sharp spikes. Second, the shape of the string at fixed time does not depend on the flux; only its motion does, with 1 − α₂² = (1 − q²)(1 − a₀²). Third, without winding of φ₃, sharp spikes require J₂ = 0 if q = 0, but not if q ≠ 0. We compute eleven closed strings in PQCF and check them against the string equations. Of 199 comparisons, 191 agree; the other eight are formulas of the paper, whose corrected forms agree. Lean 4 certifies the algebra in 15 theorems.
 
 **Keywords:** AdS/CFT, AdS3/CFT2, spiky strings, Neumann-Rosochatius system, NS-NS flux, PQCF, Rust, Lean 4, reproduction
 
@@ -61,7 +61,11 @@ In the list above, k, w/D, v₂/D, p₁, p₂ and m do not depend on q. These nu
 
 1 − a² = (1 − q²)(1 − a₀²).
 
-In particular, the flux can neither round a spike nor produce one, if the roots and windings are kept. The paper expected the spikes to be rounded in a similar way when flux is present; flux has no such effect of its own.
+In particular, the flux can neither round a spike nor produce one, if the roots and windings are kept. The paper [1] expected the spikes to be rounded in a similar way when flux is present; flux has no such effect of its own.
+
+**A known map is different.** The paper [7], (2.5), constructs solutions with flux from those without flux by the rescaling σ± → (1 ± q)σ± of the worldsheet coordinates in the SU(2) currents. It turns a₀ into a = (a₀ + q)/(1 + a₀q). The value above differs from this unless a₀q(2 + a₀q) = 0 (theorem known_map). So this map does not keep the shape, and it need not keep the string closed. The partner described here is another string with flux.
+
+**Spiky strings in AdS₃ with flux** were studied in [8] and, in conformal gauge, in [9], where the strings become “fatter” when q grows. This does not contradict our statement: that comparison keeps a constant of motion ρ₀ and the position of the spikes fixed, not both turning points and the windings. On the sphere, too, the roots change with q if other constants are held fixed. We have not examined whether an analogous statement holds in AdS₃, where the time has a phase.
 
 ## 4. When are the spikes sharp?
 
@@ -80,11 +84,11 @@ w = −A₁(1 − x₀), v₂ = −A₂x₀, v = −aν.
 
 **The projection.** The paper examines dβ₁/dφ₂, which describes only the projection to the plane of β₁ and φ₂. In this projection a sharp spike needs only f₁' = 0 at x₀, which is y₂ = −aω₂/(2v₁ + aω₂). The paper excludes this value because it would be negative. For a zero x₀ &lt; 1/2 it is 1/(1 − 2x₀) > 1, as the corrected range requires. String E is an example: winding m = 1, sharp in the projection, and round in the full space.
 
-**Direction.** If |a| &lt; 1, the spikes are at the lower end of x for ω₂² > ω₃²; if |a| > 1, at the upper end. The second type resembles the single-spike strings of [7].
+**Direction.** If |a| &lt; 1, the spikes are at the lower end of x for ω₂² > ω₃²; if |a| > 1, at the upper end. The second type resembles the single-spike strings of [10].
 
 Near a sharp spike β₁ − β₀ grows like (φ₂ − φ₀)^(2/3), near a round end like (φ₂ − φ₀)². The program confirms both exponents.
 
-For strings with spikes in AdS₃ × S¹, [8] finds that J or the winding rounds the spikes. That is a different space, which we have not examined.
+For strings with spikes in AdS₃ × S¹, [11] finds that J or the winding rounds the spikes. The same is found in [12] with flux, which does not change the rounding there. That is a different space, which we have not examined.
 
 ## 5. Eleven closed strings
 
@@ -121,7 +125,7 @@ For given shape the energy can rise or fall with the flux: it rises for A, C and
 ## 6. Comparison with other papers
 
 - **[4]**: the equation of the angles, both constraints, the relation between κ² and the conserved quantities F_a, and the relation between E and J_a/ω_a hold for string B. These formulas contain the constants of motion with the sign that we find.
-- **[9]**: for x₃ = x₋ = 0 an arc becomes infinitely long. It is then the giant magnon with mixed flux. For three sets of parameters, with q = 0, 1/5 and 3/5, E − J₁ of the arc agrees with its dispersion relation √((J₂ + qp)² + 4(1 − q²) sin²(p/2)), in units of the tension. The sign of q is the opposite orientation.
+- **[7]**: for x₃ = x₋ = 0 an arc becomes infinitely long. It is then the giant magnon with mixed flux. For three sets of parameters, with q = 0, 1/5 and 3/5, E − J₁ of the arc agrees with its dispersion relation √((J₂ + qp)² + 4(1 − q²) sin²(p/2)), in units of the tension. The sign of q is the opposite orientation.
 - **[1]**: we computed the constants of string A, q = 0, which satisfies the conditions of the paper (m₂ = 0, m = 1), and put them into its formulas.
 
 **Formulas of 2209.07379 that differ. (4.22) and (4.25), corrected in our earlier study, have the same sign error.**
@@ -144,7 +148,7 @@ The printed relations contradict each other: √(−2a) needs a &lt; 0, but with
 
 ## 7. What Lean 4 certifies
 
-**The theorems of spiky_strings.lean. All 14 are valid.**
+**The theorems of spiky_strings.lean. All 15 are valid.**
 
 | theorem | content |
 |---|---|
@@ -153,6 +157,7 @@ The printed relations contradict each other: √(−2a) needs a &lt; 0, but with
 | first_integral | The first integral with flux, and the sign of the constants of motion |
 | leading | The leading coefficient (1 − q²)(ω₂² − ω₃²) of the cubic |
 | same_shape | For each q the string with the given a and frequencies has the same p₁, p₂ and k |
+| known_map | The map of 1311.1794 changes a in a different way |
 | spike_conditions | A sharp spike needs f₁' = f₂' = ψ' = 0 |
 | spike_virasoro | At a spike the second Virasoro constraint holds for every ν |
 | spike_integral | The first integral of a string with spikes at x₀ |
@@ -172,12 +177,12 @@ The printed relations contradict each other: √(−2a) needs a &lt; 0, but with
 - The case a₀ = 0 is excluded.
 - The strings move on one of the two spheres and on S¹, at the centre of AdS₃. Strings that move on both spheres are not covered.
 - The corrections have not been discussed with the authors of [1]. We used the arXiv source as distributed in December 2026.
-- We have not made a complete search of the literature on spiky strings with flux, so parts of the solution may be known.
+- We searched arXiv and the web in December 2026 for spiky strings with flux. We found solutions in AdS₃ [8] [9] [13] [12], and on the sphere the infinite arcs of [14], but not the closed strings on S³ × S¹ given here. We may have missed papers.
 - The text was written by an AI system from the calculations and has not been reviewed by a specialist.
 
 ## 9. How to reproduce the results
 
-Everything that belongs to this study is in one folder of PQCF [10], docs/reports/studies/spiky_strings_AdS3_S3_S3_S1.
+Everything that belongs to this study is in one folder of PQCF [15], docs/reports/studies/spiky_strings_AdS3_S3_S3_S1.
 
 ### What you need
 
@@ -218,7 +223,7 @@ rebar3 compile
 escript $STUDY/check.escript
 ```
 
-The mathematics runs in Rust, in the kernel pq_mpk of PQCF: elliptic integrals, formulas and quadrature by the tanh-sinh method [11].
+The mathematics runs in Rust, in the kernel pq_mpk of PQCF: elliptic integrals, formulas and quadrature by the tanh-sinh method [16].
 
 ### Input parameters
 
@@ -258,7 +263,7 @@ docker build -t lean-check ../erlang-lean4/docker
 LEAN_CHECK_SRC=../erlang-lean4 sh $STUDY/lean.sh
 ```
 
-The image takes 15 to 30 minutes to build the first time. The check takes one to two minutes. Lean 4 [12] with the library Mathlib [13] is called through lean-check [14]. LEAN_CHECK_SRC is the folder of erlang-lean4; LEAN_CHECK_MEMORY (8g) is the memory limit. All 14 theorems must be reported as valid. The script writes its output to lean.txt in the folder of the study.
+The image takes 15 to 30 minutes to build the first time. The check takes one to two minutes. Lean 4 [17] with the library Mathlib [18] is called through lean-check [19]. LEAN_CHECK_SRC is the folder of erlang-lean4; LEAN_CHECK_MEMORY (8g) is the memory limit. All 15 theorems must be reported as valid. The script writes its output to lean.txt in the folder of the study.
 
 A valid verdict means that Lean accepts the proof of the statement in the file. Whether the statement is what this report says has to be judged by reading it; a comment before each theorem explains it.
 
@@ -292,19 +297,29 @@ With the corrected sign the spiky strings of [1] exist, and most of its elliptic
 
 [6] A. Cagnazzo, K. Zarembo. B-field in AdS(3)/CFT(2) Correspondence and Integrability. JHEP 1211, 133 (2012). <https://arxiv.org/abs/1209.4049>
 
-[7] R. Ishizeki, M. Kruczenski. Single spike solutions for strings on S² and S³. Phys. Rev. D76, 126006 (2007). <https://arxiv.org/abs/0705.2429>
+[7] B. Hoare, A. Stepanchuk, A. A. Tseytlin. Giant magnon solution and dispersion relation in string theory in AdS₃ × S³ × T⁴ with mixed flux (2013). <https://arxiv.org/abs/1311.1794>
 
-[8] R. Ishizeki, M. Kruczenski, A. Tirziu, A. A. Tseytlin. Spiky strings in AdS₃ × S¹ and their AdS-pp-wave limits. Phys. Rev. D 79, 026006 (2009). <https://arxiv.org/abs/0812.2431>
+[8] A. Banerjee, A. Sadhukhan. Multi-spike strings in AdS₃ with mixed three-form fluxes (2015). <https://arxiv.org/abs/1512.01816>
 
-[9] B. Hoare, A. Stepanchuk, A. A. Tseytlin. Giant magnon solution and dispersion relation in string theory in AdS₃ × S³ × T⁴ with mixed flux (2013). <https://arxiv.org/abs/1311.1794>
+[9] A. Banerjee, S. Biswas, P. Pandit, K. L. Panigrahi. On N-spike strings in conformal gauge with NS-NS fluxes (2019). <https://arxiv.org/abs/1906.06879>
 
-[10] Quanterall. PQCF, exact and numerical calculation in Erlang and Rust. <https://github.com/quanterall/pqcf>
+[10] R. Ishizeki, M. Kruczenski. Single spike solutions for strings on S² and S³. Phys. Rev. D76, 126006 (2007). <https://arxiv.org/abs/0705.2429>
 
-[11] H. Takahasi, M. Mori. Double exponential formulas for numerical integration. Publ. Res. Inst. Math. Sci. 9, 721 (1973). <https://doi.org/10.2977/prims/1195192451>
+[11] R. Ishizeki, M. Kruczenski, A. Tirziu, A. A. Tseytlin. Spiky strings in AdS₃ × S¹ and their AdS-pp-wave limits. Phys. Rev. D 79, 026006 (2009). <https://arxiv.org/abs/0812.2431>
 
-[12] L. de Moura, S. Ullrich. The Lean 4 theorem prover and programming language. Automated Deduction, CADE 28, 625 (2021). <https://doi.org/10.1007/978-3-030-79876-5_37>
+[12] R. R. Nayak, P. Pandit, K. L. Panigrahi. N-spike string in AdS₃ × S¹ with mixed flux (2021). <https://arxiv.org/abs/2108.01577>
 
-[13] The mathlib Community. The Lean mathematical library. Proc. 9th ACM SIGPLAN Int. Conf. on Certified Programs and Proofs, 367 (2020). <https://doi.org/10.1145/3372885.3373824>
+[13] S. P. Barik, R. R. Nayak, K. L. Panigrahi. On finite-size spiky strings in AdS₃ × S³ × T⁴ with mixed fluxes (2019). <https://arxiv.org/abs/1911.09306>
 
-[14] Quanterall. lean-check: Lean 4 proof checking for Erlang/OTP. <https://github.com/quanterall/erlang-lean4>
+[14] A. Banerjee, K. L. Panigrahi, P. M. Pradhan. Spiky strings on AdS₃ × S³ with NS-NS flux. Phys. Rev. D 90, 106006 (2014). <https://arxiv.org/abs/1405.5497>
+
+[15] Quanterall. PQCF, exact and numerical calculation in Erlang and Rust. <https://github.com/quanterall/pqcf>
+
+[16] H. Takahasi, M. Mori. Double exponential formulas for numerical integration. Publ. Res. Inst. Math. Sci. 9, 721 (1973). <https://doi.org/10.2977/prims/1195192451>
+
+[17] L. de Moura, S. Ullrich. The Lean 4 theorem prover and programming language. Automated Deduction, CADE 28, 625 (2021). <https://doi.org/10.1007/978-3-030-79876-5_37>
+
+[18] The mathlib Community. The Lean mathematical library. Proc. 9th ACM SIGPLAN Int. Conf. on Certified Programs and Proofs, 367 (2020). <https://doi.org/10.1145/3372885.3373824>
+
+[19] Quanterall. lean-check: Lean 4 proof checking for Erlang/OTP. <https://github.com/quanterall/erlang-lean4>
 
