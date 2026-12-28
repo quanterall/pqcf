@@ -659,6 +659,32 @@
     "note": "Preprint. Calculated with PQCF; the text was written by an AI system from the calculations and is not yet reviewed by a specialist"
   },
   {
+    "id": "arXiv_hep-ph_0702115_h_gamma",
+    "title": "A lepton pair, a Higgs boson and a photon at one loop recalculated: the tables of hep-ph/0702115",
+    "authors": "Quanterall",
+    "date": "2026-12-28",
+    "kind": "Reproduction",
+    "source": {
+      "cite": "D. Bardin, S. Bondarenko, L. Kalinovskaya, G. Nanava, L. Rumyantsev. The three channels of the process f₁ anti-f₁ H A → 0 in the SANC framework. Eur.Phys.J.C52:83-92,2007 (2007).",
+      "url": "https://arxiv.org/abs/hep-ph/0702115"
+    },
+    "file": "sanc/arXiv_hep-ph_0702115_h_gamma.pdf",
+    "pages": 8,
+    "abstract": "The paper treats three processes with one amplitude: the production of a Higgs boson with a photon in electron-positron annihilation, the decay of a Higgs boson to a muon pair and a photon, and the production of a Higgs boson by an electron and a photon. Without the small masses of the leptons all three start at one loop. We recalculate them from Feynman diagrams. The form factors printed in the paper agree with our amplitude to seven digits in all three regions. The decay agrees within 0.1 to 0.9 %, and the production by an electron and a photon within 1.2 % with the paper and with an earlier calculation. The cross section of the annihilation does not agree. The paper's figure is 5 to 28 % below our result at 500 GeV and 2 to 5 % above it at 1500 GeV, although we use the same formulas. A calculation of 1996 by another group supports our result. The sum of the loops and the lowest order of the decay also differs, by a fixed part of the lowest order. We could not find the cause of either difference.",
+    "keywords": [
+      "Higgs boson",
+      "photon",
+      "electron-photon collisions",
+      "radiative Higgs decay",
+      "one-loop amplitude",
+      "SANC",
+      "PQCF",
+      "Lean 4",
+      "reproduction"
+    ],
+    "note": "Preprint. Calculated with PQCF; the text was written by an AI system from the calculations and is not yet reviewed by a specialist"
+  },
+  {
     "id": "arXiv_hep-ph_0703043_top_lnu",
     "title": "The decay of a top quark to b l ν with one-loop corrections recalculated: the tables of arXiv:hep-ph/0703043",
     "authors": "Quanterall",

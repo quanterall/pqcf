@@ -36,6 +36,7 @@ the input and what is printed; all these commands were run in a new clone. All r
 | [hep-ph/0703043](sanc/arXiv_hep-ph_0703043_top_lnu.pdf) | t → b l ν | lowest order and single decays agree; complete correction 7.00 % instead of 7.47 %, as in the later 0903.1533; hard photons are for a tau lepton |
 | [0711.0625](sanc/arXiv_0711.0625_drell_yan_nc.pdf) | q q̄ → μ⁻μ⁺ | all lowest orders agree with a Z of 91.1876 GeV; the corrections agree with a Higgs boson of about 80 GeV, not with the printed 150 GeV |
 | [0710.3083](sanc/arXiv_0710.3083_z_gamma.pdf) | f f̄ → Zγ, Z → μ⁻μ⁺γ, e⁻γ → e⁻Z | the production of a Z boson and hard photons for muons agree; the paper's corrections of the annihilation are higher, by a hard photon within 1° of the beam |
+| [hep-ph/0702115](sanc/arXiv_hep-ph_0702115_h_gamma.pdf) | e⁻e⁺ → γH, H → μ⁻μ⁺γ, e⁻γ → e⁻H | the printed form factors, the decay and the production agree; the paper's figure of the annihilation does not follow from its formulas, an independent calculation supports PQCF |
 
 ## String theory
 

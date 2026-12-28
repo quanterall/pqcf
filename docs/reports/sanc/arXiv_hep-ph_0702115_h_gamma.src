@@ -1,0 +1,186 @@
+title: A lepton pair, a Higgs boson and a photon at one loop recalculated: the tables of hep-ph/0702115
+date: 2026-12-28
+source: hep-ph/0702115
+keywords: Higgs boson, photon, electron-photon collisions, radiative Higgs decay, one-loop amplitude, SANC, PQCF, Lean 4, reproduction
+abstract: The paper [@hep-ph/0702115] treats three processes with one amplitude: the production of a Higgs boson with a photon in electron-positron annihilation, the decay of a Higgs boson to a muon pair and a photon, and the production of a Higgs boson by an electron and a photon. Without the small masses of the leptons all three start at one loop. We recalculate them from Feynman diagrams. The form factors printed in the paper agree with our amplitude to seven digits in all three regions. The decay agrees within 0.1 to 0.9 %, and the production by an electron and a photon within 1.2 % with the paper and with an earlier calculation. The cross section of the annihilation does not agree. The paper's figure is 5 to 28 % below our result at 500 GeV and 2 to 5 % above it at 1500 GeV, although we use the same formulas. A calculation of 1996 by another group supports our result. The sum of the loops and the lowest order of the decay also differs, by a fixed part of the lowest order. We could not find the cause of either difference.
+
+# Introduction
+
+A Higgs boson does not couple directly to a photon. The coupling of a Higgs boson to two photons, or to a photon and a Z boson, comes from loops of W bosons and heavy quarks [@hep-ph/9701342]. Three processes with a light lepton pair test it: e⁻e⁺ → γH [@hep-ph/9609420, @hep-ph/9507463], H → μ⁻μ⁺γ [@hep-ph/9611209, @hep-ph/0004167] and e⁻γ → e⁻H [@hep-ph/9702414, @hep-ph/9806515]. The lowest order is proportional to the lepton's mass. For electrons it can be neglected, and the loops are the leading contribution.
+
+The paper [@hep-ph/0702115] calculates the amplitude once with the SANC system [@hep-ph/0411186] and uses it in three regions of its variables. It continues the work on a fermion pair, a Z boson and a photon [@0710.3083], for which we have made a similar comparison.
+
+# What is compared
+
+- **Compared**: the printed form factors; the curves of the annihilation and two printed values; all tables of the decay; the complete table of the production.
+- **Not compared**: the figure of the distribution of the muon pair's mass.
+
+# Method
+
+- **Diagrams**: a virtual photon or Z boson that goes to a photon and a Higgs boson through W bosons or fermions; boxes with W and with Z bosons; the counterterm of the mixing of the photon and the Z boson [@0709.1075]. The diagrams are reduced to scalar integrals with exact arithmetic.
+- **Integrals**: complex, for any signs of the three invariants, in closed form or with one numerical integration.
+- **Second evaluation**: the form factors printed in the paper were programmed separately. They use the same scalar integrals but not our diagrams.
+- **Decay**: the sum over the spins of the muons is made with the muon's mass. This matters where the pair's mass is close to two muon masses, and for the interference with the lowest order, which vanishes without the mass.
+- **Production**: the exchange of a photon has a pole that is cut by the electron's mass. Close to the pole the integral is done exactly.
+
+# Results
+
+## The amplitude
+
+@md comparison/sanc/results/h_gamma.md | ## The amplitude at MH | * | * | 0.11,0.08,0.08,0.25,0.25 | Amplitude in units of the W boson's mass for a Higgs boson of 120 GeV at one point of each region; b1 and b2 are the coefficients of the two spin structures.
+
+@md comparison/sanc/results/h_gamma.md | ## Largest pole | * | * | 0.16,0.14,0.14 | Checks of the diagrams.
+
+The two evaluations agree to seven digits. So the formulas of the paper are confirmed as printed. The ultraviolet poles cancel, and the amplitude vanishes when the photon's polarisation is replaced by its momentum.
+
+## Annihilation
+
+@md comparison/sanc/results/h_gamma.md | ## e⁻ e⁺ → γ H, fb; | * | * | 0.09,0.12,0.1,0.12,0.13,0.1,0.12 | Cross section in fb. The figure's curves are stored as coordinates in the paper's source and were read from there.
+
+@md comparison/sanc/results/h_gamma.md | ## The same at 500 GeV | * | * | 0.1,0.13,0.13,0.15 | Cross section in fb for two masses of the top quark; the paper's values are from its text.
+
+The paper's cross sections do not agree with ours. The deviation depends on the energy and on the mass of the Higgs boson, so it is not a matter of the coupling constant. The paper's formulas give our result, as shown above. We therefore looked for a slip in a program that uses them: an exchange of the two leptons in a part of the amplitude, a missing part, real parts only, and one or two wrong factors. None reproduces the figure. The paper itself reports only a qualitative agreement with the calculation of Djouadi and others [@hep-ph/9609420].
+
+@md comparison/sanc/results/h_gamma.md | ## Three calculations | * | * | 0.07,0.1,0.09,0.07,0.08,0.1,0.09,0.07,0.08 | Three calculations. PQCF here with two of the four couplings equal to 1/128.
+
+We read the curves of that calculation from its source. It does not state the coupling constant for this process. With two of the four couplings at the scale of the W boson, our choice, its cross sections agree with ours within 3 % at 500 GeV and within 5 % at 1500 GeV, over a range in which they change by a factor of 22. The ratio of the paper's figure to PQCF lies between 0.83 and 0.64 at 500 GeV. The choice of the coupling moves all values of a column by the same factor, so it cannot make the paper's curves agree.
+
+## Decay
+
+@md comparison/sanc/results/h_gamma.md | ## H → μ⁻ μ⁺ γ, lowest order, MH | * | * | 0.17,0.13,0.13,0.15,0.15 | Lowest order in GeV with a least energy of the photon.
+
+This table uses the input of CompHEP [@hep-ph/0403113], which we inferred from the numbers: a coupling of 1/127.9 and a squared sine of the mixing angle of 0.23113. GRACE [@hep-ph/0007053] and CompHEP are the paper's columns.
+
+@md comparison/sanc/results/h_gamma.md | ## H → μ⁻ μ⁺ γ, lowest order between | * | * | 0.18,0.14,0.12,0.14,0.12 | Lowest order in 10⁻⁸ GeV in two schemes.
+
+@md comparison/sanc/results/h_gamma.md | ## Loops alone | * | * | 0.12,0.14,0.12,0.13,0.14,0.12 | Loops without the lowest order, in 10⁻⁶ GeV.
+
+@md comparison/sanc/results/h_gamma.md | ## H → γ Z followed | * | * | 0.12,0.14,0.12,0.13,0.14,0.12 | The approximation with a Z resonance, in 10⁻⁶ GeV.
+
+- The lowest order agrees within one or two units of the last digit.
+- The loops are 0.12 to 0.20 % above the paper for a mass of the pair above 1 GeV, and 0.85 % from two muon masses on. The larger value is from the region where the muon's mass matters.
+- In the approximation with a Z resonance the paper gives a product of two widths. The dependence on the least mass shows how it was made: the width of the Higgs boson and that of the Z boson are taken at the mass of the pair. We then have the same dependence, with a constant difference of 0.3 %.
+- The columns with the Fermi constant are the others times 1.03516, in the paper as here.
+
+@md comparison/sanc/results/h_gamma.md | ## The same with the loops | * | * | 0.17,0.07,0.1,0.1,0.07,0.09,0.1,0.07 | Loops and lowest order together, in 10⁻⁶ GeV.
+
+The sums do not agree as well as their parts. In the first two rows the paper's own loops and lowest order add up to 1.7789 and 1.6337, and it prints 1.7536 and 1.6239. The missing parts are 0.108 and 0.109 of the lowest order. An interference of the two would have to be this large and negative. We calculate it with the muon's mass, and it is −0.0019 in both rows. It also does not grow for soft photons, as the missing part does. The missing part looks like a correction of −11 % to the lowest order. The paper says that terms of this order are neglected.
+
+## Production by an electron and a photon
+
+@md comparison/sanc/results/h_gamma.md | ## e⁻ γ → e⁻ H at 500 | * | * | 0.08,0.09,0.13,0.09,0.12,0.12,0.13 | Cross section in fb at 500 GeV. The last two columns are the deviations of the third one.
+
+@md comparison/sanc/results/h_gamma.md | ## e⁻ γ → e⁻ H at 1000 | * | * | 0.08,0.09,0.13,0.09,0.12,0.12,0.13 | The same at 1000 GeV.
+
+@md comparison/sanc/results/h_gamma.md | ## e⁻ γ → e⁻ H at 1500 | * | * | 0.08,0.09,0.13,0.09,0.12,0.12,0.13 | The same at 1500 GeV.
+
+The input is that of Gabrielli, Ilyin and Mele [@hep-ph/9702414]. That paper gives a coupling of 1/137 for each vertex with a photon that is on or almost on its mass shell, and 1/128 for the others. We take three couplings of the first kind and one of the second. The deviations from both programs are then 1.2 % at most.
+
+This agreement needs one more condition. When an electron emits an almost real photon, its helicity can change. The probability is proportional to the square of the electron's mass, but it is divided by the fourth power of the momentum transfer. After the integration the mass drops out, and the contribution is not small: it lowers the cross section by 2 to 3 %. The third column leaves it out and agrees with both programs. The second column contains it. We conclude that both papers have neglected this term. A prediction should include it.
+
+# How the calculation is checked
+
+- The amplitude has two evaluations, from diagrams and from printed form factors.
+- The poles cancel and the photon is transverse, in every region and for both helicities.
+- For a virtual photon of mass zero the vertex is the known coupling of a Higgs boson to two photons.
+- The sums over the spins agree with a direct multiplication of Dirac matrices to 14 digits.
+- The integrals do not change with more points. A first version had lost digits in the box with W bosons near an end of its integration; the comparison with the printed form factors showed this, and it was corrected.
+- Lean 4, a proof assistant [@1910.09336], checks the sums over the spins, a formula used in the W box, and the arithmetic of the tables [@lean]. It does not certify the diagrams, the integrals or the integration over angles.
+
+# Limitations
+
+- This is a comparison of numbers. Agreement shows that calculations made separately give the same result for the same input; it does not show that the input or the model describes nature.
+- The two evaluations of the amplitude share the scalar integrals. The boxes with W bosons were compared with another PQCF module at two points; the box with Z bosons is tested only by the transversality and by the agreement of the final results.
+- The coupling constants in two of the comparisons are inferred, as described above.
+- Corrections to the lowest order of the decay are not included.
+- The mass of the Higgs boson is that of the paper, not the measured one.
+- The open differences have not yet been discussed with the authors.
+- The text was written by an AI system from the calculations and has not been reviewed by a specialist.
+
+# How to reproduce the results
+
+## What you need
+
+A Linux machine with git, Erlang/OTP 27 and rebar3. Rust is not needed here: if cargo is missing, rebar3 compile prints a warning that can be ignored. No SANC program is needed.
+
+@code
+git clone https://github.com/quanterall/pqcf.git
+cd pqcf
+git checkout 3403439
+rebar3 compile
+
+All further commands are run in this folder. Without the checkout the newest version is used, which should give the same numbers.
+
+## Input parameters
+
+@inline 0.36,0.2,0.2 | Physical input. First column of numbers: decay and annihilation, the input list of [@hep-ph/0506120]; second: production, from [@hep-ph/9702414].
+quantity | decay, annihilation | production
+fine structure constant | 1/137.03599911 | 1/137 and 1/128
+W boson, mass | 80.403 GeV | 80.291 GeV
+Z boson, mass and width | 91.1876 and 2.4952 GeV | 91.187 GeV
+Fermi constant | 1.16637·10⁻⁵ GeV⁻² | not used
+top and bottom quark | 174.2 and 4.7 GeV | 175 and 4.3 GeV
+charm quark and tau lepton | 1.5 and 1.77699 GeV | left out
+up, down and strange quark | 62, 83 and 215 MeV | the same
+muon | 0.105658369 GeV | not used
+electron | 0.51099892 MeV | the same
+
+The Higgs boson has 150 GeV in the decay. The mass of the W boson for the production follows from a squared sine of 0.2247.
+
+@inline 0.4,0.36 | Numerical parameters.
+quantity | value
+points for the angle or the momentum transfer | 16, production 24
+points for the pair's mass | 12 in each of 7 pieces
+option for more points | nodes
+
+## The commands
+
+**All tables**
+
+@code
+escript comparison/sanc/h_gamma.escript
+
+This takes about 20 seconds on 20 processors. The same command gives the same digits. The output is stored in comparison/sanc/results/h_gamma.md.
+
+**One part**
+
+@code
+escript comparison/sanc/h_gamma.escript annihilation
+
+The parts are amplitude, annihilation, born, decay, resonance and production.
+
+## One result in one command
+
+@code
+erl -noshell -pa _build/default/lib/pq/ebin -eval '
+  S = pq_h_gamma:annihilation(#{rs => 500, mh => 300.0}),
+  P = pq_h_gamma:production(#{rs => 500, mh => 120.0}),
+  D = pq_h_gamma:decay(#{from => 10.0}),
+  io:format("~.4g fb, ~.4g fb, ~.5g GeV~n",
+            [S, P, maps:get(loops, D)]),
+  halt().'
+
+This prints
+
+@code
+1.614e-2 fb, 9.101 fb, 1.2993e-6 GeV
+
+The first number is the cross section of the annihilation, where the paper has 1.32·10⁻² fb. The second is the production with α(0) at all vertices. The third is the width of the decay for a pair above 10 GeV, where the paper has 1.29776·10⁻⁶ GeV. Other options are the masses, alpha, to (the largest mass of the pair), nodes and flip => false, which leaves out the change of the electron's helicity.
+
+## The Lean 4 certificates
+
+This part needs Docker, about 12 GB of disk and 16 GB of memory; the image takes 15 to 30 minutes to build the first time.
+
+@code
+git clone https://github.com/quanterall/erlang-lean4.git ../erlang-lean4
+docker build -t lean-check ../erlang-lean4/docker
+LEAN_CHECK_SRC=../erlang-lean4 sh examples/lean/certify_all.sh \
+    h_gamma.lean
+
+Every theorem must be reported as valid, and the last line must be "summary: 1 of 1 certificates valid".
+
+The script, the published values and the stored output are in the folder comparison/sanc [@sanc].
+
+# Conclusion
+
+The formulas of the paper are confirmed, and so are its results for the decay and for the production by an electron and a photon, within about one per cent. Its cross sections for the annihilation are not confirmed. They do not follow from the paper's own formulas, and an independent calculation supports ours. The sum of the lowest order and the loops in the decay contains a contribution that the paper does not explain. The authors' program would settle both questions.
