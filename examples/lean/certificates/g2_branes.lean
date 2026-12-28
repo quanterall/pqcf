@@ -105,4 +105,83 @@ theorem two_momenta (c1 c2 x y i : ℝ) :
         ((1 - c1 ^ 2 / 3) * x ^ 2 + (1 - c2 ^ 2 / 3) * y ^ 2 + 4 / 3 * c1 * c2 * x * y) := by
   ring
 
+/-! ## Angles that are kept constant
+
+`A^2 + B^2 = (r^2 - 3 l^2)/6`, `A^2 - B^2 = l r/3`, `D^2 = r^2/9`.  An equation of motion of a constant angle must hold for all `r`
+that the brane reaches.  It is enough to use it at `r = 4l, 5l, 6l`. -/
+
+/-- `theta_2`, for rotation in `theta_1` and `phi_2`: `c`, `s` = cos, sin of `theta_2`, `k = theta_1' sin psi_1`, `w = phi_2'`. Only `c = 0` or `s = 0` is possible -/
+theorem theta_phi_angle (c s w k l : ℝ) (hl : 0 < l) (hw : w ≠ 0)
+    (h : ∀ r, 3 * l < r → c * (((r ^ 2 - 3 * l ^ 2) / 6 - r ^ 2 / 9) * s * w - l * r / 3 * k) = 0) : c = 0 ∨ s = 0 := by
+  have h4 := h (4 * l) (by linarith)
+  have h5 := h (5 * l) (by linarith)
+  have e : l ^ 2 * w * (c * s) = 0 := by linear_combination (-90 / 29) * h4 + (72 / 29) * h5
+  have hl2 : l ^ 2 * w ≠ 0 := mul_ne_zero (pow_ne_zero 2 hl.ne') hw
+  exact mul_eq_zero.mp ((mul_eq_zero.mp e).resolve_left hl2)
+
+/-- `phi_1` is fixed while `theta_1` moves: its momentum changes with `theta_1`, unless `c2 = cos theta_2 = 0` and `e s2 = 0`, `e = cos psi_1` -/
+theorem fixed_phi (c1 s1 c2 s2 e l : ℝ) (hl : 0 < l) (h1 : c1 ≠ 0) (h2 : s1 ≠ 0)
+    (h : ∀ r, 3 * l < r → l * r / 3 * e * c1 * s2 - r ^ 2 / 9 * s1 * c2 = 0) : c2 = 0 ∧ e * s2 = 0 := by
+  have h4 := h (4 * l) (by linarith)
+  have h6 := h (6 * l) (by linarith)
+  have hl2 : l ^ 2 ≠ 0 := pow_ne_zero 2 hl.ne'
+  constructor
+  · have e1 : (l ^ 2 * s1) * c2 = 0 := by linear_combination (9 / 8) * h4 - (3 / 4) * h6
+    exact (mul_eq_zero.mp e1).resolve_left (mul_ne_zero hl2 h2)
+  · have e2 : (l ^ 2 * c1) * (e * s2) = 0 := by linear_combination (9 / 4) * h4 - h6
+    exact (mul_eq_zero.mp e2).resolve_left (mul_ne_zero hl2 h1)
+
+/-- `theta_1` and `theta_2`, for rotation in `phi_1` and `phi_2` with velocities `u`, `v`: both angles are `pi/2`, or both are at a pole -/
+theorem phi_phi_angles (c1 s1 c2 s2 e u v l : ℝ) (hl : 0 < l) (hu : u ≠ 0) (hv : v ≠ 0) (p1 : s1 ^ 2 + c1 ^ 2 = 1) (p2 : s2 ^ 2 + c2 ^ 2 = 1)
+    (h : ∀ r, 3 * l < r → c1 * ((r ^ 2 - 3 * l ^ 2) / 6 * s1 * u + l * r / 3 * e * s2 * v) - r ^ 2 / 9 * s1 * (c1 * u + c2 * v) = 0)
+    (g : ∀ r, 3 * l < r → c2 * ((r ^ 2 - 3 * l ^ 2) / 6 * s2 * v + l * r / 3 * e * s1 * u) - r ^ 2 / 9 * s2 * (c1 * u + c2 * v) = 0) :
+    (c1 = 0 ∧ c2 = 0) ∨ (s1 = 0 ∧ s2 = 0) := by
+  have hl2 : l ^ 2 ≠ 0 := pow_ne_zero 2 hl.ne'
+  have three : ∀ a b d : ℝ, (∀ r, 3 * l < r → a * r ^ 2 + b * l * r + d * l ^ 2 = 0) → a = 0 ∧ d = 0 := by
+    intro a b d q
+    have q4 := q (4 * l) (by linarith)
+    have q5 := q (5 * l) (by linarith)
+    have q6 := q (6 * l) (by linarith)
+    constructor
+    · have : l ^ 2 * a = 0 := by linear_combination (1 / 2) * q4 - q5 + (1 / 2) * q6
+      exact (mul_eq_zero.mp this).resolve_left hl2
+    · have : l ^ 2 * d = 0 := by linear_combination 15 * q4 - 24 * q5 + 10 * q6
+      exact (mul_eq_zero.mp this).resolve_left hl2
+  obtain ⟨a1, d1⟩ := three (c1 * s1 * u / 6 - s1 * (c1 * u + c2 * v) / 9) (c1 * e * s2 * v / 3) (-(c1 * s1 * u / 2)) (by
+    intro r hr
+    linear_combination h r hr)
+  obtain ⟨a2, d2⟩ := three (c2 * s2 * v / 6 - s2 * (c1 * u + c2 * v) / 9) (c2 * e * s1 * u / 3) (-(c2 * s2 * v / 2)) (by
+    intro r hr
+    linear_combination g r hr)
+  have k1 : s1 * c2 = 0 := by
+    have : v * (s1 * c2) = 0 := by linear_combination (-9) * a1 - d1
+    exact (mul_eq_zero.mp this).resolve_left hv
+  have k2 : s2 * c1 = 0 := by
+    have : u * (s2 * c1) = 0 := by linear_combination (-9) * a2 - d2
+    exact (mul_eq_zero.mp this).resolve_left hu
+  have k3 : c1 * s1 = 0 := by
+    have : u * (c1 * s1) = 0 := by linear_combination (-2) * d1
+    exact (mul_eq_zero.mp this).resolve_left hu
+  by_cases z : s1 = 0
+  · right
+    have c : c1 ≠ 0 := by
+      intro c
+      rw [z, c] at p1
+      norm_num at p1
+    exact ⟨z, (mul_eq_zero.mp k2).resolve_right c⟩
+  · left
+    exact ⟨(mul_eq_zero.mp k3).resolve_right z, (mul_eq_zero.mp k1).resolve_left z⟩
+
+/-- The fifth and sixth membrane: `(2l/3)^2 C^2 (psi' + psit' + cos theta phi' + cos thetat phit')^2`, wound with `psi' = psit' = w` and `phi' = a`, has at
+`theta = thetat = pi/2` a derivative by `theta` that is not zero, `k = (2l/3)^2 C^2`; no other term of the metric has one there -/
+theorem wound_theta (k w a b : ℝ) (hk : k ≠ 0) (hw : w ≠ 0) (ha : a ≠ 0) :
+    HasDerivAt (fun x => k * (2 * w + Real.cos x * a + Real.cos (Real.pi / 2) * b) ^ 2) (-(4 * k * w * a)) (Real.pi / 2) ∧ -(4 * k * w * a) ≠ 0 := by
+  constructor
+  · have h := ((((Real.hasDerivAt_cos (Real.pi / 2)).mul_const a).const_add (2 * w)).add_const (Real.cos (Real.pi / 2) * b)).pow 2
+    have h2 := h.const_mul k
+    convert h2 using 1
+    simp [Real.cos_pi_div_two, Real.sin_pi_div_two]
+    ring
+  · exact neg_ne_zero.mpr (mul_ne_zero (mul_ne_zero (mul_ne_zero four_ne_zero hk) hw) ha)
+
 end G2Branes

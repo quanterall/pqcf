@@ -8,7 +8,7 @@
 \date{2026-12-27\\ \small Preprint. Calculated with PQCF; the text was written by an AI system from the calculations and is not yet reviewed by a specialist}
 \begin{document}\maketitle
 \begin{abstract}
-We recalculate the rotating strings and D2-branes in the type IIA reduction of M-theory on a G\ensuremath{_{2}} manifold, published by Bozhilov \cite{p1}. The reference values are computed in PQCF from the ten-dimensional metric, the constraints and integrals over the radius. Of 103 formulas compared, 89 agree with the paper, among them all leading energy-charge relations of the strings and those of the D2-branes wound on the angles. The limit of the energy of the first D2-brane has the factor 2/3 in place of 2\ensuremath{\surd}3. As a result, 2³/3\ensuremath{^{5}} must be 2³·3 in (5.8), (5.22) and their analogue. The central steps are also proved in Lean 4.
+We recalculate the rotating strings and D2-branes in the type IIA reduction of M-theory on a G\ensuremath{_{2}} manifold, published by Bozhilov \cite{p1}. The reference values are computed in PQCF from the ten-dimensional metric, the constraints and integrals over the radius. Of 128 comparisons, 101 agree with the paper, among them all leading energy-charge relations of the strings and those of the D2-branes wound on the angles. The limit of the energy of the first D2-brane has the factor 2/3 in place of 2\ensuremath{\surd}3. As a result, 2³/3\ensuremath{^{5}} must be 2³·3 in (5.8), (5.22) and their analogue. The angles that the paper keeps constant are not free: their own equations of motion allow only special values, mostly multiples of \ensuremath{\pi}/2. The central steps are also proved in Lean 4.
 \end{abstract}
 \noindent\textbf{Keywords:} M-theory, G2 holonomy, membranes, type IIA strings, D2-branes, Lauricella functions, PQCF, Rust, Lean 4, reproduction
 
@@ -21,7 +21,7 @@ The paper \cite{p1} asks if strings and D2-branes in ten dimensions repeat the e
 
 \section{What is compared}
 \begin{itemize}
-\item \textbf{Compared}: the three background metrics; for three strings and six D2-branes, the kinetic term, the potential and its parameters, the solution, the energy, the momenta and their building blocks, and the limits with the energy-charge relations; the next term (4.31).
+\item \textbf{Compared}: the three background metrics; for three strings and six D2-branes, the kinetic term, the potential and its parameters, the solution, the energy, the momenta and their building blocks, and the limits with the energy-charge relations; the next term (4.31); the equations of motion of all coordinates, for several values of the constant angles.
 \item \textbf{Not checked}: the relations quoted from other papers in Section 6. The appendix on the functions is that of \cite{p12}, and our report on that paper checks its rules.
 \end{itemize}
 
@@ -51,7 +51,7 @@ It agrees with the defining series to 45 digits. The function is lauricella/4 in
 
 
 \section{Results}
-89 of the 103 comparisons agree with the paper as printed. The corrected forms of the other 14 agree.
+101 of the 128 comparisons agree with the paper as printed. The corrected forms of 14 others agree. The last 13 are equations of motion that do not hold for general values of the constant angles.
 
 {\small\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.070\textwidth}>{\raggedright\arraybackslash}p{0.400\textwidth}>{\raggedright\arraybackslash}p{0.160\textwidth}>{\raggedright\arraybackslash}p{0.160\textwidth}>{\raggedright\arraybackslash}p{0.090\textwidth}@{}}
 \caption{S.: section without equation numbers. The bar, tilde, check and hat of the paper are written out. Q = (2P(\ensuremath{\theta}\ensuremath{_{1}})² + 3P(\ensuremath{\psi}\ensuremath{_{1}})²)\textasciicircum{}\{1/2\}.}\\\toprule
@@ -162,6 +162,31 @@ It agrees with the defining series to 45 digits. The function is lauricella/4 in
 {}5.22 & D2-brane 5: ratio of the sides & 729 & 1 & differs \\
 {}S.5 & D2-brane 6, limit: r\ensuremath{_{1}} & 1.0995116e12 & 1.0995116e12 & agrees \\
 {}5.25 & D2-brane 6: E²(P, P(\ensuremath{\phi})) & 9.5852727e47 & 9.5852727e47 & agrees \\
+{}S.4 & motion: string (\ensuremath{\theta}\ensuremath{_{1}}, \ensuremath{\theta}\ensuremath{_{2}}): \ensuremath{\psi}\ensuremath{_{1}} = 7/10 & 0 & 0.11974832 & differs \\
+{}S.4 & motion: string (\ensuremath{\theta}\ensuremath{_{1}}, \ensuremath{\theta}\ensuremath{_{2}}): \ensuremath{\psi}\ensuremath{_{1}} = 0 & 0 & 0 & agrees \\
+{}S.4 & motion: string (\ensuremath{\theta}\ensuremath{_{1}}, \ensuremath{\phi}\ensuremath{_{2}}): \ensuremath{\psi}\ensuremath{_{1}} = 7/10, \ensuremath{\theta}\ensuremath{_{2}} = 6/5 & 0 & 0.1550253 & differs \\
+{}S.4 & motion: string (\ensuremath{\theta}\ensuremath{_{1}}, \ensuremath{\phi}\ensuremath{_{2}}): \ensuremath{\psi}\ensuremath{_{1}} = 0, \ensuremath{\theta}\ensuremath{_{2}} = \ensuremath{\pi}/2 & 0 & 0.18588176 & differs \\
+{}S.4 & motion: string (\ensuremath{\theta}\ensuremath{_{1}}, \ensuremath{\phi}\ensuremath{_{2}}): \ensuremath{\psi}\ensuremath{_{1}} = \ensuremath{\theta}\ensuremath{_{2}} = \ensuremath{\pi}/2 & 0 & 0 & agrees \\
+{}S.4 & motion: string (\ensuremath{\phi}\ensuremath{_{1}}, \ensuremath{\phi}\ensuremath{_{2}}): \ensuremath{\psi}\ensuremath{_{1}} = 0, \ensuremath{\theta} = 4/5, 6/5 & 0 & 0.11018788 & differs \\
+{}S.4 & motion: string (\ensuremath{\phi}\ensuremath{_{1}}, \ensuremath{\phi}\ensuremath{_{2}}): \ensuremath{\psi}\ensuremath{_{1}} = 0, \ensuremath{\theta} = \ensuremath{\pi}/2 & 0 & 0 & agrees \\
+{}S.4 & motion: string (\ensuremath{\phi}\ensuremath{_{1}}, \ensuremath{\phi}\ensuremath{_{2}}): \ensuremath{\psi}\ensuremath{_{1}} = 7/10, \ensuremath{\theta} \ensuremath{\rightarrow} 0 & 0 & 0 & agrees \\
+{}S.4 & motion: string (\ensuremath{\theta}\ensuremath{_{1}}, \ensuremath{\psi}\ensuremath{_{1}} + \ensuremath{\phi}\ensuremath{_{2}}): \ensuremath{\theta}\ensuremath{_{2}} \ensuremath{\rightarrow} 0 & 0 & 0.52115778 & differs \\
+{}S.5 & motion: D2-brane (\ensuremath{\theta}\ensuremath{_{1}}, \ensuremath{\theta}\ensuremath{_{2}}): \ensuremath{\psi}\ensuremath{_{1}} = 7/10 & 0 & 0.40929192 & differs \\
+{}S.5 & motion: D2-brane (\ensuremath{\theta}\ensuremath{_{1}}, \ensuremath{\theta}\ensuremath{_{2}}): \ensuremath{\psi}\ensuremath{_{1}} = 0 & 0 & 0 & agrees \\
+{}S.5 & motion: D2-brane (\ensuremath{\theta}\ensuremath{_{1}}, \ensuremath{\phi}\ensuremath{_{2}}): \ensuremath{\psi}\ensuremath{_{1}} = 7/10, \ensuremath{\theta}\ensuremath{_{2}} = 6/5 & 0 & 0.52986633 & differs \\
+{}S.5 & motion: D2-brane (\ensuremath{\theta}\ensuremath{_{1}}, \ensuremath{\phi}\ensuremath{_{2}}): \ensuremath{\psi}\ensuremath{_{1}} = 0, \ensuremath{\theta}\ensuremath{_{2}} = \ensuremath{\pi}/2 & 0 & 0.63533171 & differs \\
+{}S.5 & motion: D2-brane (\ensuremath{\theta}\ensuremath{_{1}}, \ensuremath{\phi}\ensuremath{_{2}}): \ensuremath{\psi}\ensuremath{_{1}} = \ensuremath{\theta}\ensuremath{_{2}} = \ensuremath{\pi}/2 & 0 & 0 & agrees \\
+{}S.5 & motion: D2-brane (\ensuremath{\phi}\ensuremath{_{1}}, \ensuremath{\phi}\ensuremath{_{2}}): \ensuremath{\psi}\ensuremath{_{1}} = 0, \ensuremath{\theta} = 4/5, 6/5 & 0 & 0.37661496 & differs \\
+{}S.5 & motion: D2-brane (\ensuremath{\phi}\ensuremath{_{1}}, \ensuremath{\phi}\ensuremath{_{2}}): \ensuremath{\psi}\ensuremath{_{1}} = 0, \ensuremath{\theta} = \ensuremath{\pi}/2 & 0 & 0 & agrees \\
+{}S.5 & motion: D2-brane (\ensuremath{\phi}\ensuremath{_{1}}, \ensuremath{\phi}\ensuremath{_{2}}): \ensuremath{\psi}\ensuremath{_{1}} = 7/10, \ensuremath{\theta} \ensuremath{\rightarrow} 0 & 0 & 0 & agrees \\
+{}S.5 & motion: D2-brane 2: \ensuremath{\psi}\ensuremath{_{1}} = 7/10 & 0 & 29.579341 & differs \\
+{}S.5 & motion: D2-brane 2: \ensuremath{\psi}\ensuremath{_{1}} = 0 & 0 & 0 & agrees \\
+{}S.5 & motion: D2-brane 4: \ensuremath{\psi}\ensuremath{_{1}} = 0, \ensuremath{\theta}\ensuremath{_{2}} = 6/5 & 0 & 0.15738332 & differs \\
+{}S.5 & motion: D2-brane 4: \ensuremath{\psi}\ensuremath{_{1}} = 0, \ensuremath{\theta}\ensuremath{_{2}} = \ensuremath{\pi}/2 & 0 & 0 & agrees \\
+{}S.5 & motion: D2-brane 4: \ensuremath{\psi}\ensuremath{_{1}} = 0, \ensuremath{\theta}\ensuremath{_{2}} \ensuremath{\rightarrow} 0 & 0 & 0 & agrees \\
+{}S.5 & motion: D2-brane 6: \ensuremath{\psi}\ensuremath{_{1}} = 0, \ensuremath{\theta} = 6/5 & 0 & 84.17181 & differs \\
+{}S.5 & motion: D2-brane 6: \ensuremath{\psi}\ensuremath{_{1}} = 7/10, \ensuremath{\theta} = \ensuremath{\pi}/2 & 0 & 82.450134 & differs \\
+{}S.5 & motion: D2-brane 6: \ensuremath{\psi}\ensuremath{_{1}} = 0, \ensuremath{\theta} = \ensuremath{\pi}/2 & 0 & 0 & agrees \\
 \end{longtable}}
 
 \section{The first, third and fifth D2-branes}
@@ -205,14 +230,25 @@ This is the relation of the membrane that the paper quotes next to (4.12), with 
 \textbf{The quoted membrane relations.} Section 6 repeats two relations of \cite{p12}, (4.34) and (4.40) there, that need corrections. Our report on that paper gives them.
 
 
-\section{One condition}
-For the string and the D2-branes that rotate in two angles \ensuremath{\theta}\ensuremath{_{1}} and \ensuremath{\theta}\ensuremath{_{2}}, the paper keeps \ensuremath{\psi}\ensuremath{_{1}} at a constant value \ensuremath{\psi}\ensuremath{_{1}}\ensuremath{^{0}} that it treats as free. But the equation of motion of \ensuremath{\psi}\ensuremath{_{1}} must hold too. In the Lagrangian of the string, \ensuremath{\psi}\ensuremath{_{1}} appears in the term
+\section{The constant angles}
+The paper keeps some angles at constant values, \ensuremath{\psi}\ensuremath{_{1}}\ensuremath{^{0}}, \ensuremath{\theta}\ensuremath{_{1}}\ensuremath{^{0}}, \ensuremath{\theta}\ensuremath{_{2}}\ensuremath{^{0}}, and treats these as free. But every coordinate has an equation of motion, also a constant one. We computed the equations of all coordinates on each solution, in PQCF and without assumptions about the angles. The rows ``motion'' of the table give the length of the vector of these equations, which must be 0. Most values of the angles are not allowed:
+
+{\small\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.300\textwidth}>{\raggedright\arraybackslash}p{0.320\textwidth}>{\raggedright\arraybackslash}p{0.300\textwidth}@{}}
+\caption{The angles for which the equations of motion hold.}\\\toprule
+\textbf{rotation} & \textbf{allowed} & \textbf{brane} \\\midrule
+\endfirsthead\toprule
+\textbf{rotation} & \textbf{allowed} & \textbf{brane} \\\midrule
+\endhead\bottomrule\endfoot
+{}\ensuremath{\theta}\ensuremath{_{1}} and \ensuremath{\theta}\ensuremath{_{2}} & \ensuremath{\psi}\ensuremath{_{1}}\ensuremath{^{0}} = 0 or \ensuremath{\pi} & string 1, D2-branes 1 and 2 \\
+{}\ensuremath{\theta}\ensuremath{_{1}} and \ensuremath{\phi}\ensuremath{_{2}} & \ensuremath{\theta}\ensuremath{_{2}}\ensuremath{^{0}} = \ensuremath{\pi}/2 and \ensuremath{\psi}\ensuremath{_{1}}\ensuremath{^{0}} = ±\ensuremath{\pi}/2 & string 2, D2-brane 3 \\
+{}\ensuremath{\phi}\ensuremath{_{2}}, wound on \ensuremath{\theta}\ensuremath{_{1}} & \ensuremath{\theta}\ensuremath{_{2}}\ensuremath{^{0}} = \ensuremath{\pi}/2, or 0 or \ensuremath{\pi} & D2-brane 4 (\ensuremath{\psi}\ensuremath{_{1}}\ensuremath{^{0}} = 0 in the paper) \\
+{}\ensuremath{\phi}\ensuremath{_{1}} and \ensuremath{\phi}\ensuremath{_{2}} & \ensuremath{\theta}\ensuremath{_{1}}\ensuremath{^{0}} = \ensuremath{\theta}\ensuremath{_{2}}\ensuremath{^{0}} = \ensuremath{\pi}/2 with \ensuremath{\psi}\ensuremath{_{1}}\ensuremath{^{0}} = 0 or \ensuremath{\pi}, or both angles at 0 or \ensuremath{\pi} & string 3, D2-brane 5 \\
+{}\ensuremath{\phi}\ensuremath{_{1}} and \ensuremath{\phi}\ensuremath{_{2}}, wound & \ensuremath{\theta}\ensuremath{^{0}} = \ensuremath{\pi}/2 and \ensuremath{\psi}\ensuremath{_{1}}\ensuremath{^{0}} = 0 or \ensuremath{\pi} & D2-brane 6 \\
+\end{longtable}}
+\textbf{Why.} Three terms are responsible. The metric contains A² \ensuremath{-} B² = lr/3 times cos \ensuremath{\psi}\ensuremath{_{1}} and sin \ensuremath{\psi}\ensuremath{_{1}}. The sizes of the circles, A² + B² = (r² \ensuremath{-} 3l²)/6 and D² = r²/9, depend on r in different ways, so that a force on \ensuremath{\theta}\ensuremath{_{2}} cannot cancel for all r. And if \ensuremath{\theta}\ensuremath{_{1}} moves, the momentum of the fixed angle \ensuremath{\phi}\ensuremath{_{1}} changes with \ensuremath{\theta}\ensuremath{_{1}}, unless cos \ensuremath{\theta}\ensuremath{_{2}}\ensuremath{^{0}} = 0 and cos \ensuremath{\psi}\ensuremath{_{1}}\ensuremath{^{0}} = 0.
 
 
-2\ensuremath{\Lambda}(\ensuremath{\theta}\ensuremath{_{1}})\ensuremath{\Lambda}(\ensuremath{\theta}\ensuremath{_{2}})(B² \ensuremath{-} A²) cos \ensuremath{\psi}\ensuremath{_{1}}, with A² \ensuremath{-} B² = lr/3.
-
-
-Its derivative vanishes only for sin \ensuremath{\psi}\ensuremath{_{1}}\ensuremath{^{0}} = 0, if both rotations are present. So only \ensuremath{\psi}\ensuremath{_{1}}\ensuremath{^{0}} = 0 and \ensuremath{\pi} are allowed. The final relations between energy and momenta do not contain \ensuremath{\psi}\ensuremath{_{1}}\ensuremath{^{0}} and are not affected. The steps are proved in thesis.lean, in the theorems g2\_coefficients and g2\_fixed\_angle. We have not made this check for the other constant angles in the paper.
+\textbf{What follows.} The energy-charge relations (4.22), (4.28) and their analogues for the D2-branes depend on \ensuremath{\theta}\ensuremath{_{1}}\ensuremath{^{0}} and \ensuremath{\theta}\ensuremath{_{2}}\ensuremath{^{0}}. They are right as integrals, but they belong to solutions only for the angles in the table. At \ensuremath{\theta}\ensuremath{_{1}}\ensuremath{^{0}} = \ensuremath{\theta}\ensuremath{_{2}}\ensuremath{^{0}} = \ensuremath{\pi}/2 they have the form of the relation for \ensuremath{\theta}\ensuremath{_{1}} and \ensuremath{\theta}\ensuremath{_{2}}. The relation (4.30) with its next term (4.31), for \ensuremath{\theta}\ensuremath{_{2}}\ensuremath{^{0}} = 0 with a moving \ensuremath{\theta}\ensuremath{_{1}}, does not belong to a solution. The relation (4.29), for both angles at 0, does.
 
 
 \section{What Lean 4 certifies}
@@ -227,6 +263,9 @@ Its derivative vanishes only for sin \ensuremath{\psi}\ensuremath{_{1}}\ensurema
 {}fourth\_turning\_point & The corrected r\ensuremath{_{1}} of the fourth D2-brane \\
 {}first\_d2\_relation & The factor 2³·3 in (5.8) follows from the limits \\
 {}two\_momenta & The quadratic form of the two momenta in (4.28) and (5.22) \\
+{}theta\_phi\_angle & Rotation in \ensuremath{\theta}\ensuremath{_{1}} and \ensuremath{\phi}\ensuremath{_{2}}: cos \ensuremath{\theta}\ensuremath{_{2}} = 0 or sin \ensuremath{\theta}\ensuremath{_{2}} = 0 \\
+{}fixed\_phi & The momentum of \ensuremath{\phi}\ensuremath{_{1}} is constant only for cos \ensuremath{\theta}\ensuremath{_{2}} = 0 and cos \ensuremath{\psi}\ensuremath{_{1}} sin \ensuremath{\theta}\ensuremath{_{2}} = 0 \\
+{}phi\_phi\_angles & Rotation in \ensuremath{\phi}\ensuremath{_{1}} and \ensuremath{\phi}\ensuremath{_{2}}: both angles are \ensuremath{\pi}/2, or both are at a pole \\
 \end{longtable}}
 \textbf{What is assumed.} The limits themselves are checked numerically and not in Lean. The limits of E and of the momenta enter first\_d2\_relation as assumptions.
 
@@ -270,7 +309,7 @@ The first command takes a few minutes, once. The second builds PQCF with its Rus
 
 
 {\footnotesize\begin{verbatim}
-summary hep-th/0605157: 103 comparisons; printed form agrees in 89,
+summary hep-th/0605157: 128 comparisons; printed form agrees in 101,
          differs in 14; of 14 corrected forms 14 agree
 \end{verbatim}}
 

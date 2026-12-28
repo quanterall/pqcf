@@ -173,6 +173,14 @@ S.A          rule 6, n = 3                                                   1.1
 S.A          rule 7, n = 2                                                   1.192133533        1.192133533  agrees  (1.0e-99)
 S.A          rule 8, n = 2                                                  0.6930143413       0.6930143413  agrees  (2.5e-46)
 S.A          rule 9                                                          1.016267505        1.016267505  agrees  (1.9e-46)
-summary hep-th/0511253: 173 comparisons; printed form agrees in 146, differs in 27; of 26 corrected forms 26 agree
+S.4          motion: membrane 1                                                        0                  0  agrees  (1.0e-99)
+S.4          motion: membrane 2                                                        0                  0  agrees  (1.0e-99)
+S.4          motion: membrane 3                                                        0                  0  agrees  (1.0e-99)
+S.4          motion: membrane 4                                                        0                  0  agrees  (1.0e-99)
+S.4          motion: membrane 5                                                        0        5.930377815  DIFFERS  (1.0e+0)
+S.4          motion: membrane 6                                                        0        34.65340901  DIFFERS  (1.0e+0)
+S.4          motion: membrane 7                                                        0                  0  agrees  (1.0e-99)
+S.4          motion: membrane 8                                                        0                  0  agrees  (1.0e-99)
+summary hep-th/0511253: 181 comparisons; printed form agrees in 152, differs in 29; of 26 corrected forms 26 agree
 
-time: 7.4 s
+time: 14.3 s

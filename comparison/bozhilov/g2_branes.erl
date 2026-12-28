@@ -98,8 +98,8 @@ c43(M) -> m(d(m(4, sq(g("l", M))), 9), g("Lp", M)).
 
 jobs("hep-th/0511253", E) ->
     [fun() -> F(E) end || F <- [fun metric/1, fun first/1, fun firstg/1, fun limit1/1, fun second/1, fun third/1, fun fourth/1, fun limit4/1, fun fourthg/1, fun limit4g/1, fun small/1, fun fifth/1, fun seventh/1, fun limit7/1,
-                                fun eighth/1, fun limit8/1, fun(_) -> rules() end]];
-jobs("hep-th/0605157", E) -> [fun() -> F(E) end || F <- [fun backgrounds/1, fun strings/1, fun string2/1, fun string3/1, fun stringlim/1, fun br1/1, fun br2/1, fun br3/1, fun br4/1, fun br6/1, fun branelim/1]].
+                                fun eighth/1, fun limit8/1, fun(_) -> rules() end, fun(_) -> anglesm() end]];
+jobs("hep-th/0605157", E) -> [fun() -> F(E) end || F <- [fun backgrounds/1, fun strings/1, fun string2/1, fun string3/1, fun stringlim/1, fun br1/1, fun br2/1, fun br3/1, fun br4/1, fun br6/1, fun branelim/1, fun(_) -> angles10() end]].
 
 %%% the background
 metric(E) ->
@@ -359,3 +359,50 @@ title("hep-th/0605157") -> "Rotating strings and D2-branes in type IIA reduction
 run(Id, Dir) ->
     "hep-th/" ++ No = Id, T = bz:load(Dir, "hep-th_" ++ No), E = fun(N, Env) -> ev(maps:get(N, T), maps:filter(fun(K, _) -> is_list(K) end, Env)) end,
     bz:table(Id, title(Id), jobs(Id, E)).
+
+%%% the equations of motion of all coordinates, also of those that are kept fixed: Y = {r, the angles}, L = W (G_00 - t^2 det G_ij) for a brane and
+%%% G_00 - G_11 for a string, V0, V1, V2 = c V1 + r' d_r constant in the angles. S: the forms at Y, the metric g_rr, the factor of the flat part, W
+sys(11, L) -> #{fac => fun(_) -> f(1) end, w => fun(_) -> f(1) end, forms => fun([R, Ps, Pt, Th, Tt, _, _], V) -> seven(R, L, {Ps, Pt, Th, Tt}, list_to_tuple(V)) end};
+sys(10, L) ->
+    R0 = d(m(2, L), 3), Q = r(R0), C = fun(R) -> r(maps:get(c2, fs(R, L))) end,
+    #{fac => fun([R | _]) -> m(Q, C(R)) end, w => fun([R | _]) -> d(1, r(m(ip(Q, 3), ip(C(R), 3)))) end,
+      forms => fun([R, Ps, Ta, Tb, _, _], [Dr, Dp, Da, Db, Pa, Pb]) ->
+          F = fs(R, L), [A, B, D] = [r(maps:get(K, F)) || K <- [a2, b2, d2]], H = C(R), K = r(m(Q, H)), [Xa, Xb] = [m(sn(Ta), Pa), m(sn(Tb), Pb)], U = s(m(cs(Ps), Xb), m(sn(Ps), Db)), Z = a(m(sn(Ps), Xb), m(cs(Ps), Db)),
+          [m([K, A, a(Xa, U)]), m([K, A, s(Da, Z)]), m([K, B, s(U, Xa)]), m([K, B, a(Da, Z)]), m([K, D, sum([Dp, m(cs(Ta), Pa), m(cs(Tb), Pb)])]), m(r(d(Q, H)), Dr)] end}.
+%% length of the vector of the equations, (g^MN E_M E_N)^(1/2), so that it does not depend on the coordinates. Fl = {G_00, G_11, G_12, G_22} of the flat part
+motion({Dim, Kind, Y0, V0, V1, Ce, Fl}) ->
+    #{fac := Fac, w := Wf, forms := Fo} = sys(Dim, f({2, 3})), {F00, F11, F12, F22} = Fl, T2 = f({9, 16}), N = length(Y0), B = [[case I of J -> f(1); _ -> f(0) end || J <- lists:seq(1, N)] || I <- lists:seq(1, N)], Er = hd(B), Add = fun(P, K, V) -> [a(X, m(K, Z)) || {X, Z} <- lists:zip(P, V)] end,
+    Vs = fun(Y) -> G = fun(X, Z) -> dot(Fo(Y, X), Fo(Y, Z)) end, Fc = Fac(Y), G00 = a(m(Fc, F00), G(V0, V0)), G11 = a(m(Fc, F11), G(V1, V1)), Grr = G(Er, Er),
+        Rp = case Kind of string -> r(d(n(a(G00, G11)), Grr)); brane -> Dz = m(sq(Fc), s(m(F11, F22), sq(F12))), r(d(s(d(n(G00), T2), Dz), m(Grr, G11))) end, {Rp, case Kind of string -> Add(V1, Rp, Er); brane -> Add(scale(Ce, V1), Rp, Er) end} end,
+    Gs = fun(Y, X) -> Fc = Fac(Y), P = [Fo(Y, Z) || Z <- X], G = fun(I, J, F) -> a(m(Fc, F), dot(nth(I, P), nth(J, P))) end, G end,
+    Lag = fun(Y, V2) -> case Kind of
+        string -> G = Gs(Y, [V0, V2]), s(G(1, 1, F00), G(2, 2, F11));
+        brane -> G = Gs(Y, [V0, V1, V2]), m(Wf(Y), s(G(1, 1, F00), m(T2, s(m(G(2, 2, F11), G(3, 3, F22)), sq(G(2, 3, F12)))))) end end,
+    Mom = fun(Y) -> {_, V2} = Vs(Y), Bf = [Fo(Y, E) || E <- B], Lo = fun(X) -> Q = Fo(Y, X), [dot(Q, E) || E <- Bf] end, case Kind of
+        string -> [scale(f(2), Lo(V0)), scale(f(-2), Lo(V2))];
+        brane -> G = Gs(Y, [V0, V1, V2]), W = Wf(Y), [L1, L2] = [Lo(V1), Lo(V2)], K = m([-2, T2, W]), [scale(m(2, W), Lo(V0)), scale(K, Add(scale(G(3, 3, F22), L1), n(G(2, 3, F12)), L2)), scale(K, Add(scale(G(2, 2, F11), L2), n(G(2, 3, F12)), L1))] end end,
+    {_, V2} = Vs(Y0), H = pq_mp:ldexp({mp, 1, 0}, -90), Dirs = case Kind of string -> [V0, V2]; brane -> [V0, V1, V2] end, Df = fun(X, Z) -> d(s(X, Z), m(2, H)) end,
+    Dp = [begin P = nth(I, Mom(Add(Y0, H, V))), Q = nth(I, Mom(Add(Y0, n(H), V))), [Df(X, Z) || {X, Z} <- lists:zip(P, Q)] end || {I, V} <- lists:zip(lists:seq(1, length(Dirs)), Dirs)],
+    Eq = [s(Df(Lag(Add(Y0, H, E), V2), Lag(Add(Y0, n(H), E), V2)), sum([nth(I, X) || X <- Dp])) || {I, E} <- lists:zip(lists:seq(1, N), B)],
+    Bf = [Fo(Y0, E) || E <- B], Up = bz:gauss([[dot(X, Z) || Z <- Bf] ++ [Q] || {X, Q} <- lists:zip(Bf, Eq)]), Nm = r(a(dot(Up, Eq), pq_mp:ldexp({mp, 1, 0}, -150))), case fl(Nm) < 1.0e-20 of true -> f(0); false -> Nm end.
+nth(I, L) -> lists:nth(I, L).
+wrap(X) -> C = f({2, 5}), {C, {f(-40), f(X), m(C, X), m(sq(C), X)}}.
+%% the eight membranes; psi = psit, and theta = thetat = pi/2 for the last four
+anglesm() ->
+    R = f({13, 5}), H = half(), [W, P, Q] = [f({7, 10}), f({3, 10}), f({2, 5})], O = f(0), {C, F0} = wrap(0), Fm = {f(-40), f(1), f({1, 3}), f({1, 2})}, A = [R, f({1, 3}), f({1, 3}), f({4, 5}), f({7, 5}), f(0), f(0)], B = [R, f({1, 3}), f({1, 3}), H, H, f(0), f(0)], V = fun(Ps, Pt, Th, Tt, Ph, Pq) -> [O, Ps, Pt, Th, Tt, Ph, Pq] end,
+    Z = V(O, O, O, O, O, O), L = [{1, A, V(O, O, W, P, O, O), Z, Fm}, {2, A, V(O, O, W, W, O, O), V(O, O, P, n(P), O, O), F0}, {3, A, V(W, W, O, O, O, O), V(P, n(P), O, O, O, O), F0}, {4, A, V(W, P, O, O, O, O), Z, Fm},
+         {5, B, V(O, O, O, O, W, W), V(Q, Q, O, O, P, n(P)), F0}, {6, B, V(O, O, O, O, W, n(W)), V(Q, Q, O, O, P, P), F0}, {7, B, V(W, W, O, O, O, O), V(O, O, O, O, P, Q), F0}, {8, B, V(O, O, O, O, W, P), V(Q, Q, O, O, O, O), F0}],
+    [row("S.4", "motion: membrane " ++ integer_to_list(I), f(0), motion({11, brane, Y, V0, V1, C, F})) || {I, Y, V0, V1, F} <- L].
+%% the strings and the D2-branes; in the names of the rows, t1, t2, f1, f2, psi are theta_1, theta_2, phi_1, phi_2, psi_1. Given are psi_1, theta_1, theta_2; the velocities V0, V1 of psi_1, theta_1, theta_2, phi_1, phi_2. limit: 2^-40 from the poles, where the length is as small
+angles10() ->
+    R = f({13, 5}), H = half(), [W, P, Q] = [f({7, 10}), f({3, 10}), f({2, 5})], O = f(0), Ps = f({7, 10}), Ta = f({4, 5}), Tb = f({6, 5}), Nr = pq_mp:ldexp({mp, 1, 0}, -40), Z = [O, O, O, O, O, O], {C, F0} = wrap(0), {C, F1} = wrap(1),
+    V = fun(X, Y, U, Pa, Pb) -> [O, X, Y, U, Pa, Pb] end, Va = V(O, W, P, O, O), Vb = V(O, W, O, O, P), Vc = V(O, O, O, W, P), Wa = V(O, Q, n(Q), O, O), Wc = V(O, O, O, Q, n(Q)), Sa = V(O, W, W, O, O), Sc = V(O, O, O, W, W),
+    L = fun(Tx, K, Y, V0, V1, F, B) -> M = motion({10, K, [R | Y] ++ [O, O], V0, V1, C, F}), row(case K of string -> "S.4"; _ -> "S.5" end, "motion: " ++ Tx, O, case B =:= limit andalso fl(M) < 1.0e-10 of true -> O; false -> M end) end,
+    Lz = fun(Tx, K, Y, V0, V1, F, _) -> L(Tx, K, Y, V0, V1, F, limit) end, Lx = fun(Tx, K, Y, V0, V1, F) -> L(Tx, K, Y, V0, V1, F, exact) end,
+    Two = fun(Tag, K, F) -> [Lx(Tag ++ " (t1,t2): psi = 7/10", K, [Ps, Ta, Tb], Va, Z, F), Lx(Tag ++ " (t1,t2): psi = 0", K, [O, Ta, Tb], Va, Z, F),
+        Lx(Tag ++ " (t1,f2): psi = 7/10, t2 = 6/5", K, [Ps, Ta, Tb], Vb, Z, F), Lx(Tag ++ " (t1,f2): psi = 0, t2 = pi/2", K, [O, Ta, H], Vb, Z, F), Lx(Tag ++ " (t1,f2): psi = t2 = pi/2", K, [H, Ta, H], Vb, Z, F),
+        Lx(Tag ++ " (f1,f2): psi = 0, t = 4/5, 6/5", K, [O, Ta, Tb], Vc, Z, F), Lx(Tag ++ " (f1,f2): psi = 0, t = pi/2", K, [O, H, H], Vc, Z, F), Lz(Tag ++ " (f1,f2): psi = 7/10, t -> 0", K, [Ps, Nr, Nr], Vc, Z, F, limit)] end,
+    Two("string", string, {f(-40), O, O, O}) ++ [Lx("string (t1,psi+f2): t2 -> 0", string, [Ps, Ta, Nr], V(Q, W, O, O, P), Z, {f(-40), O, O, O})] ++ Two("D2-brane", brane, F1) ++
+    [Lx("D2-brane 2: psi = 7/10", brane, [Ps, Ta, Tb], Sa, Wa, F0), Lx("D2-brane 2: psi = 0", brane, [O, Ta, Tb], Sa, Wa, F0),
+     Lx("D2-brane 4: psi = 0, t2 = 6/5", brane, [O, Ta, Tb], V(O, O, O, O, W), V(O, Q, O, O, O), F0), Lx("D2-brane 4: psi = 0, t2 = pi/2", brane, [O, Ta, H], V(O, O, O, O, W), V(O, Q, O, O, O), F0), Lz("D2-brane 4: psi = 0, t2 -> 0", brane, [O, Ta, Nr], V(O, O, O, O, W), V(O, Q, O, O, O), F0, limit),
+     Lx("D2-brane 6: psi = 0, t = 6/5", brane, [O, Tb, Tb], Sc, Wc, F0), Lx("D2-brane 6: psi = 7/10, t = pi/2", brane, [Ps, H, H], Sc, Wc, F0), Lx("D2-brane 6: psi = 0, t = pi/2", brane, [O, H, H], Sc, Wc, F0)].
