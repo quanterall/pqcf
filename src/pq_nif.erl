@@ -18,7 +18,8 @@
          rpoly_new/4, rpoly_mul/5, rpoly_add/5, rpoly_pow/2, rpoly_scale/4, rpoly_info/1, rpoly_to_map/2, rpoly_to_ast/2,
          rpoly_nodes/2, rpoly_permanent/3, mgcd_mod/4, mfactor_lift/6, factor_mod/3,
          horner_prepare/2, horner_count/2, ff_prepare/3, ff_eval/3, ff_tvandermonde/3, ff_column/6, ff_line_column/10, ff_linsys/8, ff_linsys_all/3, ff_pivots/4,
-         ee_hard_sum/4, ee_sabs_sum/4, qq_prompt_sum/3, top_gluon_sum/4, top_photon_sum/4, nu_photon_sum/4, mp_eval/3, mp_integrate/6]).
+         ee_hard_sum/4, ee_sabs_sum/4, qq_prompt_sum/3, top_gluon_sum/4, top_photon_sum/4, nu_photon_sum/4, mp_eval/3, mp_integrate/6,
+         grass_new/3, grass_terms/1, grass_is_zero/1, grass_dot/2, grass_diff/2, grass_part/3]).
 -on_load(load/0).
 
 %% The NIF {Major, Minor} this code was written against (FS 8.1).
@@ -466,3 +467,20 @@ nu_photon_sum(_Kind, _Parameters, _Lattice, _N) -> erlang:nif_error(nif_not_load
 mp_eval(_Prog, _Slots, _P) -> erlang:nif_error(nif_not_loaded).
 -spec mp_integrate(mp_program(), [mp_raw()], [mp_raw()], pos_integer(), pos_integer(), map()) -> mp_result().
 mp_integrate(_Prog, _Slots, _Points, _P, _MaxLevel, _Opts) -> erlang:nif_error(nif_not_loaded).
+
+%% Exact Grassmann algebra (GR1; pq_grass makes the keys: the generators from bit 16, the exponents of four variables below, four
+%% bits each): new and terms carry {Key, Re, Im} over one denominator; dot is the sum of the products; part the coefficient
+%% of the product of the generators in a mask, taken out to the left or (true) to the right.
+-type grass_term() :: {non_neg_integer(), integer(), integer()}.
+-spec grass_new(0..15, integer(), [grass_term()]) -> reference().
+grass_new(_Degree, _Denominator, _Terms) -> erlang:nif_error(nif_not_loaded).
+-spec grass_terms(reference()) -> {0..15, pos_integer(), [grass_term()]}.
+grass_terms(_A) -> erlang:nif_error(nif_not_loaded).
+-spec grass_is_zero(reference()) -> boolean().
+grass_is_zero(_A) -> erlang:nif_error(nif_not_loaded).
+-spec grass_dot([reference()], [reference()]) -> reference().
+grass_dot(_As, _Bs) -> erlang:nif_error(nif_not_loaded).
+-spec grass_diff(reference(), 1..4) -> reference().
+grass_diff(_A, _J) -> erlang:nif_error(nif_not_loaded).
+-spec grass_part(reference(), non_neg_integer(), boolean()) -> reference().
+grass_part(_A, _Mask, _Right) -> erlang:nif_error(nif_not_loaded).

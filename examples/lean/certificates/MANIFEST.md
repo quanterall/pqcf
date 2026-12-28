@@ -58,6 +58,7 @@ of its row says which results are numerical, and how they are checked instead.
 | pq_mp | numerical | | arbitrary-precision arithmetic; interval enclosures planned [part 7] |
 | pq_quad | numerical | | quadrature |
 | pq_mpk | numerical | | expressions and integrals at arbitrary precision in Rust, compared with pq_mp and pq_quad |
+| pq_grass | numerical | | exact arithmetic of a Grassmann algebra over Q(i) in Rust, compared with its implementation in Erlang; no theorem is claimed |
 | pq_elliptic | partial | elliptic.lean | Appell's F1(1/2; ±1/2, −j; 1; x, y), j = 1, 2, in terms of E and K, as theorems about the integrals; the arbitrary-precision values are numerical, compared with mpmath to 48 digits |
 | pq_ode | numerical | | eigenvalues; where a closed-form eigenfunction exists it is certified with the module that uses it (d7_mesons.lean) |
 | pq_jet | numerical | | Taylor integration of nonlinear ODEs |
