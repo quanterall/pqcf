@@ -33,6 +33,7 @@ the input and what is printed; all these commands were run in a new clone. All r
 | [2507.06791](sanc/arXiv_2507.06791_realistic_spectra.pdf) | realistic photon beams | analytic spectrum: 10 of 12 agree; simulated beams: 11 % rms |
 | [hep-ph/0407203](sanc/arXiv_hep-ph_0407203_neutrino_dis.pdf) | neutrino deep inelastic scattering | the four final formulas agree with diagrams; one virtual part and one second-order logarithm are misprinted; sign of the α(0) shift in table 1 differs |
 | [hep-ph/0506110](sanc/arXiv_hep-ph_0506110_drell_yan_cc.pdf) | charged-current Drell-Yan process, free quarks | agrees at six of seven energies; at 80 GeV 2.41 % instead of 2.48 %; α(0) results belong to 66 MeV quark masses |
+| [hep-ph/0703043](sanc/arXiv_hep-ph_0703043_top_lnu.pdf) | t → b l ν | lowest order and single decays agree; complete correction 7.00 % instead of 7.47 %, as in the later 0903.1533; hard photons are for a tau lepton |
 
 ## String theory
 
