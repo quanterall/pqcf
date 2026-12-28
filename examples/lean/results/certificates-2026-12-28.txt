@@ -86,3 +86,17 @@ z_gamma.lean: valid in 5524 ms
   PqcfZGamma.decay_deviation valid
 
 summary: 1 of 1 certificates valid
+
+h_gamma.lean: valid in 10659 ms
+  PqcfHGamma.square_diagonal valid
+  PqcfHGamma.square_mixed valid
+  PqcfHGamma.mixed_vector valid
+  PqcfHGamma.mixed_axial valid
+  PqcfHGamma.helicities valid
+  PqcfHGamma.crossed valid
+  PqcfHGamma.box_discriminant valid
+  PqcfHGamma.photon_cuts valid
+  PqcfHGamma.scheme_ratio valid
+  PqcfHGamma.sum_gap valid
+
+summary: 1 of 1 certificates valid

@@ -47,6 +47,13 @@ the public API is additive.
   - **Result**: 55 values agree with mpmath to 48 digits. Needed to check the giant-magnon structure constants of
     [arXiv:1712.04816](https://arxiv.org/abs/1712.04816), whose appendix has three misprints in the reductions of F1.
   - **Certificate**: `elliptic.lean`, the corrected reductions.
+- **`pq_h_gamma`: a lepton pair, a Higgs boson and a photon** at one loop in all three regions: e⁻e⁺ → γH, e⁻γ → e⁻H and H → μ⁻μ⁺γ, the decay with
+  its lowest order and the interference, also through a Z resonance. Complex integrals for any signs of the invariants; sums over the spins with the
+  lepton's mass in closed form. `comparison/sanc/h_gamma_diagrams.erl` writes `pq_h_gamma_table`; no Rust library is needed.
+  - **Second evaluation**: `printed/3`, the form factors of arXiv:hep-ph/0702115, equal to the diagrams to seven digits.
+  - **Comparison**: `comparison/sanc/h_gamma.escript`. The decay and the production agree; the paper's figure of the annihilation does not, an independent
+    calculation (arXiv:hep-ph/9609420) supports PQCF.
+  - **Certificate**: `h_gamma.lean`.
 - **`pq_z_gamma`: a fermion pair, a Z and a photon** with one-loop electroweak corrections in all three regions: f f̄ → Zγ for electrons and quarks,
   e⁻γ → e⁻Z, Z → μ⁻μ⁺γ. Weak part for any charge from ten structures (`comparison/sanc/z_gamma_diagrams.erl` writes `pq_z_gamma_table`), its integrals for
   any signs of the invariants.
