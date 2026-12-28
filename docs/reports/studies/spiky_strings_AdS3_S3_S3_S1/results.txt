@@ -1,0 +1,250 @@
+The closed strings: roots of the cubic, constants and charges (E, J_1, J_2, J in the units 2 pi T R^2)
+A  q=0: N=3, windings 1 0 1
+   x_m=0.10000000 x_p=0.30000000 x_3=-0.05000000 a=-0.64666230 omega_2=1.92002718 omega_3=0.66005966 nu=0.13486365 v=0.66903911
+   E=2.70224519 J_1=1.63247384 J_2=0.21464947 J=-1.42166292
+A  q=1/5: N=3, windings 1 0 1
+   x_m=0.10000000 x_p=0.30000000 x_3=-0.05000000 a=-0.66441346 omega_2=2.17687629 omega_3=1.27200543 nu=0.05410487 v=0.59450276
+   E=2.97393291 J_1=1.92987335 J_2=0.33100392 J=-1.69530164
+A  q=3/5: N=3, windings 1 0 1
+   x_m=0.10000000 x_p=0.30000000 x_3=-0.05000000 a=-0.79223113 omega_2=2.96467119 omega_3=2.59012488 nu=-0.08816000 v=0.30252673
+   E=3.83527778 J_1=2.75771888 J_2=0.59435545 J=-2.44553093
+B  q=0: N=5, windings 1 1 0
+   x_m=0.10000000 x_p=0.50712138 x_3=-0.03780109 a=-0.61371572 omega_2=3.55175620 omega_3=-2.06274472 nu=0.40000000 v=0.24548629
+   E=4.34155267 J_1=3.48646236 J_2=-1.19821445 J=1.11111111
+B  q=1/5: N=5, windings 1 1 0
+   x_m=0.10000000 x_p=0.50712138 x_3=-0.03780109 a=-0.63370428 omega_2=2.99522088 omega_3=-0.97246801 nu=0.40000000 v=0.25348171
+   E=3.63430425 J_1=2.94015813 J_2=-0.87739066 J=1.11111111
+C  q=0: N=3, windings 1 0 0
+   x_m=0.10000000 x_p=0.81294741 x_3=0.00000000 a=-0.45589057 omega_2=2.08159319 omega_3=0.00000000 nu=0.40000000 v=0.18235623
+   E=2.55690598 J_1=1.82693257 J_2=0.00000000 J=1.11111111
+C  q=1/5: N=3, windings 1 0 0
+   x_m=0.10000000 x_p=0.81294741 x_3=0.00000000 a=-0.48941063 omega_2=2.23464555 omega_3=0.91319862 nu=0.40000000 v=0.19576425
+   E=2.75627530 J_1=1.96126061 J_2=0.31289429 J=1.11111111
+D  q=0: N=5, windings 1 1 0
+   x_m=0.05268644 x_p=0.30000000 x_3=-0.07349233 a=-1.19993992 omega_2=2.32776995 omega_3=-0.21940803 nu=0.40000000 v=0.47997597
+   E=2.52853882 J_1=1.38685992 J_2=-0.21210414 J=1.11111111
+D  q=1/5: N=5, windings 1 1 0
+   x_m=0.05268644 x_p=0.30000000 x_3=-0.07349233 a=-1.19258609 omega_2=2.27693438 omega_3=0.16991769 nu=0.40000000 v=0.47703443
+   E=2.47557038 J_1=1.35657264 J_2=-0.14823871 J=1.11111111
+E  q=0: N=3, windings 1 0 1
+   x_m=0.10000000 x_p=0.82273180 x_3=-0.05000000 a=-0.36015903 omega_2=2.61317234 omega_3=1.59551851 nu=0.29769039 v=0.97750136
+   E=3.57294384 J_1=2.33842482 J_2=1.01655857 J=-0.17352400
+E  q=1/5: N=3, windings 1 0 1
+   x_m=0.10000000 x_p=0.82273180 x_3=-0.05000000 a=-0.40561798 omega_2=3.82901241 omega_3=3.24802482 nu=0.26466602 v=0.94282735
+   E=4.98787358 J_1=3.45346048 J_2=1.80119359 J=-0.39153320
+
+## The closed strings solve the equations of motion
+             A  q=0  equation of beta_1 (= 0)                             2.77036639e-55                  0  agrees  (2.8e-55)
+             A  q=0  equation of phi_2 (= 0)                             -1.63132612e-55                  0  agrees  (1.6e-55)
+             A  q=0  equation of phi_3 (= 0)                                           0                  0  agrees  (1.0e-99)
+             A  q=0  first Virasoro constraint: e                            4.673362597        4.673362597  agrees  (4.1e-68)
+             A  q=0  second Virasoro constraint (= 0)                     8.63950970e-68                  0  agrees  (8.6e-68)
+             A  q=0  closed: N arcs have the length 2 pi                     6.283185307        6.283185307  agrees  (7.4e-48)
+             A  q=0  winding of phi_2                                        1.000000000        1.000000000  agrees  (7.4e-48)
+             A  q=0  winding of phi_3                                   -9.62476960e-107                  0  agrees  (1.0e-99)
+             A  q=0  winding on S1                                           1.000000000        1.000000000  agrees  (1.0e-99)
+             A  q=1/5  equation of beta_1 (= 0)                           1.79936032e-56                  0  agrees  (1.8e-56)
+             A  q=1/5  equation of phi_2 (= 0)                           -1.63132612e-55                  0  agrees  (1.6e-55)
+             A  q=1/5  equation of phi_3 (= 0)                                         0                  0  agrees  (1.0e-99)
+             A  q=1/5  first Virasoro constraint: e                          5.660337249        5.660337249  agrees  (3.4e-68)
+             A  q=1/5  second Virasoro constraint (= 0)                   8.87666797e-68                  0  agrees  (8.9e-68)
+             A  q=1/5  closed: N arcs have the length 2 pi                   6.283185307        6.283185307  agrees  (7.4e-48)
+             A  q=1/5  winding of phi_2                                      1.000000000        1.000000000  agrees  (7.4e-48)
+             A  q=1/5  winding of phi_3                                 -9.62476960e-107                  0  agrees  (1.0e-99)
+             A  q=1/5  winding on S1                                         1.000000000        1.000000000  agrees  (1.0e-99)
+             A  q=3/5  equation of beta_1 (= 0)                           2.29505884e-55                  0  agrees  (2.3e-55)
+             A  q=3/5  equation of phi_2 (= 0)                            4.89397835e-55                  0  agrees  (4.9e-55)
+             A  q=3/5  equation of phi_3 (= 0)                           -4.89397835e-55                  0  agrees  (4.9e-55)
+             A  q=3/5  first Virasoro constraint: e                          9.413987616        9.413987616  agrees  (2.3e-68)
+             A  q=3/5  second Virasoro constraint (= 0)                   1.05843321e-67                  0  agrees  (1.1e-67)
+             A  q=3/5  closed: N arcs have the length 2 pi                   6.283185307        6.283185307  agrees  (7.4e-48)
+             A  q=3/5  winding of phi_2                                      1.000000000        1.000000000  agrees  (7.4e-48)
+             A  q=3/5  winding of phi_3                                 -9.62476960e-107                  0  agrees  (1.0e-99)
+             A  q=3/5  winding on S1                                         1.000000000        1.000000000  agrees  (1.0e-99)
+             B  q=0  equation of beta_1 (= 0)                             2.21486517e-55                  0  agrees  (2.2e-55)
+             B  q=0  equation of phi_2 (= 0)                              3.26265223e-55                  0  agrees  (3.3e-55)
+             B  q=0  equation of phi_3 (= 0)                              3.26265223e-55                  0  agrees  (3.3e-55)
+             B  q=0  first Virasoro constraint: e                            12.06341092        12.06341092  agrees  (1.3e-66)
+             B  q=0  second Virasoro constraint (= 0)                     7.04646558e-66                  0  agrees  (7.0e-66)
+             B  q=0  closed: N arcs have the length 2 pi                     6.283185307        6.283185307  agrees  (2.3e-46)
+             B  q=0  winding of phi_2                                        1.000000000        1.000000000  agrees  (2.3e-46)
+             B  q=0  winding of phi_3                                        1.000000000        1.000000000  agrees  (2.3e-46)
+             B  q=0  winding on S1                                                     0                  0  agrees  (1.0e-99)
+             B  q=1/5  equation of beta_1 (= 0)                           6.25450537e-56                  0  agrees  (6.3e-56)
+             B  q=1/5  equation of phi_2 (= 0)                                         0                  0  agrees  (1.0e-99)
+             B  q=1/5  equation of phi_3 (= 0)                            1.63132612e-55                  0  agrees  (1.6e-55)
+             B  q=1/5  first Virasoro constraint: e                          8.453227146        8.453227146  agrees  (1.9e-66)
+             B  q=1/5  second Virasoro constraint (= 0)                   7.27596703e-66                  0  agrees  (7.3e-66)
+             B  q=1/5  closed: N arcs have the length 2 pi                   6.283185307        6.283185307  agrees  (2.3e-46)
+             B  q=1/5  winding of phi_2                                      1.000000000        1.000000000  agrees  (2.3e-46)
+             B  q=1/5  winding of phi_3                                      1.000000000        1.000000000  agrees  (2.3e-46)
+             B  q=1/5  winding on S1                                                   0                  0  agrees  (1.0e-99)
+             C  q=0  equation of beta_1 (= 0)                             2.22337716e-55                  0  agrees  (2.2e-55)
+             C  q=0  equation of phi_2 (= 0)                              3.26265223e-55                  0  agrees  (3.3e-55)
+             C  q=0  equation of phi_3 (= 0)                                           0                  0  agrees  (1.0e-99)
+             C  q=0  first Virasoro constraint: e                            4.184171635        4.184171635  agrees  (3.2e-66)
+             C  q=0  second Virasoro constraint (= 0)                     5.10798071e-66                  0  agrees  (5.1e-66)
+             C  q=0  closed: N arcs have the length 2 pi                     6.283185307        6.283185307  agrees  (7.4e-48)
+             C  q=0  winding of phi_2                                        1.000000000        1.000000000  agrees  (7.4e-48)
+             C  q=0  winding of phi_3                                                  0                  0  agrees  (1.0e-99)
+             C  q=0  winding on S1                                                     0                  0  agrees  (1.0e-99)
+             C  q=1/5  equation of beta_1 (= 0)                           3.96152733e-55                  0  agrees  (4.0e-55)
+             C  q=1/5  equation of phi_2 (= 0)                                         0                  0  agrees  (1.0e-99)
+             C  q=1/5  equation of phi_3 (= 0)                            3.26265223e-55                  0  agrees  (3.3e-55)
+             C  q=1/5  first Virasoro constraint: e                          4.862114263        4.862114263  agrees  (2.9e-66)
+             C  q=1/5  second Virasoro constraint (= 0)                   5.48355288e-66                  0  agrees  (5.5e-66)
+             C  q=1/5  closed: N arcs have the length 2 pi                   6.283185307        6.283185307  agrees  (7.4e-48)
+             C  q=1/5  winding of phi_2                                      1.000000000        1.000000000  agrees  (7.4e-48)
+             C  q=1/5  winding of phi_3                                                0                  0  agrees  (1.0e-99)
+             C  q=1/5  winding on S1                                                   0                  0  agrees  (1.0e-99)
+             D  q=0  equation of beta_1 (= 0)                            -1.81619888e-55                  0  agrees  (1.8e-55)
+             D  q=0  equation of phi_2 (= 0)                              3.26265223e-55                  0  agrees  (3.3e-55)
+             D  q=0  equation of phi_3 (= 0)                                           0                  0  agrees  (1.0e-99)
+             D  q=0  first Virasoro constraint: e                            4.091845469        4.091845469  agrees  (2.3e-66)
+             D  q=0  second Virasoro constraint (= 0)                     4.53216262e-66                  0  agrees  (4.5e-66)
+             D  q=0  closed: N arcs have the length 2 pi                     6.283185307        6.283185307  agrees  (2.3e-46)
+             D  q=0  winding of phi_2                                        1.000000000        1.000000000  agrees  (2.3e-46)
+             D  q=0  winding of phi_3                                        1.000000000        1.000000000  agrees  (2.3e-46)
+             D  q=0  winding on S1                                                     0                  0  agrees  (1.0e-99)
+             D  q=1/5  equation of beta_1 (= 0)                           8.35343298e-57                  0  agrees  (8.4e-57)
+             D  q=1/5  equation of phi_2 (= 0)                                         0                  0  agrees  (1.0e-99)
+             D  q=1/5  equation of phi_3 (= 0)                                         0                  0  agrees  (1.0e-99)
+             D  q=1/5  first Virasoro constraint: e                          3.922207160        3.922207160  agrees  (2.3e-66)
+             D  q=1/5  second Virasoro constraint (= 0)                   4.50438726e-66                  0  agrees  (4.5e-66)
+             D  q=1/5  closed: N arcs have the length 2 pi                   6.283185307        6.283185307  agrees  (2.3e-46)
+             D  q=1/5  winding of phi_2                                      1.000000000        1.000000000  agrees  (2.3e-46)
+             D  q=1/5  winding of phi_3                                      1.000000000        1.000000000  agrees  (2.3e-46)
+             D  q=1/5  winding on S1                                                   0                  0  agrees  (1.0e-99)
+             E  q=0  equation of beta_1 (= 0)                             6.06264318e-55                  0  agrees  (6.1e-55)
+             E  q=0  equation of phi_2 (= 0)                             -3.26265223e-55                  0  agrees  (3.3e-55)
+             E  q=0  equation of phi_3 (= 0)                                           0                  0  agrees  (1.0e-99)
+             E  q=0  first Virasoro constraint: e                            8.170193728        8.170193728  agrees  (1.3e-66)
+             E  q=0  second Virasoro constraint (= 0)                     3.31170145e-66                  0  agrees  (3.3e-66)
+             E  q=0  closed: N arcs have the length 2 pi                     6.283185307        6.283185307  agrees  (7.4e-48)
+             E  q=0  winding of phi_2                                        1.000000000        1.000000000  agrees  (7.4e-48)
+             E  q=0  winding of phi_3                                    -8.37095901e-92                  0  agrees  (8.4e-92)
+             E  q=0  winding on S1                                           1.000000000        1.000000000  agrees  (1.0e-99)
+             E  q=1/5  equation of beta_1 (= 0)                           6.08114964e-55                  0  agrees  (6.1e-55)
+             E  q=1/5  equation of phi_2 (= 0)                           -3.26265223e-55                  0  agrees  (3.3e-55)
+             E  q=1/5  equation of phi_3 (= 0)                            9.78795670e-55                  0  agrees  (9.8e-55)
+             E  q=1/5  first Virasoro constraint: e                          15.92248500        15.92248500  agrees  (6.7e-67)
+             E  q=1/5  second Virasoro constraint (= 0)                   3.72970145e-66                  0  agrees  (3.7e-66)
+             E  q=1/5  closed: N arcs have the length 2 pi                   6.283185307        6.283185307  agrees  (7.4e-48)
+             E  q=1/5  winding of phi_2                                      1.000000000        1.000000000  agrees  (7.4e-48)
+             E  q=1/5  winding of phi_3                                  -8.37095901e-92                  0  agrees  (8.4e-92)
+             E  q=1/5  winding on S1                                         1.000000000        1.000000000  agrees  (1.0e-99)
+summary motion: 99 comparisons; printed form agrees in 99, differs in 0; of 0 corrected forms 0 agree
+
+## Energy and angular momenta, elliptic integrals against quadrature
+             A  q=0  J_1                                                     1.632473839        1.632473839  agrees  (1.4e-46)
+             A  q=0  J_2                                                    0.2146494742       0.2146494742  agrees  (5.3e-46)
+             A  q=0  k = (1 - q^2)(omega_2^2 - omega_3^2)/D^2                9.602949339        9.602949339  agrees  (1.0e-99)
+             A  q=1/5  J_1                                                   1.929873349        1.929873349  agrees  (7.0e-47)
+             A  q=1/5  J_2                                                  0.3310039172       0.3310039172  agrees  (2.7e-46)
+             A  q=1/5  k = (1 - q^2)(omega_2^2 - omega_3^2)/D^2              9.602949339        9.602949339  agrees  (1.0e-99)
+             A  q=3/5  J_1                                                   2.757718883        2.757718883  agrees  (3.8e-46)
+             A  q=3/5  J_2                                                  0.5943554453       0.5943554453  agrees  (7.8e-47)
+             A  q=3/5  k = (1 - q^2)(omega_2^2 - omega_3^2)/D^2              9.602949339        9.602949339  agrees  (1.0e-99)
+             B  q=0  J_1                                                     3.486462365        3.486462365  agrees  (6.2e-47)
+             B  q=0  J_2                                                    -1.198214446       -1.198214446  agrees  (3.4e-47)
+             B  q=0  k = (1 - q^2)(omega_2^2 - omega_3^2)/D^2                21.51498668        21.51498668  agrees  (1.0e-99)
+             B  q=1/5  J_1                                                   2.940158129        2.940158129  agrees  (3.6e-46)
+             B  q=1/5  J_2                                                 -0.8773906579      -0.8773906579  agrees  (4.5e-46)
+             B  q=1/5  k = (1 - q^2)(omega_2^2 - omega_3^2)/D^2              21.51498668        21.51498668  agrees  (1.0e-99)
+             C  q=0  J_1                                                     1.826932568        1.826932568  agrees  (3.4e-46)
+             C  q=0  J_2                                                               0                  0  agrees  (1.0e-99)
+             C  q=0  k = (1 - q^2)(omega_2^2 - omega_3^2)/D^2                6.904969191        6.904969191  agrees  (1.0e-99)
+             C  q=1/5  J_1                                                   1.961260608        1.961260608  agrees  (1.7e-46)
+             C  q=1/5  J_2                                                  0.3128942887       0.3128942887  agrees  (4.6e-49)
+             C  q=1/5  k = (1 - q^2)(omega_2^2 - omega_3^2)/D^2              6.904969191        6.904969191  agrees  (1.0e-99)
+             D  q=0  J_1                                                     1.386859920        1.386859920  agrees  (3.3e-46)
+             D  q=0  J_2                                                   -0.2121041425      -0.2121041425  agrees  (1.7e-46)
+             D  q=0  k = (1 - q^2)(omega_2^2 - omega_3^2)/D^2                27.75772022        27.75772022  agrees  (1.0e-99)
+             D  q=1/5  J_1                                                   1.356572640        1.356572640  agrees  (4.1e-46)
+             D  q=1/5  J_2                                                 -0.1482387123      -0.1482387123  agrees  (1.7e-46)
+             D  q=1/5  k = (1 - q^2)(omega_2^2 - omega_3^2)/D^2              27.75772022        27.75772022  agrees  (1.0e-99)
+             E  q=0  J_1                                                     2.338424816        2.338424816  agrees  (2.8e-46)
+             E  q=0  J_2                                                     1.016558572        1.016558572  agrees  (3.6e-46)
+             E  q=0  k = (1 - q^2)(omega_2^2 - omega_3^2)/D^2                5.654883038        5.654883038  agrees  (1.0e-99)
+             E  q=1/5  J_1                                                   3.453460476        3.453460476  agrees  (3.8e-46)
+             E  q=1/5  J_2                                                   1.801193589        1.801193589  agrees  (4.4e-46)
+             E  q=1/5  k = (1 - q^2)(omega_2^2 - omega_3^2)/D^2              5.654883038        5.654883038  agrees  (1.0e-99)
+summary charges: 33 comparisons; printed form agrees in 33, differs in 0; of 0 corrected forms 0 agree
+
+## Spikes
+             A  q=0  round: least |X_sigma|^2 at the two ends > 0            1.000000000        1.000000000  agrees  (1.0e-99)
+             A  q=0  round: beta - beta_0 ~ (phi - phi_0)^k, k               2.000000000        2.000000000  agrees  (4.2e-19)
+             A  q=1/5  round: least |X_sigma|^2 at the two ends > 0          1.000000000        1.000000000  agrees  (1.0e-99)
+             A  q=1/5  round: beta - beta_0 ~ (phi - phi_0)^k, k             2.000000000        2.000000000  agrees  (4.2e-19)
+             A  q=3/5  round: least |X_sigma|^2 at the two ends > 0          1.000000000        1.000000000  agrees  (1.0e-99)
+             A  q=3/5  round: beta - beta_0 ~ (phi - phi_0)^k, k             2.000000000        2.000000000  agrees  (4.2e-19)
+             B  q=0  spike: |X_sigma|^2 at x_0 (= 0)                     5.20586292e-230                  0  agrees  (1.0e-99)
+             B  q=0  spike: speed^2 of the point; light: e                   12.06341092        12.06341092  agrees  (1.0e-99)
+             B  q=0  spike: beta - beta_0 ~ (phi - phi_0)^k, k              0.6666666667       0.6666666667  agrees  (2.5e-19)
+             B  q=0  spike at the lower (+1) or upper (-1) end of x;         1.000000000        1.000000000  agrees  (1.0e-99)
+             B  q=1/5  spike: |X_sigma|^2 at x_0 (= 0)                   5.20589398e-230                  0  agrees  (1.0e-99)
+             B  q=1/5  spike: speed^2 of the point; light: e                 8.453227146        8.453227146  agrees  (1.0e-99)
+             B  q=1/5  spike: beta - beta_0 ~ (phi - phi_0)^k, k            0.6666666667       0.6666666667  agrees  (2.5e-19)
+             B  q=1/5  spike at the lower (+1) or upper (-1) end of x        1.000000000        1.000000000  agrees  (1.0e-99)
+             C  q=0  spike: |X_sigma|^2 at x_0 (= 0)                     1.93579122e-240                  0  agrees  (1.0e-99)
+             C  q=0  spike: speed^2 of the point; light: e                   4.184171635        4.184171635  agrees  (1.0e-99)
+             C  q=0  spike: beta - beta_0 ~ (phi - phi_0)^k, k              0.6666666667       0.6666666667  agrees  (1.0e-19)
+             C  q=0  spike at the lower (+1) or upper (-1) end of x;         1.000000000        1.000000000  agrees  (1.0e-99)
+             C  q=1/5  spike: |X_sigma|^2 at x_0 (= 0)                   2.10046790e-240                  0  agrees  (1.0e-99)
+             C  q=1/5  spike: speed^2 of the point; light: e                 4.862114263        4.862114263  agrees  (1.0e-99)
+             C  q=1/5  spike: beta - beta_0 ~ (phi - phi_0)^k, k            0.6666666667       0.6666666667  agrees  (1.0e-19)
+             C  q=1/5  spike at the lower (+1) or upper (-1) end of x        1.000000000        1.000000000  agrees  (1.0e-99)
+             D  q=0  spike: |X_sigma|^2 at x_0 (= 0)                     3.72069478e-240                  0  agrees  (1.0e-99)
+             D  q=0  spike: speed^2 of the point; light: e                   4.091845469        4.091845469  agrees  (1.0e-99)
+             D  q=0  spike: beta - beta_0 ~ (phi - phi_0)^k, k              0.6666666667       0.6666666667  agrees  (6.9e-19)
+             D  q=0  spike at the lower (+1) or upper (-1) end of x;        -1.000000000       -1.000000000  agrees  (1.0e-99)
+             D  q=1/5  spike: |X_sigma|^2 at x_0 (= 0)                   3.09099060e-240                  0  agrees  (1.0e-99)
+             D  q=1/5  spike: speed^2 of the point; light: e                 3.922207160        3.922207160  agrees  (1.0e-99)
+             D  q=1/5  spike: beta - beta_0 ~ (phi - phi_0)^k, k            0.6666666667       0.6666666667  agrees  (6.9e-19)
+             D  q=1/5  spike at the lower (+1) or upper (-1) end of x       -1.000000000       -1.000000000  agrees  (1.0e-99)
+             E  q=0  projection: phi_2' at x_m (= 0)                     3.78677550e-118                  0  agrees  (1.0e-99)
+             E  q=0  |X_sigma|^2 at x_m by the S1 and phi_3, > 0.01          1.000000000        1.000000000  agrees  (1.0e-99)
+             E  q=0  projection: beta - beta_0 ~ (phi - phi_0)^k, k         0.6666666667       0.6666666667  agrees  (1.3e-19)
+2209.07379   E  q=0  p. 19: y_2 = -a omega_2/(2 v_1 + a omega_2)             1.250000000        1.250000000  agrees  (1.0e-99)
+             E  q=1/5  projection: phi_2' at x_m (= 0)                   3.79159611e-118                  0  agrees  (1.0e-99)
+             E  q=1/5  |X_sigma|^2 at x_m by the S1 and phi_3, > 0.01        1.000000000        1.000000000  agrees  (1.0e-99)
+             E  q=1/5  projection: beta - beta_0 ~ (phi - phi_0)^k, k       0.6666666667       0.6666666667  agrees  (1.3e-19)
+summary spikes: 37 comparisons; printed form agrees in 37, differs in 0; of 0 corrected forms 0 agree
+
+## Section 4 of 2209.07379 on string A, q = 0
+2209.07379   (4.27) P(y) = a (y - y_1)(y - y_2)(y - y_3), y = 5/3            41.87924990       0.3010023706  DIFFERS  corrected 0.3010023706 agrees  (1.0e-99)
+2209.07379   (4.29) a by the constants                                       19.28111648       -1.144290612  DIFFERS  corrected -1.144290612 agrees  (1.0e-99)
+2209.07379   (4.31) y_1 by y_2 and y_3                                      0.4809670459       0.9090909091  DIFFERS  corrected 0.9090909091 agrees  (1.0e-99)
+2209.07379   (4.32) v_2^2 by the roots                                   -0.004876238404     0.004876238404  DIFFERS  corrected 0.004876238404 agrees  (1.0e-99)
+2209.07379   (4.32) v_1^2 by the roots                                      -2.150421136        2.150421136  DIFFERS  corrected 2.150421136 agrees  (1.0e-99)
+2209.07379   (4.33) length of the string                                     6.283185307        6.283185307  agrees  (3.0e-46)
+2209.07379   (4.34) winding m on S1                                          1.000000000        1.000000000  agrees  (3.0e-46)
+2209.07379   (4.35) second Virasoro constraint                               3.022087422        3.022087422  agrees  (1.4e-47)
+2209.07379   (4.36) no winding of phi_3 (= 0)                             9.20518651e-46                  0  agrees  (9.2e-46)
+2209.07379   (4.37) J_1                                                      1.094094468        1.094094468  agrees  (8.8e-46)
+2209.07379   (4.37) J_2; corrected: factor F_1 in the first term            0.1952844368       0.1438594584  DIFFERS  corrected 0.1438594584 agrees  (8.5e-46)
+2209.07379   (4.37) E                                                        2.829784544        2.829784544  agrees  (3.0e-46)
+2209.07379   (4.37) J                                                      -0.5359542934      -0.5359542934  agrees  (3.0e-46)
+2209.07379   (4.39) angle phi_2 of half an arc                               1.047197551        1.047197551  agrees  (5.4e-47)
+2209.07379   (4.42) slope d beta/d phi_2 at y = 5/3                         0.1254410386       0.3810688355  DIFFERS  corrected 0.3810688355 agrees  (1.0e-99)
+2209.07379   (4.43) m^2; corrected: y_2 - 1, + term with v                -0.02246755920        1.000000000  DIFFERS  corrected 1.000000000 agrees  (8.4e-46)
+2209.07379   (5.2) F_1                                                       2.722809558        2.722809558  agrees  (3.7e-46)
+2209.07379   (5.2) F_2                                                      -1.031979109       -1.031979109  agrees  (4.3e-46)
+2209.07379   (5.2) F_3                                                       4.413640006        4.413640006  agrees  (2.8e-46)
+2209.07379   (5.6) F_4                                                       4.644500812        4.644500812  agrees  (3.6e-46)
+2209.07379   (5.7) F_5                                                       1.692841466        1.692841466  agrees  (4.5e-47)
+2209.07379   (5.8) F_6                                                      -8.321575209       -8.321575209  agrees  (6.9e-46)
+summary paper: 22 comparisons; printed form agrees in 14, differs in 8; of 8 corrected forms 8 agree
+
+## Comparison with hep-th/0607044 and with the giant magnon
+th/0607044   sec. 2: mu_1' of string B                                      0.4371055793       0.4371055793  agrees  (1.0e-99)
+th/0607044   sec. 2: sum omega_a C_a + beta kappa^2 (= 0)               -1.93508771e-115                  0  agrees  (1.0e-99)
+th/0607044   sec. 2: H of string B                                           26.01331586        26.01331586  agrees  (1.0e-99)
+th/0607044   sec. 2: kappa^2 by C_a and F_a                                  16.21547874        16.21547874  agrees  (1.0e-99)
+th/0607044   sec. 2: E by J_a/omega_a                                        1.000000000        1.000000000  agrees  (1.0e-99)
+1311.1794    q=0.0, omega_3=0.3: infinite arcs: E - J_1 of one arc           1.785502946        1.785502946  agrees  (1.3e-47)
+1311.1794    q=0.2, omega_3=0.3: infinite arcs: E - J_1 of one arc           1.812354121        1.812354121  agrees  (1.2e-46)
+1311.1794    q=0.6, omega_3=-0.2: infinite arcs: E - J_1 of one arc         0.9991315674       0.9991315674  agrees  (2.7e-47)
+summary krt: 8 comparisons; printed form agrees in 8, differs in 0; of 0 corrected forms 0 agree
+
+time: 1.7 s

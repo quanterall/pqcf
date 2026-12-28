@@ -1,0 +1,361 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[utf8]{inputenc}\usepackage[T1]{fontenc}\usepackage{lmodern}\usepackage{mathptmx}\usepackage{textcomp}\makeatletter\begingroup\catcode39=13 \gdef\straight{\catcode39=13 \def'{\textquotesingle}}\endgroup\g@addto@macro\@noligs{\straight}\makeatother\usepackage[margin=2.2cm]{geometry}
+\usepackage{amsmath,amssymb,booktabs,longtable,array,xcolor}\usepackage[font=small,labelfont=bf]{caption}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\setlength{\emergencystretch}{3em}
+\title{\textbf{Spiky strings on S³ × S¹ in AdS\ensuremath{_{3}} × S³ × S³ × S¹ with NS-NS flux: the closed solutions, and a correction of arXiv:2209.07379}}
+\author{Quanterall}
+\date{2026-12-28\\ \small Preprint. Calculated with PQCF; the text was written by an AI system from the calculations and is not yet reviewed by a specialist}
+\begin{document}\maketitle
+\begin{abstract}
+The paper \cite{p1} constructs rigid strings with N spikes on S³ × S¹ in AdS\ensuremath{_{3}} × S³ × S³ × S¹ without NS-NS flux, and concludes that an angular momentum on S¹ rounds the spikes. In a first integral, the terms with the constants of motion have the wrong sign, and the roots are chosen where the variable has no value on the sphere. We solve the problem again, for any NS-NS flux q. The string moves between two roots of a cubic inside the sphere. For given roots and winding numbers all other constants follow in closed form. Three results follow. First, a sharp spike needs zero winding on S¹, while momentum on S¹ does not matter: we give a closed string with J \ensuremath{\neq} 0 and sharp spikes. Second, the shape of the string at fixed time does not depend on the flux; only its motion does, with 1 \ensuremath{-} \ensuremath{\alpha}\ensuremath{_{2}}² = (1 \ensuremath{-} q²)(1 \ensuremath{-} a\ensuremath{_{0}}²). Third, without winding of \ensuremath{\phi}\ensuremath{_{3}}, sharp spikes require J\ensuremath{_{2}} = 0 if q = 0, but not if q \ensuremath{\neq} 0. We compute eleven closed strings in PQCF and check them against the string equations. Of 199 comparisons, 191 agree; the other eight are formulas of the paper, whose corrected forms agree. Lean 4 certifies the algebra in 14 theorems.
+\end{abstract}
+\noindent\textbf{Keywords:} AdS/CFT, AdS3/CFT2, spiky strings, Neumann-Rosochatius system, NS-NS flux, PQCF, Rust, Lean 4, reproduction
+
+\section{Introduction}
+Strings with spikes are classical solutions that describe operators of the dual gauge theory with many fields \cite{p2}. On spheres they were found in \cite{p3}, and \cite{p4} showed that they belong to the Neumann-Rosochatius system, together with the giant magnons \cite{p5}. The same method was applied to AdS\ensuremath{_{3}} × S³ × S³ × S¹ in \cite{p1}.
+
+
+Our comparison of papers on this background found that a sign in the spiky solution of \cite{p1} is wrong, and that its roots lie outside the sphere. It left open what replaces the solution, and whether the spikes are round. This report answers both questions. It also includes NS-NS flux, which the paper leaves for later work. The background with both kinds of flux is integrable \cite{p6}.
+
+
+\section{The solution}
+\textbf{The ansatz} is that of \cite{p1} with \ensuremath{\alpha}\ensuremath{_{1}} = 1. We write a for \ensuremath{\alpha}\ensuremath{_{2}}, x = r\ensuremath{_{2}}² = sin²\ensuremath{\beta}\ensuremath{_{1}}, and
+
+
+\ensuremath{\xi} = \ensuremath{\sigma} + a\ensuremath{\tau}, \ensuremath{\phi}\ensuremath{_{2}} = \ensuremath{\omega}\ensuremath{_{2}}\ensuremath{\tau} + f\ensuremath{_{1}}(\ensuremath{\xi}), \ensuremath{\phi}\ensuremath{_{3}} = \ensuremath{\omega}\ensuremath{_{3}}\ensuremath{\tau} + f\ensuremath{_{2}}(\ensuremath{\xi}), S¹ angle = \ensuremath{\nu}\ensuremath{\tau} + \ensuremath{\psi}(\ensuremath{\xi}), t = \ensuremath{\omega}\ensuremath{_{0}}\ensuremath{\tau}.
+
+
+The B-field on the sphere is qx in units of the squared radius. We set D = 1 \ensuremath{-} a², g = \ensuremath{\alpha}/(1 \ensuremath{-} \ensuremath{\alpha}), e = \ensuremath{\alpha}\ensuremath{\omega}\ensuremath{_{0}}², and
+
+
+A\ensuremath{_{1}} = a\ensuremath{\omega}\ensuremath{_{2}} + q\ensuremath{\omega}\ensuremath{_{3}}, A\ensuremath{_{2}} = a\ensuremath{\omega}\ensuremath{_{3}} + q\ensuremath{\omega}\ensuremath{_{2}}.
+
+
+\textbf{The angles.} Their equations of motion give, with constants w, v\ensuremath{_{2}} and v,
+
+
+D f\ensuremath{_{1}}' = w/(1 \ensuremath{-} x) + A\ensuremath{_{1}}, D f\ensuremath{_{2}}' = v\ensuremath{_{2}}/x + A\ensuremath{_{2}}, D \ensuremath{\psi}' = v + a\ensuremath{\nu}.
+
+
+The flux only changes A\ensuremath{_{1}}, A\ensuremath{_{2}} and the meaning of w = v\ensuremath{_{1}} \ensuremath{-} q\ensuremath{\omega}\ensuremath{_{3}}.
+
+
+\textbf{The cubic.} The two Virasoro constraints give
+
+
+x'² = 4k (x\ensuremath{_{+}} \ensuremath{-} x)(x \ensuremath{-} x\ensuremath{_{-}})(x \ensuremath{-} x\ensuremath{_{3}}), k = (1 \ensuremath{-} q²)(\ensuremath{\omega}\ensuremath{_{2}}² \ensuremath{-} \ensuremath{\omega}\ensuremath{_{3}}²)/D².
+
+
+The right side is \ensuremath{-}4w²/D² at x = 1 and \ensuremath{-}4v\ensuremath{_{2}}²/D² at x = 0. It cannot be positive there. For \ensuremath{\omega}\ensuremath{_{2}}² \ensuremath{>} \ensuremath{\omega}\ensuremath{_{3}}² the roots are therefore ordered as
+
+
+x\ensuremath{_{3}} \ensuremath{\leq} 0 \ensuremath{\leq} x\ensuremath{_{-}} \ensuremath{\leq} x \ensuremath{\leq} x\ensuremath{_{+}} \ensuremath{\leq} 1,
+
+
+and for \ensuremath{\omega}\ensuremath{_{2}}² \ensuremath{<} \ensuremath{\omega}\ensuremath{_{3}}² the two planes change their roles. The solution is
+
+
+x = x\ensuremath{_{+}} \ensuremath{-} (x\ensuremath{_{+}} \ensuremath{-} x\ensuremath{_{-}}) sn²(\ensuremath{\surd}(k(x\ensuremath{_{+}} \ensuremath{-} x\ensuremath{_{3}})) \ensuremath{\xi}), with the modulus \ensuremath{\kappa}² = (x\ensuremath{_{+}} \ensuremath{-} x\ensuremath{_{-}})/(x\ensuremath{_{+}} \ensuremath{-} x\ensuremath{_{3}}).
+
+
+In the variable of the paper, y = 1/(1 \ensuremath{-} 2x), this means 0 \ensuremath{<} y\ensuremath{_{1}} \ensuremath{\leq} 1 \ensuremath{\leq} y\ensuremath{_{2}} \ensuremath{\leq} y \ensuremath{\leq} y\ensuremath{_{3}} if x\ensuremath{_{+}} \ensuremath{<} 1/2. If x passes 1/2, y goes through infinity, so x is the better variable.
+
+
+\textbf{Closed strings.} Choose the three roots, the number N of arcs, and the windings m\ensuremath{_{1}}, m\ensuremath{_{2}}, m of \ensuremath{\phi}\ensuremath{_{2}}, \ensuremath{\phi}\ensuremath{_{3}} and S¹. Then everything else follows without solving an equation:
+
+
+\begin{itemize}
+\item The length 2\ensuremath{\pi} gives k = (N K(\ensuremath{\kappa})/\ensuremath{\pi})²/(x\ensuremath{_{+}} \ensuremath{-} x\ensuremath{_{3}}).
+\item The roots give w²/D² = k(1 \ensuremath{-} x\ensuremath{_{+}})(1 \ensuremath{-} x\ensuremath{_{-}})(1 \ensuremath{-} x\ensuremath{_{3}}) and v\ensuremath{_{2}}²/D² = \ensuremath{-}k x\ensuremath{_{+}}x\ensuremath{_{-}}x\ensuremath{_{3}}.
+\item The windings give p\ensuremath{_{1}} = A\ensuremath{_{1}}/D = m\ensuremath{_{1}} \ensuremath{-} (w/D)·av(1/(1 \ensuremath{-} x)) and p\ensuremath{_{2}} = A\ensuremath{_{2}}/D = m\ensuremath{_{2}} \ensuremath{-} (v\ensuremath{_{2}}/D)·av(1/x). Here av is the average over \ensuremath{\xi}; the averages are complete elliptic integrals of the third kind.
+\item Then a² = q² + (1 \ensuremath{-} q²)a\ensuremath{_{0}}², with a\ensuremath{_{0}}² = (p\ensuremath{_{1}}² \ensuremath{-} p\ensuremath{_{2}}²)/k, \ensuremath{\omega}\ensuremath{_{2}} = D(ap\ensuremath{_{1}} \ensuremath{-} qp\ensuremath{_{2}})/(a² \ensuremath{-} q²) and \ensuremath{\omega}\ensuremath{_{3}} = D(ap\ensuremath{_{2}} \ensuremath{-} qp\ensuremath{_{1}})/(a² \ensuremath{-} q²).
+\item For m \ensuremath{\neq} 0, the second Virasoro constraint is linear in \ensuremath{\nu} and gives it. For m = 0, \ensuremath{\nu} is free, and the constraint is one condition on the roots.
+\end{itemize}
+A real solution needs a² \ensuremath{>} 0, and we assume a\ensuremath{_{0}} \ensuremath{\neq} 0.
+
+
+\section{The flux does not change the shape}
+In the list above, k, w/D, v\ensuremath{_{2}}/D, p\ensuremath{_{1}}, p\ensuremath{_{2}} and m do not depend on q. These numbers fix x(\ensuremath{\xi}) and the derivatives of all angles, that is, the string at a fixed time. So every closed string without flux has a partner with the same shape for each q with 0 \ensuremath{<} q \ensuremath{<} 1. The partner moves differently:
+
+
+1 \ensuremath{-} a² = (1 \ensuremath{-} q²)(1 \ensuremath{-} a\ensuremath{_{0}}²).
+
+
+In particular, the flux can neither round a spike nor produce one, if the roots and windings are kept. The paper expected the spikes to be rounded in a similar way when flux is present; flux has no such effect of its own.
+
+
+\section{When are the spikes sharp?}
+The string has a sharp spike where its tangent vanishes, \ensuremath{\partial}X/\ensuremath{\partial}\ensuremath{\sigma} = 0. All of x', f\ensuremath{_{1}}', f\ensuremath{_{2}}' and \ensuremath{\psi}' must then be zero at a turning point x\ensuremath{_{0}}. This means
+
+
+w = \ensuremath{-}A\ensuremath{_{1}}(1 \ensuremath{-} x\ensuremath{_{0}}), v\ensuremath{_{2}} = \ensuremath{-}A\ensuremath{_{2}}x\ensuremath{_{0}}, v = \ensuremath{-}a\ensuremath{\nu}.
+
+
+\textbf{Winding on S¹ rounds the spikes, momentum does not.} Since \ensuremath{\psi}' = m is constant, m \ensuremath{\neq} 0 excludes sharp spikes. For m = 0 the momentum \ensuremath{\nu} drops out of the first integral and of all conditions on the shape. It only adds g\ensuremath{\nu}² to e = \ensuremath{\omega}\ensuremath{_{2}}²(1 \ensuremath{-} x\ensuremath{_{0}}) + \ensuremath{\omega}\ensuremath{_{3}}²x\ensuremath{_{0}} + g\ensuremath{\nu}², which says that the spike moves with the speed of light. String C below has J \ensuremath{\neq} 0 and sharp spikes. The statement of \cite{p1} that a non-zero J rounds the spikes is therefore not correct in general.
+
+
+\textbf{Without winding of \ensuremath{\phi}\ensuremath{_{3}}}, the condition (4.11) of the paper, the average of 1/x must equal 1/x\ensuremath{_{0}} unless A\ensuremath{_{2}} = 0. The first is impossible, because x\ensuremath{_{0}} is an end of the interval. So A\ensuremath{_{2}} = a\ensuremath{\omega}\ensuremath{_{3}} + q\ensuremath{\omega}\ensuremath{_{2}} = 0:
+
+
+\begin{itemize}
+\item For q = 0 this gives \ensuremath{\omega}\ensuremath{_{3}} = 0 (or a = 0), and J\ensuremath{_{2}} = 0. The string then moves on S² × S¹.
+\item For q \ensuremath{\neq} 0 it gives a = \ensuremath{-}q\ensuremath{\omega}\ensuremath{_{2}}/\ensuremath{\omega}\ensuremath{_{3}}, and J\ensuremath{_{2}} \ensuremath{\neq} 0 is possible.
+\end{itemize}
+\textbf{Under the conditions of the paper}, with m \ensuremath{\neq} 0, the spikes are indeed round. The reason is the winding, or J\ensuremath{_{2}} if m = 0.
+
+
+\textbf{The projection.} The paper examines d\ensuremath{\beta}\ensuremath{_{1}}/d\ensuremath{\phi}\ensuremath{_{2}}, which describes only the projection to the plane of \ensuremath{\beta}\ensuremath{_{1}} and \ensuremath{\phi}\ensuremath{_{2}}. In this projection a sharp spike needs only f\ensuremath{_{1}}' = 0 at x\ensuremath{_{0}}, which is y\ensuremath{_{2}} = \ensuremath{-}a\ensuremath{\omega}\ensuremath{_{2}}/(2v\ensuremath{_{1}} + a\ensuremath{\omega}\ensuremath{_{2}}). The paper excludes this value because it would be negative. For a zero x\ensuremath{_{0}} \ensuremath{<} 1/2 it is 1/(1 \ensuremath{-} 2x\ensuremath{_{0}}) \ensuremath{>} 1, as the corrected range requires. String E is an example: winding m = 1, sharp in the projection, and round in the full space.
+
+
+\textbf{Direction.} If \ensuremath{|}a\ensuremath{|} \ensuremath{<} 1, the spikes are at the lower end of x for \ensuremath{\omega}\ensuremath{_{2}}² \ensuremath{>} \ensuremath{\omega}\ensuremath{_{3}}²; if \ensuremath{|}a\ensuremath{|} \ensuremath{>} 1, at the upper end. The second type resembles the single-spike strings of \cite{p7}.
+
+
+Near a sharp spike \ensuremath{\beta}\ensuremath{_{1}} \ensuremath{-} \ensuremath{\beta}\ensuremath{_{0}} grows like (\ensuremath{\phi}\ensuremath{_{2}} \ensuremath{-} \ensuremath{\phi}\ensuremath{_{0}})\textasciicircum{}(2/3), near a round end like (\ensuremath{\phi}\ensuremath{_{2}} \ensuremath{-} \ensuremath{\phi}\ensuremath{_{0}})². The program confirms both exponents.
+
+
+For strings with spikes in AdS\ensuremath{_{3}} × S¹, \cite{p8} finds that J or the winding rounds the spikes. That is a different space, which we have not examined.
+
+
+\section{Eleven closed strings}
+{\small\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.050\textwidth}>{\raggedright\arraybackslash}p{0.030\textwidth}>{\raggedright\arraybackslash}p{0.080\textwidth}>{\raggedright\arraybackslash}p{0.090\textwidth}>{\raggedright\arraybackslash}p{0.080\textwidth}>{\raggedright\arraybackslash}p{0.090\textwidth}>{\raggedright\arraybackslash}p{0.090\textwidth}>{\raggedright\arraybackslash}p{0.090\textwidth}>{\raggedright\arraybackslash}p{0.130\textwidth}@{}}
+\caption{Roots, windings (\ensuremath{\phi}\ensuremath{_{2}}, \ensuremath{\phi}\ensuremath{_{3}}, S¹) and spikes, for \ensuremath{\alpha} = 16/25. Strings B, C and D exist with the same roots for q = 0 and q = 1/5, string A also for q = 3/5, string E for q = 0 and 1/5.}\\\toprule
+\textbf{type} & \textbf{N} & \textbf{windings} & \textbf{x\ensuremath{_{-}}} & \textbf{x\ensuremath{_{+}}} & \textbf{x\ensuremath{_{3}}} & \textbf{a\ensuremath{_{0}}} & \textbf{a, q = 1/5} & \textbf{spikes} \\\midrule
+\endfirsthead\toprule
+\textbf{type} & \textbf{N} & \textbf{windings} & \textbf{x\ensuremath{_{-}}} & \textbf{x\ensuremath{_{+}}} & \textbf{x\ensuremath{_{3}}} & \textbf{a\ensuremath{_{0}}} & \textbf{a, q = 1/5} & \textbf{spikes} \\\midrule
+\endhead\bottomrule\endfoot
+{}A & 3 & 1, 0, 1 & 0.1 & 0.3 & \ensuremath{-}0.05 & \ensuremath{-}0.646662 & \ensuremath{-}0.664413 & round \\
+{}B & 5 & 1, 1, 0 & 0.1 & 0.507121 & \ensuremath{-}0.037801 & \ensuremath{-}0.613716 & \ensuremath{-}0.633704 & sharp, at x\ensuremath{_{-}} \\
+{}C & 3 & 1, 0, 0 & 0.1 & 0.812947 & 0 & \ensuremath{-}0.455891 & \ensuremath{-}0.489411 & sharp, at x\ensuremath{_{-}} \\
+{}D & 5 & 1, 1, 0 & 0.052686 & 0.3 & \ensuremath{-}0.073492 & \ensuremath{-}1.199940 & \ensuremath{-}1.192586 & sharp, at x\ensuremath{_{+}} \\
+{}E & 3 & 1, 0, 1 & 0.1 & 0.822732 & \ensuremath{-}0.05 & \ensuremath{-}0.360159 & \ensuremath{-}0.405618 & see text \\
+\end{longtable}}
+{\small\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.060\textwidth}>{\raggedright\arraybackslash}p{0.060\textwidth}>{\raggedright\arraybackslash}p{0.115\textwidth}>{\raggedright\arraybackslash}p{0.115\textwidth}>{\raggedright\arraybackslash}p{0.115\textwidth}>{\raggedright\arraybackslash}p{0.115\textwidth}>{\raggedright\arraybackslash}p{0.115\textwidth}>{\raggedright\arraybackslash}p{0.115\textwidth}@{}}
+\caption{Frequencies and charges. E = \ensuremath{\omega}\ensuremath{_{0}}, J\ensuremath{_{1}}, J\ensuremath{_{2}} and J are in the units 2\ensuremath{\pi}TR² of the paper. For B, C and D we chose \ensuremath{\nu} = 2/5.}\\\toprule
+\textbf{type} & \textbf{q} & \textbf{\ensuremath{\omega}\ensuremath{_{2}}} & \textbf{\ensuremath{\omega}\ensuremath{_{3}}} & \textbf{E} & \textbf{J\ensuremath{_{1}}} & \textbf{J\ensuremath{_{2}}} & \textbf{J} \\\midrule
+\endfirsthead\toprule
+\textbf{type} & \textbf{q} & \textbf{\ensuremath{\omega}\ensuremath{_{2}}} & \textbf{\ensuremath{\omega}\ensuremath{_{3}}} & \textbf{E} & \textbf{J\ensuremath{_{1}}} & \textbf{J\ensuremath{_{2}}} & \textbf{J} \\\midrule
+\endhead\bottomrule\endfoot
+{}A & 0 & 1.920027 & 0.660060 & 2.702245 & 1.632474 & 0.214649 & \ensuremath{-}1.421663 \\
+{}A & 1/5 & 2.176876 & 1.272005 & 2.973933 & 1.929873 & 0.331004 & \ensuremath{-}1.695302 \\
+{}A & 3/5 & 2.964671 & 2.590125 & 3.835278 & 2.757719 & 0.594355 & \ensuremath{-}2.445531 \\
+{}B & 0 & 3.551756 & \ensuremath{-}2.062745 & 4.341553 & 3.486462 & \ensuremath{-}1.198214 & 1.111111 \\
+{}B & 1/5 & 2.995221 & \ensuremath{-}0.972468 & 3.634304 & 2.940158 & \ensuremath{-}0.877391 & 1.111111 \\
+{}C & 0 & 2.081593 & 0 & 2.556906 & 1.826933 & 0 & 1.111111 \\
+{}C & 1/5 & 2.234646 & 0.913199 & 2.756275 & 1.961261 & 0.312894 & 1.111111 \\
+{}D & 0 & 2.327770 & \ensuremath{-}0.219408 & 2.528539 & 1.386860 & \ensuremath{-}0.212104 & 1.111111 \\
+{}D & 1/5 & 2.276934 & 0.169918 & 2.475570 & 1.356573 & \ensuremath{-}0.148239 & 1.111111 \\
+{}E & 0 & 2.613172 & 1.595519 & 3.572944 & 2.338425 & 1.016559 & \ensuremath{-}0.173524 \\
+{}E & 1/5 & 3.829012 & 3.248025 & 4.987874 & 3.453460 & 1.801194 & \ensuremath{-}0.391533 \\
+\end{longtable}}
+For given shape the energy can rise or fall with the flux: it rises for A, C and E, and falls for B and D.
+
+
+\textbf{Checks.} For each string the program puts the solution into the Lagrangian of the string and tests the equations of motion of \ensuremath{\beta}\ensuremath{_{1}}, \ensuremath{\phi}\ensuremath{_{2}} and \ensuremath{\phi}\ensuremath{_{3}} and both Virasoro constraints, at one point and with 400 bits. The length and the windings are computed again by numerical integration. The momenta J\ensuremath{_{1}} and J\ensuremath{_{2}} agree with integrals of the densities that follow from the action.
+
+
+\section{Comparison with other papers}
+\begin{itemize}
+\item \textbf{[4]}: the equation of the angles, both constraints, the relation between \ensuremath{\kappa}² and the conserved quantities F\_a, and the relation between E and J\_a/\ensuremath{\omega}\_a hold for string B. These formulas contain the constants of motion with the sign that we find.
+\item \textbf{[9]}: for x\ensuremath{_{3}} = x\ensuremath{_{-}} = 0 an arc becomes infinitely long. It is then the giant magnon with mixed flux. For three sets of parameters, with q = 0, 1/5 and 3/5, E \ensuremath{-} J\ensuremath{_{1}} of the arc agrees with its dispersion relation \ensuremath{\surd}((J\ensuremath{_{2}} + qp)² + 4(1 \ensuremath{-} q²) sin²(p/2)), in units of the tension. The sign of q is the opposite orientation.
+\item \textbf{[1]}: we computed the constants of string A, q = 0, which satisfies the conditions of the paper (m\ensuremath{_{2}} = 0, m = 1), and put them into its formulas.
+\end{itemize}
+{\small\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.170\textwidth}>{\raggedright\arraybackslash}p{0.350\textwidth}>{\raggedright\arraybackslash}p{0.360\textwidth}@{}}
+\caption{Formulas of 2209.07379 that differ. (4.22) and (4.25), corrected in our earlier study, have the same sign error.}\\\toprule
+\textbf{equation} & \textbf{printed} & \textbf{correct} \\\midrule
+\endfirsthead\toprule
+\textbf{equation} & \textbf{printed} & \textbf{correct} \\\midrule
+\endhead\bottomrule\endfoot
+{}(4.27), (4.29) & + 4v\ensuremath{_{1}}² + 4v\ensuremath{_{2}}² and \ensuremath{\nu}² \ensuremath{-} v² & \ensuremath{-} 4v\ensuremath{_{1}}² \ensuremath{-} 4v\ensuremath{_{2}}² and \ensuremath{\nu}² + v²; (4.27) also in the term with y² \\
+{}(4.31), y\ensuremath{_{1}} & \ensuremath{\nu}² \ensuremath{-} v² & \ensuremath{\nu}² + v² \\
+{}(4.32) & v\ensuremath{_{1}}² and v\ensuremath{_{2}}² & the opposite sign of both \\
+{}range of the roots & \ensuremath{-}1 \ensuremath{\leq} y\ensuremath{_{1}} \ensuremath{\leq} 0 \ensuremath{\leq} y\ensuremath{_{2}} \ensuremath{\leq} y\ensuremath{_{3}} \ensuremath{\leq} 1 & 0 \ensuremath{<} y\ensuremath{_{1}} \ensuremath{\leq} 1 \ensuremath{\leq} y\ensuremath{_{2}} \ensuremath{\leq} y\ensuremath{_{3}} for x\ensuremath{_{+}} \ensuremath{<} 1/2 \\
+{}(4.37), J\ensuremath{_{2}} & first term without F\ensuremath{_{1}} & v\ensuremath{_{2}}\ensuremath{\alpha}\ensuremath{_{2}}F\ensuremath{_{1}}/\ensuremath{\surd}(\ensuremath{-}2a) \\
+{}(4.42) & P(y) and y\textasciicircum{}(3/2) & \ensuremath{\surd}P(y) and \ensuremath{\surd}y \\
+{}(4.43), m & \ensuremath{\surd}((1 \ensuremath{-} y\ensuremath{_{1}})(1 \ensuremath{-} y\ensuremath{_{2}})(y\ensuremath{_{3}} \ensuremath{-} 1)) & y\ensuremath{_{2}} \ensuremath{-} 1 in place of 1 \ensuremath{-} y\ensuremath{_{2}}, and the added term v n F\ensuremath{_{1}}/(\ensuremath{\pi}\ensuremath{\surd}(\ensuremath{-}2a)) \\
+\end{longtable}}
+\textbf{The origin of the sign.} In (4.12) the paper inserts the solution (4.8) for the angles into the Lagrangian. This is not allowed when a conserved momentum is fixed: one has to use the Routhian, in which the terms v\ensuremath{_{1}}²/r\ensuremath{_{1}}², v\ensuremath{_{2}}²/r\ensuremath{_{2}}² and v² have the opposite sign. The corresponding Lagrangian of \cite{p4} has the correct sign. The error then passes through (4.13) and (4.21) to the polynomial.
+
+
+In this section a is, as in the paper, the coefficient of y³ in P(y), and not \ensuremath{\alpha}\ensuremath{_{2}}. The other formulas agree with the corrected roots: the length (4.33), the winding (4.34), the constraint (4.35), the condition (4.36), E, J and J\ensuremath{_{1}} in (4.37), the angle (4.39), and all six integrals of the appendix. So the elliptic integrals of the paper can be used further.
+
+
+The printed relations contradict each other: \ensuremath{\surd}(\ensuremath{-}2a) needs a \ensuremath{<} 0, but with a \ensuremath{<} 0 and roots that are at most 1, the printed (4.32) gives v\ensuremath{_{2}}² \ensuremath{\leq} 0 (theorem printed\_roots).
+
+
+\section{What Lean 4 certifies}
+{\small\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.240\textwidth}>{\raggedright\arraybackslash}p{0.640\textwidth}@{}}
+\caption{The theorems of spiky\_strings.lean. All 14 are valid.}\\\toprule
+\textbf{theorem} & \textbf{content} \\\midrule
+\endfirsthead\toprule
+\textbf{theorem} & \textbf{content} \\\midrule
+\endhead\bottomrule\endfoot
+{}phases & The derivatives of \ensuremath{\phi}\ensuremath{_{2}} and \ensuremath{\phi}\ensuremath{_{3}} solve their equations of motion, with flux \\
+{}virasoro & The combination of the two Virasoro constraints \\
+{}first\_integral & The first integral with flux, and the sign of the constants of motion \\
+{}leading & The leading coefficient (1 \ensuremath{-} q²)(\ensuremath{\omega}\ensuremath{_{2}}² \ensuremath{-} \ensuremath{\omega}\ensuremath{_{3}}²) of the cubic \\
+{}same\_shape & For each q the string with the given a and frequencies has the same p\ensuremath{_{1}}, p\ensuremath{_{2}} and k \\
+{}spike\_conditions & A sharp spike needs f\ensuremath{_{1}}' = f\ensuremath{_{2}}' = \ensuremath{\psi}' = 0 \\
+{}spike\_virasoro & At a spike the second Virasoro constraint holds for every \ensuremath{\nu} \\
+{}spike\_integral & The first integral of a string with spikes at x\ensuremath{_{0}} \\
+{}spike\_side & At which end of x the spikes are \\
+{}spike\_no\_winding & Without winding of \ensuremath{\phi}\ensuremath{_{3}} a spike needs A\ensuremath{_{2}} = 0 and v\ensuremath{_{2}} = 0 \\
+{}y\_not\_on\_sphere & For 0 \ensuremath{<} y \ensuremath{<} 1 there is no point on the sphere \\
+{}printed\_roots & The contradiction between the printed relations \\
+{}slope & The square of the corrected (4.42) \\
+{}excluded\_value & The value of y\ensuremath{_{2}} that the paper excludes is allowed \\
+\end{longtable}}
+\textbf{What is assumed.} The solution by elliptic functions, the elliptic integrals, the averages and the exponents at the spikes are checked numerically, not in Lean. That the average of 1/x differs from 1/x\ensuremath{_{0}} is a hypothesis of spike\_no\_winding.
+
+
+\section{Limitations}
+\begin{itemize}
+\item The strings are checked at the parameters of the tables. This is strong evidence for the general solution, not a proof. What is proved for all parameters is listed in the section on Lean.
+\item The solutions are classical. We have not studied their stability or quantum corrections, and we have not derived the energy as an explicit function of the charges.
+\item The case a\ensuremath{_{0}} = 0 is excluded.
+\item The strings move on one of the two spheres and on S¹, at the centre of AdS\ensuremath{_{3}}. Strings that move on both spheres are not covered.
+\item The corrections have not been discussed with the authors of \cite{p1}. We used the arXiv source as distributed in December 2026.
+\item We have not made a complete search of the literature on spiky strings with flux, so parts of the solution may be known.
+\item The text was written by an AI system from the calculations and has not been reviewed by a specialist.
+\end{itemize}
+
+\section{How to reproduce the results}
+Everything that belongs to this study is in one folder of PQCF \cite{p10}, docs/reports/studies/spiky\_strings\_AdS3\_S3\_S3\_S1.
+
+
+\subsection{What you need}
+
+A Linux machine, x86\_64 or aarch64, with git and Docker. The numbers need about 3 GB of disk and 4 GB of memory. The Lean certificate needs about 12 GB more disk and 8 GB of memory.
+
+
+{\footnotesize\begin{verbatim}
+git clone https://github.com/quanterall/pqcf.git
+git clone https://github.com/quanterall/erlang-lean4.git
+cd pqcf
+STUDY=docs/reports/studies/spiky_strings_AdS3_S3_S3_S1
+ls $STUDY/spiky.erl $STUDY/spiky_strings.lean
+\end{verbatim}}
+
+
+The last command must list both files. If it does not, the copy is older than this report. All further commands are run in the folder pqcf.
+
+
+\subsection{The numbers}
+
+{\footnotesize\begin{verbatim}
+docker build -t pqcf-dev .
+sh $STUDY/run.sh > out.txt
+diff out.txt $STUDY/results.txt
+\end{verbatim}}
+
+
+The first command takes a few minutes, once. The second builds PQCF with its Rust library in a container without network, on a copy of the source, and runs the calculation: about a minute here, of which about two seconds are the calculation. There are no random numbers, so only the last line, the time, may differ. The five summary lines must be:
+
+
+{\footnotesize\begin{verbatim}
+motion:   99 comparisons, 99 agree
+charges:  33 comparisons, 33 agree
+spikes:   37 comparisons, 37 agree
+paper:    22 comparisons, 14 agree, 8 of 8 corrected forms agree
+krt:       8 comparisons,  8 agree
+\end{verbatim}}
+
+
+(shortened). CPUS (6), MEMORY (4g) and PQCF\_IMAGE (pqcf-dev) are environment variables that change the limits and the image; the defaults are in brackets. Without Docker, Erlang/OTP 27, rebar3 and Rust are needed:
+
+
+{\footnotesize\begin{verbatim}
+rebar3 compile
+escript $STUDY/check.escript
+\end{verbatim}}
+
+
+The mathematics runs in Rust, in the kernel pq\_mpk of PQCF: elliptic integrals, formulas and quadrature by the tanh-sinh method \cite{p11}.
+
+
+\subsection{Input parameters}
+{\small\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.360\textwidth}>{\raggedright\arraybackslash}p{0.520\textwidth}@{}}
+\caption{The parameters, and where they are set in spiky.erl.}\\\toprule
+\textbf{quantity} & \textbf{value and place} \\\midrule
+\endfirsthead\toprule
+\textbf{quantity} & \textbf{value and place} \\\midrule
+\endhead\bottomrule\endfoot
+{}\ensuremath{\alpha}, g & 16/25, 16/9: AL and G at the top \\
+{}strings A to E & the list All in run/1; roots, windings, signs and \ensuremath{\nu}. The values given for B to D are starting points of Newton's method \\
+{}string E & projected/1 \\
+{}infinite arcs & (q, \ensuremath{\omega}\ensuremath{_{3}}) = (0, 3/10), (1/5, 3/10), (3/5, \ensuremath{-}1/5) with \ensuremath{\omega}\ensuremath{_{2}} = 1, a = \ensuremath{-}1/2: run/1 and magnon/2 \\
+{}point for the equations of motion & \ensuremath{\xi} = 3/20: motion/2 \\
+{}precision & 150 bits for the integrals (P), 400 bits for the formulas (W): comparison/bozhilov/bz.erl \\
+{}agreement & relative difference below 1e-30, and 1e-6 for the exponents: row and erow in bz.erl \\
+\end{longtable}}
+Other values can be put in; they must be exact, for example \{3, 10\} for 3/10. A string of type A is given by general(Q, \{N, M1, M2, M\}, \{X-, X+, X3\}, \{S1, S2\}, Sa, solve), with the signs of w, v\ensuremath{_{2}} and a.
+
+
+\subsection{Reading the output}
+
+First come the constants and charges of the eleven strings. Then each line has the paper (empty for our own checks), the quantity, two values and the verdict, with the relative difference in brackets. In the section on 2209.07379 the first value is the printed form, the second the reference. If they differ, the value of the corrected form and its verdict follow.
+
+
+\subsection{The formulas}
+
+The file formulas.config is in the folder. To make it again, put the LaTeX files of the two papers, as arXiv distributes them, into SOURCES/2209.07379 and SOURCES/hep-th\_0607044. Python 3 is needed.
+
+
+{\footnotesize\begin{verbatim}
+python3 $STUDY/extract.py SOURCES
+git diff --stat $STUDY/formulas.config
+\end{verbatim}}
+
+
+The first command prints the number of formulas, 27, and the second must print nothing. The equation numbers that it prints for hep-th/0607044 are not reliable. The elliptic functions of the appendix are put in by the program, because their modulus is imaginary here. The relations of hep-th/0607044 that contain sums were copied by hand.
+
+
+\subsection{The Lean 4 certificate}
+
+{\footnotesize\begin{verbatim}
+docker build -t lean-check ../erlang-lean4/docker
+LEAN_CHECK_SRC=../erlang-lean4 sh $STUDY/lean.sh
+\end{verbatim}}
+
+
+The image takes 15 to 30 minutes to build the first time. The check takes one to two minutes. Lean 4 \cite{p12} with the library Mathlib \cite{p13} is called through lean-check \cite{p14}. LEAN\_CHECK\_SRC is the folder of erlang-lean4; LEAN\_CHECK\_MEMORY (8g) is the memory limit. All 14 theorems must be reported as valid. The script writes its output to lean.txt in the folder of the study.
+
+
+A valid verdict means that Lean accepts the proof of the statement in the file. Whether the statement is what this report says has to be judged by reading it; a comment before each theorem explains it.
+
+
+\subsection{Versions}
+{\small\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.360\textwidth}>{\raggedright\arraybackslash}p{0.520\textwidth}@{}}
+\caption{What our run used.}\\\toprule
+\textbf{program} & \textbf{version} \\\midrule
+\endfirsthead\toprule
+\textbf{program} & \textbf{version} \\\midrule
+\endhead\bottomrule\endfoot
+{}PQCF & the change that adds this report, with the kernel pq\_mpk \\
+{}Erlang/OTP, Rust & 27, 1.90.0 \\
+{}erlang-lean4 & commit 43fd20e \\
+{}Lean, Mathlib & 4.36.0, commit fc4f59e of Mathlib \\
+{}machine & aarch64, 20 cores, of which at most 6 were used \\
+\end{longtable}}
+
+\section{Conclusion}
+With the corrected sign the spiky strings of \cite{p1} exist, and most of its elliptic integrals remain valid. Its conclusion needs a different reason: the winding on S¹ rounds the spikes, not the angular momentum. NS-NS flux changes how fast the string moves, but not its shape.
+
+
+\begin{thebibliography}{99}\small
+\bibitem{p1} A. Chakraborty, R. R. Nayak, P. Pandit, K. L. Panigrahi. Neumann-Rosochatius system for rotating strings in AdS\ensuremath{_{3}} × S³ × S³ × S¹ with flux (2022). \href{https://arxiv.org/abs/2209.07379}{arXiv:2209.07379}.
+\bibitem{p2} M. Kruczenski. Spiky strings and single trace operators in gauge theories. JHEP 0508, 014 (2005). \href{https://arxiv.org/abs/hep-th/0410226}{arXiv:hep-th/0410226}.
+\bibitem{p3} S. Ryang. Wound and rotating strings in AdS\ensuremath{_{5}} × S\ensuremath{^{5}}. JHEP 0508, 047 (2005). \href{https://arxiv.org/abs/hep-th/0503239}{arXiv:hep-th/0503239}.
+\bibitem{p4} M. Kruczenski, J. Russo, A. A. Tseytlin. Spiky strings and giant magnons on S\ensuremath{^{5}}. JHEP 0610, 002 (2006). \href{https://arxiv.org/abs/hep-th/0607044}{arXiv:hep-th/0607044}.
+\bibitem{p5} D. M. Hofman, J. Maldacena. Giant Magnons. J. Phys. A39, 13095 (2006). \href{https://arxiv.org/abs/hep-th/0604135}{arXiv:hep-th/0604135}.
+\bibitem{p6} A. Cagnazzo, K. Zarembo. B-field in AdS(3)/CFT(2) Correspondence and Integrability. JHEP 1211, 133 (2012). \href{https://arxiv.org/abs/1209.4049}{arXiv:1209.4049}.
+\bibitem{p7} R. Ishizeki, M. Kruczenski. Single spike solutions for strings on S² and S³. Phys. Rev. D76, 126006 (2007). \href{https://arxiv.org/abs/0705.2429}{arXiv:0705.2429}.
+\bibitem{p8} R. Ishizeki, M. Kruczenski, A. Tirziu, A. A. Tseytlin. Spiky strings in AdS\ensuremath{_{3}} × S¹ and their AdS-pp-wave limits. Phys. Rev. D 79, 026006 (2009). \href{https://arxiv.org/abs/0812.2431}{arXiv:0812.2431}.
+\bibitem{p9} B. Hoare, A. Stepanchuk, A. A. Tseytlin. Giant magnon solution and dispersion relation in string theory in AdS\ensuremath{_{3}} × S³ × T\ensuremath{^{4}} with mixed flux (2013). \href{https://arxiv.org/abs/1311.1794}{arXiv:1311.1794}.
+\bibitem{p10} Quanterall. PQCF, exact and numerical calculation in Erlang and Rust. \href{https://github.com/quanterall/pqcf}{github.com/quanterall/pqcf}.
+\bibitem{p11} H. Takahasi, M. Mori. Double exponential formulas for numerical integration. Publ. Res. Inst. Math. Sci. 9, 721 (1973). \href{https://doi.org/10.2977/prims/1195192451}{doi:10.2977/prims/1195192451}.
+\bibitem{p12} L. de Moura, S. Ullrich. The Lean 4 theorem prover and programming language. Automated Deduction, CADE 28, 625 (2021). \href{https://doi.org/10.1007/978-3-030-79876-5\_37}{doi:10.1007/978-3-030-79876-5\_37}.
+\bibitem{p13} The mathlib Community. The Lean mathematical library. Proc. 9th ACM SIGPLAN Int. Conf. on Certified Programs and Proofs, 367 (2020). \href{https://doi.org/10.1145/3372885.3373824}{doi:10.1145/3372885.3373824}.
+\bibitem{p14} Quanterall. lean-check: Lean 4 proof checking for Erlang/OTP. \href{https://github.com/quanterall/erlang-lean4}{github.com/quanterall/erlang-lean4}.
+\end{thebibliography}
+\end{document}

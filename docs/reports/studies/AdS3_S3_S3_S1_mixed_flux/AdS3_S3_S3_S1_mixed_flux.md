@@ -151,7 +151,7 @@ The equations for the angles are correct for all three spaces, and so are the co
 
 The two signs in (3.6) contradict the Lagrangian of the paper itself, and also (4.7) of [24].
 
-**The spiky string.** The constraints (4.14) and (4.15) and their combination (4.16) are correct, but in the first integral that follows from them the terms with v₁², v₂² and v² must be negative. The later formulas inherit the sign: the polynomial P(y), and the relations (4.32) for v₁² and v₂². There is a second problem. The variable is y = 1/cos 2β₁, so |y| ≥ 1, while the roots are taken in 0 ≤ y₂ ≤ y₃ ≤ 1. No point of the sphere lies between them. The conclusion of the paper, that the spikes are rounded, rests on this choice of roots and should be derived again. We have not done this.
+**The spiky string.** The constraints (4.14) and (4.15) and their combination (4.16) are correct, but in the first integral that follows from them the terms with v₁², v₂² and v² must be negative. The later formulas inherit the sign: the polynomial P(y), and the relations (4.32) for v₁² and v₂². There is a second problem. The variable is y = 1/cos 2β₁, so |y| ≥ 1, while the roots are taken in 0 ≤ y₂ ≤ y₃ ≤ 1. No point of the sphere lies between them. The conclusion of the paper, that the spikes are rounded, rests on this choice of roots and should be derived again. This is done in a second study, spiky_strings_AdS3_S3_S3_S1 in the neighbouring folder.
 
 ## 9. What Lean 4 certifies
 
@@ -287,7 +287,7 @@ A valid verdict means that Lean accepts the proof of the statement in the file. 
 
 ## 12. Conclusion
 
-The eight papers describe one consistent picture once a few formulas are corrected. For [1] the correction of the B-field decides the matter: with it, the paper's equations give the known magnon and the known elliptic solutions; without it, there is no magnon at all. The correction should be made at the source, in (2.5) of [2], because [1] copied the field from there. The spiky strings of [3] need a new analysis.
+The eight papers describe one consistent picture once a few formulas are corrected. For [1] the correction of the B-field decides the matter: with it, the paper's equations give the known magnon and the known elliptic solutions; without it, there is no magnon at all. The correction should be made at the source, in (2.5) of [2], because [1] copied the field from there. The spiky strings of [3] need a new analysis, which is in a second study.
 
 ## References
 

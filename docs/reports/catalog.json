@@ -2061,5 +2061,31 @@
       "reproduction"
     ],
     "note": "Preprint. Calculated with PQCF; the text was written by an AI system from the calculations and is not yet reviewed by a specialist"
+  },
+  {
+    "id": "spiky_strings_AdS3_S3_S3_S1",
+    "title": "Spiky strings on S³ × S¹ in AdS₃ × S³ × S³ × S¹ with NS-NS flux: the closed solutions, and a correction of arXiv:2209.07379",
+    "authors": "Quanterall",
+    "date": "2026-12-28",
+    "kind": "Reproduction",
+    "source": {
+      "cite": "A. Chakraborty, R. R. Nayak, P. Pandit, K. L. Panigrahi. Neumann-Rosochatius system for rotating strings in AdS₃ × S³ × S³ × S¹ with flux (2022).",
+      "url": "https://arxiv.org/abs/2209.07379"
+    },
+    "file": "studies/spiky_strings_AdS3_S3_S3_S1/spiky_strings_AdS3_S3_S3_S1.pdf",
+    "pages": 7,
+    "abstract": "The paper constructs rigid strings with N spikes on S³ × S¹ in AdS₃ × S³ × S³ × S¹ without NS-NS flux, and concludes that an angular momentum on S¹ rounds the spikes. In a first integral, the terms with the constants of motion have the wrong sign, and the roots are chosen where the variable has no value on the sphere. We solve the problem again, for any NS-NS flux q. The string moves between two roots of a cubic inside the sphere. For given roots and winding numbers all other constants follow in closed form. Three results follow. First, a sharp spike needs zero winding on S¹, while momentum on S¹ does not matter: we give a closed string with J ≠ 0 and sharp spikes. Second, the shape of the string at fixed time does not depend on the flux; only its motion does, with 1 − α₂² = (1 − q²)(1 − a₀²). Third, without winding of φ₃, sharp spikes require J₂ = 0 if q = 0, but not if q ≠ 0. We compute eleven closed strings in PQCF and check them against the string equations. Of 199 comparisons, 191 agree; the other eight are formulas of the paper, whose corrected forms agree. Lean 4 certifies the algebra in 14 theorems.",
+    "keywords": [
+      "AdS/CFT",
+      "AdS3/CFT2",
+      "spiky strings",
+      "Neumann-Rosochatius system",
+      "NS-NS flux",
+      "PQCF",
+      "Rust",
+      "Lean 4",
+      "reproduction"
+    ],
+    "note": "Preprint. Calculated with PQCF; the text was written by an AI system from the calculations and is not yet reviewed by a specialist"
   }
 ]
