@@ -48,3 +48,15 @@ top_lnu.lean: valid in 7929 ms
   PqcfTopLnu.schemes valid
 
 summary: 1 of 1 certificates valid
+
+dy_nc.lean: valid in 5003 ms
+  PqcfDyNc.splitting valid
+  PqcfDyNc.interference_spectrum valid
+  PqcfDyNc.cut_cancels valid
+  PqcfDyNc.axial_coupling valid
+  PqcfDyNc.msbar_constant valid
+  PqcfDyNc.photon_scheme valid
+  PqcfDyNc.misprint_deviation valid
+  PqcfDyNc.misprint_power valid
+
+summary: 1 of 1 certificates valid

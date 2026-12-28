@@ -1,0 +1,182 @@
+title: The neutral-current Drell-Yan process with one-loop corrections recalculated: the tables of arXiv:0711.0625
+date: 2026-12-28
+source: 0711.0625
+keywords: Drell-Yan process, neutral current, electroweak corrections, muon pairs, Z resonance, initial-final interference, SANC, PQCF, Lean 4, reproduction
+abstract: The paper [@0711.0625] gives one-loop electroweak corrections to the production of a muon pair by a free quark and its antiquark, calculated with the SANC system. We recalculate its three tables from Feynman diagrams, for eight energies from 70 GeV to 14 TeV and two input schemes. All 48 cross sections of the lowest order agree within one or two units of the last digit, with a Z boson of 91.1876 GeV and not the printed 91.1867 GeV. The corrections agree within 0.2 % with the Fermi constant as input. With α(0) they differ by up to 0.44 % for the printed masses. The pattern of these differences is that of another Higgs mass: with 80 GeV, not the printed 150 GeV, both schemes agree within 0.06 % from 90 GeV to 2 TeV. A top quark of 179 GeV does nearly as well, so that the tables do not tell which input was used. The hard photons are confirmed by a separate simulation.
+
+# Introduction
+
+In the Drell-Yan process, a quark and an antiquark annihilate to a photon or a Z boson, which becomes a pair of leptons. It is used at hadron colliders to measure the mass of the W boson and the weak mixing angle, and to search for new heavy bosons. Its electroweak corrections have been calculated by several groups [@hep-ph/0108274, @0710.1722, @0911.2329].
+
+The paper [@0711.0625] describes the calculation with the SANC system [@hep-ph/0411186, @hep-ph/0209297]. It follows a paper on the charged current [@hep-ph/0506110], which PQCF has already been compared with. Its tables are for free quarks. This is convenient for a comparison, because no parton distributions are needed.
+
+# What is compared
+
+- **Compared**: the lowest order for u and d quarks in three input schemes, and the correction in the schemes with α(0) and with the Fermi constant, for all eight energies.
+- **Not compared**: the correction in the third scheme, called G_F' in the paper. It uses 1/132.544 as coupling of the photon, and the paper does not say what is subtracted from the correction for this. The paper itself calls the scheme unsatisfactory. The figures for proton collisions are not compared either.
+
+# Method
+
+The correction has four parts:
+
+- **Photons of the quarks**: soft and virtual photons in closed form, hard ones as an integral over the mass of the muon pair. The logarithm of the quark mass is subtracted in the MS-bar scheme at the mass of the Z boson, as in the paper.
+- **Photons of the muons**: the same without subtraction. The mass of the pair must be at least 50 GeV.
+- **Interference of the two**: box diagrams with a photon and a photon or Z boson, soft photons, and hard ones.
+- **Weak part**: self-energies, vertices with W and Z bosons, and boxes with two W or two Z bosons, in the on-shell scheme [@0709.1075].
+
+The boxes are new in PQCF. Traces are reduced to scalar integrals with exact arithmetic. The integrals with two massive bosons are calculated from their imaginary part by a dispersion relation.
+
+**Width of the Z boson**: it is constant, and stands in the propagator. The box with a photon and a Z boson is calculated without it; its resonance and its logarithm then get the width.
+
+**Scheme with the Fermi constant**: only the couplings of the Z boson are taken from the Fermi constant. The photon keeps α(0). The paper does not say this, but its lowest order follows from it.
+
+# Results
+
+## Lowest order
+
+@md comparison/sanc/results/dy_nc.md | ## Lowest order, u anti-u | * | * | 0.12,0.1,0.1,0.1,0.1,0.1,0.1 | Cross section in pb for u quarks.
+
+@md comparison/sanc/results/dy_nc.md | ## Lowest order, d anti-d | * | * | 0.12,0.1,0.1,0.1,0.1,0.1,0.1 | Cross section in pb for d quarks.
+
+All 48 values agree within two units of the last digit, and 46 of them within one. For this, the mass of the Z boson has to be 91.1876 GeV. The paper prints 91.1867 GeV. The table shows the ratio to the paper at 90 GeV, where the mass matters most:
+
+@md comparison/sanc/results/dy_nc.md | ## Lowest order at 90 GeV | * | * | 0.11,0.09,0.09,0.09,0.15,0.09,0.09 | PQCF over the paper at 90 GeV, first three numbers with the printed mass.
+
+## The correction with the printed input
+
+@md comparison/sanc/results/dy_nc.md | ## Correction, u anti-u | * | * | 0.09,0.08,0.09,0.11,0.07,0.08,0.07,0.07,0.07 | Correction in per cent for u quarks, by parts and in two schemes.
+
+@md comparison/sanc/results/dy_nc.md | ## Correction, d anti-d | * | * | 0.09,0.08,0.09,0.11,0.07,0.08,0.07,0.07,0.07 | Correction in per cent for d quarks.
+
+With the Fermi constant the two calculations agree within 0.17 %, and mostly much better. With α(0) PQCF is higher, by up to 0.44 %.
+
+## The mass of the Higgs boson
+
+The difference in the α(0) scheme is largest near the resonance and smaller at high energy, where the photon contributes more. So it belongs to the exchange of the Z boson. The scheme with the Fermi constant does not show it. This is typical of the masses of the Higgs boson and the top quark: they change the strength of the Z boson's coupling with α(0) as input, but nearly drop out if the Fermi constant is used. We therefore varied them:
+
+@md comparison/sanc/results/dy_nc.md | ## Masses of the Higgs | * | * | 0.28,0.2,0.12 | Difference of PQCF and the paper over all 32 corrections, in per cent.
+
+@md comparison/sanc/results/dy_nc.md | ## Difference PQCF − paper, %, Higgs | * | * | 0.17,0.07,0.07,0.07,0.07,0.07,0.07,0.07,0.07 | Difference for a Higgs boson of 80 GeV, in per cent; the first line gives the energy in GeV.
+
+With 80 GeV the differences nearly vanish in both schemes. We conclude that the tables were not calculated with the printed masses. We cannot say which ones were used: a top quark of 179 GeV with the printed Higgs mass does nearly as well, and other combinations are possible.
+
+Two differences remain:
+
+- **70 GeV**: PQCF is lower by about 0.1 % for both quarks and both schemes. At this energy the lower limit of 50 GeV for the muon pair cuts off many photons. We do not know the cause.
+- **d quarks at 5 and 14 TeV with the Fermi constant**: PQCF is lower by 0.10 and 0.18 %. Here the weak part is large, and it is not defined whether its own coupling is α(0) or that of the Fermi constant. The second is higher by 3.4 %, which can change a weak part of −21 % by up to 0.7 %. So the choice may explain the difference.
+
+## Misprints in table 3
+
+- d quarks at 14 TeV: the deviation of the α(0) scheme is printed as −0.045 %. The printed cross sections give −0.45 %.
+- u quarks at 5 TeV in the third scheme: the corrected cross section is printed with the power 10⁻³. It should be 10⁻⁴.
+
+# How the calculation is checked
+
+- **Hard photons**: a Monte Carlo loop in Rust with the complete amplitude and all masses, without the closed formulas:
+
+@md comparison/sanc/results/dy_nc.md | ## Photons above | * | * | 0.2,0.16,0.17,0.15 | Loop over closed formula, with the statistical error of the last digits.
+
+- **The paper's formula** for the interference of hard photons is confirmed by this loop.
+- **Boxes with a photon** agree to six digits with those of PQCF for the charged current, which use other integrals and another regularisation.
+- **Boxes with two massive bosons**: the integral with four propagators agrees with a direct numerical integration below and above the threshold. At low energy the boxes give the known constants −1 and 4.
+- The ultraviolet poles cancel for each combination of helicities. The mass of the photon and the cut between soft and hard photons drop out.
+- Lean 4, a proof assistant [@1910.09336], checks the soft part of the photon spectra, the cancellation of the cut in the interference, and the arithmetic of the two misprints [@lean]. It does not certify the diagrams, the integrals or the photon loop.
+
+# Limitations
+
+- This is a comparison of numbers. Agreement shows that calculations made separately give the same result for the same input; it does not show that the input or the model describes nature.
+- The mass of 80 GeV is an inference from the numbers. We do not have the program or the input file of the paper.
+- The constant width in the propagator is an approximation. A consistent treatment in all parts needs a complex mass [@hep-ph/0605312], which was not used here.
+- The differences raised here have not yet been discussed with the authors.
+- The text was written by an AI system from the calculations and has not been reviewed by a specialist.
+
+# How to reproduce the results
+
+## What you need
+
+A Linux machine with git, Erlang/OTP 27, rebar3 and Rust (cargo). Rust is required here: rebar3 compile builds PQCF's library with it, and both the diagrams and the photon loop use this library. If cargo is missing, a warning is printed and the commands below stop with the error nif_not_loaded. No SANC program is needed.
+
+@code
+git clone https://github.com/quanterall/pqcf.git
+cd pqcf
+git checkout c6b4cfe
+rebar3 compile
+
+All further commands are run in this folder. Without the checkout the newest version is used, which should give the same numbers.
+
+## Input parameters
+
+@inline 0.4,0.4 | Physical input, as in the paper but for the mass of the Z boson.
+quantity | value
+W boson, mass | 80.425 GeV
+Z boson, mass and width | 91.1876 and 2.4952 GeV
+Higgs boson | 150 GeV; varied
+Fermi constant | 1.16637 · 10⁻⁵ GeV⁻²
+fine structure constant α(0) | 1/137.03599911
+top, bottom, charm and strange quark | 174.17, 4.5, 1.55 and 0.15 GeV
+up and down quark | 66 MeV
+leptons | 0.51099892 MeV, 0.105658369 and 1.77699 GeV
+least mass of the muon pair | 50 GeV
+factorisation scale | mass of the Z boson
+
+@inline 0.4,0.4 | Numerical parameters.
+quantity | value
+cut on the photon energy | 10⁻⁵ of half the energy; drops out
+angles for the boxes | 12
+photon mass squared in the boxes | 10⁻⁸ of the W mass squared; drops out
+points of the photon loop | 100,000 for each of 8 copies
+
+## The commands
+
+**All tables**
+
+@code
+escript comparison/sanc/dy_nc.escript
+
+This takes about two to four minutes with Rust on 20 processors. The same command gives the same digits. The output is stored in comparison/sanc/results/dy_nc.md.
+
+**One part**
+
+@code
+escript comparison/sanc/dy_nc.escript higgs
+
+The parts are born, correction, higgs and photons.
+
+## One correction in one command
+
+@code
+erl -noshell -pa _build/default/lib/pq/ebin -eval '
+  R = pq_dy_nc:correction(#{quark => up, rs => 1000}),
+  [io:format("~p ~.5g~n", [K, V]) || {K, V} <- lists:sort(maps:to_list(R))],
+  halt().'
+
+This prints the four parts of the correction and their sum delta relative to the lowest order, and the cross sections in pb:
+
+@code
+born 1.8055e-2
+corrected 2.1075e-2
+delta 0.16723
+interference -1.2260e-2
+leptons 1.6821e-3
+quarks 0.16832
+weak 9.4873e-3
+
+The paper's value for delta is 16.61 %. Other options are quark => down, scheme => gf, mh, mt, mz, pair (least mass of the pair) and mu_f (factorisation scale).
+
+## The Lean 4 certificates
+
+This part needs Docker, about 12 GB of disk and 16 GB of memory; the image takes 15 to 30 minutes to build the first time.
+
+@code
+git clone https://github.com/quanterall/erlang-lean4.git ../erlang-lean4
+docker build -t lean-check ../erlang-lean4/docker
+LEAN_CHECK_SRC=../erlang-lean4 sh examples/lean/certify_all.sh \
+    dy_nc.lean
+
+Every theorem must be reported as valid, and the last line must be "summary: 1 of 1 certificates valid".
+
+The script, the published values and the stored output are in the folder comparison/sanc [@sanc].
+
+# Conclusion
+
+The paper's calculation is confirmed, but not its list of input parameters. Whoever wants to reproduce the tables should use a Z boson of 91.1876 GeV, and in the α(0) scheme a Higgs boson of about 80 GeV. The results with the Fermi constant, which the paper recommends, hardly depend on this.

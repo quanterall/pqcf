@@ -1,5 +1,32 @@
 [
   {
+    "id": "arXiv_0711.0625_drell_yan_nc",
+    "title": "The neutral-current Drell-Yan process with one-loop corrections recalculated: the tables of arXiv:0711.0625",
+    "authors": "Quanterall",
+    "date": "2026-12-28",
+    "kind": "Reproduction",
+    "source": {
+      "cite": "A. Arbuzov, D. Bardin, S. Bondarenko and others. One-loop corrections to the Drell–Yan process in SANC (II). The neutral current case. Eur.Phys.J.C54:451-460,2008 (2007).",
+      "url": "https://arxiv.org/abs/0711.0625"
+    },
+    "file": "sanc/arXiv_0711.0625_drell_yan_nc.pdf",
+    "pages": 6,
+    "abstract": "The paper gives one-loop electroweak corrections to the production of a muon pair by a free quark and its antiquark, calculated with the SANC system. We recalculate its three tables from Feynman diagrams, for eight energies from 70 GeV to 14 TeV and two input schemes. All 48 cross sections of the lowest order agree within one or two units of the last digit, with a Z boson of 91.1876 GeV and not the printed 91.1867 GeV. The corrections agree within 0.2 % with the Fermi constant as input. With α(0) they differ by up to 0.44 % for the printed masses. The pattern of these differences is that of another Higgs mass: with 80 GeV, not the printed 150 GeV, both schemes agree within 0.06 % from 90 GeV to 2 TeV. A top quark of 179 GeV does nearly as well, so that the tables do not tell which input was used. The hard photons are confirmed by a separate simulation.",
+    "keywords": [
+      "Drell-Yan process",
+      "neutral current",
+      "electroweak corrections",
+      "muon pairs",
+      "Z resonance",
+      "initial-final interference",
+      "SANC",
+      "PQCF",
+      "Lean 4",
+      "reproduction"
+    ],
+    "note": "Preprint. Calculated with PQCF; the text was written by an AI system from the calculations and is not yet reviewed by a specialist"
+  },
+  {
     "id": "arXiv_0903.1533_top_decays",
     "title": "Electroweak corrections to the decays of the top quark recalculated: the tables of arXiv:0903.1533",
     "authors": "Quanterall",

@@ -24,6 +24,7 @@ pub mod mesh;
 pub mod mfactor;
 pub mod mgcd;
 pub mod mpreal;
+mod ncpair;
 pub mod num;
 pub mod perm;
 pub mod polymul;
@@ -2065,6 +2066,21 @@ fn dy_photon_sum<'a>(env: Env<'a>, v: Vec<f64>, bins: usize, lattice: Vec<f64>, 
     Ok(guarded(env, || {
         let s = dycc::sum(&p, &mut x, n);
         if s.0.is_finite() { (atoms::ok(), (s, x.to_vec())).encode(env) } else { error(env, atoms::non_finite()) }
+    }))
+}
+
+/// nc_photon_sum([s, mq, ml, MZ, GZ, Qq, Ql, QqQl, gqL, gqR, glL, glR, cut, pair], Lattice, N) -> {ok, {Sum, Lattice1}}: N points of the loop of pq_dy_nc (ncpair.rs)
+#[rustler::nif(schedule = "DirtyCpu")]
+fn nc_photon_sum<'a>(env: Env<'a>, v: Vec<f64>, lattice: Vec<f64>, n: u64) -> NifResult<Term<'a>> {
+    let v: [f64; 14] = v.try_into().map_err(|_| rustler::Error::BadArg)?;
+    let p = ncpair::Par { s: v[0], m: [v[1], v[2]], mz: v[3], gz: v[4], q: [v[5], v[6]], c: [v[7], v[8], v[9], v[10], v[11]], cut: v[12], pair: v[13] };
+    let mut x: [f64; 5] = lattice.try_into().map_err(|_| rustler::Error::BadArg)?;
+    if n > 10_000_000 || !x.iter().all(|y| (0.0..1.0).contains(y)) {
+        return Err(rustler::Error::BadArg);
+    }
+    Ok(guarded(env, || {
+        let s = ncpair::sum(&p, &mut x, n);
+        if s.is_finite() { (atoms::ok(), (s, x.to_vec())).encode(env) } else { error(env, atoms::non_finite()) }
     }))
 }
 
