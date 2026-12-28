@@ -147,3 +147,14 @@ sancscope.lean: valid in 5898 ms
   PqcfSancscope.widths valid
 
 summary: 1 of 1 certificates valid
+
+photos.lean: valid in 4767 ms
+  PqcfPhotos.pair_mass valid
+  PqcfPhotos.w_emission valid
+  PqcfPhotos.spectrum valid
+  PqcfPhotos.angle_mean valid
+  PqcfPhotos.map_rate valid
+  PqcfPhotos.interpolation valid
+  PqcfPhotos.rate_unchanged valid
+
+summary: 1 of 1 certificates valid
