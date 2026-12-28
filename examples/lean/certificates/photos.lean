@@ -42,4 +42,10 @@ theorem rate_unchanged (w n : ℝ) (h : n ≠ 0) : w + n * (-w / n) = 0 := by
   field_simp
   ring
 
+/-- the paper's QED correction to the W's width with the scale MW exp(-11/12), so that the logarithm is 11/6; p is pi^2 / 3:
+the part of the fermions' charges vanishes, the part of the W's charge does not -/
+theorem separation (Qw Qu Qd p : ℝ) :
+    Qw ^ 2 * (11 / 6 - p) + (Qu ^ 2 + Qd ^ 2) * (11 / 8 - 3 / 4 * (11 / 6)) = Qw ^ 2 * (11 / 6 - p) := by
+  ring
+
 end PqcfPhotos
