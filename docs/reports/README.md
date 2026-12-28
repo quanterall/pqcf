@@ -41,6 +41,7 @@ the input and what is printed; all these commands were run in a new clone. All r
 | [hep-ph/0506120](sanc/arXiv_hep-ph_0506120_ffbb.pdf) | e⁻e⁺ → ZH and H → f f̄ Z | one-loop corrections agree to five digits and hard photons within 7·10⁻⁵ or the Monte Carlo errors; two inputs inferred; two misprinted numbers and two slips in formulas; resonance curves below the ZZ threshold not reproduced |
 | [hep-ph/0610268](sanc/arXiv_hep-ph_0610268_qcd.pdf) | gluon corrections: W, Z, H and t decays, Drell-Yan | W and Z decays agree; t → bW should be −8.46 % instead of −7.32 %, a term is missing in the printed formula; the Drell-Yan formulas for virtual and soft gluons lack π²/2; figures not compared |
 | [hep-ph/0411186](sanc/arXiv_hep-ph_0411186_sancscope.pdf) | SANCscope: Z → b b̄, u d̄ → e⁺ν over the angle | the three widths agree in all six figures; the angular distribution within 0.02 % of the lowest order at 40 and 120 GeV except at cos θ = 0.9; 0.08 % lower at 80 GeV; the two tables use different, unprinted input |
+| [1212.6783](sanc/arXiv_1212.6783_photos.pdf) | photons from the leptons of Z and W bosons, SANC and PHOTOS | twelve curves read from the figures agree within 0.05 to 0.16 percentage points on average; the energy between soft and hard photons is not printed and inferred; the printed formula for W decays leaves −0.34 % where the text says zero |
 
 ## String theory
 
