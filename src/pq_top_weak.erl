@@ -15,7 +15,7 @@
 %%
 %% decay/2: the two decays with the W on its shell, photon emission by Gauss-Legendre.
 -module(pq_top_weak).
--export([width/1, born/1, virtual/1, boxes/1, hard/1, decay/2, resonance/2, log_coefficient/1, log_shift/2, cascade/1, pole_born/2, unit/1, input/1, soft/2, soft/3, four/4, spread/2, exact/1]).
+-export([photons/1, fermi/1, width/1, born/1, virtual/1, boxes/1, hard/1, decay/2, resonance/2, log_coefficient/1, log_shift/2, cascade/1, pole_born/2, unit/1, input/1, soft/2, soft/3, four/4, spread/2, exact/1]).
 
 -define(PI, 3.141592653589793).
 -define(LA, {1, 100000000000000}).      % photon mass^2 in the diagrams and the soft part; drops out
@@ -145,6 +145,24 @@ transverse(J, P, Mc) -> V = real(P), {A, B} = mul(Mc, pq_top_gluon:mink8(V, J)),
 turned({_, _, _, _, _, _, _, _} = V) -> [case J rem 2 of 1 -> 0.0; 0 -> -element(J - 1, V) end || J <- lists:seq(1, 8)].
 
 %%% The two decays with the W on its shell
+
+%% the width in GeV with a photon of more than e_min GeV in the top quark's rest frame, with all masses; ml: the lepton's. real_products: the products of two
+%% different propagators of the W lose the part (M G)^2, https://arxiv.org/abs/hep-ph/0703043 says of CompHEP
+-spec photons(map()) -> estimate().
+photons(O) ->
+    #{alpha := Al, mw := W, mz := Z, gw := Gw, mt := Mt, mb := Mb, ml := Ml, qu := Qu, qd := Qd, colours := Nc, e_min := E, real_products := R, points := N, copies := Cp, seed := Seed} =
+        maps:merge(#{mb => 4.7, ml => 0.105658369, e_min => 1.0, real_products => false}, input(O)),
+    G2 = 4 * ?PI * Al / (1 - W * W / Z / Z), Kind = case R of true -> 4; false -> 0 end, Self = self(),
+    Par = [float(X) || X <- [Mt, Mt, Mb, 1.0e-4, Ml, 0, W, Gw, G2 * G2 / 4 * Nc * 4 * ?PI * Al, E, 2 / 3, -1 / 3, Qu, Qd]],
+    Pids = [spawn_link(fun() -> _ = rand:seed(exsss, {Seed, J, 7919}), U = [rand:uniform() || _ <- [1, 2, 3, 4, 5]],
+                                Self ! {self(), lists:sum([begin {ok, {X, _}} = pq_nif:top_photon_sum({Kind, H}, Par, U, N), X end || H <- [true, false]]) / N} end) || J <- lists:seq(1, Cp)],
+    pq_top_gluon:stat([receive {P, X} -> X end || P <- Pids]).
+
+%% the scheme with the Fermi constant gf: {factor of the lowest order, what a W's vertex squared, one of the two in the decay to three fermions, takes from the
+%% correction: Delta r in parts of the lowest order}
+-spec fermi(map()) -> {float(), float()}.
+fermi(O) ->
+    #{alpha := A, mw := W, mz := Z, ew := Ew} = input(O), {_, Dr} = pq_ew:delta_r(Ew), {math:sqrt(2) * maps:get(gf, O, 1.16637e-5) * W * W * (1 - W * W / Z / Z) / ?PI / A, A / 4 / ?PI * Dr}.
 
 %% t -> W b, or W -> f f': {lowest order in GeV, correction in parts of it}
 -spec decay(top | w, map()) -> {float(), float()}.

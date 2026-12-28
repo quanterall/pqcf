@@ -38,3 +38,13 @@ dy_cc.lean: valid in 5030 ms
   PqcfDyCc.table_two valid
 
 summary: 1 of 1 certificates valid
+
+top_lnu.lean: valid in 7929 ms
+  PqcfTopLnu.propagator_product valid
+  PqcfTopLnu.on_resonance valid
+  PqcfTopLnu.lost_part valid
+  PqcfTopLnu.two_decays valid
+  PqcfTopLnu.constant_shift valid
+  PqcfTopLnu.schemes valid
+
+summary: 1 of 1 certificates valid
