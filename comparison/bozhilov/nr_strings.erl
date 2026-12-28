@@ -1,6 +1,6 @@
 %% Strings on R x S^3 with up to two angular momenta: arXiv:1010.5465 (finite-size corrections to the second order),
 %% and on AdS3 x S3 x T4 with a B-field, 1404.7644, and on AdS3 x S3 x S3 x S1, 1611.00041.
-%% Printed formulas from formulas/ID.config; reference: integrals of the densities, and the exact solution of the conditions
+%% Printed formulas from formulas.config in the folder of the paper; reference: integrals of the densities, and the exact solution of the conditions
 %% on (v, u, W, K) at six small eps, from which the coefficients of eps, eps log eps, .., eps^2 log(eps)^3 are taken.
 -module(nr_strings).
 -export([ids/0, run/2, series/2, par/2]).

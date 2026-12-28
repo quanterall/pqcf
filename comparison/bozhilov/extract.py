@@ -1,4 +1,4 @@
-"""The printed formulas of the papers as pq_mpk trees: formulas/ID.config, a list of {Name, LaTeX, Tree}, cut out of the
+"""The printed formulas of the papers as pq_mpk trees: docs/reports/strings/arXiv_ID_*/formulas.config, a list of {Name, LaTeX, Tree}, cut out of the
 papers' LaTeX by the rules in rules/*.py and parsed by texpr.py. Needed only to regenerate the files.
 
     python3 extract.py DIR [ID ...]      DIR/ID.txt: the LaTeX of the paper without preamble and bibliography, its macros for \\nn and \\h kept
@@ -7,6 +7,7 @@ import importlib.util, pathlib, re, sys
 from texpr import parse, clean
 import einstein
 HERE = pathlib.Path(__file__).resolve().parent
+PAPERS = HERE.parents[1] / 'docs' / 'reports' / 'strings'
 
 def erl(a):
     k = a[0]
@@ -114,7 +115,7 @@ def main(d, ids):
                     for x, y in getattr(m, 'NOTATION', {}).get(q, []): c = re.sub(x, lambda _: y, c)                # the same formula in the notation of the repeating text
                     if f'{q} {name}' not in own and f'{q} {name}' not in getattr(m, 'SKIP', ()) and len(b) >= 10 and (b in T or c in T): out.append(entry(f'{q} {name}', *read(s, rep[0] if rep else [])))
                 print(pid, 'repeats', len(out) - n, 'of', len(k.RULES[q]), 'formulas of', q)
-            (HERE / 'formulas').mkdir(exist_ok=True)
-            (HERE / 'formulas' / (pid.replace('/', '_') + '.config')).write_text('%% -*- coding: utf-8 -*- made by extract.py from the LaTeX of arXiv:' + pid + '\n' + ''.join(out), encoding='utf8')
+            [folder] = PAPERS.glob('arXiv_' + pid.replace('/', '_') + '_*/')                                    # a new paper needs its folder first
+            (folder / 'formulas.config').write_text('%% -*- coding: utf-8 -*- made by extract.py from the LaTeX of arXiv:' + pid + '\n' + ''.join(out), encoding='utf8')
             print(pid, len(out), 'formulas')
 if __name__ == '__main__': main(sys.argv[1], sys.argv[2:])

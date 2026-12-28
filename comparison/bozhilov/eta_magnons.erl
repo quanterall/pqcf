@@ -1,5 +1,5 @@
 %% Finite-size giant magnons on the eta-deformed AdS5 x S5 and their structure constants: arXiv:1406.0628, 1412.6668,
-%% 1502.00610, 1601.00127. Printed formulas from formulas/ID.config; reference: the metric, the first integrals and the
+%% 1502.00610, 1601.00127. Printed formulas from formulas.config in the folder of the paper; reference: the metric, the first integrals and the
 %% worldsheet integrals. h = 2 eta/(1 - eta^2) (the papers' eta with a tilde), S = 1 - chi, chi_eta = 1 + 1/h^2.
 %% Units: alpha = omega_1 = 1, beta = -v, kappa^2 = W, omega_2 = u, C_2 = K; T = g sqrt(1 + h^2), g = 1; c_Delta = 1.
 -module(eta_magnons).

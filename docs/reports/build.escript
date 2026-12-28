@@ -1,5 +1,5 @@
 #!/usr/bin/env escript
-%% Builds the reports: SERIES/ID.src to SERIES/ID.md, .tex and .pdf, and catalog.json.
+%% Builds the reports: SERIES/ID.src or SERIES/ID/ID.src to .md, .tex and .pdf in the same folder, and catalog.json.
 %%   rebar3 compile && RSE_EBIN=.../research_swarm_eagents/_build/default/lib/rse/ebin escript docs/reports/build.escript [ID ...]
 %% Needs pdflatex and pdfinfo. The layout is the preprints' of the research swarm: its module rse_doc writes the three files from one description of the paper.
 %% A source has "key: value" lines, an empty line, and then "# Section" headings, paragraphs, "- " bullets and tables:
@@ -17,7 +17,7 @@ main(Ids0) ->
     [code:add_pathz(D) || D <- [os:getenv("RSE_EBIN", "")], D =/= ""],
     {module, _} = code:ensure_loaded(rse_doc), {module, _} = code:ensure_loaded(pq_ee_born),
     {ok, Refs} = file:consult(filename:join(Dir, "refs.config")),
-    Srcs = lists:sort(filelib:wildcard(filename:join(Dir, "*/*.src"))),
+    Srcs = lists:sort(lists:append([filelib:wildcard(filename:join(Dir, W)) || W <- ["*/*.src", "*/*/*.src"]])),
     Ids = case Ids0 of [] -> [filename:basename(F, ".src") || F <- Srcs]; _ -> Ids0 end,
     [one(F, maps:from_list(Refs)) || F <- Srcs, lists:member(filename:basename(F, ".src"), Ids)],
     catalog(Srcs).
