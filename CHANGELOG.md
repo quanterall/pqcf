@@ -43,6 +43,12 @@ the public API is additive.
   - **Result**: 55 values agree with mpmath to 48 digits. Needed to check the giant-magnon structure constants of
     [arXiv:1712.04816](https://arxiv.org/abs/1712.04816), whose appendix has three misprints in the reductions of F1.
   - **Certificate**: `elliptic.lean`, the corrected reductions.
+- **`pq_single_top`: production of single top quarks with the complete one-loop electroweak correction**, u d̄ → t b̄, b u → t d and b d̄ → t ū.
+  `correction/1` (with quark masses and MS-bar), `photons/1` (hard photons with all masses), `width_effect/1` and `decay_width_effect/1` (a width of the
+  top quark), `width_shift/1` (its limit). `pq_nif:top_photon_sum/4` now takes `{Kind, Heavy}` and has the production channels and the width.
+  - **`pq_triangle:crossed_box/5`**: the box with a heavy boson for any invariants; `heavy_box/5` is for a decay only.
+  - **Comparison**: arXiv:1008.1859, `comparison/sanc/single_top.escript`. All but the complete corrections of the t channels agree.
+  - **Certificate**: `single_top.lean`.
 - **`pq_top_weak`: the top quark's decay t → b f f′ with the complete one-loop electroweak correction**, and its approximations by the decays t → W b
   and W → f f′. `width/1`, `decay/2`, `cascade/1`, `resonance/2` (the factor of ln|s − M_W²| from the classical photon currents), `log_shift/2`,
   `pole_born/2`. The photon loop is in Rust (`top_photon_sum`), the same in Erlang.

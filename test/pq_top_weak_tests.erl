@@ -15,7 +15,7 @@ integrals_test() ->
         {heavy_box, [top, Z, T, S, 2.25], 0.22646191622948209, 1.0e-11}]].
 
 backends_test() ->
-    Has = try pq_nif:top_photon_sum(true, [174.2, 0.1, 0.1, 0.1, 80.4, 2.1, 1.0, 1.0, 2 / 3, -1 / 3, 0.0, -1.0], [0.1, 0.2, 0.3, 0.4, 0.5], 1) of {ok, _} -> true catch error:nif_not_loaded -> false end,
+    Has = try pq_nif:top_photon_sum({0, true}, [0.0, 174.2, 0.1, 0.1, 0.1, 0.0, 80.4, 2.1, 1.0, 1.0, 2 / 3, -1 / 3, 0.0, -1.0], [0.1, 0.2, 0.3, 0.4, 0.5], 1) of {ok, _} -> true catch error:nif_not_loaded -> false end,
     [begin
          [{A, _}, {B, _}] = [pq_top_weak:hard(#{pair => P, points => 150, copies => 2, cut => 0.01, backend => X}) || X <- [rust, erlang]], ?assert(A > 0), near(A / B, 1, 1.0e-9)
      end || Has, P <- [leptons, quarks]].

@@ -26,6 +26,32 @@
     "note": "Preprint. Calculated with PQCF; the text was written by an AI system from the calculations and is not yet reviewed by a specialist"
   },
   {
+    "id": "arXiv_1008.1859_single_top",
+    "title": "Electroweak corrections to single top quark production recalculated: the tables of arXiv:1008.1859",
+    "authors": "Quanterall",
+    "date": "2026-12-28",
+    "kind": "Reproduction",
+    "source": {
+      "cite": "D. Bardin, S. Bondarenko, L. Kalinovskaya, V. Kolesnikov, W. von Schlippe. Electroweak Radiative Corrections to Single-top Production. Eur. Phys. J. C 71, 1533 (2011).",
+      "url": "https://arxiv.org/abs/1008.1859"
+    },
+    "file": "sanc/arXiv_1008.1859_single_top.pdf",
+    "pages": 8,
+    "abstract": "We recalculate the one-loop electroweak corrections to single top quark production at the level of quarks, published in for the SANC system. PQCF agrees with the paper for all lowest orders, for the s channel up to 7 TeV, for the subtraction of quark masses, for hard photons, and for every effect of the top quark's width, including that of 0.86 % in the decay. It does not agree with the complete corrections of the two t-channel processes. The paper has 9 to 10 % at all energies; PQCF has 7.0 % at 200 GeV, 0.8 % at 1 TeV and −6.9 % at 7 TeV for b u → t d. Two checks support PQCF. Its box diagrams change with the energy as the theory of W exchange at high energy demands, and its corrections are negative at typical LHC energies, as in an independent calculation by another group. The paper itself reports only rough agreement with earlier work in this channel.",
+    "keywords": [
+      "single top",
+      "top quark",
+      "electroweak corrections",
+      "top quark width",
+      "W reggeization",
+      "SANC",
+      "CompHEP",
+      "PQCF",
+      "reproduction"
+    ],
+    "note": "Preprint. Calculated with PQCF; the text was written by an AI system from the calculations and is not yet reviewed by a specialist"
+  },
+  {
     "id": "arXiv_1110.3622_top_quarks",
     "title": "Top quark decays and single-top production with one gluon recalculated: the tables of arXiv:1110.3622",
     "authors": "Quanterall",

@@ -15,8 +15,10 @@
 %%
 %% heavy_box/5: boson v, heavy line, boson of mass 1, massless light line on its shell. The light line's Feynman parameter is linear, thus
 %%   D0 = int 1 / (A G) over the simplex of the other three, A linear and G the quadratic form of their triangle.
+%% That is for a decay. crossed_box/5 is the same function for any S and P, for scattering: the invariants x become x + i eta |x|, where nothing
+%% is singular, and eta -> 0 is an extrapolation by a polynomial through 18 values. Six digits or more.
 -module(pq_triangle).
--export([c0/6, photon/4, soft/4, heavy_box/5, li2/1]).
+-export([c0/6, photon/4, soft/4, heavy_box/5, crossed_box/5, li2/1]).
 
 -define(PI, 3.141592653589793).
 -define(EPS, 1.0e-300).
@@ -112,6 +114,25 @@ heavy_box(top, V, T, S, P) ->
                    X = 1 - Z, A = V * Z + X, H = V * Z + (T + 1) * X, Q = V * Z * Z + X * X + Z * X * (V + 1 - S),
                    W * lists:sum([begin Y = U / (1 - U), Wu / ((1 - U) * (1 - U)) / ((A + (T - P) * Y) * (Q + H * Y + T * Y * Y)) end || {U, Wu} <- G])
                end || {Z, W} <- G]).
+
+-spec crossed_box(top | bottom, float(), float(), float(), float()) -> float().
+crossed_box(Heavy, V, T, S, P) ->
+    N = 18, Es = [0.425 + 0.375 * math:cos(?PI * (2 * J - 1) / (2 * N)) || J <- lists:seq(1, N)],
+    lists:sum([rotated_box(Heavy, V, T, S, P, E) * lists:foldl(fun(E1, A) when E1 == E -> A; (E1, A) -> A * E1 / (E1 - E) end, 1.0, Es) || E <- Es]).
+
+%% the trapezoidal rule in log(z / (1 - z)); int_0^infinity dy 1 / ((A + B y) (Q + C y [+ T y^2])) from the logarithms at its poles
+rotated_box(Heavy, V, T, S, P, E) ->
+    R = fun(X) -> {X, abs(X) * E} end, {Sc, Pc, H} = {R(S), R(P), 0.02}, Real = fun(X) -> {X, 0.0} end,
+    H * lists:sum([begin
+                       Z = 1 / (1 + math:exp(-H * J)), X = 1 / (1 + math:exp(H * J)), A = Real(V * Z + X), Q = sub(Real(V * Z * Z + X * X + Z * X * (V + 1)), scale(Z * X, Sc)),
+                       Z * X * element(1, case Heavy of
+                                              bottom -> {B, C} = {scale(-1, Pc), sub(A, scale(X, R(T)))}, quot(sub(add(ln(A), ln(C)), add(ln(B), ln(Q))), sub(prod(A, C), prod(B, Q)));
+                                              top ->
+                                                  {B, C} = {sub(Real(T), Pc), V * Z + (T + 1) * X}, {Dr, Di} = root(sub(Real(C * C), scale(4 * T, Q))), Y1 = {-(C + Dr) / (2 * T), -Di / (2 * T)},
+                                                  Y2 = scale(1 / T, quot(Q, Y1)), Y0 = scale(-1, quot(A, B)), L = fun(Y) -> ln(scale(-1, Y)) end, O = fun(Ya, Yb, Yc) -> quot(L(Ya), prod(sub(Ya, Yb), sub(Ya, Yc))) end,
+                                                  scale(-1 / T, quot(sum([O(Y0, Y1, Y2), O(Y1, Y0, Y2), O(Y2, Y0, Y1)]), B))
+                                          end)
+                   end || J <- lists:seq(-1700, 1700)]).
 
 gauss(N) -> case get({?MODULE, N}) of undefined -> R = [{(1 + X) / 2, W / 2} || {X, W} <- pq_top_gluon:legendre(N)], put({?MODULE, N}, R), R; R -> R end.
 

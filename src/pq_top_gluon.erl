@@ -17,7 +17,7 @@
 %% hard: a Monte Carlo loop with the squared helicity amplitudes, in Rust (native/pq_nif/src/topline.rs). With a width the sum over the
 %% gluon's polarisations is - g_mu nu, since the current is not conserved then and the result depends on the gauge.
 -module(pq_top_gluon).
--export([width/1, born/1, fold/2, delta_top/3, delta_light/3, hard/2, nodes_u/0, legendre/1, decay/5, radiating/6, plain/2, mink8/2, pols/1, dot/2, stat/1, step/1, cross/1, born_cross/1, exchange/1, exchange_parts/1, light_line/1, delta_final/1, delta_final/3]).
+-export([width/1, born/1, fold/2, delta_top/3, delta_light/3, hard/2, nodes_u/0, legendre/1, decay/5, radiating/6, plain/2, mink8/2, pols/1, dot/2, stat/1, step/1, cross/1, born_cross/1, exchange/1, exchange_parts/1, born_exchange/1, light_line/1, delta_final/1, delta_final/3]).
 
 -define(PI, 3.141592653589793).
 -define(GEV2_PB, 3.8937937e8).
@@ -215,6 +215,9 @@ light_line(O) ->
         + Int(1.0, fun(Q2) -> (Al * Al + (2 * Lq(Q2) - 1.5) * Al - ?PI * ?PI / 3 - 4.5 + 1.5 * Lq(Q2)) * T(Q2, 1.0, 1, 1, 1) end),
     Sum / Int(1.0, fun(Q2) -> T(Q2, 1.0, 1, 1, 1) end) / 2.
 
+%% the lowest order in pb
+-spec born_exchange(map()) -> float().
+born_exchange(O) -> #{rs := Rs} = I = input(O), exchange_born(I, Rs * Rs).
 exchange_born(I, S) -> case exchange_kinematics(I, S) of none -> 0.0; {_, P, _} = N -> P * lists:sum([W * element(2, exchange_tree(I, N, C)) || {C, W} <- pole_nodes(I, N)]) end.
 
 %% massless light quarks: {{energies and momenta}, factor for pb, S}

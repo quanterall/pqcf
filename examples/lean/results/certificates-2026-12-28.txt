@@ -1,0 +1,11 @@
+single_top.lean: valid in 7991 ms
+  PqcfSingleTop.crossing valid
+  PqcfSingleTop.integrand valid
+  PqcfSingleTop.second_form valid
+  PqcfSingleTop.second_form_average valid
+  PqcfSingleTop.splitting valid
+  PqcfSingleTop.charges valid
+  PqcfSingleTop.doublet valid
+  PqcfSingleTop.width_limit valid
+
+summary: 1 of 1 certificates valid

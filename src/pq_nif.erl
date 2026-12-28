@@ -450,10 +450,9 @@ qq_prompt_sum(_Parameters, _Lattice, _N) -> erlang:nif_error(nif_not_loaded).
 -spec top_gluon_sum({0..3, boolean(), boolean()}, [float()], [float()], non_neg_integer()) -> {ok, {float(), [float()]}} | {error, term()}.
 top_gluon_sum(_Kind, _Parameters, _Lattice, _N) -> erlang:nif_error(nif_not_loaded).
 
-%% N points of the loop for t -> b f f' with a photon (pq_top_weak): the photon along the b quark (true) or along the pair,
-%% [mt, mb, mu, md, MW, GW, C, cut, Qt, Qb, Qu, Qd], lattice state
--spec top_photon_sum(boolean(), [float()], [float()], non_neg_integer()) -> {ok, {float(), [float()]}} | {error, term()}.
-top_photon_sum(_Heavy, _Parameters, _Lattice, _N) -> erlang:nif_error(nif_not_loaded).
+%% N points of the loop with a photon: {0 (decay) | 1 (s channel) | 2, 3 (t channel), heavy}, [sqrt(s), mt, mb, mu, md, Gt, MW, GW, C, cut, Qt, Qb, Qu, Qd], lattice state
+-spec top_photon_sum({0..3, boolean()}, [float()], [float()], non_neg_integer()) -> {ok, {float(), [float()]}} | {error, term()}.
+top_photon_sum(_Kind, _Parameters, _Lattice, _N) -> erlang:nif_error(nif_not_loaded).
 
 %% Arbitrary-precision reals (MP1; pq_mpk makes the programs): a postfix program {Code, Integer, Integer}, the values of its
 %% slots as {Mantissa, Exponent}, P bits; the value, and the integral over slot 0 through the points in Points.
