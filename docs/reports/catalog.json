@@ -579,6 +579,32 @@
     "note": "Preprint. Calculated with PQCF; the text was written by an AI system from the calculations and is not yet reviewed by a specialist"
   },
   {
+    "id": "arXiv_hep-ph_0506110_drell_yan_cc",
+    "title": "One-loop corrections to the charged-current Drell-Yan process recalculated: the tables of arXiv:hep-ph/0506110",
+    "authors": "Quanterall",
+    "date": "2026-12-28",
+    "kind": "Reproduction",
+    "source": {
+      "cite": "A. Arbuzov, D. Bardin, S. Bondarenko and others. One-loop corrections to the Drell-Yan process in SANC (I). The charged current case. Eur.Phys.J.C46:407-412,2006; Erratum-ibid.C50:505,2007; Erratum-ibid.C50:505-505,2007 (2005).",
+      "url": "https://arxiv.org/abs/hep-ph/0506110"
+    },
+    "file": "sanc/arXiv_hep-ph_0506110_drell_yan_cc.pdf",
+    "pages": 6,
+    "abstract": "The paper gives the one-loop electroweak corrections to the production of a W boson from two quarks that decays to a lepton and a neutrino, calculated with the SANC system. We recalculate its three tables for free quarks from Feynman diagrams and simulated photons. At six of seven energies between 40 GeV and 2 TeV all corrections agree to the printed digits or within 0.1 %. At 80 GeV, next to the resonance, the paper has 2.48 % and PQCF 2.41 %; an independent paper has 2.42 %. The paper's formula for hard photons is confirmed to five digits, and so are its 40 bins of the lepton's energy and angle. The results in the α(0) scheme need masses of 66 MeV for the light quarks, not the 4.85 MeV of the input that the paper refers to. Three formulas in the arXiv version have misprints that do not affect the tables; an erratum in the journal was not available to us. The two tables for protons need parton distributions that we did not have, and are not compared.",
+    "keywords": [
+      "Drell-Yan process",
+      "W boson",
+      "electroweak corrections",
+      "factorization scheme",
+      "hard photons",
+      "SANC",
+      "PQCF",
+      "Lean 4",
+      "reproduction"
+    ],
+    "note": "Preprint. Calculated with PQCF; the text was written by an AI system from the calculations and is not yet reviewed by a specialist"
+  },
+  {
     "id": "arXiv_0704.3082_Neumann_Rosochatius",
     "title": "Neumann and Neumann-Rosochatius systems from membranes on AdS₄ × S⁷, recalculated and checked with Lean 4: the formulas of arXiv:0704.3082",
     "authors": "Quanterall",

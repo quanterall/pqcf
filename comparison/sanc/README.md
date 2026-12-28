@@ -16,6 +16,7 @@ published values and the input; their output is in `results`. A report on each p
 | [arXiv:1411.6845](https://arxiv.org/abs/1411.6845), J functions of u d̄ → Wγ | `jfun.escript` | [jfun.md](results/jfun.md) |
 | [arXiv:2506.09700](https://arxiv.org/abs/2506.09700), c̄c → gγg | `prompt.escript` | [prompt.md](results/prompt.md) |
 | [arXiv:hep-ph/0407203](https://arxiv.org/abs/hep-ph/0407203), neutrino deep inelastic scattering | `nu_dis.escript` | [nu_dis.md](results/nu_dis.md) |
+| [arXiv:hep-ph/0506110](https://arxiv.org/abs/hep-ph/0506110), charged-current Drell-Yan process | `dy_cc.escript` | [dy_cc.md](results/dy_cc.md) |
 
 ```sh
 rebar3 compile
@@ -26,6 +27,7 @@ escript comparison/sanc/sabs.escript
 escript comparison/sanc/prompt.escript
 escript comparison/sanc/jfun.escript
 escript comparison/sanc/top_weak.escript                  # 4 minutes; 1 as argument: 2 minutes with larger errors
+escript comparison/sanc/dy_cc.escript                     # 2 minutes; one part: total, resonance, hard or bins
 escript comparison/sanc/nu_dis.escript                    # 2 minutes; one part: photons, powers, sums, logs, couplings, figures or scheme
 escript comparison/sanc/single_top.escript                # 6 minutes; one part: born, s, bu, bd, gmu, width, hard or slopes
 escript comparison/sanc/top_gluon.escript                 # 8 minutes; 0.2 as argument: one minute with larger errors
@@ -34,11 +36,14 @@ escript comparison/sanc/renesance.escript bhabha 8        # 5 minutes; "bhabha 2
 ```
 
 Monte Carlo runs use the Rust library when it is built (`native/build.sh`, by `rebar3 compile` where cargo is installed) and are 12 to 40 times
-slower without it, with the same digits. `top_weak.escript`, `single_top.escript` and `nu_dis.escript` need the library: `pq_ibp`, which reduces
+slower without it, with the same digits. `top_weak.escript`, `single_top.escript`, `nu_dis.escript` and `dy_cc.escript` need the library: `pq_ibp`, which reduces
 their diagrams, has no version in Erlang.
 
 ## Findings
 
+- **hep-ph/0506110, table 2**: the α(0) results belong to 66 MeV for the light quarks in the vacuum polarisation, not the 4.85 MeV of the input the paper refers to;
+  these give 1.35 % more.
+- **hep-ph/0506110 at 80 GeV**: 2.48 %, PQCF 2.41 %, [hep-ph/0109062](https://arxiv.org/abs/hep-ph/0109062) 2.42 %. All other energies agree. Compared with arXiv version 2; the journal's erratum of 2007 was not available.
 - **hep-ph/0407203, the virtual part for antineutrinos** (charged current) must have 4 (2 − Q₁)² ζ₂, the paper prints 4 (4 − Q₁ + Q₁²) ζ₂. Its virtual, soft
   and hard parts then add up to its sum, which PQCF confirms with diagrams and photons calculated without its formulas.
 - **hep-ph/0407203, second-order logarithm for antineutrinos**: the term −4 (1 − y)² ln y ln(1 − y) in the bracket is missing; it is 0.01 % at most.

@@ -1,0 +1,172 @@
+title: One-loop corrections to the charged-current Drell-Yan process recalculated: the tables of arXiv:hep-ph/0506110
+date: 2026-12-28
+source: hep-ph/0506110
+keywords: Drell-Yan process, W boson, electroweak corrections, factorization scheme, hard photons, SANC, PQCF, Lean 4, reproduction
+abstract: The paper [@hep-ph/0506110] gives the one-loop electroweak corrections to the production of a W boson from two quarks that decays to a lepton and a neutrino, calculated with the SANC system. We recalculate its three tables for free quarks from Feynman diagrams and simulated photons. At six of seven energies between 40 GeV and 2 TeV all corrections agree to the printed digits or within 0.1 %. At 80 GeV, next to the resonance, the paper has 2.48 % and PQCF 2.41 %; an independent paper has 2.42 %. The paper's formula for hard photons is confirmed to five digits, and so are its 40 bins of the lepton's energy and angle. The results in the α(0) scheme need masses of 66 MeV for the light quarks, not the 4.85 MeV of the input that the paper refers to. Three formulas in the arXiv version have misprints that do not affect the tables; an erratum in the journal was not available to us. The two tables for protons need parton distributions that we did not have, and are not compared.
+
+# Introduction
+
+At a hadron collider, a quark and an antiquark can form a W boson that decays to a charged lepton and a neutrino. This is the charged-current Drell-Yan process. It is used to measure the mass of the W boson, and it is a background to searches for new particles. The electroweak corrections are needed for both [@hep-ph/9606398, @hep-ph/9807417, @hep-ph/0405191].
+
+The paper [@hep-ph/0506110] calculates them with the SANC system [@hep-ph/0411186]. It compares its results with those of Dittmaier and Krämer [@hep-ph/0109062], whose input it uses. PQCF is a third calculation, made without the programs of the other two.
+
+# What is compared
+
+- **Compared**: table 1 with the lowest order and the corrections at seven energies, in four versions; table 2 with two input schemes; the table of hard photons in 20 bins of the muon's energy and 20 of its angle; and the closed formula for hard photons.
+- **Not compared**: the two tables for proton collisions. They need the parton distributions CTEQ4L [@hep-ph/9606399] and MRST2004QED [@hep-ph/0411040], which we did not have.
+
+# Method
+
+**Diagrams**: self-energies, vertices, and boxes with a photon or a Z boson are calculated in the on-shell scheme [@0709.1075]. They are the routines used for neutrino scattering on quarks in the report on [@hep-ph/0407203], now with the quarks annihilating.
+
+**Resonance**: the diagrams contain the logarithm of s − M², which diverges on the resonance. As in both papers, the width of the W cuts it off: s − M² is replaced by s − M² + iMΓ. The factor of this logarithm is known in closed form [@hep-ph/0109062]. Averaged over the angle it is −4/3 in units of α/4π, and PQCF's diagrams give −1.332.
+
+**Photons**: soft photons are integrated analytically. For hard photons we use the paper's formula, after checking it with a photon loop in Rust that has the complete amplitude with all masses.
+
+**Quark masses**: the correction contains logarithms of the quark masses. They are either kept, or subtracted in the MS-bar scheme, because they belong to the parton distributions [@hep-ph/9412286, @hep-ph/0403200].
+
+# Results
+
+## The corrections at seven energies
+
+@md comparison/sanc/results/dy_cc.md | ## Table 1: lowest order | * | * | 0.1,0.12,0.1,0.12,0.09,0.15,0.09 | Lowest order and correction with quark masses of 4.85 MeV. The columns differ in the coupling of the photon: 1/137.036 or 1/132.544.
+
+@md comparison/sanc/results/dy_cc.md | ## Table 1: correction | * | * | 0.1,0.13,0.09,0.13,0.09,0.16 | Correction after subtraction of the quark masses, for two scales, against the paper and against hep-ph/0109062.
+
+The correction with quark masses is large above the resonance, because a photon can take away the surplus energy and leave a W boson on its resonance. Here the agreement tests the hard photons. After the subtraction at the scale √s the negative corrections at high energy remain, which come from the exchange of W and Z bosons. Here the agreement tests the diagrams.
+
+## The point next to the resonance
+
+@md comparison/sanc/results/dy_cc.md | ## At 80 GeV | * | * | 0.35,0.12 | The correction at 80 GeV in per cent.
+
+At 80 GeV the paper's three numbers are higher than ours by 0.07 to 0.08 %. Only here does the width in the logarithm matter. Without it, PQCF would give 2.50 %, which is close to the paper but not equal. We do not know the reason for the difference. The paper mentions small deviations from [@hep-ph/0109062] and suggests the treatment of the scheme as the reason; PQCF uses the same coupling as the paper and agrees with [@hep-ph/0109062].
+
+## The two schemes
+
+@md comparison/sanc/results/dy_cc.md | ## Table 2 | * | * | 0.09,0.1,0.09,0.1,0.09,0.11,0.12,0.09 | Cross sections with the Fermi constant and with α(0) as input. The mass is that of the up and down quark in the vacuum polarisation.
+
+With α(0) as input, the correction contains the running of the coupling, which depends on the masses of the light quarks. In [@hep-ph/0109062] they are 4.85 MeV, chosen to reproduce measured data. The paper says that it uses this input. Its numbers, however, are those for 66 MeV, a value it names later for another table. With 4.85 MeV the corrected cross sections are higher by 1.35 % of the lowest order. The difference between the two schemes, which the paper takes as a measure of the uncertainty, is then smaller: 0.5 % instead of 1.8 % at 40 GeV.
+
+At 1000 GeV the paper's lowest order for α(0), 0.0368, should be 0.0367.
+
+## Hard photons
+
+@md comparison/sanc/results/dy_cc.md | ## Hard photons | * | * | 0.12,0.15,0.18,0.2 | Hard photons above 10⁻⁴ of the beam energy, in units of α/4π of the lowest order, for equal masses of 8 MeV.
+
+The formula agrees with the complete amplitude to five digits at all energies. For this, the charge Q with index l must be −1. The paper calls it the charge of the charged lepton, but the lepton in the process is the positive one. With +1 the formula would be wrong by up to 3 %.
+
+@md comparison/sanc/results/dy_cc.md | ## Table 0 | * | * | 0.06,0.13,0.09,0.09,0.09,0.09,0.09 | Cross section with a hard photon at 200 GeV and a muon below 95 GeV, in pb.
+
+These numbers are absolute. The paper does not give all parameters for this table. With α = 1/128.887 for all couplings and 0.975 for the quark mixing, both from [@hep-ph/0109062], and quark masses of 4.85 MeV, all 40 bins agree within 0.0003 pb. The columns for 66 MeV show that the table is sensitive to the masses. The paper compared the same bins with CompHEP [@hep-ph/0403113].
+
+# Misprints in the formulas
+
+This section is about the last version on arXiv, from January 2006. The journal published an erratum of one page in 2007 (Eur. Phys. J. C 50, 505), which we could not read. It may already correct some of these points.
+
+- **Lowest order**: the formula for the angular distribution has the W mass squared and 2π in the denominator. It must be the fourth power of the mass and 2π². Otherwise the dimension is wrong. The paper's numbers belong to the correct formula.
+- **Propagators**: in the splitting of the two W propagators the pole is written as (M − iΓ)². It must be M² − iMΓ, as in the lowest order. The splitting itself holds for any pole.
+- **Charge of the lepton**: see the section on hard photons.
+
+The coupling 1/132.544 in the paper's footnote is not the one that follows from its input. The Fermi constant with these masses gives 1/131.96. This changes the corrections by 0.4 % of their value.
+
+# How the calculation is checked
+
+- The ultraviolet poles cancel.
+- The result does not depend on the regulating mass or on the cut between soft and hard photons; a test changes both.
+- The logarithm of the resonance has the known factor below and above the resonance.
+- The hard photons were calculated in two ways, which agree to five digits.
+- Lean 4, a proof assistant [@1910.09336], checks the algebra: the splitting of the propagators, the factor −4/3, the lowest order, and that the formula for hard photons has the soft limit of the classical current with the charge −1, not with +1 [@lean]. It does not certify the diagrams, the integrals or the numbers in the tables.
+
+# Limitations
+
+- This is a comparison of numbers. Agreement shows that calculations made separately give the same result for the same input; it does not show that the input or the model describes nature.
+- The differences raised here have not yet been discussed with the authors, and the erratum of 2007 was not available to us.
+- The text was written by an AI system from the calculations and has not been reviewed by a specialist.
+- The numbers in brackets are statistical errors of the photon loop, from eight shifted copies of the lattice.
+- The width of the W is constant and is put into the logarithm by hand, as in both papers. Corrections with more than one photon [@hep-ph/0302065, @hep-ph/0303102] are not included.
+
+# How to reproduce the results
+
+## What you need
+
+A Linux machine with git, Erlang/OTP 27, rebar3 and Rust (cargo). Rust is required here: rebar3 compile builds PQCF's library with it, and both the diagrams and the photon loop use this library. If cargo is missing, a warning is printed and the commands below stop with the error nif_not_loaded. No SANC program is needed.
+
+@code
+git clone https://github.com/quanterall/pqcf.git
+cd pqcf
+git checkout 81a43e4
+rebar3 compile
+
+All further commands are run in this folder. Without the checkout the newest version is used, which should give the same numbers.
+
+## Input parameters
+
+@inline 0.4,0.4 | Physical input, from hep-ph/0109062.
+quantity | value
+W boson, mass and width | 80.35 and 2.08699 GeV
+Z and Higgs boson | 91.1867 and 150 GeV
+Fermi constant | 1.16637 · 10⁻⁵ GeV⁻²
+fine structure constant α(0) | 1/137.0359895
+top, bottom, charm and strange quark | 174.17, 4.5, 1.55 and 0.15 GeV
+up and down quark | 4.85 MeV; 66 MeV in the vacuum polarisation where stated
+leptons | 0.51099907 MeV, 0.105658389 and 1.77705 GeV
+
+@inline 0.4,0.4 | Numerical parameters.
+quantity | value
+regulating mass of all fermions | 10⁻⁴ of the W mass
+photon mass squared | 10⁻¹⁹ of the W mass squared
+cut on the photon energy | 10⁻⁴ of the beam energy; 0.5 GeV for the bins
+angles for the diagrams | 12
+points of the photon loop | 400,000 for each of 8 copies; 1 million for the bins
+
+## The commands
+
+**All tables**
+
+@code
+escript comparison/sanc/dy_cc.escript
+
+This takes about two minutes with Rust on 20 processors. The same command gives the same digits. The output is stored in comparison/sanc/results/dy_cc.md.
+
+**One part**
+
+@code
+escript comparison/sanc/dy_cc.escript resonance
+
+The parts are total, resonance, hard and bins. A second argument multiplies the number of points of the photon loop.
+
+## One energy
+
+@code
+erl -noshell -pa _build/default/lib/pq/ebin -eval '
+  O = #{rs => 200},
+  #{born := B, delta := D, msbar := M} = pq_dy_cc:correction(O),
+  io:format("lowest order ~.4f pb~n", [B]),
+  io:format("correction ~.1f %, MS-bar ~.2f %~n", [100*D, 100*M]),
+  halt().'
+
+This prints:
+
+@code
+lowest order 1.3880 pb
+correction 125.3 %, MS-bar -3.06 %
+
+These are the values with the coupling 1/137.036. Other keys of O are alpha (the coupling), mu_f (the scale in GeV), mu and md (quark masses), light (quark masses in the vacuum polarisation), gw, cut and nodes. pq_dy_cc:photons/1 is the photon loop, pq_dy_cc:hard/1 the formula.
+
+## The Lean 4 certificates
+
+This part needs Docker, about 12 GB of disk and 16 GB of memory; the image takes 15 to 30 minutes to build the first time.
+
+@code
+git clone https://github.com/quanterall/erlang-lean4.git ../erlang-lean4
+docker build -t lean-check ../erlang-lean4/docker
+LEAN_CHECK_SRC=../erlang-lean4 sh examples/lean/certify_all.sh \
+    dy_cc.lean
+
+Every theorem must be reported as valid, and the last line must be "summary: 1 of 1 certificates valid".
+
+The script, the published values and the stored output are in the folder comparison/sanc [@sanc].
+
+# Conclusion
+
+The paper's results for free quarks are confirmed, with one open difference of 0.07 % next to the resonance. A reader who uses its α(0) results should know that they belong to light quark masses of 66 MeV. The three misprints are in formulas only.

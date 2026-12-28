@@ -68,7 +68,7 @@ pub fn one_side(b: f64, u: f64) -> (f64, f64) {
 }
 
 /// cos from u, evenly in artanh(b cos): {cos, dcos/du}
-fn two_sides(b: f64, u: f64) -> (f64, f64) {
+pub fn two_sides(b: f64, u: f64) -> (f64, f64) {
     let t = b.atanh();
     let z = (t * (2.0 * u - 1.0)).tanh();
     (z / b, (1.0 - z * z) / b * 2.0 * t)
