@@ -1,0 +1,10 @@
+winhac.lean: valid in 5235 ms
+  PqcfWinhac.separation valid
+  PqcfWinhac.soft_logarithm valid
+  PqcfWinhac.printed_bracket valid
+  PqcfWinhac.share valid
+  PqcfWinhac.transverse_cut valid
+  PqcfWinhac.parabola_slope valid
+  PqcfWinhac.two_signs valid
+
+summary: 1 of 1 certificates valid
