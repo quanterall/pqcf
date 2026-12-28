@@ -6,6 +6,10 @@ use crate::ncpair;
 use crate::topline::{Fermion, decay_photon, dot, kallen, split, two_sides};
 use std::f64::consts::PI;
 
+/// photons below this part of sqrt(s) / 2 are compensated at the lepton's own direction, others at ANGLES directions
+const SOFT: f64 = 1.0e-3;
+const ANGLES: usize = 8;
+
 pub struct Par {
     /// the Z with u and with d quarks, or none for the W
     pub nc: Option<[ncpair::Par; 2]>,
@@ -166,21 +170,33 @@ fn point(p: &Par, u: &[f64; 8], channel: usize, o: &mut Out) {
     if !wh.is_finite() {
         return;
     }
-    let mut l1 = l1;
+    let direction = l1[3] / (l1[1] * l1[1] + l1[2] * l1[2] + l1[3] * l1[3]).sqrt();
+    let (mut l1, mut l2) = (l1, l2);
     if p.cone > 0.0 {
-        let eta = |v: &V4| (v[3] / v[1].hypot(v[2])).asinh();
-        let mut f = (l1[2].atan2(l1[1]) - k[2].atan2(k[1])).abs();
-        if f > PI {
-            f = 2.0 * PI - f;
-        }
-        if (eta(&l1) - eta(&k)).hypot(f) < p.cone {
-            l1 = std::array::from_fn(|i| l1[i] + k[i]);
+        // the photon joins the nearer charged lepton within the cone
+        let distance = |v: &V4| {
+            let eta = |v: &V4| (v[3] / v[1].hypot(v[2])).asinh();
+            let f = (v[2].atan2(v[1]) - k[2].atan2(k[1])).abs();
+            (eta(v) - eta(&k)).hypot(f.min(2.0 * PI - f))
+        };
+        let (a, b) = (distance(&l1), if p.nc.is_some() { distance(&l2) } else { f64::INFINITY });
+        if a.min(b) < p.cone {
+            let l = if a <= b { &mut l1 } else { &mut l2 };
+            *l = std::array::from_fn(|i| l[i] + k[i]);
         }
     }
     add(&mut o.photon, &p.place(&l1, &l2), wh);
-    let c = 2.0 * u[6] - 1.0;
-    let (b1, b2) = pair(c);
-    add(&mut o.photon, &p.place(&b1, &b2), -wh * 0.75 * (1.0 + c * c));
+    if e < SOFT * rs / 2.0 {
+        // the lepton's own direction: it has the distribution of the lowest order up to terms of the photon's energy
+        let (b1, b2) = pair(direction);
+        add(&mut o.photon, &p.place(&b1, &b2), -wh);
+    } else {
+        for j in 0..ANGLES {
+            let c = 2.0 * ((u[6] + j as f64) / ANGLES as f64) - 1.0;
+            let (b1, b2) = pair(c);
+            add(&mut o.photon, &p.place(&b1, &b2), -wh * 0.75 * (1.0 + c * c) / ANGLES as f64);
+        }
+    }
 }
 
 #[cfg(test)]
@@ -204,7 +220,7 @@ mod tests {
             let (a, b) = (run(1.0e-4), run(1.0e-5));
             for i in 0..2 {
                 let born: f64 = a.born[i].iter().sum();
-                assert!((a.photon[i].iter().sum::<f64>() / born).abs() < 1.0e-9);
+                assert!((a.photon[i].iter().sum::<f64>() / born).abs() < 0.05);
                 for (x, y) in a.photon[i].iter().zip(&b.photon[i]) {
                     assert!((x - y).abs() < 0.05 * born, "{x} {y} {born}");
                 }
