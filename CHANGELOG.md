@@ -47,6 +47,13 @@ the public API is additive.
   - **Result**: 55 values agree with mpmath to 48 digits. Needed to check the giant-magnon structure constants of
     [arXiv:1712.04816](https://arxiv.org/abs/1712.04816), whose appendix has three misprints in the reductions of F1.
   - **Certificate**: `elliptic.lean`, the corrected reductions.
+- **`pq_z_gamma`: a fermion pair, a Z and a photon** with one-loop electroweak corrections in all three regions: f f̄ → Zγ for electrons and quarks,
+  e⁻γ → e⁻Z, Z → μ⁻μ⁺γ. Weak part for any charge from ten structures (`comparison/sanc/z_gamma_diagrams.erl` writes `pq_z_gamma_table`), its integrals for
+  any signs of the invariants.
+  - **Rust library**: `zgamma.rs`, `z_gamma_sum/4`: a lepton line with a Z and two photons, with all masses, for l γ → l Z γ and Z → l⁻l⁺γγ.
+  - **Comparison**: `comparison/sanc/z_gamma.escript` with arXiv:0710.3083. Production and hard photons agree; the corrections of the annihilation and the
+    decay's distribution do not.
+  - **Certificate**: `z_gamma.lean`.
 - **`pq_dy_nc`: the neutral-current Drell-Yan process** q q̄ → γ, Z → l⁻l⁺ of free quarks with the complete one-loop electroweak correction, in the
   schemes with α(0) and the Fermi constant. Hard photons also by a Monte Carlo loop in Rust (`ncpair.rs`).
   - **New in `pq_cc_oneloop`**: `pair_box/4`, boxes with two neutral or two charged bosons between massless fermions. `pq_ew:self_energy(aa, ..)`.

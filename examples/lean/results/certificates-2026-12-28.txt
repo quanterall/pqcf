@@ -60,3 +60,29 @@ dy_nc.lean: valid in 5003 ms
   PqcfDyNc.misprint_power valid
 
 summary: 1 of 1 certificates valid
+
+z_gamma.lean: valid in 4269 ms
+  PqcfZGamma.born_numerator valid
+  PqcfZGamma.crossed_positive valid
+  PqcfZGamma.poles_mapped valid
+  PqcfZGamma.decay_mass valid
+  PqcfZGamma.decay_energy valid
+  PqcfZGamma.decay_solved valid
+  PqcfZGamma.shares valid
+  PqcfZGamma.misprint_up valid
+  PqcfZGamma.decay_deviation valid
+
+summary: 1 of 1 certificates valid
+
+z_gamma.lean: valid in 5524 ms
+  PqcfZGamma.born_numerator valid
+  PqcfZGamma.crossed_positive valid
+  PqcfZGamma.poles_mapped valid
+  PqcfZGamma.decay_mass valid
+  PqcfZGamma.decay_energy valid
+  PqcfZGamma.decay_solved valid
+  PqcfZGamma.shares valid
+  PqcfZGamma.misprint_up valid
+  PqcfZGamma.decay_deviation valid
+
+summary: 1 of 1 certificates valid
