@@ -1329,6 +1329,34 @@
     "note": "Preprint. Calculated with PQCF; the text was written by an AI system from the calculations and is not yet reviewed by a specialist"
   },
   {
+    "id": "arXiv_hep-th_0011032_null_branes_review",
+    "title": "The review “Null p-branes”, recalculated and checked with Lean 4: the formulas of hep-th/0011032",
+    "authors": "Quanterall",
+    "date": "2026-12-28",
+    "kind": "Reproduction",
+    "source": {
+      "cite": "P. Bozhilov. Null p-Branes (2000).",
+      "url": "https://arxiv.org/abs/hep-th/0011032"
+    },
+    "file": "strings/arXiv_hep-th_0011032_null_branes_review.pdf",
+    "pages": 8,
+    "abstract": "We recalculate the formulas of the review of null p-branes by Bozhilov. The reference values are computed in PQCF, exactly for the brackets and the BRST charges, and at 400 bits for the rest. Of 323 formulas compared, 282 agree with the paper. Sections 4 to 6 repeat earlier papers of the author, with the same formulas and the same few mistakes. New is the check of Section 3, which reviews the work of others: 61 of 79 formulas there and in Section 2 agree, and the other 18 agree after a correction. Among these are the sign in the conformal boost, two signs in the action with an auxiliary metric, one term of a BRST charge, a factor D in the expansion of a universe filled with null branes, and the solution for a membrane in a tensor field. The conclusions of the review are not affected. The central steps are also proved in Lean 4.",
+    "keywords": [
+      "null branes",
+      "tensionless strings",
+      "critical dimension",
+      "BRST charge",
+      "conformal invariance",
+      "Friedmann universe",
+      "antisymmetric tensor field",
+      "PQCF",
+      "Rust",
+      "Lean 4",
+      "reproduction"
+    ],
+    "note": "Preprint. Calculated with PQCF; the text was written by an AI system from the calculations and is not yet reviewed by a specialist"
+  },
+  {
     "id": "arXiv_hep-th_0103154_strings_D_strings",
     "title": "Exact string and D-string solutions in nontrivial backgrounds, recalculated and checked with Lean 4: the formulas of hep-th/0103154",
     "authors": "Quanterall",
