@@ -39,6 +39,7 @@ the input and what is printed; all these commands were run in a new clone. All r
 | [hep-ph/0702115](sanc/arXiv_hep-ph_0702115_h_gamma.pdf) | e⁻e⁺ → γH, H → μ⁻μ⁺γ, e⁻γ → e⁻H | the printed form factors, the decay and the production agree; the paper's figure of the annihilation does not follow from its formulas, an independent calculation supports PQCF |
 | [hep-ph/0207156](sanc/arXiv_hep-ph_0207156_eeff.pdf) | e⁻e⁺ → f f̄ with all masses | cross sections of top quark pairs agree to seven or eight digits, improved Born cross sections within the rounding; a few signs in the table of form factors are misprinted; a constant imaginary part at 400 GeV is not explained |
 | [hep-ph/0506120](sanc/arXiv_hep-ph_0506120_ffbb.pdf) | e⁻e⁺ → ZH and H → f f̄ Z | one-loop corrections agree to five digits and hard photons within 7·10⁻⁵ or the Monte Carlo errors; two inputs inferred; two misprinted numbers and two slips in formulas; resonance curves below the ZZ threshold not reproduced |
+| [hep-ph/0610268](sanc/arXiv_hep-ph_0610268_qcd.pdf) | gluon corrections: W, Z, H and t decays, Drell-Yan | W and Z decays agree; t → bW should be −8.46 % instead of −7.32 %, a term is missing in the printed formula; the Drell-Yan formulas for virtual and soft gluons lack π²/2; figures not compared |
 
 ## String theory
 

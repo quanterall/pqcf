@@ -50,6 +50,11 @@ the public API is additive.
   - **Result**: 55 values agree with mpmath to 48 digits. Needed to check the giant-magnon structure constants of
     [arXiv:1712.04816](https://arxiv.org/abs/1712.04816), whose appendix has three misprints in the reductions of F1.
   - **Certificate**: `elliptic.lean`, the corrected reductions.
+- **`pq_qcd_pair`: gluon corrections to decays into two quarks** with all masses, W → q q̄', Z → q q̄, H → q q̄, and `top/3` for t → bW, without a
+  Monte Carlo integral.
+  - **Comparison**: `comparison/sanc/qcd.escript`, arXiv:hep-ph/0610268. The decays of W and Z agree. The paper's correction to t → bW, −7.32 %, should be
+    −8.46 %: a term is missing in its formula. Its soft and virtual part for Drell-Yan lacks π²/2 in units of CF αs/π.
+  - **Certificate**: `qcd_pair.lean`.
 - **`pq_h_ffz`: the decay H → f f̄ Z** with one-loop electroweak corrections, its hard photons with all masses, and H → 4μ at lowest order. The loops are
   those of e⁻e⁺ → ZH at the crossed invariants, with the square of the photon exchange, which is ten times the lowest order at a pair mass of 1 GeV.
   - **`pq_zh_int`**: the integrals of both processes for any sign of the invariants. `pq_ee_weak_zh` now takes a Higgs boson of any mass; `integral/2` moved

@@ -713,6 +713,33 @@
     "note": "Preprint. Calculated with PQCF; the text was written by an AI system from the calculations and is not yet reviewed by a specialist"
   },
   {
+    "id": "arXiv_hep-ph_0610268_qcd",
+    "title": "Gluon corrections to decays and to the Drell-Yan process recalculated: the numbers and formulas of hep-ph/0610268",
+    "authors": "Quanterall",
+    "date": "2026-12-28",
+    "kind": "Reproduction",
+    "source": {
+      "cite": "A. Andonov, A. Arbuzov, S. Bondarenko, P. Christova, V. Kolesnikov, R. Sadykov. QCD branch in SANC. (2006).",
+      "url": "https://arxiv.org/abs/hep-ph/0610268"
+    },
+    "file": "sanc/arXiv_hep-ph_0610268_qcd.pdf",
+    "pages": 6,
+    "abstract": "The paper describes the first QCD calculations with the SANC system. We recalculate its numbers with our own program. The corrections to the decays of W and Z bosons into quarks agree, with the masses of the quarks. The lowest-order widths of the top quark and the W boson agree to all printed digits after the input was inferred from them. The correction to the decay of a top quark into a bottom quark and an on-shell W boson does not agree: the paper has -7.32 per cent, we find -8.46 per cent. The paper's own formula gives -7.32 per cent, and we show which term is missing in it for a light bottom quark. The paper's correction to the complete decay with leptons, -8.48 per cent, is close to ours. The printed formulas for virtual and soft gluons in the Drell-Yan process lack a term with the square of pi, which is 22 per cent of the lowest order. We cannot tell whether the figures of the paper are affected.",
+    "keywords": [
+      "QCD corrections",
+      "W boson decay",
+      "Z boson decay",
+      "Higgs boson decay",
+      "top quark decay",
+      "Drell-Yan process",
+      "SANC",
+      "PQCF",
+      "Lean 4",
+      "reproduction"
+    ],
+    "note": "Preprint. Calculated with PQCF; the text was written by an AI system from the calculations and is not yet reviewed by a specialist"
+  },
+  {
     "id": "arXiv_hep-ph_0702115_h_gamma",
     "title": "A lepton pair, a Higgs boson and a photon at one loop recalculated: the tables of hep-ph/0702115",
     "authors": "Quanterall",
