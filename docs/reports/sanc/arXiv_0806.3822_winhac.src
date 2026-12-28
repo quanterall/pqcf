@@ -86,7 +86,7 @@ The sign and the size are right, but our number is 0.010 to 0.012 percentage poi
 # How the calculation is checked
 
 - The lowest order from random points and from fixed nodes agree within the error.
-- The complete correction does not change when the energy that separates soft from hard photons is lowered from 0.0001 to 0.00001.
+- When the energy that separates soft from hard photons is lowered from 0.0001 to 0.00001, the complete correction for muons is 3.7525 ± 0.0018 per cent instead of 3.7490 ± 0.0007. The difference is 1.8 times the combined error, so no dependence is established; an effect of up to about 0.005 percentage points is not excluded.
 - Without cuts the photons that the event loop adds have a mean of zero.
 - The photons of the quarks with MS-bar densities do not depend on the quarks' mass: 0.07 and 0.7 GeV give the same within the error.
 - The amplitude before and after its division between quarks and lepton is conserved: with the photon's momentum in place of its polarisation it vanishes. This is part of the tests of the Rust library.
