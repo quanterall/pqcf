@@ -1,0 +1,177 @@
+title: Gluon corrections to decays and to the Drell-Yan process recalculated: the numbers and formulas of hep-ph/0610268
+date: 2026-12-28
+source: hep-ph/0610268
+keywords: QCD corrections, W boson decay, Z boson decay, Higgs boson decay, top quark decay, Drell-Yan process, SANC, PQCF, Lean 4, reproduction
+abstract: The paper [@hep-ph/0610268] describes the first QCD calculations with the SANC system. We recalculate its numbers with our own program. The corrections to the decays of W and Z bosons into quarks agree, with the masses of the quarks. The lowest-order widths of the top quark and the W boson agree to all printed digits after the input was inferred from them. The correction to the decay of a top quark into a bottom quark and an on-shell W boson does not agree: the paper has -7.32 per cent, we find -8.46 per cent. The paper's own formula gives -7.32 per cent, and we show which term is missing in it for a light bottom quark. The paper's correction to the complete decay with leptons, -8.48 per cent, is close to ours. The printed formulas for virtual and soft gluons in the Drell-Yan process lack a term with the square of pi, which is 22 per cent of the lowest order. We cannot tell whether the figures of the paper are affected.
+
+# Introduction
+
+The strong interaction changes the decay rates of W, Z and Higgs bosons into quarks by a few per cent or more, and those of the top quark by almost ten per cent. In first order one gluon is exchanged or emitted. These corrections have been known for a long time [@braaten80, @drees90, @jezabek89]. For the production of lepton pairs in proton collisions, the Drell-Yan process, they are large [@altarelli79, @kubar79].
+
+The SANC system was first built for electroweak corrections [@hep-ph/0411186]. The paper [@hep-ph/0610268] adds a branch for QCD. Its test cases have answers in the literature, and this makes it suitable for a check of numbers and formulas. The later SANC papers on top quarks [@hep-ph/0703043, @0903.1533, @1110.3622] and on the Drell-Yan process [@hep-ph/0506110, @0711.0625] were compared in earlier reports of this series.
+
+# What is compared
+
+- **Compared**: the table with decays of vector bosons; the limit for the decay of a Higgs boson; the table with the top quark's decay in two steps; the correction to the complete decay with leptons; the printed formulas for the top quark; the printed lowest-order cross sections and the formulas for virtual and soft gluons in the Drell-Yan process.
+- **Not compared**: the four figures with distributions for proton collisions. They need parton densities of that time [@hep-ph/0604120], which we do not have in our system.
+
+# Method
+
+- **Decays into two quarks**: the vertex with a gluon for any two masses, as an integral over one parameter on a path in the complex plane; soft gluons with an integral over one parameter; hard gluons with two integrations. The spin sums come from traces calculated by the program. No Monte Carlo method is used.
+- **Currents**: the vector and the axial current are calculated separately and combined with the couplings of the boson.
+- **Top quark**: the same vertex with one quark on the other side of the reaction. For hard gluons we use the spectrum printed in the paper. A Monte Carlo program in Rust with its own amplitudes, written for an earlier report, confirms the sum.
+- **Units**: corrections are given in per cent for αs = 0.107, or in units of CF αs/π with CF = 4/3. One such unit is 4.54 per cent.
+
+# Results
+
+## Decays of W and Z bosons
+
+@md comparison/sanc/results/qcd.md | ## Decays into two quarks | * | * | 0.14,0.1,0.1,0.2,0.2 | Corrections in per cent.
+
+The three numbers agree. The paper does not print the strong coupling. Its value for massless quarks, 3.41 % = αs/π, gives 0.107. The quark masses are those of other SANC papers: 1.5 and 0.15 GeV for c and s, 4.7 GeV for b.
+
+The table shows how the mass of the b quark acts: it raises the correction a little for the vector current and much more for the axial current.
+
+## Decay of a Higgs boson
+
+@md comparison/sanc/results/qcd.md | ## H → q anti-q | * | * | 0.2,0.15,0.15,0.15 | The correction relative to the lowest order with the pole mass.
+
+The printed formula 9/4 + 3/2 ln(m²/M²) is the limit of our result for small masses. For the b quark the neglected terms are 0.10 units, or 0.5 % of the width.
+
+## Decay of the top quark
+
+The paper does not print the masses for this table. The ratio of its two lowest-order widths does not depend on the coupling constants. It leads to a top quark of 178 GeV and a W boson of 80.425 GeV, the measured values of 2004.
+
+@md comparison/sanc/results/qcd.md | ## Top quark, mt = 178 | * | * | 0.35,0.15,0.15 | Widths and corrections of the top quark.
+
+- **Lowest order**: the three widths agree to all digits. The width of the W boson, 2.138 GeV, is taken from them.
+- **Complete decay with leptons**: our correction is −8.46 %, with a Monte Carlo error of 0.01 %. The paper has −8.48 %, and quotes −8.5 % from [@hep-ph/0101322]. The small difference may come from an input that is not printed.
+- **Decay into an on-shell W boson**: here the paper has −7.32 % and we have −8.46 %. The two corrections should be almost equal, because the width of the W boson is small. The paper notes the difference and explains it by the approximation. We find no such difference.
+
+# The formula for the top quark
+
+The paper prints its result for virtual and soft gluons and the spectrum of hard gluons. We evaluated both.
+
+@md comparison/sanc/results/qcd.md | ## t → b W from the printed formulas | * | * | 0.5,0.15 | Parts of the correction, with soft gluons up to 0.001 GeV.
+
+The printed formulas give −7.32 %, the number of the table. So the number is not a slip of the pen; it follows from the formula. The hard spectrum is correct: with our own virtual and soft part it gives −8.46 %, as our Monte Carlo program does. The error is in the virtual and soft part.
+
+- **Terms odd in the mass of the b quark**: the printed formula has two terms with the product of both quark masses in the first power. In a decay through a left-handed current, summed over spins, such terms must cancel. In the formula they do not.
+- **Light b quark**: if these terms are left out, one term is missing. With x = MW²/mt² and in units of CF αs/π it is
+
+@md comparison/sanc/results/qcd.md | ## Missing term for a massless b quark | * | * | 0.15,0.2,0.4 | The difference between our result and the printed formula for a b quark of 10⁻⁵ of the top quark's mass.
+
+The printed formula contains the logarithm −(1 − x) ln(1 − x)/(2x). Together with the missing term it becomes −(1 − x) ln(1 − x)/(1 + 2x). We have not derived the missing term for a heavy b quark in closed form. The numbers of PQCF hold for any mass.
+
+# The formulas for the Drell-Yan process
+
+The lowest-order cross sections of the paper, with the mass of the lepton, are correct. The formulas for virtual and soft gluons were compared with our calculation for small quark masses. The virtual and soft parts are the same for the decay of a boson and for its production.
+
+@md comparison/sanc/results/qcd.md | ## Drell-Yan, virtual and soft | * | * | 0.09,0.09,0.13,0.13,0.11,0.11,0.13 | Virtual and soft gluons for different energies, masses and limits of the gluon's energy.
+
+The logarithms agree. The constant does not: in all cases the difference is π²/2. The printed constant −2 − π²/6 should be −2 + π²/3, and for the charged current −4 − π²/3 should be −4 + 2π²/3. The missing term arises when the double logarithm of the vertex is continued to energies above the threshold. It is one reason why the corrections to the Drell-Yan process are large [@altarelli79].
+
+With our constant and hard gluons the decay into light quarks has the well-known correction αs/π. With the printed constant it would be −19 %. For the Drell-Yan process the missing term is 22 % of the lowest order. The paper says that its total corrections are small. This would fit a missing term, but it is not a proof, because parton densities and cuts also matter. In the group's papers on photons in the same process [@hep-ph/0506110, @0711.0625] our earlier reports found no error of this size.
+
+# How the calculation is checked
+
+- For massless quarks the correction is 3/4 in units of CF αs/π, for the vector and the axial current, within 0.00001.
+- The first term with the mass of the quark in the vector current is 12 m²/M², as known.
+- The result does not depend on the energy that separates soft and hard gluons, and not on the order of the two quarks.
+- For a light W boson the top quark's correction goes to 5/4 − π²/3 [@jezabek89, @hep-ph/9906273], within 0.0001.
+- Lean 4, a proof assistant [@1910.09336], checks seven statements: the sums over spins, the vertex of the scalar current, both lowest-order cross sections, the π² of the continuation, the Drell-Yan constant, and the sum of logarithms for the top quark [@lean]. It does not certify the integrations.
+
+# Limitations
+
+- This is a comparison of numbers and formulas. Agreement shows that calculations made separately give the same result for the same input; it does not show that the input or the model describes nature.
+- The strong coupling and the masses are inferred, since the paper does not print them for these tables.
+- The hard spectrum of the top quark is taken from the paper. Its integral is confirmed by our own Monte Carlo program within 0.01 % of the width.
+- We do not know whether the programs behind the figures contain the slips of the printed formulas.
+- The open points have not yet been discussed with the authors.
+- The text was written by an AI system from the calculations and has not been reviewed by a specialist.
+
+# How to reproduce the results
+
+## What you need
+
+A Linux machine with git, Erlang/OTP 27 and rebar3. Rust (cargo) is required for one part only, the complete decay of the top quark; rebar3 compile then builds the library. For all other parts a warning that cargo is missing can be ignored. No SANC program is needed.
+
+@code
+git clone https://github.com/quanterall/pqcf.git
+cd pqcf
+git checkout ec63cb2
+rebar3 compile
+
+All further commands are run in this folder. Without the checkout the newest version is used, which should give the same numbers.
+
+## Input parameters
+
+@inline 0.4,0.36 | Physical input. Only the values marked with a star are not inferred or assumed: they are common constants.
+quantity | value
+strong coupling | 0.107
+fine structure constant * | 1/137.03599911
+Z boson, mass * | 91.1876 GeV
+W boson, mass | 80.425 GeV
+W boson, width (complete decay) | 2.138 GeV
+Higgs boson, mass | 120 GeV
+top quark, mass | 178 GeV
+b quark, mass | 4.7 GeV
+c and s quark, mass | 1.5 and 0.15 GeV
+u quark, mass | 0.062 GeV
+
+@inline 0.46,0.3 | Numerical parameters.
+quantity | value
+least energy of hard gluons | 10⁻⁸ of the boson's mass
+points for each section of an integral | 24
+Monte Carlo points, complete decay | 8 × 3000000
+
+## The commands
+
+**All tables**
+
+@code
+escript comparison/sanc/qcd.escript
+
+This takes some seconds. The same command gives the same digits, also for the Monte Carlo part. The output is stored in comparison/sanc/results/qcd.md.
+
+**One part**
+
+@code
+escript comparison/sanc/qcd.escript printed
+
+The parts are decays, higgs, top, printed and drell_yan. Only top needs the Rust library.
+
+## One result in one command
+
+@code
+erl -noshell -pa _build/default/lib/pq/ebin -eval '
+  D = pq_qcd_pair:delta([{v, 1}, {a, 1}],
+        #{mass => 80.425, m1 => 1.5, m2 => 0.15, alpha_s => 0.107}),
+  T = 0.107 * 4 / 3 / math:pi() * pq_qcd_pair:top(178.0, 4.7, 80.425),
+  io:format("~.3f ~.3f~n", [100 * D, 100 * T]),
+  halt().'
+
+This prints
+
+@code
+3.438 -8.462
+
+These are the corrections to W → c anti-s and to t → b W in per cent. The list has the currents with the squares of their couplings: v and a for vector and axial current, s and p for a Higgs boson. The other options are the masses in GeV and the strong coupling.
+
+## The Lean 4 certificates
+
+This part needs Docker, about 12 GB of disk and 16 GB of memory; the image takes 15 to 30 minutes to build the first time.
+
+@code
+git clone https://github.com/quanterall/erlang-lean4.git ../erlang-lean4
+docker build -t lean-check ../erlang-lean4/docker
+LEAN_CHECK_SRC=../erlang-lean4 sh examples/lean/certify_all.sh \
+    qcd_pair.lean
+
+Every theorem must be reported as valid, and the last line must be "summary: 1 of 1 certificates valid".
+
+The script, the published values and the stored output are in the folder comparison/sanc [@sanc].
+
+# Conclusion
+
+The corrections of the paper to W and Z decays, its limit for the Higgs boson and its lowest-order results are confirmed. The correction to the decay of a top quark into an on-shell W boson should be −8.46 % and not −7.32 %, because a term is missing in the printed formula. With this change the two numbers of the paper for the top quark no longer contradict each other. The formulas for virtual and soft gluons in the Drell-Yan process need the additional term π²/2.
