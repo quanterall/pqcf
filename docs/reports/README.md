@@ -102,6 +102,7 @@ A study compares several papers on one subject. Everything that belongs to it is
 | study | subject | what was found |
 | --- | --- | --- |
 | [AdS3_S3_S3_S1_mixed_flux](studies/AdS3_S3_S3_S1_mixed_flux/AdS3_S3_S3_S1_mixed_flux.pdf) ([files](studies/AdS3_S3_S3_S1_mixed_flux)) | strings in AdS₃ × S³ × S³ × S¹ with mixed flux: 1611.00041 and seven other papers | with the corrected B-field all papers give the same giant magnon, with the printed one there is none; corrections to 2209.07379 and 1405.6087; the finite-size correction on S³ × S³ |
+| [spiky_strings_AdS3_S3_S3_S1](studies/spiky_strings_AdS3_S3_S3_S1/spiky_strings_AdS3_S3_S3_S1.pdf) ([files](studies/spiky_strings_AdS3_S3_S3_S1)) | spiky strings on S³ × S¹ with NS-NS flux: a new solution in place of section 4 of 2209.07379 | winding on S¹ rounds the spikes, momentum does not; the flux does not change the shape of a string; eleven closed strings |
 
 ## Build them
 

@@ -1,0 +1,17 @@
+spiky_strings.lean: valid in 8620 ms
+  Spiky.phases valid
+  Spiky.virasoro valid
+  Spiky.first_integral valid
+  Spiky.leading valid
+  Spiky.same_shape valid
+  Spiky.spike_conditions valid
+  Spiky.spike_virasoro valid
+  Spiky.spike_integral valid
+  Spiky.spike_side valid
+  Spiky.spike_no_winding valid
+  Spiky.y_not_on_sphere valid
+  Spiky.printed_roots valid
+  Spiky.slope valid
+  Spiky.excluded_value valid
+
+summary: 1 of 1 certificates valid
