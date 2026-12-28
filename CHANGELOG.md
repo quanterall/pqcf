@@ -33,6 +33,10 @@ the public API is additive.
 
 ### Added
 
+- **`pq_grass`: an exact Grassmann algebra, in Rust** (`grass.rs`; decision GR1). Polynomials in up to four commuting
+  variables with a cut-off degree, up to 48 anticommuting generators, coefficients in Q(i); sums of products in one call,
+  derivatives, coefficients of generators from the left or the right, inverses. Without the library it runs in Erlang,
+  which is also the check. For graded Poisson brackets, BRST charges and supersymmetry variations.
 - **`pq_mpk`: expressions and their integrals at arbitrary precision, in Rust** (`mpreal.rs`; decision MP1). `eval` and
   `integrate` take an expression tree with exp, log, sin, cos, the complete elliptic integrals K, E, Π and 2F1;
   tanh-sinh quadrature as in `pq_quad`, on several threads if asked. The kernel is compared with `pq_mp` and `pq_quad` at
