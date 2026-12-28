@@ -47,6 +47,11 @@ the public API is additive.
   - **Result**: 55 values agree with mpmath to 48 digits. Needed to check the giant-magnon structure constants of
     [arXiv:1712.04816](https://arxiv.org/abs/1712.04816), whose appendix has three misprints in the reductions of F1.
   - **Certificate**: `elliptic.lean`, the corrected reductions.
+- **`pq_dy_cc`: the charged-current Drell-Yan process u d̄ → ν l⁺ with the one-loop electroweak correction**, for free quarks: `correction/1` (quark masses or
+  MS-bar), `spectrum/2` and `hard/1` (the closed formula for hard photons of arXiv:hep-ph/0506110), `photons/1` (the same by a loop in Rust, `dy_photon_sum/4`,
+  also in bins), the W's width in the logarithms, Fermi constant or α(0).
+  - **Comparison**: `comparison/sanc/dy_cc.escript`. The tables for free quarks agree but for 0.07 % at 80 GeV.
+  - **Certificate**: `dy_cc.lean`.
 - **`pq_nu_dis`: neutrino scattering on quarks with the one-loop electroweak correction**, charged and neutral current. `closed/3`, `parts/2` (the formulas of
   arXiv:hep-ph/0407203, corrected), `leading/3` and `radiator/3` (logarithms of the lepton's mass), `diagrams/3` (the same from diagrams and photons),
   `neutral/3` (ρ and κ from diagrams). The photon loop is in Rust (`nu_photon_sum/4`).
