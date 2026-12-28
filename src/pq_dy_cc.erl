@@ -14,7 +14,7 @@
 %%
 %% Internally the W's mass is the unit, and corrections are in units of alpha / (4 pi).
 -module(pq_dy_cc).
--export([correction/1, born/1, coupling/1, scheme_shift/1, virtual/1, log_factor/0, soft/1, hard/1, spectrum/2, collinear/2, photons/1, input/1]).
+-export([correction/1, born/1, coupling/1, scheme_shift/1, virtual/1, log_factor/0, soft/1, hard/1, spectrum/2, collinear/2, photons/1, angle/2, photons_at/2, input/1]).
 
 -define(PI, 3.141592653589793).
 -define(GEV2_PB, 3.8937937e8).
@@ -118,6 +118,36 @@ photons(O) ->
     Par = [float(X) || X <- [Rs * Rs, Mu, Md, 1.0e-3 * Ml, Ml, W, G, 2 / 3, -1 / 3, 0, -1, E, T]],
     Pids = [spawn_link(fun() -> _ = rand:seed(exsss, {Seed, J, 7919}), {ok, {{X, Y, Z}, _}} = pq_nif:dy_photon_sum(Par, B, [rand:uniform() || _ <- lists:seq(1, 5)], N), Self ! {self(), [V / N || V <- [X | Y ++ Z]]} end) || J <- lists:seq(1, C)],
     [X | R] = [pq_top_gluon:stat(L) || L <- transpose([receive {P, L} -> L end || P <- Pids])], {Y, Z} = lists:split(B, R), {X, Y, Z}.
+
+%%% One angle of the lepton
+
+%% d sigma / d cos in pb at a fixed cosine of the angle between the lepton and the up quark; the lowest order is as (1 - cos)^2:
+%% {lowest order, correction in parts of it}, alpha(G_mu) scheme, with the masses mu, md, ml. The loops have one small mass; from it to the others
+%% virtual and soft part change by - Q^2 (3 + 4 log(cut)) log(m^2 / m0^2) for each particle
+-spec angle(float(), map()) -> #{atom() => float()}.
+angle(C, O0) ->
+    O = maps:merge(#{cut => 1.0e-5}, O0), #{s := S, g := G, ew := Ew, mass := {A, B}, cut := Cut, mw := W, mu := Mu, md := Md, ml := Ml, alpha := Al} = input(O),
+    M2 = {A * A, B * B}, X = fun pq_top_weak:exact/1, D = #{t => M2, mb => M2, ml => M2, la => ?LA, qt => 0, qb => -1, qu => 2 / 3, qd => -1 / 3, model => Ew}, Y = (1 + C) / 2, E = math:sqrt(S) / 2, M = A / B,
+    V = element(2, pq_cc_oneloop:two_light_pairs(X(S), D)) + element(2, pq_cc_oneloop:photon_boxes(X(S), X(-Y * S), D)) + element(2, pq_cc_oneloop:z_boxes(X(S), X(-Y * S), D))
+        - 4 * (1 + math:log(Y) / 3 + 2 / 3 * math:log(1 - Y)) * math:log(1 + G * G / (S - 1) / (S - 1)),
+    So = pq_top_weak:soft({[{-2 / 3, E, M * M}, {-1 / 3, E, M * M}, {1, E, M * M}], [{1, 2, S / 2}, {1, 3, (1 - Y) * S / 2}, {2, 3, Y * S / 2}]}, Cut * E, ?LA),
+    Ma = -(3 + 4 * math:log(Cut)) * lists:sum([Q * Q * 2 * math:log(Mi / W / M) || {Q, Mi} <- [{2 / 3, Mu}, {1 / 3, Md}, {1, Ml}]]),
+    Wt = 3 / 8 * (1 - C) * (1 - C), H = photons_at(C, O) / Wt, Sh = scheme_shift(O),
+    #{born => born(O) * Wt, loops => V + So + Ma - Sh, hard => H, delta => Al / 4 / ?PI * (V + So + Ma - Sh + H)}.
+
+%% photons above the cut at this angle over the lowest order of all angles, in units of alpha / (4 pi): integral over s - s' with panels around the resonance;
+%% fine: a factor for all nodes
+-spec photons_at(float(), map()) -> float().
+photons_at(C, O) ->
+    #{rs := Rs, mu := Mu, md := Md, ml := Ml, mw := W, gw := G, e_min := E} = input(O), F = maps:get(fine, O, 1), S = Rs * Rs, Lo = 2 * E * Rs, Hi = S - 4 * Ml * Ml, P = S - W * W,
+    Par = [float(X) || X <- [S, Mu, Md, 1.0e-3 * Ml, Ml, W, G, 2 / 3, -1 / 3, 0, -1, E, 1.0e9]], L = math:log(Hi / Lo), N = ceil(L / 1.2),
+    Cuts = lists:usort([Lo, Hi] ++ [X || X <- [Lo * math:exp(L * J / N) || J <- lists:seq(1, N - 1)] ++ [Hi - (Hi - Lo) * math:pow(4, -J) || J <- lists:seq(1, 5)]
+                                               ++ [P + Sg * W * G * K || P + W * G > Lo, K <- [0, 1, 3, 9, 27], Sg <- [1, -1]], X > Lo, X < Hi]),
+    Xs = gauss(8 * F), Ds = [{A + (B - A) * V, (B - A) * Wt} || {A, B} <- lists:zip(lists:droplast(Cuts), tl(Cuts)), {V, Wt} <- gauss(6 * F)],
+    Self = self(), Part = [spawn_link(fun() -> {ok, V} = pq_nif:dy_photon_angle(Par, float(C), Q, Xs, 8, 32 * F), Self ! {self(), V} end) || Q <- share(Ds, 8)],
+    lists:sum([receive {Pid, V} -> V end || Pid <- Part]).
+%% every N-th element
+share(L, N) -> I = lists:enumerate(0, L), [Q || J <- lists:seq(0, N - 1), Q <- [[X || {K, X} <- I, K rem N =:= J]], Q =/= []].
 
 transpose([[] | _]) -> [];
 transpose(L) -> [[hd(X) || X <- L] | transpose([tl(X) || X <- L])].

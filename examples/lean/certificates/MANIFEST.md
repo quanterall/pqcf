@@ -77,6 +77,7 @@ of its row says which results are numerical, and how they are checked instead.
 | pq_lagrangian | planned | | Feynman-rule algebra [part 6] |
 | pq_perturb | planned | | Bender-Wu coefficients, exact rationals [finite computation] |
 | pq_qo_exact | planned | | exact quantum-optics steady states [part 2, field_simp; ring] |
+| pq_z_ff | partial | sancscope.lean | the lowest order and the term with the dipole form factor from the helicity amplitudes of arXiv:hep-ph/0411186, the comparison of the three widths; also W -> u d, t -> b W, t -> b l nu and u anti-d -> l nu from the printed amplitudes; loops (pq_ee_vertex, pq_ew) and photons (pq_qcd_pair) are numerical |
 | pq_qcd_pair | partial | qcd_pair.lean | the sum over spins and its evenness in the masses for V - A, the numerator of the scalar vertex, the pi^2 of the continuation above the threshold, the formulas compared with arXiv:hep-ph/0610268; the integrations are numerical and tested against closed forms |
 | pq_qcd | partial | | beta and gamma_m coefficients exact [planned: polynomial identities from pq_lie invariants]; the running is numerical |
 | pq_oneloop | numerical | | one-loop integrals to arbitrary precision |

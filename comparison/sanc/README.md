@@ -23,6 +23,7 @@ published values and the input; their output is in `results`. A report on each p
 | [arXiv:hep-ph/0207156](https://arxiv.org/abs/hep-ph/0207156), e⁻e⁺ → f f̄ with all masses | `eeff.escript` | [eeff.md](results/eeff.md) |
 | [arXiv:hep-ph/0506120](https://arxiv.org/abs/hep-ph/0506120), e⁻e⁺ → ZH and H → f f̄ Z | `ffbb.escript` | [ffbb.md](results/ffbb.md) |
 | [arXiv:hep-ph/0610268](https://arxiv.org/abs/hep-ph/0610268), QCD corrections to decays and Drell-Yan | `qcd.escript` | [qcd.md](results/qcd.md) |
+| [arXiv:hep-ph/0411186](https://arxiv.org/abs/hep-ph/0411186), Z → b b̄ and u d̄ → e⁺ν over the angle | `sancscope.escript` | [sancscope.md](results/sancscope.md) |
 | [arXiv:0710.3083](https://arxiv.org/abs/0710.3083), f f̄ → Zγ, Z → μ⁻μ⁺γ, e⁻γ → e⁻Z | `z_gamma.escript` | [z_gamma.md](results/z_gamma.md) |
 
 ```sh
@@ -36,6 +37,7 @@ escript comparison/sanc/h_gamma.escript                   # 20 seconds; one part
 escript comparison/sanc/eeff.escript                      # 1 to 3 minutes; one part: form_factors, improved, total, top or cross_sections
 escript comparison/sanc/ffbb.escript                      # half a minute, needs the Rust library for the part photons; one part: loops, photons, decay, alpha, hard or four
 escript comparison/sanc/qcd.escript                       # seconds, needs the Rust library for the part top; one part: decays, higgs, top, printed or drell_yan
+escript comparison/sanc/sancscope.escript                 # 1 minute, needs the Rust library for the parts angle and cut; one part: width, input, angle or cut
 escript comparison/sanc/jfun.escript
 escript comparison/sanc/top_weak.escript                  # 4 minutes; 1 as argument: 2 minutes with larger errors
 escript comparison/sanc/z_gamma.escript                   # 4 minutes; one part: born, hard, compton, electron, quarks or decay

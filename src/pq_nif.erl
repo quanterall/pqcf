@@ -18,7 +18,7 @@
          rpoly_new/4, rpoly_mul/5, rpoly_add/5, rpoly_pow/2, rpoly_scale/4, rpoly_info/1, rpoly_to_map/2, rpoly_to_ast/2,
          rpoly_nodes/2, rpoly_permanent/3, mgcd_mod/4, mfactor_lift/6, factor_mod/3,
          horner_prepare/2, horner_count/2, ff_prepare/3, ff_eval/3, ff_tvandermonde/3, ff_column/6, ff_line_column/10, ff_linsys/8, ff_linsys_all/3, ff_pivots/4,
-         ee_hard_sum/4, ee_sabs_sum/4, qq_prompt_sum/3, top_gluon_sum/4, top_photon_sum/4, nu_photon_sum/4, dy_photon_sum/4, nc_photon_sum/3, z_gamma_sum/4, mp_eval/3, mp_integrate/6,
+         ee_hard_sum/4, ee_sabs_sum/4, qq_prompt_sum/3, top_gluon_sum/4, top_photon_sum/4, nu_photon_sum/4, dy_photon_sum/4, dy_photon_angle/6, nc_photon_sum/3, z_gamma_sum/4, mp_eval/3, mp_integrate/6,
          grass_new/3, grass_terms/1, grass_is_zero/1, grass_dot/2, grass_diff/2, grass_part/3]).
 -on_load(load/0).
 
@@ -458,6 +458,10 @@ top_photon_sum(_Kind, _Parameters, _Lattice, _N) -> erlang:nif_error(nif_not_loa
 %% the photon loop of pq_dy_cc: {total, bins in the lepton's energy, bins in its cosine}
 -spec dy_photon_sum([float()], non_neg_integer(), [float()], pos_integer()) -> {ok, {{float(), [float()], [float()]}, [float()]}} | {error, term()}.
 dy_photon_sum(_Par, _Bins, _Lattice, _N) -> erlang:nif_error(nif_not_loaded).
+
+%% the photons of pq_dy_cc at one angle of the lepton: nodes and weights in s - s' and for the panels of the photon's angle
+-spec dy_photon_angle([float()], float(), [{float(), float()}], [{float(), float()}], pos_integer(), pos_integer()) -> {ok, float()} | {error, term()}.
+dy_photon_angle(_Par, _Cos, _Ds, _Xs, _Panels, _Turns) -> erlang:nif_error(nif_not_loaded).
 
 %% N points of the loop of pq_dy_nc: {ok, {Sum, Lattice1}}
 -spec nc_photon_sum([float()], [float()], pos_integer()) -> {ok, {float(), [float()]}} | {error, term()}.
