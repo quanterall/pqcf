@@ -125,7 +125,7 @@
 | 300 | 0.0 | 0.419411 | 0.419410 | 0.419432 | 50.5 |
 | 300 | 0.9 | 1.469194 | 1.469192 | 1.468615 | −393.8 |
 
-## Improved Born cross sections for |cos θ| ≤ 0.999, pb: total and forward minus backward, deviations in 10⁻⁶
+## Improved Born cross sections integrated over cos θ from −0.999 to 0.999, pb: total and forward minus backward, deviations in 10⁻⁶
 
 | f | √s, GeV | total | eeffLib | deviation | ZFITTER | F − B | eeffLib | deviation | ZFITTER |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |

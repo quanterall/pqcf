@@ -57,7 +57,7 @@ part("improved") ->
 part("total") ->
     N = 16, G = pq_top_gluon:legendre(N), Nodes = [{Sg * 0.999 * (1 + Z) / 2, 0.999 * W / 2, Sg} || {Z, W} <- G, Sg <- [1, -1]], T = eeff_published:table5(), Es = [100.0, 200.0, 300.0],
     R = maps:from_list(pmap(fun({F, E}) -> V = improved(F, E, [C || {C, _, _} <- Nodes]), {{F, E}, {lists:sum([W * X || {{_, W, _}, X} <- lists:zip(Nodes, V)]), lists:sum([Sg * W * X || {{_, W, Sg}, X} <- lists:zip(Nodes, V)])}} end, [{F, E} || {F, _, _} <- T, E <- Es])),
-    sanc:table("Improved Born cross sections for |cos θ| ≤ 0.999, pb: total and forward minus backward, deviations in 10⁻⁶", ["f", "√s, GeV", "total", "eeffLib", "deviation", "ZFITTER", "F − B", "eeffLib", "deviation", "ZFITTER"],
+    sanc:table("Improved Born cross sections integrated over cos θ from −0.999 to 0.999, pb: total and forward minus backward, deviations in 10⁻⁶", ["f", "√s, GeV", "total", "eeffLib", "deviation", "ZFITTER", "F − B", "eeffLib", "deviation", "ZFITTER"],
         [begin
              {A, B} = maps:get({F, E}, R), [Z1, Z2, V1, V2] = [lists:nth(2 * I - J, L) || L <- [Zf, Ee], J <- [1, 0]],
              [name(F), f(E, 0), f(A, 6), f(V1, 6), dev([A], [V1]), f(Z1, 6), f(B, 6), f(V2, 6), dev([B], [V2]), f(Z2, 6)]
