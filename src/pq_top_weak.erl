@@ -15,7 +15,7 @@
 %%
 %% decay/2: the two decays with the W on its shell, photon emission by Gauss-Legendre.
 -module(pq_top_weak).
--export([width/1, born/1, virtual/1, boxes/1, hard/1, decay/2, resonance/2, log_coefficient/1, log_shift/2, cascade/1, pole_born/2, unit/1, input/1, soft/2, four/4, spread/2, exact/1]).
+-export([width/1, born/1, virtual/1, boxes/1, hard/1, decay/2, resonance/2, log_coefficient/1, log_shift/2, cascade/1, pole_born/2, unit/1, input/1, soft/2, soft/3, four/4, spread/2, exact/1]).
 
 -define(PI, 3.141592653589793).
 -define(LA, {1, 100000000000000}).      % photon mass^2 in the diagrams and the soft part; drops out
@@ -77,8 +77,10 @@ average(#{t := T, g := G, nodes := {Nr, Nt, Ny}}, F) ->
 %%% Soft photons, energy below E in the first particle's rest frame, - 2 / (4 pi) int d^3k / w J^2 in units of alpha / (4 pi), W's mass 1
 
 %% {particles, scalar products}: the incoming one first, {charge with the sign of its current, energy, mass^2}
-soft({Ps, Ds}, E) ->
-    {N, M} = ?LA, L = math:log(4 * E * E * M / N), T = list_to_tuple(Ps),
+soft(L, E) -> soft(L, E, ?LA).
+%% and with another mass^2 of the photon
+soft({Ps, Ds}, E, {N, M}) ->
+    L = math:log(4 * E * E * M / N), T = list_to_tuple(Ps),
     Line = fun(En, M2) -> X = math:sqrt(max(0.0, En * En - M2)) / En, (L + if X < 1.0e-7 -> -2.0; true -> math:log(M2 / (En * En * (1 + X) * (1 + X))) / X end) / M2 end,
     Self = lists:sum([Q * Q * M2 * Line(En, M2) || {Q, En, M2} <- Ps, Q /= 0]),
     Cross = lists:sum([begin

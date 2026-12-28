@@ -26,10 +26,10 @@ pub struct Par {
     pub charges: Option<[f64; 4]>,
 }
 
-struct Fermion {
-    leg: Leg,
-    p: V4,
-    m: f64,
+pub struct Fermion {
+    pub leg: Leg,
+    pub p: V4,
+    pub m: f64,
 }
 
 pub fn sum(p: &Par, x: &mut [f64; 5], n: u64) -> f64 {
@@ -50,17 +50,17 @@ pub fn sum(p: &Par, x: &mut [f64; 5], n: u64) -> f64 {
 }
 
 /// the momentum of two bodies in their rest frame, times 2 M
-fn kallen(s: f64, a: f64, b: f64) -> f64 {
+pub fn kallen(s: f64, a: f64, b: f64) -> f64 {
     let d = s - a - b;
     (d * d - 4.0 * a * b).max(0.0).sqrt()
 }
 
-fn dot(a: &V4, b: &V4) -> f64 {
+pub fn dot(a: &V4, b: &V4) -> f64 {
     a[0] * b[0] - a[1] * b[1] - a[2] * b[2] - a[3] * b[3]
 }
 
 /// cos from u, evenly in log(1 / b - cos): {cos, dcos/du}
-fn one_side(b: f64, u: f64) -> (f64, f64) {
+pub fn one_side(b: f64, u: f64) -> (f64, f64) {
     let (lo, hi) = ((1.0 - b) / b, (1.0 + b) / b);
     let l = (hi / lo).ln();
     let y = lo * (u * l).exp();
@@ -74,12 +74,12 @@ fn two_sides(b: f64, u: f64) -> (f64, f64) {
     (z / b, (1.0 - z * z) / b * 2.0 * t)
 }
 
-fn norm3(v: &V4) -> f64 {
+pub fn norm3(v: &V4) -> f64 {
     (v[1] * v[1] + v[2] * v[2] + v[3] * v[3]).sqrt()
 }
 
 /// two members of a pair at pq, mass^2 s1, back to back in its rest frame, the first at c, ph to the gluon there
-fn split(pq: &V4, s1: f64, k: &V4, m: (f64, f64), c: f64, ph: f64) -> (V4, V4) {
+pub fn split(pq: &V4, s1: f64, k: &V4, m: (f64, f64), c: f64, ph: f64) -> (V4, V4) {
     let w = s1.sqrt();
     let back = [pq[0], -pq[1], -pq[2], -pq[3]];
     let ks = boost(&back, w, k);
@@ -195,7 +195,7 @@ fn plus(x: &Cur, z: Cx, y: &Cur) -> Cur {
 /// The sum of |A|^2 over helicities and polarisations with a photon, without e^2 and the W's couplings. The lines are l[0] -> l[1] from charge
 /// 2/3 to -1/3, q[0] to q[1], and l[2] -> l[3] from q[3] to q[2]: t -> b f f' itself, or for production u -> d and b -> t with either end in
 /// the initial or the final state. With a width of the top quark the sum over polarisations is - g, as the current is not conserved then
-fn photon(p: &Par, q: &[f64; 4], l: &[Fermion; 4], k: &V4) -> f64 {
+pub fn photon(p: &Par, q: &[f64; 4], l: &[Fermion; 4], k: &V4) -> f64 {
     if p.gt > 0.0 {
         let axes: [V4; 4] = std::array::from_fn(|i| std::array::from_fn(|j| if i == j { 1.0 } else { 0.0 }));
         photon_with(p, q, l, k, &axes[1..]) - photon_with(p, q, l, k, &axes[..1])
@@ -208,8 +208,8 @@ fn photon(p: &Par, q: &[f64; 4], l: &[Fermion; 4], k: &V4) -> f64 {
 fn photon_with(p: &Par, q: &[f64; 4], l: &[Fermion; 4], k: &V4, es: &[V4]) -> f64 {
     let sum = |a: &V4, b: &V4| -> V4 { std::array::from_fn(|i| a[i] + b[i]) };
     // the W's momentum from the first line to the second, after and before a photon of the W
-    let s = if l[2].leg == Leg::In { -1.0 } else { 1.0 };
-    let q1: V4 = std::array::from_fn(|i| l[3].p[i] + s * l[2].p[i]);
+    let sg = |f: &Fermion| if f.leg == Leg::In || f.leg == Leg::AntiIn { -1.0 } else { 1.0 };
+    let q1: V4 = std::array::from_fn(|i| sg(&l[3]) * l[3].p[i] + sg(&l[2]) * l[2].p[i]);
     let q0 = sum(&q1, k);
     let (d0, d1) = (inv(denominator(p, dot(&q0, &q0))), inv(denominator(p, dot(&q1, &q1))));
     let mc = inv((p.mw * p.mw, -p.mw * p.gw));
@@ -220,6 +220,7 @@ fn photon_with(p: &Par, q: &[f64; 4], l: &[Fermion; 4], k: &V4, es: &[V4]) -> f6
     };
     let (top, pair) = (line(&l[0], &l[1]).map(|j| project(&j, &q0)), line(&l[2], &l[3]).map(|j| project(&j, &q1)));
     let twice = sum(&q0, &q1);
+    let w = if q[0] == q[1] { 0.0 } else { 1.0 };
     let mut o = 0.0;
     for e in es {
         let a = emitting(p, &l[0], &l[1], k, e, (q[0], q[1]));
@@ -233,6 +234,8 @@ fn photon_with(p: &Par, q: &[f64; 4], l: &[Fermion; 4], k: &V4, es: &[V4]) -> f6
             for (y, ye) in pair.iter().zip(&b) {
                 let v = [mink(x, y), mul(mink(&ec, y), mink(&kq, x)), mul(mink(&ec, x), mink(&kp, y))];
                 let v = (eq * v[0].0 + v[1].0 + v[2].0, eq * v[0].1 + v[1].1 + v[2].1);
+                // the boson's charge, 0 for a Z
+                let v = (w * v.0, w * v.1);
                 let t = [mul(d1, mink(xe, y)), mul(d0, mink(x, ye)), mul(mul(d0, d1), v)];
                 let (re, im) = (t[0].0 + t[1].0 + t[2].0, t[0].1 + t[1].1 + t[2].1);
                 o += re * re + im * im;
@@ -429,7 +432,7 @@ fn squared(p: &Par, l: &[Fermion; 4], k: &V4) -> f64 {
     o
 }
 
-fn line(a: &Fermion, b: &Fermion) -> [Cur; 4] {
+pub fn line(a: &Fermion, b: &Fermion) -> [Cur; 4] {
     std::array::from_fn(|i| current(&spinor(b.leg, &b.p, b.m, i / 2), &spinor(a.leg, &a.p, a.m, i % 2))[0])
 }
 

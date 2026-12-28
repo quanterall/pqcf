@@ -1,0 +1,218 @@
+title: Radiative corrections to neutrino deep inelastic scattering recalculated: the formulas of arXiv:hep-ph/0407203
+date: 2026-12-28
+source: hep-ph/0407203
+keywords: neutrino, deep inelastic scattering, electroweak corrections, leading logarithms, weak mixing angle, NuTeV, SANC, PQCF, Lean 4, reproduction
+abstract: The paper [@hep-ph/0407203] gives closed formulas for the one-loop electroweak corrections to neutrino scattering on quarks, made for the NOMAD experiment with the SANC system. We check all of them. Its four final formulas are right: PQCF finds the same numbers from diagrams and simulated photons, without using the formulas. Two intermediate results are misprinted. The virtual correction for antineutrinos must contain 4(2 − Q)²ζ(2), not 4(4 − Q + Q²)ζ(2), as the printed parts otherwise do not add up to the printed sum. The second-order logarithm for antineutrinos lacks a term of at most 0.01 % of the cross section. The couplings of the neutral current agree to 0.0001 at low momentum transfer, and both figures are reproduced to about 0.03 %. In table 1 the change to another input scheme has the opposite sign to that in an independent paper and in PQCF. The table's absolute values need parton distributions that we did not have, and are not checked.
+
+# Introduction
+
+Neutrinos that scatter on quarks measure the weak mixing angle, from the ratio of events without and with a muon. The NuTeV experiment found a value that differs from other measurements [@hep-ex/0110059]. This made the radiative corrections important, which reach several per cent.
+
+The paper [@hep-ph/0407203] calculates them in the SANC system [@hep-ph/0209297, @hep-ph/0411186]. It gives short analytical results that an experiment can use directly. They follow an older unpublished work by one of the authors. A second group had recalculated the corrections shortly before [@hep-ph/0310364, @hep-ph/0311122].
+
+Closed formulas can be checked much more sharply than tables. Here they are compared with each other, with numerical convolutions, and with a calculation that starts from Feynman diagrams.
+
+# What is compared
+
+- **Compared**: the virtual, soft and hard parts and the sums for all four processes, with a charged current (a muon in the final state) or a neutral one, for neutrinos and antineutrinos; the first and second-order logarithms of the muon mass; the subtraction in the MS-bar scheme; the form factors ρ and κ; the curves of both figures; and the scheme dependence in table 1.
+- **Not compared**: the absolute values of table 1. They need the parton distributions CTEQ4L [@hep-ph/9606399], which we did not have. We only check that the table's columns fit together, and compare the change between two of its rows.
+- **Not compared**: table 2 with its estimates of uncertainties, and the comparison with an earlier paper for which no numbers are printed.
+
+# Method
+
+**Diagrams**: vertices, self-energies, and boxes with a photon or a Z between the two fermion lines are calculated in the on-shell scheme [@0709.1075]. They are the routines used for the reports on [@0903.1533] and [@1008.1859], now for two pairs of light fermions with any charges. The Fermi constant enters by subtracting 2Δr.
+
+**Photons**: soft photons are integrated in the rest frame of the final quark. Hard photons come from the complete amplitude with all masses, summed over a lattice of points in Rust. The variable y is held fixed. It is defined by the hadrons together with the photon, as in the paper.
+
+**Kinematics**: the paper leaves out terms of order αQ²/M_W² and all powers of quark masses. PQCF's calculation is therefore made at a low energy, s = 0.001 M_W², with equal masses of 10⁻⁴ M_W for all charged particles.
+
+**Neutral current**: photon and Z self-energies, their mixing, the vertices of neutrino and quark, the coupling of a photon to a neutrino by a loop, and boxes with two W or two Z bosons.
+
+# Results
+
+## The sums are right
+
+@md comparison/sanc/results/nu_dis.md | ## Charged current: diagrams | * | * | 0.2,0.08,0.06,0.12,0.12,0.12 | Correction of the charged current for equal masses, in units of α/π, against the paper's equations for the sum.
+
+One unit is 0.23 %. Up to y = 0.5 the largest difference is 0.008, or 0.002 % of the cross section. For antineutrinos the difference grows towards y = 1, where the lowest order has the small factor (1 − y)². Terms that the paper leaves out on purpose are then enlarged. At y = 0.9 we changed energy and mass to see this:
+
+@md comparison/sanc/results/nu_dis.md | ## Terms the paper | * | * | 0.15,0.15,0.25 | Antineutrinos at y = 0.9, in units of α/π.
+
+The difference grows with s and with the masses, and becomes small towards the limit that the formulas are made for. This is the behaviour expected of the omitted terms.
+
+@md comparison/sanc/results/nu_dis.md | ## Neutral current | * | * | 0.2,0.08,0.15,0.15,0.15 | Photonic correction of the neutral current for one chirality of an up quark, in units of α/π.
+
+## A misprint in the virtual part for antineutrinos
+
+The paper also prints virtual, soft and hard parts separately. Their sum must give the final formula.
+
+@md comparison/sanc/results/nu_dis.md | ## Virtual, soft | * | * | 0.22,0.22,0.28 | Sum of the three printed parts minus the printed sum, in units of α/π. Second column: with our correction for antineutrinos.
+
+For antineutrinos the parts as printed are too large by 3ζ(2)Q, where Q is the charge of the incoming quark and ζ(2) = π²/6. For a u quark this is 3.29 units, or 0.76 % of the cross section. The diagrams show which part is wrong:
+
+@md comparison/sanc/results/nu_dis.md | ## Charged current: the parts | * | * | 0.2,0.08,0.06,0.1,0.1,0.1,0.12 | PQCF minus the paper's printed parts, in units of α/π.
+
+Soft and hard photons agree. The virtual part differs by the missing amount, to within 0.01. The term must read
+
+@code
+printed:    4 (4 - Q1 + Q1^2) zeta(2)
+correct:    4 (2 - Q1)^2 zeta(2)  =  4 (4 - 4 Q1 + Q1^2) zeta(2)
+neutrinos:  4 (2 + Q1)^2 zeta(2)
+
+The correct term is that for neutrinos with the other sign of the charge, as it should be: exchanging particles and antiparticles does this. A lost factor 4 is the likely reason. The paper's final formula does not have the error. Only someone who programs the separate parts would be affected.
+
+## The logarithms of the muon mass
+
+A muon that emits photons along its direction loses energy. The paper derives the leading effects from a splitting function. The integrals are of a known type [@hep-ph/0304063, @hep-ph/0205172]. The first order agrees with the logarithm in the complete result, for both processes. For the second order we evaluated the convolution numerically:
+
+@md comparison/sanc/results/nu_dis.md | ## Leading logarithms | * | * | 0.06,0.13,0.13,0.13,0.13,0.15 | Coefficient of (αL/2π)², L = ln(s/m²), relative to the lowest order.
+
+For neutrinos all digits agree. For antineutrinos the paper's formula lacks a term. In its square bracket this must be added:
+
+@code
+- 4 (1 - y)^2 ln(y) ln(1 - y)
+
+At 80 GeV this changes the cross section by 0.01 % at most, much less than the paper's estimate of uncertainties.
+
+## The logarithms of the quark mass
+
+A photon emitted along the incoming quark leaves a logarithm of its mass, which belongs to the parton distributions [@hep-ph/9412286, @hep-ph/0403200]. The paper subtracts it in the MS-bar scheme. Its integral, −(4/3) ln(Q²/m²) − 17/9 in units of Q₁² α/2π, is right, and the logarithm is the one in all four sums.
+
+## The couplings of the neutral current
+
+@md comparison/sanc/results/nu_dis.md | ## ρ and κ | * | * | 0.08,0.1,0.13,0.12,0.13,0.12 | The form factors at three momentum transfers. PQCF: from diagrams, with the correction to each coupling linearised.
+
+At 2 GeV² the results agree to 0.0001. At 50 GeV² the difference reaches 0.0003 for ρ; there the paper's omission of terms with Q²/M_W² begins to matter. ρ and κ need three remarks for a reader who wants to use the formulas:
+
+- The formulas give the corrections without a common factor. The form factors are 1 + α/(4π sin²θ) times the printed expressions.
+- The symbol c with index f is described as the colour factor. In the terms of ρ and κ with sin²θ it must be the charge of the quark. Only then is the combination that of the boxes with two Z bosons, 2I(g_L² + g_R²). In the sum over fermions the same symbol is the colour factor.
+- The lepton in the term B_f is the muon, the partner of the neutrino.
+
+# The figures
+
+@md comparison/sanc/results/nu_dis.md | ## Figure 2 | * | * | 0.1,0.1,0.1,0.1,0.1,0.1,0.1 | Complete correction to ν d → μ u for a neutrino of 80 GeV, in per cent. Published: read from the figure's file.
+
+@md comparison/sanc/results/nu_dis.md | ## Figure 1 | * | * | 0.1,0.1,0.1,0.1,0.1,0.1,0.1 | Complete correction to ν u → ν u for a neutrino of 80 GeV, in per cent.
+
+PQCF's columns use the formulas above with the parameters of [@hep-ph/0310364], to which the paper refers. All 36 points agree within 0.03 %. This fixes a detail that the paper does not state. The coupling α of the corrections is the one from the Fermi constant, 1/132.5. With 1/137 the curves would be lower by 3 % of their values, which can be seen in the figure's data.
+
+# The input scheme
+
+Table 1 gives the corrections for two schemes: with the Fermi constant and with α(0) as input. The relative corrections must differ by 2Δr, where Δr is the correction to the decay of the muon.
+
+@md comparison/sanc/results/nu_dis.md | ## Corrections of the cross | * | * | 0.35,0.17,0.17 | Relative correction in the α(0) scheme minus that with the Fermi constant.
+
+PQCF's Δr agrees with the independent paper [@hep-ph/0310364]. The table of [@hep-ph/0407203] has a shift of the same size with the opposite sign. With α(0) as input the lowest order is too low, so the correction must be larger, not smaller. We cannot tell whether this is an error of the table or another definition that the paper does not explain. The ratio of the two cross sections, and with it the mixing angle, is hardly changed: the shift is common to both.
+
+@md comparison/sanc/results/nu_dis.md | ## Table 1 | * | * | 0.18,0.12,0.09,0.11,0.09,0.11,0.09 | The table's ratio and its shifts of the mixing angle, calculated from its other columns.
+
+The columns of the table fit together within one or two units of the last digit.
+
+# How the calculation is checked
+
+- The ultraviolet poles cancel, for the charged current, for the photonic corrections of the neutral current, and for the left- and the right-handed coupling separately.
+- The result does not depend on the photon's mass or on the cut between soft and hard photons; a test changes both.
+- The constants of the boxes with two heavy bosons, 4 and −1, were compared with the complete box diagrams of W and Z at low energy, which give 4.01 and −1.00.
+- The convolution reproduces the known first order to nine digits.
+- Lean 4, a proof assistant [@1910.09336], checks the algebra: the sums of the constants for neutrinos and antineutrinos, that the printed parts contradict the printed sum for every charged quark, the logarithm, the constant of the subtraction, and the combination of couplings in ρ [@lean]. It does not certify the diagrams, the integrals or the numbers in the tables.
+
+# Limitations
+
+- This is a comparison of numbers and formulas. Agreement shows that two calculations made separately give the same result for the same input; it does not show that the input or the model describes nature.
+- The differences raised here have not yet been discussed with the authors.
+- The text was written by an AI system from the calculations and has not been reviewed by a specialist.
+- The numbers in brackets are statistical errors of the photon loop, from eight shifted copies of the lattice.
+- The corrections are for free quarks. There is no prediction here for an experiment, which also needs parton distributions, cuts and the detector's treatment of photons. The second group found that this treatment changes the result noticeably [@hep-ph/0310364].
+
+# How to reproduce the results
+
+## What you need
+
+A Linux machine with git, Erlang/OTP 27, rebar3 and Rust (cargo). Rust is required here: rebar3 compile builds PQCF's library with it, and both the diagrams and the photon loop use this library. If cargo is missing, a warning is printed and the commands below stop with the error nif_not_loaded. No SANC program is needed.
+
+@code
+git clone https://github.com/quanterall/pqcf.git
+cd pqcf
+git checkout cc3b622
+rebar3 compile
+
+All further commands are run in this folder. Without the checkout the newest version is used, which should give the same numbers.
+
+## Input parameters
+
+@inline 0.4,0.4 | Physical input, used for the couplings, the figures and Δr; from hep-ph/0310364.
+quantity | value
+W, Z and Higgs boson | 80.423, 91.1876 and 115 GeV
+Fermi constant | 1.16639 · 10⁻⁵ GeV⁻²
+fine structure constant α(0) | 1/137.03599976
+top, bottom, charm and strange quark | 174.3, 4.3, 1.2 and 0.15 GeV
+up and down quark | 0.066 GeV
+leptons | 0.510998902 MeV, 0.105658357 and 1.77699 GeV
+nucleon mass, neutrino energy | 0.938271998 GeV, 80 GeV
+
+@inline 0.4,0.4 | Numerical parameters of the calculation from diagrams.
+quantity | value
+s | 0.001 of the W mass squared
+mass of quarks and muon | 10⁻⁴ of the W mass
+photon mass squared | 10⁻¹⁹ of the W mass squared
+cut | mass squared of quark and photon above m²(1 + 10⁻⁴)
+points of the photon loop | 400,000 for each of 8 copies (2 million at y = 0.9 in table 2)
+
+## The commands
+
+**All tables**
+
+@code
+escript comparison/sanc/nu_dis.escript
+
+This takes about two minutes with Rust on 20 processors. The same command gives the same digits. The output is stored in comparison/sanc/results/nu_dis.md.
+
+**One part**
+
+@code
+escript comparison/sanc/nu_dis.escript sums
+
+The parts are photons, powers, sums, logs, couplings, figures and scheme. A second argument multiplies the number of points of the photon loop.
+
+## The misprint in one command
+
+The antineutrino process at y = 0.4 for a u quark, from diagrams and from the formulas:
+
+@code
+erl -noshell -pa _build/default/lib/pq/ebin -eval '
+  Par = #{y => 0.4, q => 2/3},
+  #{total := T, error := E, par := P} =
+      pq_nu_dis:diagrams({cc, antinu}, Par, #{points => 1000000}),
+  {V, S, H} = pq_nu_dis:parts({cc, antinu}, P),
+  io:format("diagrams and photons ~.2f, error ~.2f~n", [T, E]),
+  io:format("formulas, sum of the parts ~.2f~n", [V + S + H]),
+  io:format("with the printed virtual part ~.2f~n",
+            [V + S + H + pq_nu_dis:misprint(2/3)]),
+  halt().'
+
+This prints:
+
+@code
+diagrams and photons 17.70, error 0.00
+formulas, sum of the parts 17.69
+with the printed virtual part 20.98
+
+The first argument is {cc, nu}, {cc, antinu}, {nc, nu} or {nc, antinu}. Further options in the last argument are s, mass, cut, la (the photon's mass squared), copies and seed. pq_nu_dis:closed/3 is the paper's sum, pq_nu_dis:percent/3 the complete correction as in the figures.
+
+## The Lean 4 certificates
+
+This part needs Docker, about 12 GB of disk and 16 GB of memory; the image takes 15 to 30 minutes to build the first time.
+
+@code
+git clone https://github.com/quanterall/erlang-lean4.git ../erlang-lean4
+docker build -t lean-check ../erlang-lean4/docker
+LEAN_CHECK_SRC=../erlang-lean4 sh examples/lean/certify_all.sh \
+    nu_dis.lean
+
+Every theorem must be reported as valid, and the last line must be "summary: 1 of 1 certificates valid".
+
+The script, the published values and the stored output are in the folder comparison/sanc [@sanc].
+
+# Conclusion
+
+The paper's final formulas can be used as they are. Two intermediate formulas need a correction: the ζ(2) term of the virtual part for antineutrinos, and the second-order logarithm for antineutrinos. The row of table 1 for the α(0) scheme should be checked by the authors. All corrections found here are given explicitly, so that they can be verified by hand.

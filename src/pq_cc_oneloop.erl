@@ -12,12 +12,13 @@
 %% The boxes: both chains are left-handed, and a Fierz transformation of the lowest order's conjugate leaves one trace; its part with
 %% gamma_5 has only three independent momenta and drops out.
 -module(pq_cc_oneloop).
--export([top_vertex/3, light_vertex/3, field/5, w_field/2, by_virtuality/3, photon_boxes/3, z_boxes/3]).
+-export([top_vertex/3, light_vertex/3, field/5, w_field/2, by_virtuality/3, two_light_pairs/2, light_triangles/3, photon_boxes/3, z_boxes/3]).
 
 -type pair() :: {float(), float()}.
 -type num() :: number() | {integer(), pos_integer()}.
 %% t: mt^2; qu, qd: the charges of the light pair; la: photon mass^2; mb, ml: regulating masses^2 of the b quark and the light fermions
--type par() :: #{t := num(), qu := number(), qd := number(), la := num(), mb := num(), ml := num(), model := pq_ew:model()}.
+%% qt, qb: the charges of the first line in the boxes, those of top and bottom if left out
+-type par() :: #{qt => number(), qb => number(), t := num(), qu := number(), qd := number(), la := num(), mb := num(), ml := num(), model := pq_ew:model()}.
 -export_type([par/0]).
 
 -define(QT, (2 / 3)).
@@ -35,6 +36,13 @@ by_virtuality(S, #{t := T, qu := Qu, qd := Qd, la := La, mb := Mb, ml := Ml, mod
     % the fields of the W cancel between propagator and vertices
     W = scale(-1 / (S0 - 1), sub(pq_ew:self_energy(ww, S0, Mo), pq_ew:self_energy(ww, 1.0, Mo))),
     scale(2, sum([F1, scale(R, F2), light_vertex(S, Par, all), scale(2, Ze), scale(-2, Ds), Z, W])).
+
+%% the same for a first line without a heavy quark, of charges qt and qb, and mass^2 ml like the second
+-spec two_light_pairs(num(), par()) -> pair().
+two_light_pairs(S, #{qt := Qt, qb := Qb, qu := Qu, qd := Qd, la := La, ml := Ml, model := Mo} = Par) ->
+    S0 = fl(S), #{ze := Ze, s := Ds} = pq_ew:counterterms(Mo), Z = sum([scale(0.5, field(Ml, Q, I, 0, {La, Mo})) || {Q, I} <- [{Qt, 0.5}, {Qb, -0.5}, {Qu, 0.5}, {Qd, -0.5}]]),
+    W = scale(-1 / (S0 - 1), sub(pq_ew:self_energy(ww, S0, Mo), pq_ew:self_energy(ww, 1.0, Mo))),
+    scale(2, sum([light_vertex(S, Par#{qu := Qt, qd := Qb}, all), light_vertex(S, Par, all), scale(2, Ze), scale(-2, Ds), Z, W])).
 
 %%% Vertices
 
@@ -68,6 +76,13 @@ light_vertex(S, #{qu := Qu, qd := Qd, la := La, ml := Ml, model := #{sw := Sw, c
     D = fun(M, K = {_, _, Mk}) -> V(K, c, {Mk, 1, M}, [{1, F, [{idx, be}, {vec, k}, {idx, al}]} || F <- three(lwc, wqc, qlc)]) end,
     sum([scale(X, F()) || {X, F} <- [{Gu * Gd, fun() -> A(Z, Zero) end}, {C / Sw * Gu, fun() -> B(Z, Zero) end}, {C / Sw * Gd, fun() -> D(Z, Zero) end},
                                      {Qu * Qd, fun() -> A(La, Ph) end}, {Qu, fun() -> B(La, Ph) end}, {Qd, fun() -> D(La, Ph) end}], X /= 0]).
+
+%% a boson of mass^2 M in the loop: the external boson at the fermions, of mass^2 Ml outside and in the loop, and for massless ones at two such bosons
+-spec light_triangles(num(), num(), num()) -> {pair(), pair()}.
+light_triangles(S, M, Ml) ->
+    F = fun(Type, B, Ms, L) -> [{P, Q}] = integral(Type, {S, B, B}, Ms, [light], L), X = 2 * (2 * fl(B) - fl(S)), {-P / (2 * X), -(P + Q) / (2 * X)} end,
+    {F(a, Ml, {M, Ml, Ml}, [{1, [], [{idx, al}, {vec, kb}, {idx, mu}, {vec, kt}, {idx, al}]}]),
+     F(b, 0, {0, M, M}, [{1, Fs, [{idx, al}, {vec, k}, {idx, be}]} || Fs <- three(lwb, wqb, qlb)])}.
 
 %% three W's or two and a neutral boson, momenta L (index al), W (be), Q (mu) all incoming
 three(L, W, Q) -> [[{g, be, al}, {v, L, mu}], [{g, al, mu}, {v, W, be}], [{g, mu, be}, {v, Q, al}]].
@@ -112,13 +127,16 @@ momentum(P) ->
 
 %% at the virtuality S and U = (pt - pu)^2, relative to the lowest order, twice the real part
 -spec photon_boxes(num(), num(), par()) -> pair().
-photon_boxes(S, U, #{qu := Qu, qd := Qd, la := La, mb := Mb, ml := Ml, t := T}) ->
-    scale(2, sum([box(H, L, La, {Qh * Q, Qh * Q}, {S, U, T, Mb, Ml}) || {H, Qh} <- [{top, ?QT}, {bottom, ?QB}], {L, Q} <- [{up, Qu}, {down, Qd}], Q /= 0])).
+photon_boxes(S, U, #{qu := Qu, qd := Qd, la := La, mb := Mb, ml := Ml, t := T} = Par) ->
+    {Qt, Qb} = first(Par),
+    scale(2, sum([box(H, L, La, {Qh * Q, Qh * Q}, {S, U, T, Mb, Ml}) || {H, Qh} <- [{top, Qt}, {bottom, Qb}], {L, Q} <- [{up, Qu}, {down, Qd}], Q /= 0, Qh /= 0])).
 
 -spec z_boxes(num(), num(), par()) -> pair().
-z_boxes(S, U, #{qu := Qu, qd := Qd, t := T, model := #{sw := Sw, cw := C, z := Z}}) ->
+z_boxes(S, U, #{qu := Qu, qd := Qd, t := T, model := #{sw := Sw, cw := C, z := Z}} = Par) ->
+    {Qt, Qb} = first(Par),
     G = fun(Q, I) -> (I - Sw * Sw * Q) / (Sw * C) end,
-    scale(2, sum([box(H, L, Z, {Gh * Gl, Gr * Gl}, {S, U, T, 0, 0}) || {H, Gh, Gr} <- [{top, G(?QT, 0.5), -Sw / C * ?QT}, {bottom, G(?QB, -0.5), 0}], {L, Gl} <- [{up, G(Qu, 0.5)}, {down, G(Qd, -0.5)}]])).
+    scale(2, sum([box(H, L, Z, {Gh * Gl, Gr * Gl}, {S, U, T, 0, 0}) || {H, Gh, Gr} <- [{top, G(Qt, 0.5), -Sw / C * Qt}, {bottom, G(Qb, -0.5), 0}], {L, Gl} <- [{up, G(Qu, 0.5)}, {down, G(Qd, -0.5)}]])).
+first(Par) -> {maps:get(qt, Par, ?QT), maps:get(qb, Par, ?QB)}.
 
 %% a boson of mass^2 V between the heavy line H and the light line L, next to the W; couplings of the left- and right-handed top quark
 box(H, L, V, {Cl, Cr}, {S, U, T, B, Ml}) ->

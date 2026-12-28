@@ -1,0 +1,423 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[utf8]{inputenc}\usepackage[T1]{fontenc}\usepackage{lmodern}\usepackage{mathptmx}\usepackage{textcomp}\makeatletter\begingroup\catcode39=13 \gdef\straight{\catcode39=13 \def'{\textquotesingle}}\endgroup\g@addto@macro\@noligs{\straight}\makeatother\usepackage[margin=2.2cm]{geometry}
+\usepackage{amsmath,amssymb,booktabs,longtable,array,xcolor}\usepackage[font=small,labelfont=bf]{caption}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\setlength{\emergencystretch}{3em}
+\title{\textbf{Radiative corrections to neutrino deep inelastic scattering recalculated: the formulas of arXiv:hep-ph/0407203}}
+\author{Quanterall}
+\date{2026-12-28\\ \small Preprint. Calculated with PQCF; the text was written by an AI system from the calculations and is not yet reviewed by a specialist}
+\begin{document}\maketitle
+\begin{abstract}
+The paper \cite{p1} gives closed formulas for the one-loop electroweak corrections to neutrino scattering on quarks, made for the NOMAD experiment with the SANC system. We check all of them. Its four final formulas are right: PQCF finds the same numbers from diagrams and simulated photons, without using the formulas. Two intermediate results are misprinted. The virtual correction for antineutrinos must contain 4(2 \ensuremath{-} Q)²\ensuremath{\zeta}(2), not 4(4 \ensuremath{-} Q + Q²)\ensuremath{\zeta}(2), as the printed parts otherwise do not add up to the printed sum. The second-order logarithm for antineutrinos lacks a term of at most 0.01 \% of the cross section. The couplings of the neutral current agree to 0.0001 at low momentum transfer, and both figures are reproduced to about 0.03 \%. In table 1 the change to another input scheme has the opposite sign to that in an independent paper and in PQCF. The table's absolute values need parton distributions that we did not have, and are not checked.
+\end{abstract}
+\noindent\textbf{Keywords:} neutrino, deep inelastic scattering, electroweak corrections, leading logarithms, weak mixing angle, NuTeV, SANC, PQCF, Lean 4, reproduction
+
+\section{Introduction}
+Neutrinos that scatter on quarks measure the weak mixing angle, from the ratio of events without and with a muon. The NuTeV experiment found a value that differs from other measurements \cite{p2}. This made the radiative corrections important, which reach several per cent.
+
+
+The paper \cite{p1} calculates them in the SANC system \cite{p3,p4}. It gives short analytical results that an experiment can use directly. They follow an older unpublished work by one of the authors. A second group had recalculated the corrections shortly before \cite{p5,p6}.
+
+
+Closed formulas can be checked much more sharply than tables. Here they are compared with each other, with numerical convolutions, and with a calculation that starts from Feynman diagrams.
+
+
+\section{What is compared}
+\begin{itemize}
+\item \textbf{Compared}: the virtual, soft and hard parts and the sums for all four processes, with a charged current (a muon in the final state) or a neutral one, for neutrinos and antineutrinos; the first and second-order logarithms of the muon mass; the subtraction in the MS-bar scheme; the form factors \ensuremath{\rho} and \ensuremath{\kappa}; the curves of both figures; and the scheme dependence in table 1.
+\item \textbf{Not compared}: the absolute values of table 1. They need the parton distributions CTEQ4L \cite{p7}, which we did not have. We only check that the table's columns fit together, and compare the change between two of its rows.
+\item \textbf{Not compared}: table 2 with its estimates of uncertainties, and the comparison with an earlier paper for which no numbers are printed.
+\end{itemize}
+
+\section{Method}
+\textbf{Diagrams}: vertices, self-energies, and boxes with a photon or a Z between the two fermion lines are calculated in the on-shell scheme \cite{p8}. They are the routines used for the reports on \cite{p9} and \cite{p10}, now for two pairs of light fermions with any charges. The Fermi constant enters by subtracting 2\ensuremath{\Delta}r.
+
+
+\textbf{Photons}: soft photons are integrated in the rest frame of the final quark. Hard photons come from the complete amplitude with all masses, summed over a lattice of points in Rust. The variable y is held fixed. It is defined by the hadrons together with the photon, as in the paper.
+
+
+\textbf{Kinematics}: the paper leaves out terms of order \ensuremath{\alpha}Q²/M\_W² and all powers of quark masses. PQCF's calculation is therefore made at a low energy, s = 0.001 M\_W², with equal masses of 10\ensuremath{^{-}}\ensuremath{^{4}} M\_W for all charged particles.
+
+
+\textbf{Neutral current}: photon and Z self-energies, their mixing, the vertices of neutrino and quark, the coupling of a photon to a neutrino by a loop, and boxes with two W or two Z bosons.
+
+
+\section{Results}
+\subsection{The sums are right}
+{\small\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.200\textwidth}>{\raggedright\arraybackslash}p{0.080\textwidth}>{\raggedright\arraybackslash}p{0.060\textwidth}>{\raggedright\arraybackslash}p{0.120\textwidth}>{\raggedright\arraybackslash}p{0.120\textwidth}>{\raggedright\arraybackslash}p{0.120\textwidth}@{}}
+\caption{Correction of the charged current for equal masses, in units of \ensuremath{\alpha}/\ensuremath{\pi}, against the paper's equations for the sum.}\\\toprule
+\textbf{} & \textbf{Q\ensuremath{_{1}}} & \textbf{y} & \textbf{PQCF} & \textbf{paper} & \textbf{difference} \\\midrule
+\endfirsthead\toprule
+\textbf{} & \textbf{Q\ensuremath{_{1}}} & \textbf{y} & \textbf{PQCF} & \textbf{paper} & \textbf{difference} \\\midrule
+\endhead\bottomrule\endfoot
+{}\ensuremath{\nu} d \ensuremath{\rightarrow} \ensuremath{\mu}\ensuremath{^{-}} u & \ensuremath{-}1/3 & 0.1 & \ensuremath{-}7.872 & \ensuremath{-}7.873 & 0.001 \\
+{}\ensuremath{\nu} d \ensuremath{\rightarrow} \ensuremath{\mu}\ensuremath{^{-}} u & \ensuremath{-}1/3 & 0.3 & 4.925 & 4.925 & 0.000 \\
+{}\ensuremath{\nu} d \ensuremath{\rightarrow} \ensuremath{\mu}\ensuremath{^{-}} u & \ensuremath{-}1/3 & 0.5 & 10.948 & 10.949 & \ensuremath{-}0.001 \\
+{}\ensuremath{\nu} d \ensuremath{\rightarrow} \ensuremath{\mu}\ensuremath{^{-}} u & \ensuremath{-}1/3 & 0.7 & 15.667 & 15.668 & \ensuremath{-}0.001 \\
+{}\ensuremath{\nu} d \ensuremath{\rightarrow} \ensuremath{\mu}\ensuremath{^{-}} u & \ensuremath{-}1/3 & 0.9 & 21.366 & 21.360 & 0.005 \\
+{}anti-\ensuremath{\nu} u \ensuremath{\rightarrow} \ensuremath{\mu}\ensuremath{^{+}} d & 2/3 & 0.1 & \ensuremath{-}8.516 & \ensuremath{-}8.514 & \ensuremath{-}0.002 \\
+{}anti-\ensuremath{\nu} u \ensuremath{\rightarrow} \ensuremath{\mu}\ensuremath{^{+}} d & 2/3 & 0.3 & 10.284 & 10.283 & 0.001 \\
+{}anti-\ensuremath{\nu} u \ensuremath{\rightarrow} \ensuremath{\mu}\ensuremath{^{+}} d & 2/3 & 0.5 & 25.929 & 25.921 & 0.008 \\
+{}anti-\ensuremath{\nu} u \ensuremath{\rightarrow} \ensuremath{\mu}\ensuremath{^{+}} d & 2/3 & 0.7 & 54.019 & 53.985 & 0.034 \\
+{}anti-\ensuremath{\nu} u \ensuremath{\rightarrow} \ensuremath{\mu}\ensuremath{^{+}} d & 2/3 & 0.9 & 252.122 & 251.786 & 0.336 \\
+{}\ensuremath{\nu} q \ensuremath{\rightarrow} \ensuremath{\mu}\ensuremath{^{-}} q' & 0 & 0.1 & \ensuremath{-}2.062 & \ensuremath{-}2.060 & \ensuremath{-}0.002 \\
+{}\ensuremath{\nu} q \ensuremath{\rightarrow} \ensuremath{\mu}\ensuremath{^{-}} q' & 0 & 0.3 & 10.615 & 10.617 & \ensuremath{-}0.002 \\
+{}\ensuremath{\nu} q \ensuremath{\rightarrow} \ensuremath{\mu}\ensuremath{^{-}} q' & 0 & 0.5 & 16.495 & 16.499 & \ensuremath{-}0.004 \\
+{}\ensuremath{\nu} q \ensuremath{\rightarrow} \ensuremath{\mu}\ensuremath{^{-}} q' & 0 & 0.7 & 21.057 & 21.063 & \ensuremath{-}0.006 \\
+{}\ensuremath{\nu} q \ensuremath{\rightarrow} \ensuremath{\mu}\ensuremath{^{-}} q' & 0 & 0.9 & 26.562 & 26.571 & \ensuremath{-}0.009 \\
+{}anti-\ensuremath{\nu} q \ensuremath{\rightarrow} \ensuremath{\mu}\ensuremath{^{+}} q' & 0 & 0.1 & \ensuremath{-}11.910 & \ensuremath{-}11.903 & \ensuremath{-}0.007 \\
+{}anti-\ensuremath{\nu} q \ensuremath{\rightarrow} \ensuremath{\mu}\ensuremath{^{+}} q' & 0 & 0.3 & 6.826 & 6.830 & \ensuremath{-}0.003 \\
+{}anti-\ensuremath{\nu} q \ensuremath{\rightarrow} \ensuremath{\mu}\ensuremath{^{+}} q' & 0 & 0.5 & 22.499 & 22.493 & 0.005 \\
+{}anti-\ensuremath{\nu} q \ensuremath{\rightarrow} \ensuremath{\mu}\ensuremath{^{+}} q' & 0 & 0.7 & 51.551 & 51.516 & 0.035 \\
+{}anti-\ensuremath{\nu} q \ensuremath{\rightarrow} \ensuremath{\mu}\ensuremath{^{+}} q' & 0 & 0.9 & 264.863 & 264.496 & 0.368 \\
+\end{longtable}}
+One unit is 0.23 \%. Up to y = 0.5 the largest difference is 0.008, or 0.002 \% of the cross section. For antineutrinos the difference grows towards y = 1, where the lowest order has the small factor (1 \ensuremath{-} y)². Terms that the paper leaves out on purpose are then enlarged. At y = 0.9 we changed energy and mass to see this:
+
+{\small\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.150\textwidth}>{\raggedright\arraybackslash}p{0.150\textwidth}>{\raggedright\arraybackslash}p{0.250\textwidth}@{}}
+\caption{Antineutrinos at y = 0.9, in units of \ensuremath{\alpha}/\ensuremath{\pi}.}\\\toprule
+\textbf{s / M\_W²} & \textbf{m² / s} & \textbf{PQCF minus paper} \\\midrule
+\endfirsthead\toprule
+\textbf{s / M\_W²} & \textbf{m² / s} & \textbf{PQCF minus paper} \\\midrule
+\endhead\bottomrule\endfoot
+{}0.003 & 3 · 10\ensuremath{^{-}}\ensuremath{^{6}} & 0.847(61) \\
+{}0.001 & 10\ensuremath{^{-}}\ensuremath{^{5}} & 0.299(49) \\
+{}0.001 & 10\ensuremath{^{-}}\ensuremath{^{4}} & 0.635(31) \\
+{}0.0002 & 10\ensuremath{^{-}}\ensuremath{^{5}} & 0.114(49) \\
+\end{longtable}}
+The difference grows with s and with the masses, and becomes small towards the limit that the formulas are made for. This is the behaviour expected of the omitted terms.
+
+{\small\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.200\textwidth}>{\raggedright\arraybackslash}p{0.080\textwidth}>{\raggedright\arraybackslash}p{0.150\textwidth}>{\raggedright\arraybackslash}p{0.150\textwidth}>{\raggedright\arraybackslash}p{0.150\textwidth}@{}}
+\caption{Photonic correction of the neutral current for one chirality of an up quark, in units of \ensuremath{\alpha}/\ensuremath{\pi}.}\\\toprule
+\textbf{quark} & \textbf{y} & \textbf{PQCF} & \textbf{paper} & \textbf{difference} \\\midrule
+\endfirsthead\toprule
+\textbf{quark} & \textbf{y} & \textbf{PQCF} & \textbf{paper} & \textbf{difference} \\\midrule
+\endhead\bottomrule\endfoot
+{}left-handed & 0.1 & \ensuremath{-}3.3352 & \ensuremath{-}3.3364 & 0.0012 \\
+{}left-handed & 0.5 & \ensuremath{-}3.8812 & \ensuremath{-}3.8829 & 0.0017 \\
+{}left-handed & 0.9 & \ensuremath{-}4.1170 & \ensuremath{-}4.1208 & 0.0037 \\
+{}right-handed & 0.1 & \ensuremath{-}3.2961 & \ensuremath{-}3.2973 & 0.0012 \\
+{}right-handed & 0.5 & \ensuremath{-}3.5895 & \ensuremath{-}3.5913 & 0.0018 \\
+{}right-handed & 0.9 & \ensuremath{-}0.7965 & \ensuremath{-}0.8025 & 0.0059 \\
+\end{longtable}}
+\subsection{A misprint in the virtual part for antineutrinos}
+
+The paper also prints virtual, soft and hard parts separately. Their sum must give the final formula.
+
+{\small\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.220\textwidth}>{\raggedright\arraybackslash}p{0.220\textwidth}>{\raggedright\arraybackslash}p{0.280\textwidth}@{}}
+\caption{Sum of the three printed parts minus the printed sum, in units of \ensuremath{\alpha}/\ensuremath{\pi}. Second column: with our correction for antineutrinos.}\\\toprule
+\textbf{} & \textbf{largest difference for 0 \ensuremath{<} y \ensuremath{<} 1, \ensuremath{-}1 \ensuremath{\leq} Q\ensuremath{_{1}} \ensuremath{\leq} 1} & \textbf{with the virtual part as printed} \\\midrule
+\endfirsthead\toprule
+\textbf{} & \textbf{largest difference for 0 \ensuremath{<} y \ensuremath{<} 1, \ensuremath{-}1 \ensuremath{\leq} Q\ensuremath{_{1}} \ensuremath{\leq} 1} & \textbf{with the virtual part as printed} \\\midrule
+\endhead\bottomrule\endfoot
+{}\ensuremath{\nu}, charged current & 3.4e-13 & the same \\
+{}anti-\ensuremath{\nu}, charged current & 3.4e-13 & 3 \ensuremath{\zeta}\ensuremath{_{2}} Q\ensuremath{_{1}} = \ensuremath{\pi}² Q\ensuremath{_{1}} / 2 \\
+{}\ensuremath{\nu}, neutral current & 1.4e-13 & the same \\
+{}anti-\ensuremath{\nu}, neutral current & 1.5e-13 & the same \\
+\end{longtable}}
+For antineutrinos the parts as printed are too large by 3\ensuremath{\zeta}(2)Q, where Q is the charge of the incoming quark and \ensuremath{\zeta}(2) = \ensuremath{\pi}²/6. For a u quark this is 3.29 units, or 0.76 \% of the cross section. The diagrams show which part is wrong:
+
+{\small\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.200\textwidth}>{\raggedright\arraybackslash}p{0.080\textwidth}>{\raggedright\arraybackslash}p{0.060\textwidth}>{\raggedright\arraybackslash}p{0.100\textwidth}>{\raggedright\arraybackslash}p{0.100\textwidth}>{\raggedright\arraybackslash}p{0.100\textwidth}>{\raggedright\arraybackslash}p{0.120\textwidth}@{}}
+\caption{PQCF minus the paper's printed parts, in units of \ensuremath{\alpha}/\ensuremath{\pi}.}\\\toprule
+\textbf{} & \textbf{Q\ensuremath{_{1}}} & \textbf{y} & \textbf{virtual} & \textbf{soft} & \textbf{hard} & \textbf{3 \ensuremath{\zeta}\ensuremath{_{2}} Q\ensuremath{_{1}}} \\\midrule
+\endfirsthead\toprule
+\textbf{} & \textbf{Q\ensuremath{_{1}}} & \textbf{y} & \textbf{virtual} & \textbf{soft} & \textbf{hard} & \textbf{3 \ensuremath{\zeta}\ensuremath{_{2}} Q\ensuremath{_{1}}} \\\midrule
+\endhead\bottomrule\endfoot
+{}\ensuremath{\nu} d \ensuremath{\rightarrow} \ensuremath{\mu}\ensuremath{^{-}} u & \ensuremath{-}1/3 & 0.1 & 0.000 & \ensuremath{-}0.000 & 0.000 & --- \\
+{}\ensuremath{\nu} d \ensuremath{\rightarrow} \ensuremath{\mu}\ensuremath{^{-}} u & \ensuremath{-}1/3 & 0.3 & \ensuremath{-}0.005 & 0.000 & 0.005 & --- \\
+{}\ensuremath{\nu} d \ensuremath{\rightarrow} \ensuremath{\mu}\ensuremath{^{-}} u & \ensuremath{-}1/3 & 0.5 & \ensuremath{-}0.008 & 0.000 & 0.007 & --- \\
+{}\ensuremath{\nu} d \ensuremath{\rightarrow} \ensuremath{\mu}\ensuremath{^{-}} u & \ensuremath{-}1/3 & 0.7 & \ensuremath{-}0.010 & 0.000 & 0.009 & --- \\
+{}\ensuremath{\nu} d \ensuremath{\rightarrow} \ensuremath{\mu}\ensuremath{^{-}} u & \ensuremath{-}1/3 & 0.9 & \ensuremath{-}0.004 & 0.001 & 0.008 & --- \\
+{}anti-\ensuremath{\nu} u \ensuremath{\rightarrow} \ensuremath{\mu}\ensuremath{^{+}} d & 2/3 & 0.1 & \ensuremath{-}3.292 & \ensuremath{-}0.000 & 0.001 & 3.290 \\
+{}anti-\ensuremath{\nu} u \ensuremath{\rightarrow} \ensuremath{\mu}\ensuremath{^{+}} d & 2/3 & 0.3 & \ensuremath{-}3.297 & \ensuremath{-}0.000 & 0.008 & 3.290 \\
+{}anti-\ensuremath{\nu} u \ensuremath{\rightarrow} \ensuremath{\mu}\ensuremath{^{+}} d & 2/3 & 0.5 & \ensuremath{-}3.299 & 0.000 & 0.017 & 3.290 \\
+{}anti-\ensuremath{\nu} u \ensuremath{\rightarrow} \ensuremath{\mu}\ensuremath{^{+}} d & 2/3 & 0.7 & \ensuremath{-}3.299 & 0.000 & 0.042 & 3.290 \\
+{}anti-\ensuremath{\nu} u \ensuremath{\rightarrow} \ensuremath{\mu}\ensuremath{^{+}} d & 2/3 & 0.9 & \ensuremath{-}3.284 & 0.001 & 0.328 & 3.290 \\
+\end{longtable}}
+Soft and hard photons agree. The virtual part differs by the missing amount, to within 0.01. The term must read
+
+
+{\footnotesize\begin{verbatim}
+printed:    4 (4 - Q1 + Q1^2) zeta(2)
+correct:    4 (2 - Q1)^2 zeta(2)  =  4 (4 - 4 Q1 + Q1^2) zeta(2)
+neutrinos:  4 (2 + Q1)^2 zeta(2)
+\end{verbatim}}
+
+
+The correct term is that for neutrinos with the other sign of the charge, as it should be: exchanging particles and antiparticles does this. A lost factor 4 is the likely reason. The paper's final formula does not have the error. Only someone who programs the separate parts would be affected.
+
+
+\subsection{The logarithms of the muon mass}
+
+A muon that emits photons along its direction loses energy. The paper derives the leading effects from a splitting function. The integrals are of a known type \cite{p11,p12}. The first order agrees with the logarithm in the complete result, for both processes. For the second order we evaluated the convolution numerically:
+
+{\small\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.060\textwidth}>{\raggedright\arraybackslash}p{0.130\textwidth}>{\raggedright\arraybackslash}p{0.130\textwidth}>{\raggedright\arraybackslash}p{0.130\textwidth}>{\raggedright\arraybackslash}p{0.130\textwidth}>{\raggedright\arraybackslash}p{0.150\textwidth}@{}}
+\caption{Coefficient of (\ensuremath{\alpha}L/2\ensuremath{\pi})², L = ln(s/m²), relative to the lowest order.}\\\toprule
+\textbf{y} & \textbf{\ensuremath{\nu}} & \textbf{paper} & \textbf{anti-\ensuremath{\nu}} & \textbf{paper} & \textbf{\ensuremath{-}2 ln y ln(1\ensuremath{-}y)} \\\midrule
+\endfirsthead\toprule
+\textbf{y} & \textbf{\ensuremath{\nu}} & \textbf{paper} & \textbf{anti-\ensuremath{\nu}} & \textbf{paper} & \textbf{\ensuremath{-}2 ln y ln(1\ensuremath{-}y)} \\\midrule
+\endhead\bottomrule\endfoot
+{}0.1 & 0.670909 & 0.670909 & \ensuremath{-}1.342367 & \ensuremath{-}0.857163 & \ensuremath{-}0.485203 \\
+{}0.3 & \ensuremath{-}2.713262 & \ensuremath{-}2.713262 & \ensuremath{-}6.158647 & \ensuremath{-}5.299793 & \ensuremath{-}0.858854 \\
+{}0.5 & \ensuremath{-}2.462331 & \ensuremath{-}2.462331 & \ensuremath{-}5.260352 & \ensuremath{-}4.299446 & \ensuremath{-}0.960906 \\
+{}0.7 & \ensuremath{-}1.403598 & \ensuremath{-}1.403598 & 2.177806 & 3.036660 & \ensuremath{-}0.858854 \\
+{}0.9 & 0.965141 & 0.965141 & 98.863503 & 99.348706 & \ensuremath{-}0.485203 \\
+\end{longtable}}
+For neutrinos all digits agree. For antineutrinos the paper's formula lacks a term. In its square bracket this must be added:
+
+
+{\footnotesize\begin{verbatim}
+- 4 (1 - y)^2 ln(y) ln(1 - y)
+\end{verbatim}}
+
+
+At 80 GeV this changes the cross section by 0.01 \% at most, much less than the paper's estimate of uncertainties.
+
+
+\subsection{The logarithms of the quark mass}
+
+A photon emitted along the incoming quark leaves a logarithm of its mass, which belongs to the parton distributions \cite{p13,p14}. The paper subtracts it in the MS-bar scheme. Its integral, \ensuremath{-}(4/3) ln(Q²/m²) \ensuremath{-} 17/9 in units of Q\ensuremath{_{1}}² \ensuremath{\alpha}/2\ensuremath{\pi}, is right, and the logarithm is the one in all four sums.
+
+
+\subsection{The couplings of the neutral current}
+{\small\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.080\textwidth}>{\raggedright\arraybackslash}p{0.100\textwidth}>{\raggedright\arraybackslash}p{0.130\textwidth}>{\raggedright\arraybackslash}p{0.120\textwidth}>{\raggedright\arraybackslash}p{0.130\textwidth}>{\raggedright\arraybackslash}p{0.120\textwidth}@{}}
+\caption{The form factors at three momentum transfers. PQCF: from diagrams, with the correction to each coupling linearised.}\\\toprule
+\textbf{quark} & \textbf{Q², GeV²} & \textbf{\ensuremath{\rho} \ensuremath{-} 1, PQCF} & \textbf{paper} & \textbf{\ensuremath{\kappa} \ensuremath{-} 1, PQCF} & \textbf{paper} \\\midrule
+\endfirsthead\toprule
+\textbf{quark} & \textbf{Q², GeV²} & \textbf{\ensuremath{\rho} \ensuremath{-} 1, PQCF} & \textbf{paper} & \textbf{\ensuremath{\kappa} \ensuremath{-} 1, PQCF} & \textbf{paper} \\\midrule
+\endhead\bottomrule\endfoot
+{}u & 2 & 0.00307 & 0.00316 & 0.04568 & 0.04574 \\
+{}u & 10 & 0.00303 & 0.00316 & 0.04455 & 0.04460 \\
+{}u & 50 & 0.00289 & 0.00316 & 0.04271 & 0.04285 \\
+{}d & 2 & 0.01426 & 0.01435 & 0.03560 & 0.03566 \\
+{}d & 10 & 0.01424 & 0.01435 & 0.03447 & 0.03452 \\
+{}d & 50 & 0.01414 & 0.01435 & 0.03258 & 0.03277 \\
+\end{longtable}}
+At 2 GeV² the results agree to 0.0001. At 50 GeV² the difference reaches 0.0003 for \ensuremath{\rho}; there the paper's omission of terms with Q²/M\_W² begins to matter. \ensuremath{\rho} and \ensuremath{\kappa} need three remarks for a reader who wants to use the formulas:
+
+
+\begin{itemize}
+\item The formulas give the corrections without a common factor. The form factors are 1 + \ensuremath{\alpha}/(4\ensuremath{\pi} sin²\ensuremath{\theta}) times the printed expressions.
+\item The symbol c with index f is described as the colour factor. In the terms of \ensuremath{\rho} and \ensuremath{\kappa} with sin²\ensuremath{\theta} it must be the charge of the quark. Only then is the combination that of the boxes with two Z bosons, 2I(g\_L² + g\_R²). In the sum over fermions the same symbol is the colour factor.
+\item The lepton in the term B\_f is the muon, the partner of the neutrino.
+\end{itemize}
+
+\section{The figures}
+{\small\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.100\textwidth}>{\raggedright\arraybackslash}p{0.100\textwidth}>{\raggedright\arraybackslash}p{0.100\textwidth}>{\raggedright\arraybackslash}p{0.100\textwidth}>{\raggedright\arraybackslash}p{0.100\textwidth}>{\raggedright\arraybackslash}p{0.100\textwidth}>{\raggedright\arraybackslash}p{0.100\textwidth}@{}}
+\caption{Complete correction to \ensuremath{\nu} d \ensuremath{\rightarrow} \ensuremath{\mu} u for a neutrino of 80 GeV, in per cent. Published: read from the figure's file.}\\\toprule
+\textbf{y} & \textbf{x = 0.1} & \textbf{paper} & \textbf{x = 0.5} & \textbf{paper} & \textbf{x = 0.9} & \textbf{paper} \\\midrule
+\endfirsthead\toprule
+\textbf{y} & \textbf{x = 0.1} & \textbf{paper} & \textbf{x = 0.5} & \textbf{paper} & \textbf{x = 0.9} & \textbf{paper} \\\midrule
+\endhead\bottomrule\endfoot
+{}0.1594 & 0.54 & 0.52 & \ensuremath{-}0.27 & \ensuremath{-}0.29 & \ensuremath{-}0.57 & \ensuremath{-}0.59 \\
+{}0.2637 & 1.39 & 1.37 & 0.78 & 0.75 & 0.56 & 0.53 \\
+{}0.4715 & 2.37 & 2.35 & 2.00 & 1.99 & 1.87 & 1.86 \\
+{}0.6796 & 3.04 & 3.04 & 2.88 & 2.88 & 2.82 & 2.82 \\
+{}0.8876 & 3.72 & 3.73 & 3.83 & 3.85 & 3.87 & 3.90 \\
+{}0.9830 & 4.01 & 4.01 & 4.53 & 4.53 & 4.71 & 4.71 \\
+\end{longtable}}
+{\small\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.100\textwidth}>{\raggedright\arraybackslash}p{0.100\textwidth}>{\raggedright\arraybackslash}p{0.100\textwidth}>{\raggedright\arraybackslash}p{0.100\textwidth}>{\raggedright\arraybackslash}p{0.100\textwidth}>{\raggedright\arraybackslash}p{0.100\textwidth}>{\raggedright\arraybackslash}p{0.100\textwidth}@{}}
+\caption{Complete correction to \ensuremath{\nu} u \ensuremath{\rightarrow} \ensuremath{\nu} u for a neutrino of 80 GeV, in per cent.}\\\toprule
+\textbf{y} & \textbf{x = 0.1} & \textbf{paper} & \textbf{x = 0.5} & \textbf{paper} & \textbf{x = 0.9} & \textbf{paper} \\\midrule
+\endfirsthead\toprule
+\textbf{y} & \textbf{x = 0.1} & \textbf{paper} & \textbf{x = 0.5} & \textbf{paper} & \textbf{x = 0.9} & \textbf{paper} \\\midrule
+\endhead\bottomrule\endfoot
+{}0.1595 & \ensuremath{-}1.83 & \ensuremath{-}1.86 & \ensuremath{-}1.77 & \ensuremath{-}1.80 & \ensuremath{-}1.74 & \ensuremath{-}1.76 \\
+{}0.2636 & \ensuremath{-}2.14 & \ensuremath{-}2.17 & \ensuremath{-}2.05 & \ensuremath{-}2.08 & \ensuremath{-}2.01 & \ensuremath{-}2.04 \\
+{}0.4717 & \ensuremath{-}2.66 & \ensuremath{-}2.69 & \ensuremath{-}2.55 & \ensuremath{-}2.57 & \ensuremath{-}2.50 & \ensuremath{-}2.52 \\
+{}0.6796 & \ensuremath{-}3.04 & \ensuremath{-}3.06 & \ensuremath{-}2.90 & \ensuremath{-}2.92 & \ensuremath{-}2.84 & \ensuremath{-}2.85 \\
+{}0.8875 & \ensuremath{-}3.24 & \ensuremath{-}3.26 & \ensuremath{-}3.08 & \ensuremath{-}3.10 & \ensuremath{-}3.01 & \ensuremath{-}3.03 \\
+{}0.9830 & \ensuremath{-}3.26 & \ensuremath{-}3.29 & \ensuremath{-}3.10 & \ensuremath{-}3.12 & \ensuremath{-}3.03 & \ensuremath{-}3.05 \\
+\end{longtable}}
+PQCF's columns use the formulas above with the parameters of \cite{p5}, to which the paper refers. All 36 points agree within 0.03 \%. This fixes a detail that the paper does not state. The coupling \ensuremath{\alpha} of the corrections is the one from the Fermi constant, 1/132.5. With 1/137 the curves would be lower by 3 \% of their values, which can be seen in the figure's data.
+
+
+\section{The input scheme}
+Table 1 gives the corrections for two schemes: with the Fermi constant and with \ensuremath{\alpha}(0) as input. The relative corrections must differ by 2\ensuremath{\Delta}r, where \ensuremath{\Delta}r is the correction to the decay of the muon.
+
+{\small\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.350\textwidth}>{\raggedright\arraybackslash}p{0.170\textwidth}>{\raggedright\arraybackslash}p{0.170\textwidth}@{}}
+\caption{Relative correction in the \ensuremath{\alpha}(0) scheme minus that with the Fermi constant.}\\\toprule
+\textbf{} & \textbf{neutral current} & \textbf{charged current} \\\midrule
+\endfirsthead\toprule
+\textbf{} & \textbf{neutral current} & \textbf{charged current} \\\midrule
+\endhead\bottomrule\endfoot
+{}paper, table 1 & \ensuremath{-}0.0589 & \ensuremath{-}0.0606 \\
+{}hep-ph/0310364, table 1, the same cut & 0.0578 & 0.0570 \\
+{}PQCF, 2 \ensuremath{\Delta}r & 0.0579 & 0.0579 \\
+\end{longtable}}
+PQCF's \ensuremath{\Delta}r agrees with the independent paper \cite{p5}. The table of \cite{p1} has a shift of the same size with the opposite sign. With \ensuremath{\alpha}(0) as input the lowest order is too low, so the correction must be larger, not smaller. We cannot tell whether this is an error of the table or another definition that the paper does not explain. The ratio of the two cross sections, and with it the mixing angle, is hardly changed: the shift is common to both.
+
+{\small\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.180\textwidth}>{\raggedright\arraybackslash}p{0.120\textwidth}>{\raggedright\arraybackslash}p{0.090\textwidth}>{\raggedright\arraybackslash}p{0.110\textwidth}>{\raggedright\arraybackslash}p{0.090\textwidth}>{\raggedright\arraybackslash}p{0.110\textwidth}>{\raggedright\arraybackslash}p{0.090\textwidth}@{}}
+\caption{The table's ratio and its shifts of the mixing angle, calculated from its other columns.}\\\toprule
+\textbf{} & \textbf{R from the two corrections} & \textbf{paper} & \textbf{\ensuremath{\Delta} sin²\ensuremath{\theta} from R} & \textbf{paper} & \textbf{\ensuremath{\Delta}\ensuremath{^{-}} sin²\ensuremath{\theta} from R\ensuremath{^{-}}} & \textbf{paper} \\\midrule
+\endfirsthead\toprule
+\textbf{} & \textbf{R from the two corrections} & \textbf{paper} & \textbf{\ensuremath{\Delta} sin²\ensuremath{\theta} from R} & \textbf{paper} & \textbf{\ensuremath{\Delta}\ensuremath{^{-}} sin²\ensuremath{\theta} from R\ensuremath{^{-}}} & \textbf{paper} \\\midrule
+\endhead\bottomrule\endfoot
+{}(0,1), Fermi constant & 0.31006 & 0.31006 & \ensuremath{-}0.01130 & \ensuremath{-}0.01130 & \ensuremath{-}0.00737 & \ensuremath{-}0.00737 \\
+{}(1,1), Fermi constant & 0.31064 & 0.31063 & \ensuremath{-}0.01045 & \ensuremath{-}0.01044 & \ensuremath{-}0.00636 & \ensuremath{-}0.00636 \\
+{}(1,2), Fermi constant & 0.31067 & 0.31067 & \ensuremath{-}0.01039 & \ensuremath{-}0.01039 & \ensuremath{-}0.00635 & \ensuremath{-}0.00637 \\
+{}(1,2), \ensuremath{\alpha}(0) & 0.31080 & 0.31080 & \ensuremath{-}0.01020 & \ensuremath{-}0.01020 & \ensuremath{-}0.00622 & \ensuremath{-}0.00623 \\
+\end{longtable}}
+The columns of the table fit together within one or two units of the last digit.
+
+
+\section{How the calculation is checked}
+\begin{itemize}
+\item The ultraviolet poles cancel, for the charged current, for the photonic corrections of the neutral current, and for the left- and the right-handed coupling separately.
+\item The result does not depend on the photon's mass or on the cut between soft and hard photons; a test changes both.
+\item The constants of the boxes with two heavy bosons, 4 and \ensuremath{-}1, were compared with the complete box diagrams of W and Z at low energy, which give 4.01 and \ensuremath{-}1.00.
+\item The convolution reproduces the known first order to nine digits.
+\item Lean 4, a proof assistant \cite{p15}, checks the algebra: the sums of the constants for neutrinos and antineutrinos, that the printed parts contradict the printed sum for every charged quark, the logarithm, the constant of the subtraction, and the combination of couplings in \ensuremath{\rho} \cite{p16}. It does not certify the diagrams, the integrals or the numbers in the tables.
+\end{itemize}
+
+\section{Limitations}
+\begin{itemize}
+\item This is a comparison of numbers and formulas. Agreement shows that two calculations made separately give the same result for the same input; it does not show that the input or the model describes nature.
+\item The differences raised here have not yet been discussed with the authors.
+\item The text was written by an AI system from the calculations and has not been reviewed by a specialist.
+\item The numbers in brackets are statistical errors of the photon loop, from eight shifted copies of the lattice.
+\item The corrections are for free quarks. There is no prediction here for an experiment, which also needs parton distributions, cuts and the detector's treatment of photons. The second group found that this treatment changes the result noticeably \cite{p5}.
+\end{itemize}
+
+\section{How to reproduce the results}
+\subsection{What you need}
+
+A Linux machine with git, Erlang/OTP 27, rebar3 and Rust (cargo). Rust is required here: rebar3 compile builds PQCF's library with it, and both the diagrams and the photon loop use this library. If cargo is missing, a warning is printed and the commands below stop with the error nif\_not\_loaded. No SANC program is needed.
+
+
+{\footnotesize\begin{verbatim}
+git clone https://github.com/quanterall/pqcf.git
+cd pqcf
+git checkout cc3b622
+rebar3 compile
+\end{verbatim}}
+
+
+All further commands are run in this folder. Without the checkout the newest version is used, which should give the same numbers.
+
+
+\subsection{Input parameters}
+{\small\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.400\textwidth}>{\raggedright\arraybackslash}p{0.400\textwidth}@{}}
+\caption{Physical input, used for the couplings, the figures and \ensuremath{\Delta}r; from hep-ph/0310364.}\\\toprule
+\textbf{quantity} & \textbf{value} \\\midrule
+\endfirsthead\toprule
+\textbf{quantity} & \textbf{value} \\\midrule
+\endhead\bottomrule\endfoot
+{}W, Z and Higgs boson & 80.423, 91.1876 and 115 GeV \\
+{}Fermi constant & 1.16639 · 10\ensuremath{^{-}}\ensuremath{^{5}} GeV\ensuremath{^{-}}² \\
+{}fine structure constant \ensuremath{\alpha}(0) & 1/137.03599976 \\
+{}top, bottom, charm and strange quark & 174.3, 4.3, 1.2 and 0.15 GeV \\
+{}up and down quark & 0.066 GeV \\
+{}leptons & 0.510998902 MeV, 0.105658357 and 1.77699 GeV \\
+{}nucleon mass, neutrino energy & 0.938271998 GeV, 80 GeV \\
+\end{longtable}}
+{\small\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.400\textwidth}>{\raggedright\arraybackslash}p{0.400\textwidth}@{}}
+\caption{Numerical parameters of the calculation from diagrams.}\\\toprule
+\textbf{quantity} & \textbf{value} \\\midrule
+\endfirsthead\toprule
+\textbf{quantity} & \textbf{value} \\\midrule
+\endhead\bottomrule\endfoot
+{}s & 0.001 of the W mass squared \\
+{}mass of quarks and muon & 10\ensuremath{^{-}}\ensuremath{^{4}} of the W mass \\
+{}photon mass squared & 10\ensuremath{^{-}}¹\ensuremath{^{9}} of the W mass squared \\
+{}cut & mass squared of quark and photon above m²(1 + 10\ensuremath{^{-}}\ensuremath{^{4}}) \\
+{}points of the photon loop & 400,000 for each of 8 copies (2 million at y = 0.9 in table 2) \\
+\end{longtable}}
+\subsection{The commands}
+
+\textbf{All tables}
+
+
+{\footnotesize\begin{verbatim}
+escript comparison/sanc/nu_dis.escript
+\end{verbatim}}
+
+
+This takes about two minutes with Rust on 20 processors. The same command gives the same digits. The output is stored in comparison/sanc/results/nu\_dis.md.
+
+
+\textbf{One part}
+
+
+{\footnotesize\begin{verbatim}
+escript comparison/sanc/nu_dis.escript sums
+\end{verbatim}}
+
+
+The parts are photons, powers, sums, logs, couplings, figures and scheme. A second argument multiplies the number of points of the photon loop.
+
+
+\subsection{The misprint in one command}
+
+The antineutrino process at y = 0.4 for a u quark, from diagrams and from the formulas:
+
+
+{\footnotesize\begin{verbatim}
+erl -noshell -pa _build/default/lib/pq/ebin -eval '
+  Par = #{y => 0.4, q => 2/3},
+  #{total := T, error := E, par := P} =
+      pq_nu_dis:diagrams({cc, antinu}, Par, #{points => 1000000}),
+  {V, S, H} = pq_nu_dis:parts({cc, antinu}, P),
+  io:format("diagrams and photons ~.2f, error ~.2f~n", [T, E]),
+  io:format("formulas, sum of the parts ~.2f~n", [V + S + H]),
+  io:format("with the printed virtual part ~.2f~n",
+            [V + S + H + pq_nu_dis:misprint(2/3)]),
+  halt().'
+\end{verbatim}}
+
+
+This prints:
+
+
+{\footnotesize\begin{verbatim}
+diagrams and photons 17.70, error 0.00
+formulas, sum of the parts 17.69
+with the printed virtual part 20.98
+\end{verbatim}}
+
+
+The first argument is \{cc, nu\}, \{cc, antinu\}, \{nc, nu\} or \{nc, antinu\}. Further options in the last argument are s, mass, cut, la (the photon's mass squared), copies and seed. pq\_nu\_dis:closed/3 is the paper's sum, pq\_nu\_dis:percent/3 the complete correction as in the figures.
+
+
+\subsection{The Lean 4 certificates}
+
+This part needs Docker, about 12 GB of disk and 16 GB of memory; the image takes 15 to 30 minutes to build the first time.
+
+
+{\footnotesize\begin{verbatim}
+git clone https://github.com/quanterall/erlang-lean4.git ../erlang-lean4
+docker build -t lean-check ../erlang-lean4/docker
+LEAN_CHECK_SRC=../erlang-lean4 sh examples/lean/certify_all.sh \
+    nu_dis.lean
+\end{verbatim}}
+
+
+Every theorem must be reported as valid, and the last line must be \textquotedbl{}summary: 1 of 1 certificates valid\textquotedbl{}.
+
+
+The script, the published values and the stored output are in the folder comparison/sanc \cite{p17}.
+
+
+\section{Conclusion}
+The paper's final formulas can be used as they are. Two intermediate formulas need a correction: the \ensuremath{\zeta}(2) term of the virtual part for antineutrinos, and the second-order logarithm for antineutrinos. The row of table 1 for the \ensuremath{\alpha}(0) scheme should be checked by the authors. All corrections found here are given explicitly, so that they can be verified by hand.
+
+
+\begin{thebibliography}{99}\small
+\bibitem{p1} A. B. Arbuzov, D. Y. Bardin, L. V. Kalinovskaya. Radiative Corrections to Neutrino Deep Inelastic Scattering Revisited. JHEP 0506, 078 (2005). \href{https://arxiv.org/abs/hep-ph/0407203}{arXiv:hep-ph/0407203}.
+\bibitem{p2} NuTeV Collaboration, G. P. Zeller, K. S. McFarland and others. A Precise Determination of Electroweak Parameters in Neutrino-Nucleon Scattering. Phys.Rev.Lett.88:091802,2002; Erratum-ibid.90:239902,2003 (2001). \href{https://arxiv.org/abs/hep-ex/0110059}{arXiv:hep-ex/0110059}.
+\bibitem{p3} A. Andonov, D. Bardin, S. Bondarenko and others. Project SANC (former CalcPHEP): Support of Analytic and Numeric calculations for experiments at Colliders. (2002). \href{https://arxiv.org/abs/hep-ph/0209297}{arXiv:hep-ph/0209297}.
+\bibitem{p4} A. Andonov, A. Arbuzov, D. Bardin and others. SANCscope -- v.1.00. Comput.Phys.Commun.174:481-517 (2006); Erratum-ibid.177:623-624,2007. \href{https://arxiv.org/abs/hep-ph/0411186}{arXiv:hep-ph/0411186}.
+\bibitem{p5} K. P. O. Diener, S. Dittmaier, W. Hollik. Electroweak radiative corrections to deep-inelastic neutrino scattering - implications for NuTeV ?. Phys.Rev. D69 (2004) 073005 (2003). \href{https://arxiv.org/abs/hep-ph/0310364}{arXiv:hep-ph/0310364}.
+\bibitem{p6} K. P. O. Diener. New Predictions for Electroweak O(\ensuremath{\alpha}) Corrections to Neutrino--Nucleon Scattering. Eur.Phys.J.C33:s662-s664,2004 (2003). \href{https://arxiv.org/abs/hep-ph/0311122}{arXiv:hep-ph/0311122}.
+\bibitem{p7} H. L. Lai, J. Huston, S. Kuhlmann and others. Improved Parton Distributions from Global Analysis of Recent Deep Inelastic Scattering and Inclusive Jet Data. Phys.Rev.D55:1280-1296,1997 (1996). \href{https://arxiv.org/abs/hep-ph/9606399}{arXiv:hep-ph/9606399}.
+\bibitem{p8} A. Denner. Techniques for the calculation of electroweak radiative corrections at the one-loop level and results for W-physics at LEP200. Fortschr. Phys. 41, 307 (1993). \href{https://arxiv.org/abs/0709.1075}{arXiv:0709.1075}.
+\bibitem{p9} D. Bardin, S. Bondarenko, P. Christova, L. Kalinovskaya, V. Kolesnikov, W. von Schlippe. SANCnews: top decays in QCD and EW sectors. Phys. Part. Nucl. Lett. 7, 72 (2010). \href{https://arxiv.org/abs/0903.1533}{arXiv:0903.1533}.
+\bibitem{p10} D. Bardin, S. Bondarenko, L. Kalinovskaya, V. Kolesnikov, W. von Schlippe. Electroweak Radiative Corrections to Single-top Production. Eur. Phys. J. C 71, 1533 (2011). \href{https://arxiv.org/abs/1008.1859}{arXiv:1008.1859}.
+\bibitem{p11} A. B. Arbuzov. Tables of convolution integrals. (2003). \href{https://arxiv.org/abs/hep-ph/0304063}{arXiv:hep-ph/0304063}.
+\bibitem{p12} A. Arbuzov, K. Melnikov. O(\ensuremath{\alpha}² ln(m\_\ensuremath{\mu}/m\_e)) Corrections to Electron Energy Spectrum in Muon Decay. Phys.Rev.D66:093003,2002 (2002). \href{https://arxiv.org/abs/hep-ph/0205172}{arXiv:hep-ph/0205172}.
+\bibitem{p13} H. Spiesberger. QED Radiative Corrections for Parton Distributions. Phys.Rev.D52:4936-4940,1995 (1994). \href{https://arxiv.org/abs/hep-ph/9412286}{arXiv:hep-ph/9412286}.
+\bibitem{p14} M. Roth, S. Weinzierl. QED corrections to the evolution of parton distributions. Phys.Lett.B590:190-198,2004 (2004). \href{https://arxiv.org/abs/hep-ph/0403200}{arXiv:hep-ph/0403200}.
+\bibitem{p15} The mathlib Community. The Lean mathematical library. arXiv preprint (2019). \href{https://arxiv.org/abs/1910.09336}{arXiv:1910.09336}.
+\bibitem{p16} Quanterall. The Lean 4 certificates of PQCF, with what each one covers. \href{https://github.com/quanterall/pqcf/blob/main/examples/lean/certificates/MANIFEST.md}{certificates/MANIFEST.md}.
+\bibitem{p17} Quanterall. PQCF's comparison with further SANC papers: scripts, published values and output. \href{https://github.com/quanterall/pqcf/blob/main/comparison/sanc/README.md}{comparison/sanc}.
+\end{thebibliography}
+\end{document}
