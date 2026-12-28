@@ -1,0 +1,198 @@
+title: W production at the LHC with electroweak corrections: the results of SANC and WINHAC recalculated
+date: 2026-12-29
+source: 0806.3822
+keywords: W boson, Drell-Yan process, electroweak corrections, SANC, WINHAC, QED radiation, parton densities, PQCF, Lean 4, reproduction
+abstract: The paper [@0806.3822] compares two programs, SANC and WINHAC, for the production of a W boson that decays to a lepton and a neutrino, in proton-proton collisions at 14 TeV with the complete first-order electroweak correction. We calculate its two tables and twelve of its curves with a third program. The cross section at the lowest order agrees within the error of 0.02 pb out of 5419 pb, provided that the parton densities are interpolated as they were at the time; with the interpolation of the present LHAPDF library it is 2 pb larger. The complete correction is 3.749 per cent for muons and 1.968 per cent for electrons in the α(0) scheme; SANC has 3.741 and 1.952, WINHAC 3.745 and 1.966. The part with photons agrees with SANC within 0.002 percentage points. The remaining difference is in the purely weak part, where we find 5.737 per cent and the paper 5.722 to 5.729. We have not found the cause of this difference of 0.008 to 0.015 percentage points. One formula of the paper has a wrong charge in print: with it, the result would depend on the energy that separates soft from hard photons.
+
+# Introduction
+
+The decay of W bosons to a lepton and a neutrino is used to measure the mass of the W boson. The precision needed requires electroweak corrections, first of all photons from the lepton. WINHAC [@hep-ph/0302065] is an event generator with several photons, which was compared before with the program HORACE [@hep-ph/0402235]. SANC [@hep-ph/0411186, @hep-ph/0506110, @0711.0625] calculates the complete first order. In the paper [@0806.3822] the weak corrections of SANC are built into WINHAC, and both programs are compared for the same input.
+
+Two programs that share a part of their code cannot test this part. The weak corrections in WINHAC are those of SANC. A calculation with separate loop diagrams is a test of both.
+
+# What is compared
+
+- **Compared**: for p p → W⁺ → l⁺ν with electrons and muons, in the α(0) scheme and in the Gμ scheme: the cross section at the lowest order with cuts, the complete electroweak correction, and the purely weak correction. Also the curves of SANC in the Gμ scheme for both corrections, over the transverse mass, the transverse momentum pT of the lepton and its pseudorapidity, 540 values in twelve curves. Also the row of the table with densities in the MS-bar scheme, as a difference.
+- **Not compared**: the curves at the lowest order, the curves in the α(0) scheme in detail (they differ from the others by a constant), the curves of WINHAC, and corrections beyond the first order.
+
+# Method
+
+## The scheme of the paper
+
+The incoming quarks radiate photons, too. This part depends on the quarks' masses and belongs to the parton densities. The paper subtracts it: the soft and virtual part with a formula, the hard photons by dividing the amplitude into a part before and a part after the W boson [@hep-ph/9606398]. What remains has no quark masses. The purely weak correction is defined as the complete virtual and soft correction minus three formulas for photons from the quarks, from the lepton, and for the interference.
+
+## The calculation
+
+- **Loop diagrams**: the one-loop diagrams for u anti-d → l⁺ν of PQCF, reduced to basic integrals with exact fractions, as in our earlier comparisons with SANC. The paper's formulas are subtracted at each energy and angle. The result is tabulated at 36 energies and 7 angles; between the nodes near the resonance it is exact within 0.0004 percentage points.
+- **Hard photons**: the complete amplitude with the lepton's mass, minus the square of the part in which the quarks radiate. For each photon the lowest order is subtracted at the same energy, and the rate of these photons is added from a one-dimensional integral. Large terms cancel before the integration.
+- **Integration**: evenly distributed points with random shifts; the error comes from eight independent shifts. The loop is written in Rust. The lowest order is also calculated without random points.
+- **Parton densities**: MRST2004QED [@hep-ph/0411040] from the grid files of LHAPDF [@1412.7420], at the scale MW, read by our own program.
+- **MS-bar densities**: the photons of the quarks are added with a small quark mass, and the densities are changed by the usual collinear term at the scale MW. The mass drops out.
+
+## Reading the figures
+
+The figures are drawings with coordinates, and the points of SANC are markers. Their height was converted to per cent with the labels of the axis. One unit of the drawing is 0.0016 percentage points or less for the weak correction, and up to 0.05 for the complete one.
+
+# Results
+
+## The lowest order
+
+@md comparison/sanc/results/winhac.md | ## Lowest order | * | * | 0.4,0.17,0.17 | Cross section at the lowest order with cuts, in pb.
+
+Between the nodes of the grid the densities are interpolated with cubic polynomials. The older programs took the slope from a parabola through three nodes; LHAPDF 6 takes the mean of the differences to both neighbours. The first gives the paper's number, the second is 0.04 % larger. The paper does not say which program was used; the numbers show that it was the older method. The effect is small, but it is a hundred times larger than the error of the table.
+
+## The corrections to the cross section
+
+@md comparison/sanc/results/winhac.md | ## muon: corrections | * | * | 0.1,0.12,0.19,0.17,0.17 | Muons: corrections in per cent. The rows named photons are the difference of the two others.
+
+@md comparison/sanc/results/winhac.md | ## electron: corrections | * | * | 0.1,0.12,0.19,0.17,0.17 | Electrons: corrections in per cent.
+
+For muons the complete correction is 0.008 percentage points above SANC and 0.004 above WINHAC; for electrons 0.016 above SANC and 0.002 above WINHAC. The errors are 0.001 to 0.003. In parts of the cross section the largest of these differences is 0.00016.
+
+The two parts show where the differences come from. The part with photons agrees with SANC: −1.9878 and −1.9876 for muons, −3.7686 and −3.7703 for electrons. WINHAC is about 0.01 higher here for both leptons, which the paper describes as an agreement within half a per mill of the cross section. The weak part, which is the subject of the next section, is higher in our calculation. So the good agreement of our totals with WINHAC is partly a coincidence: two differences of about 0.01 cancel.
+
+## The purely weak correction
+
+The paper has 5.7223 and 5.7286 per cent from SANC for electrons and muons, and 5.7220 from WINHAC for both. It explains the difference for muons by the mass of the muon, which SANC keeps and WINHAC neglects. We neglect it, too, so our number should be compared with 5.7220. It is 0.015 percentage points larger. The difference between the schemes is the same, 5.840. The number does not depend on our photon mass, on the energy that separates soft from hard photons or on the masses of the light quarks. A change of the Higgs boson's mass by 35 GeV or of the top quark's mass by 2 GeV moves it by less than 0.004. So the input does not explain the difference, and we leave it open. In parts of the cross section it is 0.00015.
+
+## A misprint in the formula for the interference
+
+The formula for the interference of photons from quarks and lepton contains, in front of the logarithm of the cut-off ε, the bracket 2 [Qd ln(s/−t) − Qd ln(s/−u) + 1]. The second charge must be Qu.
+
+@md comparison/sanc/results/winhac.md | ## Weak correction of u anti-d | * | * | 0.17,0.09,0.15,0.15,0.15 | Purely weak correction of the partons' process in the Gμ scheme, in per cent, with both charges and for two values of ε.
+
+With Qu the result is the same for both values of ε, as the paper says it must be. With the printed Qd it changes, and it is much larger than the numbers in the paper's table. The numbers of the paper therefore come from the correct formula. That the logarithms cancel only with Qu is also proved with Lean 4.
+
+## Distributions
+
+@md comparison/sanc/results/winhac.md | ## muon: difference from | * | * | 0.19,0.12,0.07,0.1,0.15,0.15 | Muons: difference between our curves and those of SANC over all bins, in percentage points.
+
+@md comparison/sanc/results/winhac.md | ## electron: difference from | * | * | 0.19,0.12,0.07,0.1,0.15,0.15 | Electrons: difference between our curves and those of SANC over all bins, in percentage points.
+
+All six curves of the complete correction agree with those of SANC: the mean difference is between −0.001 and 0.016 percentage points, and the mean without sign is smaller than our mean error. The corrections themselves go from −20 to +5 per cent. In the weak correction the points of SANC scatter around our curve by about 0.02. Over the pseudorapidity, where its points are more precise, the shift of 0.015 for electrons and 0.008 for muons is the same as in the total.
+
+@md comparison/sanc/results/winhac.md | ## muon: transverse mass | 25-40 | * | 0.16,0.1,0.1,0.1,0.1,0.1 | Muons, transverse mass near the W boson's mass: complete correction with our error, and weak correction, in per cent.
+
+@md comparison/sanc/results/winhac.md | ## electron: pT | 35-50 | * | 0.16,0.1,0.1,0.1,0.1,0.1 | Electrons, transverse momentum near half the W boson's mass.
+
+The complete correction is negative and large above the peak, because photons take energy from the lepton and there are few leptons to replace those that are lost. For electrons it reaches −20 %.
+
+## Densities in the MS-bar scheme
+
+@md comparison/sanc/results/winhac.md | ## What the quarks | * | * | 0.12,0.2,0.2 | What the photons of the quarks add when their collinear part is absorbed in MS-bar densities, in percentage points.
+
+The sign and the size are right, but our number is 0.010 to 0.012 percentage points smaller than those of SANC. The paper does not describe this row in detail; it refers to a workshop [@0705.3251].
+
+# How the calculation is checked
+
+- The lowest order from random points and from fixed nodes agree within the error.
+- The complete correction does not change when the energy that separates soft from hard photons is lowered from 0.0001 to 0.00001.
+- Without cuts the photons that the event loop adds have a mean of zero.
+- The photons of the quarks with MS-bar densities do not depend on the quarks' mass: 0.07 and 0.7 GeV give the same within the error.
+- The amplitude before and after its division between quarks and lepton is conserved: with the photon's momentum in place of its polarisation it vanishes. This is part of the tests of the Rust library.
+- The table of the weak correction was compared with direct values at 21 points near the resonance.
+- Lean 4, a proof assistant [@1910.09336], checks seven statements: the division of the photon from the W boson, the soft photons' logarithm with the correct and with the printed charge, the lepton's angle at the lowest order, the cut on the transverse momentum, the slope of the parabola, and the difference for changed densities [@lean]. It does not certify the integration or the loop diagrams.
+
+One error was found on the way. Our first table had too few nodes near the resonance and was wrong by up to 0.004 percentage points there; six nodes were added.
+
+# Limitations
+
+- This is a comparison of numbers. Agreement shows that calculations made separately give the same result for the same input; it does not show that the input or the model describes nature.
+- The difference of about 0.015 percentage points in the weak correction and that of about 0.01 in the MS-bar row are not explained.
+- The error of our numbers comes from only eight shifts and is itself uncertain by about a quarter.
+- The interpolation of the densities is inferred from the result for the lowest order.
+- WINHAC and SANC themselves were not run.
+- The open points have not yet been discussed with the authors.
+- The text was written by an AI system from the calculations and has not been reviewed by a specialist.
+
+# How to reproduce the results
+
+## What you need
+
+A Linux machine with git, curl, Erlang/OTP 27, rebar3 and Rust (cargo); rebar3 compile builds the Rust library. No SANC or WINHAC program is needed. The parton densities are a file from the LHAPDF server; they are not part of our repository.
+
+@code
+git clone https://github.com/quanterall/pqcf.git
+cd pqcf
+git checkout b5c6fbc
+rebar3 compile
+curl -LO https://lhapdfsets.web.cern.ch/current/MRST2004qed_proton.tar.gz
+tar xzf MRST2004qed_proton.tar.gz
+
+All further commands are run in this folder. Without the checkout the newest version is used, which should give the same numbers.
+
+## Input parameters
+
+@inline 0.42,0.36 | Physical input, from the paper.
+quantity | value
+energy of the two protons | 14 000 GeV
+W boson, mass and width | 80.37399 and 2.0836 GeV, fixed width
+Z boson, mass | 91.1876 GeV
+Higgs boson and top quark, mass | 115 and 174 GeV
+Fermi constant | 1.16637e-5 / GeV²
+coupling of the photon | 1/137.03599911
+quark mixing, ud and cs, us and cd | 0.975, 0.222
+quarks u, d, s, c, b, mass | 0.06983, 0.06984, 0.15, 1.2, 4.6 GeV
+electron, muon, tau, mass | 0.51099892 MeV, 0.105658369, 1.77699 GeV
+parton densities, scale | MRST2004QED, member 0, MW
+cuts | pT of lepton and neutrino above 20 GeV, pseudorapidity of the lepton below 2.5
+
+@inline 0.42,0.36 | Numerical parameters.
+quantity | value
+least energy of a hard photon | 0.0001 of half the partons' energy
+points for each shift | 8 000 000, quarks' photons 4 000 000
+random shifts | 8, seed 1
+energy of the partons | 40 to 2000 GeV
+mass of the quarks in the MS-bar part | 0.7 GeV
+
+## The commands
+
+**All results**
+
+@code
+escript comparison/sanc/winhac.escript \
+    MRST2004qed_proton/MRST2004qed_proton_0000.dat
+
+This takes about ten minutes on a computer with 20 cores. The random numbers have a fixed seed, so the digits are the same in every run. The output is stored in comparison/sanc/results/winhac.md.
+
+**One part**
+
+@code
+escript comparison/sanc/winhac.escript \
+    MRST2004qed_proton/MRST2004qed_proton_0000.dat lowest
+
+The parts are lowest, bracket, muon, electron and quarks. The first two take less than a minute.
+
+## One result in one command
+
+@code
+erl -noshell -pa _build/default/lib/pq/ebin -eval '
+  Grid = "MRST2004qed_proton/MRST2004qed_proton_0000.dat",
+  #{gmu := G, alpha := A} = pq_dy_w:lowest(#{pdf => Grid, nodes => 3}),
+  io:format("Gmu ~.2f pb, alpha(0) ~.2f pb~n", [G, A]),
+  halt().'
+
+This prints
+
+@code
+Gmu 5419.18 pb, alpha(0) 5039.19 pb
+
+The function pq_dy_w:run gives the corrections and distributions with the same options. The option ml is the lepton's mass in GeV, pt and eta are the cuts, points the number of points for each shift, and slopes, parabola or average, the interpolation of the densities.
+
+## The Lean 4 certificates
+
+This part needs Docker, about 12 GB of disk and 16 GB of memory; the image takes 15 to 30 minutes to build the first time.
+
+@code
+git clone https://github.com/quanterall/erlang-lean4.git ../erlang-lean4
+docker build -t lean-check ../erlang-lean4/docker
+LEAN_CHECK_SRC=../erlang-lean4 sh examples/lean/certify_all.sh \
+    winhac.lean
+
+Every theorem must be reported as valid, and the last line must be "summary: 1 of 1 certificates valid".
+
+The script, the published values and the stored output are in the folder comparison/sanc [@sanc].
+
+# Conclusion
+
+The results of the paper are confirmed by a calculation that shares no code with SANC or WINHAC: the lowest order within 0.02 pb out of 5419 pb, the correction with photons from the lepton within 0.002 percentage points of SANC, and the complete correction within 0.016. A difference of about 0.015 percentage points in the purely weak correction remains open. It is far below the precision of measurements. Whoever repeats the calculation should use the charge of the up quark in the second logarithm of the interference formula, and should know that the interpolation of the parton densities changes the cross section by 0.04 %.
