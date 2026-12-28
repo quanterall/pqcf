@@ -22,9 +22,9 @@ theorem second_form (s t u : ℝ) :
   ring
 
 /-- averaged over the angle, int_0^l u (l - u) / 2 = l^3 / 12 over int_0^l (s + u) (l - u) = s l^2 / 2 + l^3 / 6 with l = t - s -/
-theorem second_form_average (s t : ℝ) (h : t - s ≠ 0) (h1 : t + 2 * s ≠ 0) :
+theorem second_form_average (s t : ℝ) (h : t + 2 * s ≠ 0) :
     (t - s) ^ 3 / 12 = (t - s) / (2 * (t + 2 * s)) * (s * (t - s) ^ 2 / 2 + (t - s) ^ 3 / 6) := by
-  field_simp
+  rw [div_mul_eq_mul_div, eq_div_iff (mul_ne_zero two_ne_zero h)]
   ring
 
 /-- (1 + z^2) / (1 - z) - 2 / (1 - z) = - (1 + z); its integral over z is - 3/2, and with log(1 - z) it is 7/4 from int x^n log x = - 1 / (n + 1)^2 -/
