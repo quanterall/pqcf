@@ -60,10 +60,10 @@ double(Rs, C, #{model := #{z := Z, h := H} = Mo, mw := Mw, mz := Mz, mh := Mh, a
     S0 = Rs * Rs, S = S0 / Mw / Mw, La = lambda(Mh * Mh, Mz * Mz, S0), T = (Mz * Mz + (Mh * Mh - Mz * Mz - S0 - math:sqrt(La) * C) / 2) / Mw / Mw,
     K = Al / (4 * ?PI), {Gl, Gr, _} = pq_ee_born:couplings(#{mw => Mw, mz => Mz}), {B0, X, Y} = pq_ee_weak_zh:angular(S, T, Z, H), Xb = X / B0, Yb = Y / B0,
     {L, R} = pq_ee_weak_zh:amplitudes(S, T, Mo, Sch),
-    % all but the photon's exchange, then the square of the sum; the boxes' square alone is as if they were proportional to the Born amplitude
+    % all but the photon's exchange, then the square of the sum; the boxes' square alone, 6e-4, is as if they were proportional to the Born amplitude
     Sq = fun(G, {T1, T2, Bb, Bk}) ->
-                 {A1, A2, O1, O2} = {P1 / G, P2 / G, T1 - P1 / G - Dr, T2 - P2 / G}, Ob = O1 + Bb,
-                 2 * (T1 - Dr + Bb + T2 * Xb) * K + K * K * (Ob * Ob + 2 * Ob * O2 * Xb + O2 * O2 * Yb + 2 * (A1 * (Ob + O2 * Xb) + A2 * (O1 * Xb + Bk + O2 * Yb)))
+                 {A1, A2, O1, O2} = {P1 / G, P2 / G, T1 - P1 / G - Dr, T2 - P2 / G}, With1 = O1 + Bb + O2 * Xb, With2 = O1 * Xb + Bk + O2 * Yb,
+                 2 * (T1 - Dr + Bb + T2 * Xb) * K + K * K * (O1 * With1 + O2 * With2 + Bb * (O1 + Bb) + O2 * Bk + 2 * (A1 * With1 + A2 * With2))
          end,
     N = Gl * Gl + Gr * Gr, Ph = 2 / N * K * K * (P1 * P1 + I1 * I1 + 2 * (P1 * P2 + I1 * I2) * Xb + (P2 * P2 + I2 * I2) * Yb),
     Wk = (Gl * Gl * Sq(Gl, L) + Gr * Gr * Sq(Gr, R)) / N + Ph,
