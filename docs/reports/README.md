@@ -95,6 +95,14 @@ Each paper has its own folder in [strings](strings/README.md), with the report, 
 | [1711.09252](strings/arXiv_1711.09252_magnon_Schrodinger/arXiv_1711.09252_magnon_Schrodinger.pdf) ([files](strings/arXiv_1711.09252_magnon_Schrodinger)) | giant magnon-like string in Sch₅ × S⁵ | agrees at infinite size and for β = 0; for β ≠ 0 the leading finite-size correction is a power of 1/J, not exponential |
 | [1712.04816](strings/arXiv_1712.04816_HHL/arXiv_1712.04816_HHL.pdf) ([files](strings/arXiv_1712.04816_HHL)) | structure constants of giant magnons in AdS₄ × CP³ | the dilaton formulas agree; primary scalars, CP¹ singlets, five finite-size expansions and three appendix coefficients need corrections, given there; Lean 4 certificates |
 
+## Studies
+
+A study compares several papers on one subject. Everything that belongs to it is in one folder.
+
+| study | subject | what was found |
+| --- | --- | --- |
+| [AdS3_S3_S3_S1_mixed_flux](studies/AdS3_S3_S3_S1_mixed_flux/AdS3_S3_S3_S1_mixed_flux.pdf) ([files](studies/AdS3_S3_S3_S1_mixed_flux)) | strings in AdS₃ × S³ × S³ × S¹ with mixed flux: 1611.00041 and seven other papers | with the corrected B-field all papers give the same giant magnon, with the printed one there is none; corrections to 2209.07379 and 1405.6087; the finite-size correction on S³ × S³ |
+
 ## Build them
 
 ```sh

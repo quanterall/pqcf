@@ -3,7 +3,7 @@
 %% Printed formulas from formulas.config in the folder of the paper; reference: integrals of the densities, and the exact solution of the conditions
 %% on (v, u, W, K) at six small eps, from which the coefficients of eps, eps log eps, .., eps^2 log(eps)^3 are taken.
 -module(nr_strings).
--export([ids/0, run/2, series/2, par/2]).
+-export([ids/0, run/2, series/2, par/2, roots3/1, int3/3, solve4/5, ch4/1]).
 -import(bz, [f/1, a/2, s/2, m/2, m/1, sum/1, d/2, r/1, n/1, sq/1, ip/2, sn/1, cs/1, lg/1, ex/1, ev/2, fl/1, row/4, row/5, erow/4, erow/5]).
 
 ids() -> ["1010.5465", "1404.7644", "1611.00041"].

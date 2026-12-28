@@ -1,0 +1,18 @@
+mixed_flux.lean: valid in 10463 ms
+  MixedFlux.field_plane valid
+  MixedFlux.field_plane_printed valid
+  MixedFlux.dilaton valid
+  MixedFlux.field_radius valid
+  MixedFlux.plane_wave valid
+  MixedFlux.susy_vacuum valid
+  MixedFlux.two_spheres valid
+  MixedFlux.dispersion valid
+  MixedFlux.cut_denominator valid
+  MixedFlux.delta_exponent valid
+  MixedFlux.one_cubic valid
+  MixedFlux.flux_force valid
+  MixedFlux.range_of_y valid
+  MixedFlux.spiky_integral valid
+  MixedFlux.circular valid
+
+summary: 1 of 1 certificates valid
