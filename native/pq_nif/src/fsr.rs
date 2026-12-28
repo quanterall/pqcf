@@ -212,18 +212,32 @@ mod tests {
         }
     }
 
-    /// without cuts the photons change no rate, and no bin depends on the least energy of a photon
+    /// mean and its error for each bin of both histograms, from eight shifts of the points; first the lowest order, then the photons
+    fn runs(p: &Par, first: u32) -> Vec<[f64; 3]> {
+        let all: Vec<Out> = (0..8)
+            .map(|j| sum(p, &mut std::array::from_fn(|d| (f64::from(first + j) * 0.754_877_666 + (d as f64 + 1.0) * 0.569_840_291).fract()), 60_000))
+            .collect();
+        (0..2)
+            .flat_map(|i| (0..p.bins).map(move |b| (i, b)))
+            .map(|(i, b)| {
+                let mean = |f: &dyn Fn(&Out) -> f64| all.iter().map(f).sum::<f64>() / 8.0;
+                let m = mean(&|o| o.photon[i][b]);
+                [mean(&|o| o.born[i][b]), m, (mean(&|o| (o.photon[i][b] - m).powi(2)) / 7.0).sqrt()]
+            })
+            .collect()
+    }
+
+    /// without cuts the photons change no rate, and no bin depends on the least energy of a photon but for 0.05 % in alpha / (4 pi) at the resonance
     #[test]
     fn rate_and_cut() {
         for z in [true, false] {
-            let run = |cut| sum(&par(z, cut), &mut [0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8], 500_000);
-            let (a, b) = (run(1.0e-4), run(1.0e-5));
-            for i in 0..2 {
-                let born: f64 = a.born[i].iter().sum();
-                assert!((a.photon[i].iter().sum::<f64>() / born).abs() < 0.05);
-                for (x, y) in a.photon[i].iter().zip(&b.photon[i]) {
-                    assert!((x - y).abs() < 0.1 * born + 0.005 * x.abs(), "{x} {y} {born}");
-                }
+            let (a, b) = (runs(&par(z, 1.0e-4), 1), runs(&par(z, 1.0e-5), 9));
+            for h in a.chunks(20) {
+                let (born, photon, error) = h.iter().fold((0.0, 0.0, 0.0), |s, x| (s.0 + x[0], s.1 + x[1], s.2 + x[2]));
+                assert!(photon.abs() < 3.0 * error + 1.0e-3 * born, "{photon} {error} {born}");
+            }
+            for (x, y) in a.iter().zip(&b) {
+                assert!((x[1] - y[1]).abs() < 6.0 * x[2].hypot(y[2]) + 0.9 * x[0], "{x:?} {y:?}");
             }
         }
     }
