@@ -173,6 +173,14 @@ S.5, r₁ of the fourth D2-brane | 2v₀² | 2v₀² + Λ²l²
 
 **The quoted membrane relations.** Section 6 repeats two relations of [@hep-th/0511253], (4.34) and (4.40) there, that need corrections. Our report on that paper gives them.
 
+# One condition
+
+For the string and the D2-branes that rotate in two angles θ₁ and θ₂, the paper keeps ψ₁ at a constant value ψ₁⁰ that it treats as free. But the equation of motion of ψ₁ must hold too. In the Lagrangian of the string, ψ₁ appears in the term
+
+2Λ(θ₁)Λ(θ₂)(B² − A²) cos ψ₁, with A² − B² = lr/3.
+
+Its derivative vanishes only for sin ψ₁⁰ = 0, if both rotations are present. So only ψ₁⁰ = 0 and π are allowed. The final relations between energy and momenta do not contain ψ₁⁰ and are not affected. The steps are proved in thesis.lean, in the theorems g2_coefficients and g2_fixed_angle. We have not made this check for the other constant angles in the paper.
+
 # What Lean 4 certifies
 
 @inline 0.22,0.66 | The theorems of g2_branes.lean that concern this paper. All are valid.

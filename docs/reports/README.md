@@ -39,7 +39,7 @@ the input and what is printed; all these commands were run in a new clone. All r
 | paper | subject | result |
 | --- | --- | --- |
 | [hep-th/0008006](strings/arXiv_hep-th_0008006_exact_strings.pdf) | strings in backgrounds with Killing vectors | the equations and the exact solution agree; a factor in a constraint and a sign in the example are corrected |
-| [hep-th/0103154](strings/arXiv_hep-th_0103154_strings_D_strings.pdf) | strings and D-strings in backgrounds with Killing vectors | the general solutions agree; details of the examples are corrected, among them the B field of a fundamental string |
+| [hep-th/0103154](strings/arXiv_hep-th_0103154_strings_D_strings.pdf) | strings and D-strings in backgrounds with Killing vectors | the general solutions agree; details of the examples are corrected, among them the B field of a fundamental string; one example in AdS₅ is not a solution |
 | [hep-th/0307113](strings/arXiv_hep-th_0307113_classical_strings_duality.pdf) | exact string solutions as functions of τ, pulsating strings | the general method agrees; with t = τ and a constant worldsheet metric, the energy is not conserved |
 | [hep-th/0308087](strings/arXiv_hep-th_0308087_classical_strings_duality_II.pdf) | exact string solutions as functions of σ, strings in an AdS black hole | the general method agrees; two factors are corrected, and the last example has fewer charges |
 | [hep-th/0108162](strings/arXiv_hep-th_0108162_exact_branes.pdf) | null branes and strings in Kasner and Kerr metrics | the solutions agree; an index, a factor and a sign are corrected |
@@ -59,6 +59,7 @@ the input and what is printed; all these commands were run in a new clone. All r
 | [hep-th/0211181](strings/arXiv_hep-th_0211181_probe_branes.pdf) | probe p-branes and D-branes in general backgrounds | all results for p-branes agree; the D-brane action without a square root needs another determinant |
 | [hep-th/0206253](strings/arXiv_hep-th_0206253_mirage_branes.pdf) | probe branes and mirage cosmology | the same: right for p-branes, one determinant to correct for D-branes |
 | [hep-th/0011032](strings/arXiv_hep-th_0011032_null_branes_review.pdf) | the review of null p-branes | Sections 4 to 6 as in the earlier papers; in the review of other work, 18 formulas to correct, conclusions unchanged |
+| [1507.06762](strings/arXiv_1507.06762_thesis.pdf) | the thesis on p-branes, AdS/CFT and correlation functions | the formulas of 30 papers with the same mistakes; one is corrected, and this does not fit a formula next to it |
 | [hep-th/9904208](strings/arXiv_hep-th_9904208_null_branes_curved.pdf) | null branes in curved backgrounds, with five examples | the theory and the first integrals agree; one relative sign is corrected, and a constant angle must have a special value |
 | [hep-th/9909092](strings/arXiv_hep-th_9909092_demianski_newman.pdf) | null strings and membranes in the Demianski-Newman metric | the first integrals agree; a term of the metric and one relative sign are corrected |
 | [hep-th/9911210](strings/arXiv_hep-th_9911210_null_branes_strings.pdf) | null branes in string theory backgrounds | the general solution agrees; a sign for one case and the constant in the time of a 5-brane solution are corrected |

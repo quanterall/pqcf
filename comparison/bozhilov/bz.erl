@@ -54,7 +54,7 @@ q(T, X, Env, Lo, Hi, Br) -> pq_mpk:integrate(T, X, Env, f(Lo), f(Hi), Br, ?P, ?R
 %%% formulas from the LaTeX
 load(Dir, Id) ->
     {ok, L} = file:consult(filename:join([Dir, "formulas", Id ++ ".config"])),
-    maps:from_list([{N, A} || {N, _Tex, A} <- L]).
+    T = maps:from_list([{N, A} || {N, _Tex, A} <- L]), case get(instead) of undefined -> T; F -> F(T) end.       % thesis.erl puts the formulas of another text here
 %% in Rust (pq_mpk); Gamma, Legendre's polynomials, Appell's F1 and inverse sines, which the kernel does not have, first, as numbers
 ev(T, E) -> pq_mpk:eval(prep(T, E), E, ?W, ?RUST).
 prep({f, F, L}, E) when F =:= 'Gamma'; F =:= legendre; F =:= appell; F =:= lauricella; F =:= jsn; F =:= jcn; F =:= jdn; F =:= jacp; F =:= incF; F =:= incE; F =:= incP; F =:= arctan; F =:= arcsin; F =:= arccos -> fn(F, [ev(X, E) || X <- L]);
@@ -226,10 +226,11 @@ rel(X, Y) ->
     if D == 0.0 -> 0.0; A < 1.0e-30 -> D; true -> D / A end.
 %% runs the thunks in parallel, prints the table, returns the counts
 table(Id, Title, Jobs) ->
-    io:format("~n## arXiv:~s  ~ts~n", [Id, Title]),
     Self = self(),
     Refs = [begin R = make_ref(), spawn_link(fun() -> Self ! {R, J()} end), R end || J <- Jobs],
     Rows = lists:append([receive {R, X} -> rows(X) end || R <- Refs]),
+    case get(collect) of true -> {rows, Id, Rows}; _ -> io:format("~n## arXiv:~s  ~ts~n", [Id, Title]), print(Id, Rows) end.
+print(Id, Rows) ->
     V = [show(setelement(1, R, number(Id, element(1, R)))) || R <- Rows],
     N = length(V), Ok = length([1 || {true, _} <- V]), C = [X || {_, X} <- V, X =/= none],
     io:format("summary ~s: ~b comparisons; printed form agrees in ~b, differs in ~b; of ~b corrected forms ~b agree~n",
