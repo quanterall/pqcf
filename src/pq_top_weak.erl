@@ -15,7 +15,7 @@
 %%
 %% decay/2: the two decays with the W on its shell, photon emission by Gauss-Legendre.
 -module(pq_top_weak).
--export([width/1, born/1, virtual/1, boxes/1, hard/1, decay/2, resonance/2, log_coefficient/1, log_shift/2, cascade/1, pole_born/2, unit/1, input/1]).
+-export([width/1, born/1, virtual/1, boxes/1, hard/1, decay/2, resonance/2, log_coefficient/1, log_shift/2, cascade/1, pole_born/2, unit/1, input/1, soft/2, four/4, spread/2, exact/1]).
 
 -define(PI, 3.141592653589793).
 -define(LA, {1, 100000000000000}).      % photon mass^2 in the diagrams and the soft part; drops out
@@ -112,7 +112,7 @@ copy(Backend, Heavy, Par, U, N, S) ->
     catch error:nif_not_loaded when Backend =:= auto -> copy(erlang, Heavy, Par, U, N, S)
     end.
 native(_, _, _, 0, S) -> S;
-native(Heavy, Par, U, N, S) -> K = min(N, 1000000), {ok, {X, U1}} = pq_nif:top_photon_sum(Heavy, Par, U, K), native(Heavy, Par, U1, N - K, S + X).
+native(Heavy, [Mt, Mb, Mu, Md | Rest] = Par, U, N, S) -> K = min(N, 1000000), {ok, {X, U1}} = pq_nif:top_photon_sum({0, Heavy}, [0.0, Mt, Mb, Mu, Md, 0.0 | Rest], U, K), native(Heavy, Par, U1, N - K, S + X).
 
 %% the loop of topline.rs: the W radiates too, and the points along b and along the pair share the integrand
 loop(0, _, _, _, _, S) -> S;

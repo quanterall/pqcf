@@ -11,6 +11,7 @@ published values and the input; their output is in `results`. A report on each p
 | [arXiv:2206.09469](https://arxiv.org/abs/2206.09469), lepton pairs at 5 and 7 GeV | `tau_factory.escript` | [tau_factory.md](results/tau_factory.md) |
 | [arXiv:2312.14766](https://arxiv.org/abs/2312.14766), small-angle Bhabha scattering | `sabs.escript` | [sabs.md](results/sabs.md) |
 | [arXiv:0903.1533](https://arxiv.org/abs/0903.1533), top quark decays with electroweak corrections | `top_weak.escript` | [top_weak.md](results/top_weak.md) |
+| [arXiv:1008.1859](https://arxiv.org/abs/1008.1859), single-top production with electroweak corrections | `single_top.escript` | [single_top.md](results/single_top.md) |
 | [arXiv:1110.3622](https://arxiv.org/abs/1110.3622), top quark decays and single-top production | `top_gluon.escript` | [top_gluon.md](results/top_gluon.md) |
 | [arXiv:1411.6845](https://arxiv.org/abs/1411.6845), J functions of u d̄ → Wγ | `jfun.escript` | [jfun.md](results/jfun.md) |
 | [arXiv:2506.09700](https://arxiv.org/abs/2506.09700), c̄c → gγg | `prompt.escript` | [prompt.md](results/prompt.md) |
@@ -24,16 +25,24 @@ escript comparison/sanc/sabs.escript
 escript comparison/sanc/prompt.escript
 escript comparison/sanc/jfun.escript
 escript comparison/sanc/top_weak.escript                  # 4 minutes; 1 as argument: 2 minutes with larger errors
+escript comparison/sanc/single_top.escript                # 6 minutes; one part: born, s, bu, bd, gmu, width, hard or slopes
 escript comparison/sanc/top_gluon.escript                 # 8 minutes; 0.2 as argument: one minute with larger errors
 escript comparison/sanc/renesance.escript zh 8            # millions of points per copy of the lattice
 escript comparison/sanc/renesance.escript bhabha 8        # 5 minutes; "bhabha 2 1000" is one energy with fewer points
 ```
 
 Monte Carlo runs use the Rust library when it is built (`native/build.sh`, by `rebar3 compile` where cargo is installed) and are 12 to 40 times
-slower without it, with the same digits. `top_weak.escript` needs the library: `pq_ibp`, which reduces its diagrams, has no version in Erlang.
+slower without it, with the same digits. `top_weak.escript` and `single_top.escript` need the library: `pq_ibp`, which reduces
+their diagrams, has no version in Erlang.
 
 ## Findings
 
+- **1008.1859, t channel**: lowest orders, hard photons, the s channel, the MS-bar subtraction and all effects of the top quark's width agree. The
+  complete corrections of b u → t d and b d̄ → t ū do not: the paper has 9 to 10 % at 200, 1000 and 7000 GeV (MS-bar), PQCF 7.0, 0.8 and −6.9 % for
+  the first. Evidence for PQCF: the change of its photon and Z boxes with energy is that of a W exchanged at high energy (part `slopes`), and with the
+  Fermi constant as input its corrections are negative above 300 GeV, as in the independent [1907.12586](https://arxiv.org/abs/1907.12586); SANC's later
+  hadron-level value ([1301.3687](https://arxiv.org/abs/1301.3687)) is +3.6 %. The cause in SANC is not known.
+- **1008.1859, a small width of the top quark** changes every correction by −4α/(9π) = −0.103 %, not by zero: a constant of soft photons.
 - **0903.1533, decay to quarks**: the electroweak correction to t → b u d̄ is 7.012 % here and 7.182 % in the paper, a difference of
   8π²/27 · α/4π = 0.170 %: π²/3 times the photon between u and d̄, the same constant as with a gluon in the entry below. The decay to leptons, which
   has no such photon, agrees (6.997 and 6.993 %). An independent check: for a W a hundred times narrower the complete correction must be the sum of

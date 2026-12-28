@@ -25,10 +25,12 @@
 
 %%% Everything that depends on the virtuality S of the W only, relative to the lowest order's square integrated over the pair's angles
 
--spec by_virtuality(num(), par(), off_shell) -> pair().
-by_virtuality(S, #{t := T, qu := Qu, qd := Qd, la := La, mb := Mb, ml := Ml, model := Mo} = Par, off_shell) ->
+%% or, with {angle, U}, at one angle, U = (pt - pu)^2: production by exchange of the W, where S and the angle are not independent
+-spec by_virtuality(num(), par(), off_shell | {angle, num()}) -> pair().
+by_virtuality(S, #{t := T, qu := Qu, qd := Qd, la := La, mb := Mb, ml := Ml, model := Mo} = Par, Angle) ->
     {F1, F2} = top_vertex(S, Par, all), [S0, T0] = [fl(X) || X <- [S, T]], X = (T0 - S0) / 2, Y = (T0 + S0) / 2,
-    R = (4 * Y * X / S0 - 4 * X) / (8 * X + 4 * (2 * X * Y / S0 - X)), #{ze := Ze, s := Ds} = pq_ew:counterterms(Mo),
+    % f2's interference: U / (2 (S + U)) of the lowest order at one angle
+    R = case Angle of off_shell -> (4 * Y * X / S0 - 4 * X) / (8 * X + 4 * (2 * X * Y / S0 - X)); {angle, U} -> fl(U) / (2 * (S0 + fl(U))) end, #{ze := Ze, s := Ds} = pq_ew:counterterms(Mo),
     Z = sum([scale(0.5, field(A, Q, I, P, {La, Mo})) || {A, Q, I, P} <- [{T, ?QT, 0.5, 0}, {Mb, ?QB, -0.5, T}, {Ml, Qu, 0.5, 0}, {Ml, Qd, -0.5, 0}]]),
     % the fields of the W cancel between propagator and vertices
     W = scale(-1 / (S0 - 1), sub(pq_ew:self_energy(ww, S0, Mo), pq_ew:self_energy(ww, 1.0, Mo))),
@@ -197,7 +199,10 @@ master1([I, J, K], [A, B, C], _, Inv, _) -> {mp(0), mp(triangle(maps:get({I, J},
 master1(L, [V, H, W, M], Ms, Inv, Heavy) ->
     #{{1, 2} := P12, {2, 3} := P23, {3, 4} := P34, {1, 3} := S, {2, 4} := P} = Inv, {_, T} = lists:max([{fl(X), X} || X <- [P12, P23]]),
     case photon(V) of
-        false -> {mp(0), mp(pq_triangle:heavy_box(Heavy, fl(V), fl(T), fl(S), fl(P)))};
+        false ->
+            % heavy_box/5 is for a decay only
+            Box = case fl(S) > 0 andalso fl(S) < fl(T) andalso fl(P) > 0 andalso fl(P) < fl(T) of true -> fun pq_triangle:heavy_box/5; false -> fun pq_triangle:crossed_box/5 end,
+            {mp(0), mp(Box(Heavy, fl(V), fl(T), fl(S), fl(P)))};
         % (1 - S) D0 = J - C0(photon, heavy, light)
         true ->
             {J, _} = pq_oneloop:soft_box(q(P), q(P23), q(P34), q(S), q(H), q(M), q(W), 100), {_, C} = master(lists:delete(3, L), Ms, Inv, Heavy),
