@@ -2,7 +2,7 @@
 %% membrane (p = 2) in the generic background of m2_branes.erl, its variations and Euler-Lagrange equations by differences; the Poisson brackets of the constraints as functional derivatives; the ghosts
 %% by the cubic form of Omega^min. Reference for the orbits: the metric as printed, the conserved momenta (p_0, p_3) = C_1(-C^3, C^0), the null condition and the geodesic equation by differences.
 -module(null_branes).
--export([ids/0, run/2]).
+-export([ids/0, run/2, general/3, algebra/2, axis/1, example/2]).
 -import(bz, [f/1, a/2, s/2, m/2, m/1, sum/1, d/2, r/1, n/1, sq/1, ip/2, sn/1, cs/1, ex/1, lg/1, pw/2, q/6, ev/2, row/4, row/5]).
 -import(m2_branes, [gmn/1, tens/1, add/2, sc/2, e/2, df/1, half/1, pt/0, mg/1]).
 -import(probe_strings, [gg/3, up/2, gammas/1, nm/2, ya/1, ix/0, nth/2, fld/1, dv/3]).

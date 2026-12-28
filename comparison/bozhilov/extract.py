@@ -65,7 +65,10 @@ def main(d, ids):
             if getattr(m, 'FLAT', False): t = re.sub(r'\s+', ' ', getattr(m, 'PRE', str)(t))          # the rules of this file are written with single spaces
             for name, after, start, end, *rep in rules:
                 try:
-                    s = cut(t, after, start, end); val = None
+                    u = t                                                                               # PARTS: prefix of the name -> the part of the paper (and a function to apply to it)
+                    for k, (i, j, *g) in getattr(m, 'PARTS', {}).items():
+                        if name.startswith(k): u = t[t.index(i):t.index(j, t.index(i) + 1)]; u = g[0](u) if g else u
+                    s = cut(u, after, start, end); val = None
                     for a, b in (rep[0] if rep else []):
                         if a == '#sums': s = sums(s); continue
                         if a == '#over': s = over(s); continue

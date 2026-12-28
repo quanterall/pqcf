@@ -8,9 +8,10 @@
 -import(superalg, [z/0, c/1, c/2, add/2, sub/2, neg/1, sum/1, mul/2, prod/1, sc/2, d/2, inv/1, root/1, dot/2, ldot/2, up/1, vec/1, vadd/2, vsc/2, app/3, slash/3, even/1, odd/2, flow/4, brk/6, var/4, num/1, rn/1, at0/1]).
 ids() -> ["hep-th/9806134", "hep-th/9901153", "hep-th/9901160"].
 run(Id, Dir) ->
-    T = bz:load(Dir, [case C of $/ -> $_; _ -> C end || C <- Id]), E = fun(K, N) -> superalg:ev(maps:get(K, T), N) end, put(sg, 1), H = superalg:harmonics(), N = case Id of "hep-th/9901160" -> 2; _ -> 1 end,
-    J = fun(F) -> fun() -> put(sg, 1), put(harm, H), put(susy, N), put(id, Id), F(E) end end, Ham = [fun constraints/1, fun appendix/1, fun harmonic/1, fun decomposition/1, fun hats/1, fun lorentz/1, fun brst/1], Lag = [fun motion/1, fun action/1, fun kappa/1],
-    bz:table(Id, "Tensionless superbranes", [J(F) || F <- case Id of "hep-th/9806134" -> Ham; "hep-th/9901153" -> Lag; _ -> Lag ++ Ham end]).
+    T = bz:load(Dir, [case C of $/ -> $_; _ -> C end || C <- Id]), bz:table(Id, "Tensionless superbranes", jobs(Id, fun(K, N) -> superalg:ev(maps:get(K, T), N) end)).
+jobs(Id, E) ->
+    put(sg, 1), H = superalg:harmonics(), N = case Id of "hep-th/9901160" -> 2; _ -> 1 end, J = fun(F) -> fun() -> put(sg, 1), put(harm, H), put(susy, N), put(id, Id), F(E) end end,
+    Ham = [fun constraints/1, fun appendix/1, fun harmonic/1, fun decomposition/1, fun hats/1, fun lorentz/1, fun brst/1], Lag = [fun motion/1, fun action/1, fun kappa/1], [J(F) || F <- case Id of "hep-th/9806134" -> Ham; "hep-th/9901153" -> Lag; _ -> Lag ++ Ham end].
 rw(Tag, What, P, R) -> row(tag(Tag), What, nm(P), nm(R)).
 rw(Tag, What, P, R, C) -> row(tag(Tag), What, nm(P), nm(R), nm(C)).
 tag("S.b") -> case get(susy) of 1 -> "S.2"; _ -> "S.3" end;                       % the Hamiltonian formulation: Section 2 of hep-th/9806134, 3 of 9901160
