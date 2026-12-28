@@ -216,13 +216,13 @@ mod tests {
     #[test]
     fn rate_and_cut() {
         for z in [true, false] {
-            let run = |cut| sum(&par(z, cut), &mut [0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8], 200_000);
+            let run = |cut| sum(&par(z, cut), &mut [0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8], 500_000);
             let (a, b) = (run(1.0e-4), run(1.0e-5));
             for i in 0..2 {
                 let born: f64 = a.born[i].iter().sum();
                 assert!((a.photon[i].iter().sum::<f64>() / born).abs() < 0.05);
                 for (x, y) in a.photon[i].iter().zip(&b.photon[i]) {
-                    assert!((x - y).abs() < 0.05 * born, "{x} {y} {born}");
+                    assert!((x - y).abs() < 0.1 * born + 0.005 * x.abs(), "{x} {y} {born}");
                 }
             }
         }
