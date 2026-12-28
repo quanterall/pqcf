@@ -28,6 +28,7 @@ pub mod perm;
 pub mod polymul;
 pub mod rpoly;
 pub mod rng;
+mod nudis;
 mod topline;
 pub mod toronto;
 
@@ -2030,6 +2031,21 @@ fn top_photon_sum<'a>(env: Env<'a>, kind: (i64, bool), v: Vec<f64>, lattice: Vec
     }
     Ok(guarded(env, || {
         let s = topline::sum(&p, &mut x, n);
+        if s.is_finite() { (atoms::ok(), (s, x.to_vec())).encode(env) } else { error(env, atoms::non_finite()) }
+    }))
+}
+
+/// nu_photon_sum({Anti, Neutral}, [s, y, m1, m2, ml, MW, Q, cut], Lattice, N) -> {ok, {Sum, Lattice1}}: N points of the loop of pq_nu_dis (nudis.rs)
+#[rustler::nif(schedule = "DirtyCpu")]
+fn nu_photon_sum<'a>(env: Env<'a>, kind: (bool, bool), v: Vec<f64>, lattice: Vec<f64>, n: u64) -> NifResult<Term<'a>> {
+    let v: [f64; 8] = v.try_into().map_err(|_| rustler::Error::BadArg)?;
+    let p = nudis::Par { anti: kind.0, neutral: kind.1, s: v[0], y: v[1], m: [v[2], v[3], v[4]], mw: v[5], q: v[6], cut: v[7] };
+    let mut x: [f64; 3] = lattice.try_into().map_err(|_| rustler::Error::BadArg)?;
+    if n > 10_000_000 || !x.iter().all(|y| (0.0..1.0).contains(y)) {
+        return Err(rustler::Error::BadArg);
+    }
+    Ok(guarded(env, || {
+        let s = nudis::sum(&p, &mut x, n);
         if s.is_finite() { (atoms::ok(), (s, x.to_vec())).encode(env) } else { error(env, atoms::non_finite()) }
     }))
 }

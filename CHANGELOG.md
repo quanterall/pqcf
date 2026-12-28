@@ -43,6 +43,12 @@ the public API is additive.
   - **Result**: 55 values agree with mpmath to 48 digits. Needed to check the giant-magnon structure constants of
     [arXiv:1712.04816](https://arxiv.org/abs/1712.04816), whose appendix has three misprints in the reductions of F1.
   - **Certificate**: `elliptic.lean`, the corrected reductions.
+- **`pq_nu_dis`: neutrino scattering on quarks with the one-loop electroweak correction**, charged and neutral current. `closed/3`, `parts/2` (the formulas of
+  arXiv:hep-ph/0407203, corrected), `leading/3` and `radiator/3` (logarithms of the lepton's mass), `diagrams/3` (the same from diagrams and photons),
+  `neutral/3` (ρ and κ from diagrams). The photon loop is in Rust (`nu_photon_sum/4`).
+  - **`pq_cc_oneloop`**: `two_light_pairs/2`, `light_triangles/3`, and boxes for any charges of the first line.
+  - **Comparison**: `comparison/sanc/nu_dis.escript`. The paper's sums are right; one virtual part and one second-order logarithm are misprinted.
+  - **Certificate**: `nu_dis.lean`.
 - **`pq_single_top`: production of single top quarks with the complete one-loop electroweak correction**, u d̄ → t b̄, b u → t d and b d̄ → t ū.
   `correction/1` (with quark masses and MS-bar), `photons/1` (hard photons with all masses), `width_effect/1` and `decay_width_effect/1` (a width of the
   top quark), `width_shift/1` (its limit). `pq_nif:top_photon_sum/4` now takes `{Kind, Heavy}` and has the production channels and the width.
