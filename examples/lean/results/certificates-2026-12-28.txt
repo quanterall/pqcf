@@ -9,3 +9,18 @@ single_top.lean: valid in 7991 ms
   PqcfSingleTop.width_limit valid
 
 summary: 1 of 1 certificates valid
+
+nu_dis.lean: valid in 5828 ms
+  PqcfNuDis.zeta_neutrino valid
+  PqcfNuDis.zeta_antineutrino valid
+  PqcfNuDis.zeta_printed valid
+  PqcfNuDis.printed_contradiction valid
+  PqcfNuDis.lepton_logarithm valid
+  PqcfNuDis.fragmentation valid
+  PqcfNuDis.second_order valid
+  PqcfNuDis.msbar_constant valid
+  PqcfNuDis.boxes valid
+  PqcfNuDis.not_colour valid
+  PqcfNuDis.scheme valid
+
+summary: 1 of 1 certificates valid

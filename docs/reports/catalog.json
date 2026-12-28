@@ -552,6 +552,33 @@
     "note": "Preprint. Calculated with PQCF; the text was written by an AI system from the calculations and is not yet reviewed by a specialist"
   },
   {
+    "id": "arXiv_hep-ph_0407203_neutrino_dis",
+    "title": "Radiative corrections to neutrino deep inelastic scattering recalculated: the formulas of arXiv:hep-ph/0407203",
+    "authors": "Quanterall",
+    "date": "2026-12-28",
+    "kind": "Reproduction",
+    "source": {
+      "cite": "A. B. Arbuzov, D. Y. Bardin, L. V. Kalinovskaya. Radiative Corrections to Neutrino Deep Inelastic Scattering Revisited. JHEP 0506, 078 (2005).",
+      "url": "https://arxiv.org/abs/hep-ph/0407203"
+    },
+    "file": "sanc/arXiv_hep-ph_0407203_neutrino_dis.pdf",
+    "pages": 8,
+    "abstract": "The paper gives closed formulas for the one-loop electroweak corrections to neutrino scattering on quarks, made for the NOMAD experiment with the SANC system. We check all of them. Its four final formulas are right: PQCF finds the same numbers from diagrams and simulated photons, without using the formulas. Two intermediate results are misprinted. The virtual correction for antineutrinos must contain 4(2 − Q)²ζ(2), not 4(4 − Q + Q²)ζ(2), as the printed parts otherwise do not add up to the printed sum. The second-order logarithm for antineutrinos lacks a term of at most 0.01 % of the cross section. The couplings of the neutral current agree to 0.0001 at low momentum transfer, and both figures are reproduced to about 0.03 %. In table 1 the change to another input scheme has the opposite sign to that in an independent paper and in PQCF. The table's absolute values need parton distributions that we did not have, and are not checked.",
+    "keywords": [
+      "neutrino",
+      "deep inelastic scattering",
+      "electroweak corrections",
+      "leading logarithms",
+      "weak mixing angle",
+      "NuTeV",
+      "SANC",
+      "PQCF",
+      "Lean 4",
+      "reproduction"
+    ],
+    "note": "Preprint. Calculated with PQCF; the text was written by an AI system from the calculations and is not yet reviewed by a specialist"
+  },
+  {
     "id": "arXiv_0704.3082_Neumann_Rosochatius",
     "title": "Neumann and Neumann-Rosochatius systems from membranes on AdS₄ × S⁷, recalculated and checked with Lean 4: the formulas of arXiv:0704.3082",
     "authors": "Quanterall",
