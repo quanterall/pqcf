@@ -1,0 +1,201 @@
+title: A fermion pair with a Higgs and a Z boson at one loop recalculated: the tables of hep-ph/0506120
+date: 2026-12-28
+source: hep-ph/0506120
+keywords: Higgs boson, Z boson, Higgs-strahlung, Higgs boson decay, electroweak corrections, bremsstrahlung, SANC, CompHEP, PQCF, Lean 4, reproduction
+abstract: The paper [@hep-ph/0506120] adds processes with two fermions and two bosons to the SANC system. We recalculate its numerical tables with our own program. The one-loop correction to ZH production in electron-positron annihilation agrees in all eight rows within 0.00002 per cent, for Higgs bosons between 100 and 800 GeV. The decay of a Higgs boson into an electron pair and a Z boson agrees to 0.00005 in the relative correction, also where the correction is ten times the lowest order. Hard photons agree within 7 parts in 100,000 in the decay and within the Monte Carlo errors in production. The figure for the decay into four muons agrees within 0.6 per cent for heavy Higgs bosons and within 4 per cent for light ones; its curves for single resonances cannot be reproduced below the threshold for two Z bosons. Two input parameters that the paper does not state were inferred. Two printed numbers and two printed formulas contain slips. The comparison with the generator Prophecy4f is not repeated.
+
+# Introduction
+
+The production of a Higgs boson together with a Z boson is the main process of an electron-positron collider built to study the Higgs boson. Its electroweak corrections were first calculated around 1992 [@kniehl92, @denner92] and later with automatic systems [@hep-ph/0308080, @hep-ph/0212261, @hep-ph/0301189]. The same amplitude, with the particles arranged differently, describes the decay of a Higgs boson into a lepton pair and a Z boson. This decay is part of the channel with four leptons [@hep-ph/0604011, @hep-ph/0611234], in which the Higgs boson was later seen at the LHC.
+
+The paper [@hep-ph/0506120] is the second description of the SANC system after [@hep-ph/0411186]. It presents both arrangements, the emission of photons, and a generator for the decay into four muons. For its integrals it uses the authors' own library and LoopTools [@hep-ph/9807565]. We have compared later SANC papers on ZH production before [@1812.10965, @2105.11708].
+
+# What is compared
+
+- **Compared**: the one-loop correction to ZH production; the lowest order and hard photons in the production of HZ and ZZ; the decay into a lepton pair and a Z boson at lowest order and with all one-loop corrections, in two schemes; hard photons in this decay; the figure with the decay into four muons at lowest order; and the printed formulas for the photon corrections and the lowest order.
+- **Not compared**: the table with the generator Prophecy4f. It needs the authors' own way to combine three samples of events.
+- **Not compared**: ZZ production at one loop. The paper reports a difference of about 10 % from an older calculation [@dennersack], but gives no numbers.
+
+# Method
+
+- **Loops**: all diagrams with a pair of massless fermions, a Higgs and a Z boson, in the on-shell scheme and 't Hooft-Feynman gauge [@0709.1075]. Traces in d dimensions are reduced to scalar integrals with exact arithmetic.
+- **Two processes, one amplitude**: the decay uses the amplitude of the production with other values of the invariants. The integrals then have several thresholds at once. We derived them for any signs of the invariants, as one integral each.
+- **Square of the loops**: in the decay a virtual photon can create the lepton pair, by way of the decay of the Higgs boson into a Z boson and a photon. This part grows as 1/s for a small mass √s of the pair, so its square has to be kept.
+- **Photons**: soft and virtual photons in closed form. Hard photons in the decay are integrated with all masses by Gauss quadrature; in production by a Monte Carlo program in Rust and, for HZ, also with the paper's formula.
+
+# Results
+
+## ZH production
+
+The paper refers to [@denner92] for the input and prints only the masses of the W boson. With the values of a review by one of its authors [@0709.1075] the corrections come out 0.06 per cent too high in all rows. We therefore looked for the input that gives the printed numbers.
+
+@md comparison/sanc/results/ffbb.md | ## The mass of the W boson | * | * | 0.13,0.17,0.17,0.3 | The W mass calculated from the Fermi constant. Third column: with a Z mass of 91.175 GeV and 0.046 GeV for the u and d quarks. Last column: with the values of the review.
+
+With a Z mass of 91.175 GeV and a mass of 0.046 GeV for the u and d quarks the three W masses come out to one millionth of a GeV. The table of corrections then agrees as well. These are two independent tests, because the W masses do not involve the process at all.
+
+@md comparison/sanc/results/ffbb.md | ## e⁻e⁺ → ZH: correction | * | * | 0.09,0.09,0.12,0.12,0.12,0.12,0.11 | One-loop correction in per cent without the photons of the electron line.
+
+Our own earlier comparison with this table, for one Higgs mass, had left the constant difference open. It is now explained by the input.
+
+## Photons in production
+
+The paper says that its parameters are those of CompHEP [@hep-ph/0403113] and does not list them. An electric charge of 0.31345 and sin θ = 0.48076 for the weak mixing angle give all ten cross sections of the lowest order. These two numbers are the only fit. Everything with hard photons is then a prediction.
+
+@md comparison/sanc/results/ffbb.md | ## e⁻e⁺ → HZ, pb | * | * | 0.08,0.1,0.1,0.13,0.13,0.11,0.13 | Production of HZ for a Higgs mass of 130 GeV.
+
+@md comparison/sanc/results/ffbb.md | ## e⁻e⁺ → ZZ, pb | * | * | 0.09,0.11,0.11,0.15,0.14,0.16 | Production of ZZ.
+
+All values agree within the errors. One number is misprinted, for both programs: for ZZ at 2000 GeV the cross section with a photon is 0.054563 pb and not 0.54563 pb. The printed value would be eleven times the lowest order.
+
+## The decay into a lepton pair and a Z boson
+
+@md comparison/sanc/results/ffbb.md | ## H → f anti-f Z, MH = 130 | * | * | 0.1,0.06,0.07,0.09,0.09,0.09,0.09,0.1,0.1 | The decay at a pair mass √s and an angle θ between the lepton and the Z boson.
+
+- **Electrons**: the relative corrections agree within 0.00005. At a pair mass of 1 GeV the correction is ten times the lowest order.
+- **Muons**: the lowest order agrees. The correction differs by up to 0.001 of its size, or 0.0006 of the cross section. We calculate the loops for massless leptons and keep only the velocity of the muon. This reproduces the paper closely, so its loops treat the muon mass in nearly the same way.
+- **Muon mass in the photon exchange**: for a real vector current the square of the photon exchange at a right angle is larger by 4m²/s, which is 4.5 % at a pair mass of 1 GeV. Neither calculation has this term.
+- **A misprint**: for muons at 38 GeV and a right angle the paper repeats the two numbers of the row above, 0.10044 and 0.02823. The values should be 0.10120 and 0.02820, as for electrons.
+
+@md comparison/sanc/results/ffbb.md | ## What the correction for electrons | * | * | 0.1,0.09,0.13,0.2,0.13,0.13 | Parts of the relative correction for electrons. The square of the photon exchange is contained in the loops.
+
+The table shows why the full square is needed. The paper does not say so explicitly, but its numbers contain it: without the products of the photon exchange with the other loops the correction would change by up to 0.01.
+
+@md comparison/sanc/results/ffbb.md | ## Over all angles | * | * | 0.11,0.09,0.1,0.09,0.09,0.09,0.1,0.09 | The decay integrated over the angle.
+
+@md comparison/sanc/results/ffbb.md | ## Γ(H → μ⁻μ⁺Z) | * | * | 0.25,0.15,0.15 | Total width for muons.
+
+The largest difference is again in the row of muons at 1 GeV, 0.07 %.
+
+@md comparison/sanc/results/ffbb.md | ## H → e⁻e⁺Z, MH = 120 | * | * | 0.1,0.06,0.07,0.09,0.09,0.09,0.09,0.1,0.1 | The user's guide of the paper: another scheme and Higgs mass.
+
+Here too the relative corrections agree within 0.0001.
+
+## Hard photons in the decay
+
+@md comparison/sanc/results/ffbb.md | ## H → f anti-f Z γ | * | * | 0.1,0.17,0.1,0.11,0.1,0.17 | The decay with a photon and a least mass of one lepton and the photon. The couplings are those found above from the production.
+
+The deviations are below 7 parts in 100,000. Almost all have the same sign, which points to a small difference in an input parameter. CompHEP was unstable for electrons and soft photons, as the paper says; our value supports the number of SANC, 57.456.
+
+## Four muons at lowest order
+
+The figure of the paper is stored as a drawing with coordinates, so the curves can be read to 0.1 per cent.
+
+@md comparison/sanc/results/ffbb.md | ## H → 4μ at lowest order | * | * | 0.06,0.085,0.085,0.06,0.085,0.085,0.065,0.085,0.085,0.06 | The three curves: all contributions, one Z boson on its mass shell, and two. Effects of identical muons are neglected.
+
+- **Scheme**: the curves belong to α(0). In the scheme with the Fermi constant they would be 11 % higher.
+- **All contributions**: agreement within 0.6 % from 150 GeV on. Below, the differences are 2 to 4 % with changing sign.
+- **Products of widths**: these agree within 1 % from 200 GeV on. Below the threshold for two Z bosons the curves of the paper are higher than the printed formulas. The curve for two resonances does not vanish there, as it does in the formula. The Z bosons must have been given a distribution of masses, as in the authors' generator. We tried windows of different size around the Z mass; none describes both curves.
+- **One resonance far above the threshold**: this curve is twice the full result, because either Z boson can be the one on its mass shell.
+
+# Slips in the printed formulas
+
+- **The sum of the photon corrections**. The virtual, soft and hard parts of the paper add up to −3/4 times the lowest order plus a second term. In the printed sum the factor −3/4 is replaced by 1. With −3/4 the correction over all angles is 3α/4π, as the paper states, and the tables agree. The second term also needs the factor v² + a² with the couplings of the lepton to the Z boson.
+- **The lowest order with the lepton's mass**. The printed formula agrees with our derivation except for a factor: the velocity of the lepton in the rest frame of the pair is missing. The numbers of the paper contain it.
+
+# How the calculation is checked
+
+- The ultraviolet poles cancel between the diagrams.
+- The integrals agree with a second program that uses 30 digits, on both sides of the thresholds. The boxes agree with a direct integration with complex masses.
+- For a small mass of the pair the photon exchange gives the width of the decay into a Z boson and a photon. It agrees within 0.1 % with another PQCF module, which has other diagrams.
+- Tables of earlier papers that use the same module did not change.
+- Lean 4, a proof assistant [@1910.09336], checks eight statements: the kinematics of the decay, the lowest order with masses, the angular distribution of the photon correction and its total, the sum of the paper's three photon parts, that the printed sum cannot be right, and algebra behind two integrals or amplitudes [@lean]. It does not certify the diagrams or the integrals.
+
+# Limitations
+
+- This is a comparison of numbers. Agreement shows that calculations made separately give the same result for the same input; it does not show that the input or the model describes nature.
+- The Z mass and the light quark masses of the first table, and two couplings of CompHEP, are inferred from printed numbers.
+- The square of the box diagrams alone, about 0.0006 of the lowest order, is calculated as if these diagrams had the spin structure of the lowest order. The imaginary parts of the loops are kept only in the photon exchange. These two approximations are the likely reason for the remaining differences of 0.00004, but we have not shown this.
+- The comparison with Prophecy4f and the curves for resonances below the threshold are open.
+- The open points have not yet been discussed with the authors.
+- The text was written by an AI system from the calculations and has not been reviewed by a specialist.
+
+# How to reproduce the results
+
+## What you need
+
+A Linux machine with git, Erlang/OTP 27 and rebar3. Rust (cargo) is required for one part only, the hard photons in production; rebar3 compile then builds the library. For all other parts a warning that cargo is missing can be ignored. No SANC or CompHEP program is needed.
+
+@code
+git clone https://github.com/quanterall/pqcf.git
+cd pqcf
+git checkout c21d60d
+rebar3 compile
+
+All further commands are run in this folder. Without the checkout the newest version is used, which should give the same numbers.
+
+## Input parameters
+
+@inline 0.3,0.17,0.17,0.15 | Physical input; masses and widths in GeV. A: ZH production at one loop. B: the decay and four muons. C: hard photons.
+quantity | A | B | C
+fine structure constant | 1/137.0359895 | 1/137.03599911 | 0.31345²/4π
+Fermi constant, GeV⁻² | 1.16637·10⁻⁵ | 1.16637·10⁻⁵ | not used
+Z boson, mass | 91.175 (inferred) | 91.1876 | 91.1876
+Z boson, width | not used | 2.4952 | 2.4952
+W boson, mass | first table | 80.403 | from sin θ = 0.48076
+Higgs boson, mass | 100, 300, 800 | 130 or 120 | 130
+electron, mass | 0.00051099906 | 0.00051099892 | as B
+muon, mass | 0.10565839 | 0.105658369 | as B
+τ lepton, mass | 1.7841 | 1.77699 | as B
+quarks u, d | 0.046 (inferred) | 0.062, 0.083 | not used
+quarks c, s | 1.5, 0.15 | 1.5, 0.215 | not used
+quarks t, b | 140, 4.5 | 174.2, 4.7 | not used
+
+@inline 0.46,0.3 | Numerical parameters.
+quantity | value
+points for the angle, decay | 12
+points for the pair's mass, total width | 32
+points for hard photons in the decay | 48 × 40 × 12
+Monte Carlo points, HZ and ZZ | 8 × 50000 and 8 × 200000
+least photon energy in production | 1 GeV
+
+## The commands
+
+**All tables**
+
+@code
+escript comparison/sanc/ffbb.escript
+
+This takes less than a minute on 8 processors. The same command gives the same digits, also for the Monte Carlo part. The output is stored in comparison/sanc/results/ffbb.md.
+
+**One part**
+
+@code
+escript comparison/sanc/ffbb.escript decay
+
+The parts are loops, photons, decay, alpha, hard and four. Only photons needs the Rust library.
+
+## One result in one command
+
+@code
+erl -noshell -pa _build/default/lib/pq/ebin -eval '
+  P = pq_h_ffz:input(#{lepton => electron, scheme => gmu,
+        parameters => #{mh => 130.0, mw => 80.403, mz => 91.1876,
+                        alpha => 1/137.03599911, mt => 174.2}}),
+  #{born := B, one_loop := O} = pq_h_ffz:double(3.0, 0.5, P),
+  io:format("~.5f ~.5f~n", [1.0e8 * B, 1.0e8 * O]),
+  halt().'
+
+This prints
+
+@code
+0.18788 0.22764
+
+These are the lowest order and the one-loop result for electrons at a pair mass of 3 GeV and cos θ = 0.5, in 10⁻⁸/GeV. The paper has 0.18788 and 0.22763. Other options are lepton (electron, muon or tau), scheme (gmu or alpha0) and the other masses in GeV.
+
+## The Lean 4 certificates
+
+This part needs Docker, about 12 GB of disk and 16 GB of memory; the image takes 15 to 30 minutes to build the first time.
+
+@code
+git clone https://github.com/quanterall/erlang-lean4.git ../erlang-lean4
+docker build -t lean-check ../erlang-lean4/docker
+LEAN_CHECK_SRC=../erlang-lean4 sh examples/lean/certify_all.sh \
+    h_ffz.lean
+
+Every theorem must be reported as valid, and the last line must be "summary: 1 of 1 certificates valid".
+
+The script, the published values and the stored output are in the folder comparison/sanc [@sanc].
+
+# Conclusion
+
+The one-loop results of the paper for ZH production and for the decay of a Higgs boson into a lepton pair and a Z boson are confirmed by an independent calculation, and so are its results for hard photons. The input for two of the tables could be recovered from the printed numbers. Two printed numbers and two formulas should be corrected. The shape of two curves in one figure and the comparison with another generator remain open.

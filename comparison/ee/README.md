@@ -251,20 +251,9 @@ All angles, δ in per cent of the Born cross section, P(e⁻), P(e⁺); the prin
   correction have a second check there. The hard photons, 96.79 % of the Born cross section, are 96.79 % also from a
   one-dimensional integral of the initial-state radiator over the Born cross section, and the weak part's energy dependence agrees
   with three other programs, as follows.
-- **An older comparison of the weak part alone**: Table 1 of [arXiv:hep-ph/0506120](https://arxiv.org/abs/hep-ph/0506120), where
-  SANC, Grace-Loop and Denner et al. agree to six digits, for mH = 100 GeV without polarisation:
-
-  | √s, GeV | 500 | 1000 | 2000 |
-  | --- | --- | --- | --- |
-  | three programs | 4.1524 | -2.1656 | -11.5414 |
-  | PQCF | 4.2160 | -2.1007 | -11.4745 |
-  | difference | 0.064 | 0.065 | 0.067 |
-
-  The energy dependence agrees to 0.003; a constant 0.065 remains. The table gives only the W masses of its input. The rest is
-  taken here from [arXiv:0709.1075](https://arxiv.org/abs/0709.1075) (mZ = 91.177, mt = 140 GeV, its effective quark masses), with
-  which `pq_ew:delta_r` gives those W masses to 3 MeV. A constant of this size is what a change of the up quark's effective mass by
-  7 MeV makes, so it is probably the input, but this is not shown. The rows with mH = 300 and 800 GeV are not computed: the module
-  takes mH < 2 mW.
+- **An older comparison of the weak part alone**: table 1 of [arXiv:hep-ph/0506120](https://arxiv.org/abs/hep-ph/0506120), where SANC, Grace-Loop and
+  Denner et al. agree to six digits. PQCF agrees in all eight rows, with Higgs bosons of 100, 300 and 800 GeV, to 0.00002 %. Two inputs that the paper does not
+  print, MZ = 91.175 GeV and 0.046 GeV for the u and d quarks, follow from its W masses: see [`comparison/sanc`](../sanc/results/ffbb.md).
 - **What is in it**: the vertices γ*, Z* → ZH with every boson and ghost, enumerated by the program from the Feynman rules of
   arXiv:0709.1075, and with fermions; the electron's vertices; the boxes with two Z and two W
   ([one_loop/weak_zh.erl](one_loop/weak_zh.erl)). The poles in d - 4 cancel for both helicities, and the photon's vertex is

@@ -50,6 +50,13 @@ the public API is additive.
   - **Result**: 55 values agree with mpmath to 48 digits. Needed to check the giant-magnon structure constants of
     [arXiv:1712.04816](https://arxiv.org/abs/1712.04816), whose appendix has three misprints in the reductions of F1.
   - **Certificate**: `elliptic.lean`, the corrected reductions.
+- **`pq_h_ffz`: the decay H → f f̄ Z** with one-loop electroweak corrections, its hard photons with all masses, and H → 4μ at lowest order. The loops are
+  those of e⁻e⁺ → ZH at the crossed invariants, with the square of the photon exchange, which is ten times the lowest order at a pair mass of 1 GeV.
+  - **`pq_zh_int`**: the integrals of both processes for any sign of the invariants. `pq_ee_weak_zh` now takes a Higgs boson of any mass; `integral/2` moved
+    from it to the new module. Tables of earlier papers are unchanged.
+  - **Comparison**: `comparison/sanc/ffbb.escript`, arXiv:hep-ph/0506120: one-loop corrections to five digits, hard photons in e⁻e⁺ → HZ, ZZ and in the
+    decay to 1e-4 or better.
+  - **Certificate**: `h_ffz.lean`.
 - **`pq_ee_ff`: a pair of massive fermions in e⁻e⁺ annihilation** at one loop, electroweak and with photons: the six complex form factors, dσ/dcos θ
   with soft photons, and the improved Born approximation, for quarks, leptons and neutrinos. `pq_ee_vertex` has the vertices of a photon or a Z
   boson with all masses, `pq_ee_box` the boxes with any two of γ, Z, W, `pq_ee_int` fast complex integrals. Table by table against

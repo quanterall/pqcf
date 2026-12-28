@@ -89,6 +89,8 @@ of its row says which results are numerical, and how they are checked instead.
 | pq_ee_weak_gz | partial | ee_weak_gz.lean | the poles of counterterms and loops cancel for both helicities, any sw^2 and fermion masses; the triangles' anomaly cancels in a family; the helicities' mean; the loops are tested by SANC's table |
 | pq_ee_weak_gz_table | numerical | - | generated coefficients of pq_ee_weak_gz, by pq_dirac and pq_ibp |
 | pq_ee_weak_zh | partial | ee_weak_zh.lean | the poles of both s-channel vertices and of the electron's cancel their counterterms, for any sw^2 and fermion masses; the projection on form factors; the inner integral's discriminant; the loops are tested by contour integration and the published tables |
+| pq_zh_int | partial | h_ffz.lean | the last integral's partial fractions of the box with two massless lines; the integration is tested against pq_oneloop, a deformed contour and complex masses |
+| pq_h_ffz | partial | h_ffz.lean | the crossed kinematics, the lowest order with the lepton's mass, the photons' angular distribution and its total 3/4, the sum of the paper's three photon parts; loops (pq_ee_weak_zh) and the traces of hard photons are not certified |
 | pq_ee_weak_zh_table | numerical | - | generated coefficients of pq_ee_weak_zh, by pq_dirac and pq_ibp |
 | pq_ee_weak_zz | partial | ee_weak_zz.lean | the poles of counterterms and loops cancel for both helicities, any sw^2 and fermion masses; the anomalies of the triangles with one and three axial couplings; the massless box in Feynman parameters; the loops are tested by SANC's table |
 | pq_ee_weak_zz_table | numerical | - | generated coefficients of pq_ee_weak_zz, by pq_dirac and pq_ibp |

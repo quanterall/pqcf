@@ -123,9 +123,9 @@ master(_, {1, 1, 1, 1}, {S, T, _, Z}) -> {0, [integral(box_w, {S, T, Z})]}.
 
 massless(S) -> times({-1, [math:pow(2, K) || K <- lists:seq(0, 7)]}, re_pow(math:log(S), 1)).
 
-%% one massless and one massive line, t < 0, to the order eps
+%% one massless and one massive line to the order eps, real parts: for t > 1 the logarithm has the imaginary part - pi
 bubble_t(T) ->
-    A = 1 - T, L = math:log(A), X = 2 + A / T * (L + li2(-T / A)), Sq = (2 - A * (L * L - 2 * L + 2)) / T,
+    A = 1 - T, L = math:log(abs(A)), Pi2 = if T > 1 -> ?PI * ?PI; true -> 0 end, X = 2 + A / T * (L + li2(-T / A)), Sq = (2 - A * (L * L - Pi2 - 2 * L + 2)) / T,
     times({0, [1.0, 0.0, ?PI * ?PI / 6, 2 * ?ZETA3]}, {-1, [1.0, 2 + A / T * L, 1 + Sq / 2 + X]}).
 
 %% three massless lines and the inner Z, a leg with z = 1: box 10 of https://arxiv.org/abs/0712.1851
