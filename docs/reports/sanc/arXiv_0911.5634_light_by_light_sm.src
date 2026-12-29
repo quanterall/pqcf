@@ -1,0 +1,145 @@
+title: Light-by-light scattering in the Standard Model with SANC: amplitudes and cross sections recalculated
+date: 2026-12-29
+source: 0911.5634
+keywords: light-by-light scattering, Standard Model, W boson, helicity amplitudes, SANC, PQCF, Lean 4, reproduction
+abstract: A paper of 2009 gives the amplitudes for the scattering of light by light in the Standard Model from the SANC system, and shows cross sections from 0.1 MeV to 2 TeV. We recalculate both with PQCF, an open library in Erlang. All ten printed amplitudes, for loops of W bosons and of fermions, agree with ours to 12 digits or better. The curves agree with our cross sections within the accuracy of reading them from a picture, over 6 orders of magnitude in the cross section. For this, three labels must be changed: one figure uses the coupling 1/128 and not 1/137.036 as the text says, another has the axes in GeV and fb and not in MeV and pb, and it does not contain the factor 1/2 for identical photons. In the appendix one integral has a wrong sign for a small mass, and the last term of the general box integral gives a wrong imaginary part.
+
+# Introduction
+
+Two photons can scatter from each other through a loop of charged particles. At low energy the electron dominates; at several hundred GeV the W boson does. The paper [@0911.5634] extends an earlier one on fermion loops [@hep-ph/0611188] to the Standard Model, within the SANC system [@hep-ph/0411186]. It compares its results with [@hep-ph/9312228, @hep-ph/9710459]. The process was later calculated for realistic photon beams with the program SANCphot [@2201.04350, @2507.06791].
+
+# What is compared
+
+- **Compared**: the amplitudes for loops of W bosons and of massive fermions, the scalar integrals of the appendix, and the curves of both figures with cross sections.
+- **Not compared**: the fermion and W curves of the figures one by one, because dashes and dots cannot be read reliably from the pictures, and the tensor structures, which have no numbers.
+
+# Method
+
+## The amplitudes
+
+The printed amplitudes are written with the scalar integrals B0, C0 and D0 [@passarino79]. We put the integrals of PQCF into them and compare with the amplitudes of PQCF, which come from [@hep-ph/9312228] in the form of [@hep-ph/9902230]. The box integral follows [@hep-ph/9307323]. The amplitudes of the paper must be multiplied by 12α² for W bosons and by 8α² for fermions, with a sign that is common to all W amplitudes and has no effect on the cross sections.
+
+## Heavy particles at low energy
+
+For a particle much heavier than the energy, terms of order one cancel to a very small rest, and a calculation with 16 digits gives only noise. This comparison showed the problem in PQCF. For s below a quarter of the squared mass PQCF now uses the exact series in s/m². Its first terms are those of Euler and Heisenberg [@physics/0605038].
+
+## Reading the curves
+
+The figures are pictures. The energies and cross sections are read from the positions of the blue points relative to the tick marks. One point of the picture is 1.6 per cent of the cross section in the first figure and 3.1 and 1.8 per cent in the second. Where a curve is steep, the horizontal position matters more.
+
+# Results
+
+## Amplitudes
+
+@md comparison/sanc/results/lbl_sanc.md | ## Loops with | * | * | 0.07,0.07,0.08,0.22,0.22,0.09 | Printed amplitudes and those of PQCF, for a mass of 80.22 GeV; t is −70000 GeV² at 500 GeV and −3000 GeV² at 100 GeV.
+
+All agree. The names +−−+ and +−+− are exchanged between this paper and the earlier one; this depends on which of the two outgoing photons is counted first.
+
+## First figure: photons with equal and opposite helicities
+
+@md comparison/sanc/results/lbl_sanc.md | ## Figure 1 | * | * | 0.09,0.09,0.09,0.15,0.13,0.17 | Cross sections with the scattering angle above 30 degrees, in fb.
+
+The text gives the coupling 1/137.036 for this figure. With it, the cross sections are 13 to 26 per cent below the curves. With 1/128, the value that the text gives for the second figure, they agree. The largest difference, at 100 GeV, is within the accuracy of reading: the curve is so steep there that one point of the picture to the side changes the value by 17 per cent.
+
+## Second figure: from 0.1 MeV to 2 TeV
+
+@md comparison/sanc/results/lbl_sanc.md | ## Figure 2 of 0911.5634, low | * | * | 0.12,0.12,0.12,0.12,0.18 | Cross section at low energy, in fb.
+
+@md comparison/sanc/results/lbl_sanc.md | ## Figure 2 of 0911.5634, high | * | * | 0.12,0.12,0.12,0.12,0.18 | Cross section at high energy, in fb.
+
+The axes of the first part are labelled MeV and pb. The cross section must be largest just above twice the mass of the electron, at 0.001 GeV; so the energy is in GeV. The heights fit only in fb. Both parts are twice as high as our cross sections: they do not contain the factor 1/2 for two identical photons. The first figure contains it.
+
+## Scalar integrals
+
+@md comparison/sanc/results/lbl_sanc.md | ## Scalar integrals | * | * | 0.12,0.25,0.25 | Scalar integrals for a small mass.
+
+The limit of C0 for a small mass has the wrong sign. The general formula of the same paper gives the other sign, and the amplitudes agree only with that one. The limits of D0 are right.
+
+@md comparison/sanc/results/lbl_sanc.md | ## D0 of 0911 | * | * | 0.13,0.04,0.21,0.21,0.19 | The general formula for the box integral. The column "step" is the value of the step function in the last term.
+
+The real part of the general formula is right at all four points. The imaginary part is right for one positive and one negative argument if the last term is left out. With the term it is wrong at the first point, where the step function is 1. For two negative arguments the integral is real, but the printed formula has an imaginary part with and without the term. The formula may assume a rule for logarithms of negative numbers that the paper does not state. The amplitudes and the curves are not affected.
+
+# How the calculation is checked
+
+- The series for heavy loops and the closed formulas agree to 12 digits where both can be used; this is a test in our repository.
+- At 0.15 MeV the full set of fermions gives the same cross section as the electron alone, also a test.
+- The change for heavy loops alters our cross sections between 20 and 1000 GeV by at most 2e-13 of their value, so the results of our report on [@2507.06791] stay the same.
+- Lean 4, a proof assistant [@1910.09336], checks seven statements [@lean]. For this paper the relevant one is the sum of the squared amplitudes at low energy, which gives the known number 139. The massive amplitudes are compared numerically and not certified.
+
+# Limitations
+
+- The curves are read from pictures, with an accuracy of a few per cent.
+- The corrections to labels are our conclusions from the numbers; they have not yet been discussed with the authors.
+- The amplitudes are compared at two points for each loop, with the same scalar integrals on both sides.
+- The program of the SANC group was not run.
+- The text was written by an AI system from the calculations and has not been reviewed by a specialist.
+
+# How to reproduce the results
+
+## What you need
+
+A Linux machine with git, Erlang/OTP 27 and rebar3. Rust, SANC and other programs are not needed for this comparison.
+
+@code
+git clone https://github.com/quanterall/pqcf.git
+cd pqcf
+git checkout a4ff167
+rebar3 compile
+
+All further commands are run in this folder. Without the checkout the newest version is used, which should give the same numbers. Without Rust, the compiler prints a note that some functions are not available; this comparison does not use them.
+
+## Input parameters
+
+@inline 0.34,0.42 | Input of the curves.
+quantity | value
+mass of the W boson | 80.22 GeV
+coupling | 1/128
+angle | cosine below that of 30 degrees in size
+top quark | 120 GeV
+other fermions, first figure | massless in the paper, 0.001 GeV in PQCF
+e, μ, τ, second figure | 0.51099892 MeV, 0.105658369 GeV, 1.77699 GeV
+u, c, second figure | 0.062 GeV, 1.5 GeV
+d, s, b, second figure | 0.083 GeV, 0.215 GeV, 4.7 GeV
+
+## The commands
+
+**All results of this report and of the report on the other paper**
+
+@code
+escript comparison/sanc/lbl_sanc.escript
+
+This takes a few seconds. No random numbers are used. The stored output is the file results/lbl_sanc.md in the folder of the script.
+
+## One result in one command
+
+@code
+erl -noshell -pa _build/default/lib/pq/ebin -eval '
+  #{pppp := {A, B}, pmpm := {C, D}} = pq_lbl:amplitudes(250000.0, -70000.0,
+      #{alpha => 1.0, mw => 80.22, fermions => []}),
+  io:format("~.6f ~.6f i, ~.6f ~.6f i~n", [-X / 12 || X <- [A, B, C, D]]),
+  halt().'
+
+This prints
+
+@code
+-5.836719 -46.299018 i, 2.538324 -19.521248 i
+
+These are the amplitudes ++++ and +−−+ for a loop of W bosons at 500 GeV, in units of 12α² and with the sign of the paper. The arguments of the function are s, t and the parameters: alpha is the coupling, mw the mass of the W boson or none, fermions a list with mass, number of colours and charge.
+
+## The Lean 4 certificates
+
+This part needs Docker, about 12 GB of disk and 16 GB of memory; the image takes 15 to 30 minutes to build the first time.
+
+@code
+git clone https://github.com/quanterall/erlang-lean4.git ../erlang-lean4
+docker build -t lean-check ../erlang-lean4/docker
+LEAN_CHECK_SRC=../erlang-lean4 sh examples/lean/certify_all.sh \
+    lbl_sanc.lean
+
+Every theorem must be reported as valid, and the last line must be "summary: 1 of 1 certificates valid".
+
+The script, the published values and the stored output are in the folder comparison/sanc [@sanc].
+
+# Conclusion
+
+The amplitudes of the paper are correct for W bosons and for fermions, and its curves are confirmed from 0.15 MeV to 1.9 TeV. A reader who wants to use the figures needs three corrections: the coupling of the first figure is 1/128, the axes of the low-energy part are in GeV and fb, and the second figure must be divided by two. In the appendix, the sign of C0 for a small mass and the last term of D0 should not be used as printed.

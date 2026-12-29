@@ -49,6 +49,8 @@ the input and what is printed; all these commands were run in a new clone. All r
 | [1301.3687](sanc/arXiv_1301.3687_mcsanc.pdf) | the program mcsanc 1.01: the same tables, and curves of Z production over the mass and the transverse momentum | the curves agree, those over the transverse momentum if the paper's bins begin 0.14 GeV higher than the axis says |
 | [1310.5994](sanc/arXiv_1310.5994_winhac.pdf) | W production with the event generator WINHAC above six values of the muon's transverse momentum | the electroweak corrections agree if the weak part multiplies the photons and a second photon is added; the weak part differs by 1 to 2 per cent of itself; the results with a parton shower are not compared |
 | [0901.2785](sanc/arXiv_0901.2785_dy_qcd.pdf) | W and Z production with QCD corrections, SANC and MCFM | Z: all three agree; W: within 0.3 %, near the cut SANC is confirmed; one printed constant lacks π²/2 |
+| [hep-ph/0611188](sanc/arXiv_hep-ph_0611188_light_by_light.pdf) | light-by-light scattering through a loop of fermions | form factors, amplitudes, 15 integrals and the total cross section are correct; the limits of the integrals are 0 and 1, not −1 and 1 |
+| [0911.5634](sanc/arXiv_0911.5634_light_by_light_sm.pdf) | light-by-light scattering in the Standard Model, 0.1 MeV to 2 TeV | all amplitudes and the curves agree; three labels of the figures and two formulas of the appendix need a correction |
 
 ## String theory
 

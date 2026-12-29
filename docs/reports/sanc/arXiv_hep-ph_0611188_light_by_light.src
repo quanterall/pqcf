@@ -1,0 +1,134 @@
+title: Light-by-light scattering in SANC: form factors, integrals and the total cross section recalculated
+date: 2026-12-29
+source: hep-ph/0611188
+keywords: light-by-light scattering, QED, form factors, helicity amplitudes, SANC, PQCF, Lean 4, reproduction
+abstract: A paper of 2006 describes the scattering of light by light through a loop of fermions in the SANC system. For massless fermions it prints seven form factors, five helicity amplitudes, a table of 15 integrals and the total cross section. We check them with PQCF, an open library in Erlang. The amplitudes follow from the form factors; the proof assistant Lean 4 verifies this for all energies and angles. They agree with the amplitudes of PQCF, which come from another source. All 15 integrals are correct if the limits are 0 and 1; the paper prints −1 and 1. The total cross section is correct as well. It contains a factor 1/2 for the two identical photons, which the printed differential cross section does not contain.
+
+# Introduction
+
+Light does not scatter from light in classical physics. In quantum theory two photons can turn into a loop of charged particles for a short time and come out in other directions. Euler and Heisenberg found the limit of low energies in 1936 [@physics/0605038], Karplus and Neuman the general result [@karplus51]. The paper [@hep-ph/0611188] derives the process again with the SANC system [@hep-ph/0411186], as a first building block for processes with four bosons. A later paper adds the W boson and numerical results [@0911.5634]; it has a report of its own.
+
+# What is compared
+
+- **Compared**: the form factors for massless fermions, the helicity amplitudes, the integrals over the angle, the scalar integrals for a small mass, and the total cross section.
+- **Not compared**: the form factors for massive fermions, which the paper does not print, and the general box integral, which has another form in the later paper and is checked there.
+
+# Method
+
+## The amplitudes of PQCF
+
+PQCF has the process for all charged particles of the Standard Model. Its amplitudes are those of [@hep-ph/9312228] in the form of [@hep-ph/9902230], and its box integral follows [@hep-ph/9307323]. They were used before to recalculate cross sections of the program SANCphot [@2507.06791, @2201.04350]. For this comparison the fermion gets a mass of 1e-6 times the energy, and the result is divided by 8, the factor between the two normalisations.
+
+## Reading the formulas
+
+The seven form factors have more than 100 terms. They are translated from the LaTeX source of the paper by a program, so that no error of copying can enter. The helicity amplitudes are then calculated from them with the printed relations.
+
+## Helicities
+
+The paper counts all four photons as incoming. An amplitude "++++" of the paper is therefore "++−−" in the later paper and in PQCF. The tables use the notation of the paper.
+
+# Results
+
+## Form factors and amplitudes
+
+@md comparison/sanc/results/lbl_sanc.md | ## Massless fermions | * | * | 0.05,0.08,0.21,0.21,0.21 | Amplitudes for massless fermions at s = 1.
+
+The three columns agree. Lean 4 verifies the step from the form factors to the amplitudes as an identity, for all values of the invariants.
+
+## Integrals
+
+@md comparison/sanc/results/lbl_sanc.md | ## Integrals of hep-ph | * | * | 0.24,0.15,0.15,0.1 | The integrals over the scattering angle.
+
+All agree within rounding. The limits in the paper are −1 and 1. With these limits the integrals with ln x are not real, and the last integral without a logarithm has another value. The paper introduces x as the cosine of the angle; the integrands are written for x = −t/s or −u/s, which runs from 0 to 1.
+
+## Scalar integrals
+
+@md comparison/sanc/results/lbl_sanc.md | ## Scalar integrals | * | * | 0.12,0.25,0.25 | Scalar integrals for a small mass.
+
+The box integrals agree. The triangle integrals have the opposite sign. This is a convention: the paper defines them with the squared momentum of the opposite sign, and its general formula has the same sign as its limits.
+
+## Total cross section
+
+@md comparison/sanc/results/lbl_sanc.md | ## Total cross section | * | * | 0.45,0.12 | The total cross section, with ω the energy of one photon.
+
+The printed total is right. Two remarks on its use: the symbol e⁸ stands for α⁴, so e² means α and not 4πα. And the total contains the factor 1/2 for two identical photons, while the printed differential cross section must be multiplied by this factor before it is integrated over all angles.
+
+# How the calculation is checked
+
+- At low energy PQCF reproduces the result of Euler and Heisenberg with the known number 139; this is a test in our repository.
+- The integrals are calculated with a rule for integrands that are singular at the ends; powers of 1/x that cancel were cancelled by hand before.
+- Lean 4, a proof assistant [@1910.09336], checks seven statements: the five amplitudes from the form factors, one integral of the table with the limits 0 and 1, and the sum that gives 139 [@lean].
+
+# Limitations
+
+- The integrals with logarithms are checked numerically, to about 14 digits, not proved.
+- The massive amplitudes are not printed in this paper and are the subject of the report on [@0911.5634].
+- The remark on the limits has not yet been discussed with the authors.
+- The text was written by an AI system from the calculations and has not been reviewed by a specialist.
+
+# How to reproduce the results
+
+## What you need
+
+A Linux machine with git, Erlang/OTP 27 and rebar3. Rust, SANC and other programs are not needed for this comparison.
+
+@code
+git clone https://github.com/quanterall/pqcf.git
+cd pqcf
+git checkout a4ff167
+rebar3 compile
+
+All further commands are run in this folder. Without the checkout the newest version is used, which should give the same numbers. Without Rust, the compiler prints a note that some functions are not available; this comparison does not use them.
+
+## Input parameters
+
+@inline 0.34,0.42 | Parameters.
+quantity | value
+squared energy s | 1
+momentum transfer t | −0.3 and −0.7
+charge and number of fermions | 1 and 1
+mass of the fermion in PQCF, amplitudes | 1e-6
+squared mass in the scalar integrals | 1e-10
+
+## The commands
+
+**All results of this report and of the report on the other paper**
+
+@code
+escript comparison/sanc/lbl_sanc.escript
+
+This takes a few seconds. No random numbers are used. The stored output is the file results/lbl_sanc.md in the folder of the script.
+
+## One result in one command
+
+@code
+erl -noshell -pa _build/default/lib/pq/ebin -eval '
+  #{pppp := {A, _}, pmmp := {B, C}} = pq_lbl:amplitudes(1.0, -0.3,
+      #{alpha => 1.0, mw => none, fermions => [{1.0e-6, 1, 1.0}]}),
+  io:format("~.6f, ~.6f + ~.6f i~n", [A / 8, B / 8, C / 8]),
+  halt().'
+
+This prints
+
+@code
+-3.731461, -0.031916 + 0.748595 i
+
+The arguments of the function are s, t and the parameters: alpha is the coupling, mw the mass of the W boson or none, fermions a list with mass, number of colours and charge. The names pppp, pmpm and pmmp give the helicities ++++, +−+− and +−−+ with the last two photons outgoing.
+
+## The Lean 4 certificates
+
+This part needs Docker, about 12 GB of disk and 16 GB of memory; the image takes 15 to 30 minutes to build the first time.
+
+@code
+git clone https://github.com/quanterall/erlang-lean4.git ../erlang-lean4
+docker build -t lean-check ../erlang-lean4/docker
+LEAN_CHECK_SRC=../erlang-lean4 sh examples/lean/certify_all.sh \
+    lbl_sanc.lean
+
+Every theorem must be reported as valid, and the last line must be "summary: 1 of 1 certificates valid".
+
+The script, the published values and the stored output are in the folder comparison/sanc [@sanc].
+
+# Conclusion
+
+The formulas of the paper are correct. The form factors for massless fermions give the printed amplitudes, which is now proved, and these agree with an independent source. The only errors we find are the limits of the integrals in the appendix. The total cross section includes the factor 1/2 for identical photons, the differential one does not.
