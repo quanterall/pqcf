@@ -561,7 +561,7 @@ pub fn line(a: &Fermion, b: &Fermion) -> [Cur; 4] {
 }
 
 /// a from which the line comes (In: u, AntiOut: v), b to which it goes; g the width times mass of either propagator: z/(z - i g)
-fn radiating(a: &Fermion, b: &Fermion, k: &V4, e: &V4, g: (f64, f64)) -> [Cur; 4] {
+pub fn radiating(a: &Fermion, b: &Fermion, k: &V4, e: &V4, g: (f64, f64)) -> [Cur; 4] {
     let s1 = if a.leg == Leg::In { -1.0 } else { 1.0 };
     let s2 = if b.leg == Leg::Out { 1.0 } else { -1.0 };
     let comb = |x: f64, p: &V4, y: f64| -> V4 { std::array::from_fn(|i| x * p[i] + y * k[i]) };

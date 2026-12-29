@@ -1,0 +1,189 @@
+title: SANC's integrator for the LHC, QCD and electroweak contributions: the paper of 2012 recalculated
+date: 2026-12-29
+source: 1207.4400
+keywords: Drell-Yan process, W boson, Z boson, Higgs boson, single top quark, QCD corrections, electroweak corrections, MCSANC, SANC, MCFM, LHC, parton densities, PQCF, Lean 4, reproduction
+abstract: The paper [@1207.4400] presents the integrator MCSANC with first-order QCD and electroweak corrections for the production of Z and W bosons, of a Higgs boson with a Z or W boson, and of single top quarks at the LHC. We recalculate its tables and two figures with a separate program. All ten lowest-order cross sections agree within 0.1 %. Nine of the ten QCD corrections agree with the paper's cross sections; for Z production we find 1.31 %, as the program MCFM does, and not 1.49 %. The QCD correction for antitop quarks in the t channel is printed as −4.08 %, but the paper's own cross sections give −4.98 %, and we find −4.88 %. The seven values of the paper's table 4 that we calculated agree for both charges within 0.1 %. Electroweak corrections agree for Z production, for top quarks in the s channel and, within about 0.3 percentage points, for three curves over the mass of the muon pair. They differ for W production (−0.3 % instead of −1.2 and −1.5 %) and for the t channel (−1.2 % instead of +3.6 %). The electroweak corrections for Higgs production are not compared.
+
+# Introduction
+
+Experiments at the LHC measure many processes in which a quark and an antiquark make a W or Z boson, real or virtual. Predictions with errors of about one per cent need the first order in the strong coupling, and also the first order of the electroweak theory.
+
+The group of SANC [@hep-ph/0411186, @hep-ph/0506110, @0711.0625] combined its formulas for both in one integrator. The paper [@1207.4400] shows the first results for ten processes, and compares the QCD part with the program MCFM [@1007.3492]. A second paper [@1301.3687] describes the published program and repeats the tables; we treat its figures in a separate report. Here we recalculate the numbers with PQCF, a program with its own formulas and its own integration.
+
+# What is compared
+
+- **Compared**: the lowest order and the QCD correction of all ten processes (tables 1 to 3); seven of the ten pieces of the corrections for a Higgs boson with a W boson (table 4); the electroweak corrections for Z, W and single top quarks; the electroweak correction and the part of photons from the muons as functions of the mass of the muon pair (figures 2 and 3).
+- **Not compared**: the electroweak corrections for a Higgs boson with a Z or W boson, and three of the four electroweak pieces of table 4. PQCF has no loop diagrams for a quark, an antiquark, a Higgs boson and a W boson. Such corrections are known from [@hep-ph/0306234].
+
+# Method
+
+## QCD corrections
+
+For Z, W, H Z and H W the gluons couple only to the incoming quarks. The correction is then the known one of the Drell-Yan process, an integral over the parton densities with fixed functions. The same is true for the part of the initial state in the s channel of single top quarks. The part of the final state, a top quark and an anti-b, is taken from our report on [@1008.1859] and its companion for gluons, for quarks at 17 energies.
+
+In the t channel gluons couple to two separate quark lines. The part with quarks uses events with a gluon at fixed energies. The part with a gluon in the initial state is new: a loop of events for g u → t b̄ d, g d̄ → t b̄ ū and g b → t d ū. The gluon makes a pair of quarks, and where these are parallel to it, the MS-bar subtraction is made. All parts are tables over the energy, folded with the densities. Calculations of this kind are known since [@hep-ph/9705398, @hep-ph/0207055].
+
+## Electroweak corrections
+
+Z and W: the event loops of our report on [@2207.04332]. Single top quarks: the corrections for quarks at 13 energies of our report on [@1008.1859], folded with the densities. Photons parallel to an incoming quark are subtracted in the MS-bar scheme. The Fermi constant is the coupling, so that 2 Δr, 5.96 %, is subtracted from the correction with α(0).
+
+## The figures
+
+The curves are lines with coordinates in the figure files, one step for each of 25 bins from 66 to 116 GeV. The scale is taken from the tick marks of the axes. The paper does not state the cuts of these figures; we use those of the tables, at 7 TeV, and the densities at the mass of the Z boson.
+
+# Results
+
+## Lowest order and QCD
+
+@md comparison/sanc/results/mcsanc.md | ## Lowest order and QCD, pb and per cent | * | * | 0.09,0.08,0.09,0.06,0.07,0.08,0.08,0.08,0.09,0.08 | Cross sections in pb and QCD corrections in per cent of the lowest order. MCFM: the values that the paper gives for this program.
+
+The lowest order for W production agrees only if the least mass of the lepton pair, 20 GeV, is not applied: we integrate from 2 GeV. With this cut it is 0.3 % smaller.
+
+**Z production.** The papers' 3388(2) pb and 1.49(3) % are 0.2 percentage points higher than PQCF and MCFM, which agree with each other. The effect is small, because two large parts cancel here, +33.4 % and −32.1 %.
+
+@md comparison/sanc/results/mcsanc.md | ## Single top quarks, s channel, pb and per cent | * | * | 0.13,0.06,0.075,0.055,0.055,0.075,0.075,0.07,0.075,0.075 | Single top quarks in the s channel.
+
+@md comparison/sanc/results/mcsanc.md | ## Single top quarks, t channel, pb and per cent | * | * | 0.1,0.06,0.075,0.055,0.055,0.055,0.075,0.075,0.065,0.075,0.075 | Single top quarks in the t channel. Quarks: gluons in the final state; the other two parts have a gluon in the initial state.
+
+**A misprint.** The correction for antitop quarks in the t channel is given as −4.08(8) %. The cross sections in the same table, 95.18(2) and 90.44(7) pb, give −4.98 %, those of MCFM −5.01 %, and PQCF −4.88 %. The Lean 4 certificate contains the proof that the two cross sections with their errors allow only values between −5.1 and −4.8 %. The second paper repeats the number.
+
+## The pieces of the correction
+
+@md comparison/sanc/results/mcsanc.md | ## Higgs and W, the pieces of the first order, pb | * | * | 0.09,0.24,0.09,0.09,0.09,0.09 | Pieces of the first order for a Higgs and a W boson, for a quark mass of 0.066 GeV and gluons softer than 0.0001 of half the energy.
+
+Single pieces are more than ten times larger than the cross section and depend on the chosen quark mass and gluon energy. All agree within 0.1 %, which is also the difference of the lowest orders.
+
+## Electroweak corrections
+
+@md comparison/sanc/results/mcsanc.md | ## Z and W, electroweak corrections with the Fermi constant, pair of leptons above 20 GeV, per cent | * | * | 0.12,0.2,0.1,0.18,0.12 | Electroweak corrections for Z and W production.
+
+The Z boson agrees. **W production differs.** PQCF gives −0.27 % for W+ and −0.26 % for W−, the papers −1.23(1) % and −1.49(1) %. We calculated this correction in two ways: with events, and with the correction for quarks at 48 fixed energies, folded with the densities. The second way gives −0.27 % and −0.26 %. The lowest orders agree. The same event program agrees within 0.03 percentage points with the later paper on MCSANC [@2207.04332, @1207.4400], which uses other cuts and densities. We found no choice of input that gives the numbers of the table. Without the subtraction of photons parallel to the quarks the result would be −1.08 % and −1.12 %, which does not fit either.
+
+@md comparison/sanc/results/mcsanc.md | ## Single top quarks, electroweak corrections, per cent | * | * | 0.24,0.14,0.22,0.12 | Electroweak corrections for single top quarks.
+
+The s channel agrees within the errors. **The t channel differs.** PQCF gives −1.25 % and −1.22 %, the papers +3.59(3) % and +3.66(5) %. This is not new: in our report on SANC's paper about single top quarks [@1008.1859] the corrections for quarks at fixed energies differ in this channel, and only there. If we take that paper's numbers at three energies, interpolate the difference and fold it with the densities, we get +3.96 % and +3.98 %, close to the values here. The cause is therefore in the calculation for quarks, not in the integration over the densities. In the earlier report we give the reasons why we think that PQCF's values are right: the box diagrams follow the known law for high energies, and an independent calculation [@1907.12586] also finds that electroweak corrections lower this cross section.
+
+## The curves
+
+@md comparison/sanc/results/mcsanc.md | ## The curves of Z production, percentage points | 1-3 | * | 0.3,0.06,0.1,0.12,0.09,0.09 | Differences between PQCF and the paper.
+
+The correction changes from +92 % below the resonance to −19 % just above it, because photons take energy from the muons. The part of the photons from the muons is the largest, and it agrees to 0.1 percentage points. The rest, which is the subject of figure 3, is between −1.3 and +4.7 %. Here the root of the mean square of the difference is 0.3 percentage points and the largest difference 0.6. This is more than our statistical error in some bins, for example 0.4 at 87 GeV with an error of 0.03; we have not found the reason.
+
+@md comparison/sanc/results/mcsanc.md | ## 7 TeV, mass: difference, per cent | 1-25/2 | * | 0.14,0.14,0.14,0.14 | The complete electroweak correction less the part of photons from the muons, over the mass of the pair. Every second bin.
+
+# How the calculation is checked
+
+- The inclusive QCD corrections come from integrals over known formulas. For Z production, events with gluons give the same result: the test in our repository compares both, and at 14 TeV three runs give 1.307, 1.304 and 1.303 %, each with an error of 0.01, against 1.31 %.
+- In the process with a gluon that splits into quarks, the small mass of these quarks drops out after the subtraction. This and the conservation of the gluon's current are tests in our repository.
+- The dependence on the quark mass of this process is the known logarithm, which a test in the Rust library compares with an integral.
+- For the t channel, the masses of the light quarks and the least energy of a gluon were changed by factors of 3 to 5; the results did not change within the errors.
+- The lowest orders of single top quarks agree among three modules that were written separately.
+- Lean 4, a proof assistant [@1910.09336], checks seven statements, among them the integral of the matrix element in the s channel, the integral of the splitting function, the sum of the pieces of table 4 of [@1207.4400] and the range that the cross sections allow for the antitop correction [@lean]. It does not certify the numerical integration.
+
+# Limitations
+
+- This is a comparison of numbers. Agreement shows that calculations made separately give the same result for the same input; it does not show that the input or the model describes nature.
+- The electroweak corrections for a Higgs boson with a Z or W boson are not calculated here.
+- We do not know the reason for the differences in the electroweak corrections for W production and for the t channel. Our statement that PQCF's values are right rests on our own checks.
+- The open points have not yet been discussed with the authors.
+- The text was written by an AI system from the calculations and has not been reviewed by a specialist.
+
+# How to reproduce the results
+
+## What you need
+
+A Linux machine with git, curl, Erlang/OTP 27, rebar3 and Rust (cargo); rebar3 compile builds the Rust library. No SANC program is needed. The parton densities CT10 [@1007.2241] are files in the format of LHAPDF [@1412.7420] from its server; they are not part of our repository.
+
+@code
+git clone https://github.com/quanterall/pqcf.git
+cd pqcf
+git checkout adddef8
+rebar3 compile
+curl -LO https://lhapdfsets.web.cern.ch/current/CT10.tar.gz
+tar xzf CT10.tar.gz CT10/CT10_0000.dat CT10/CT10.info
+
+All further commands are run in this folder. Without the checkout the newest version is used, which should give the same numbers.
+
+## Input parameters
+
+@inline 0.42,0.36 | Physical input.
+quantity | value
+collider | proton and proton, 14 TeV; 7 TeV for the figures of arXiv:1207.4400
+1/α(0), Fermi constant | 137.035999679, 1.16637e-5 / GeV²
+W boson, mass and width | 80.399 and 2.085 GeV
+Z boson, mass and width | 91.1876 and 2.4952 GeV
+Higgs boson, top quark | 120 and 172.9 GeV
+b, c, s quark | 4.67, 1.2 and 0.15 GeV
+u, d quark | 0.066 GeV
+electron, muon, tau | 0.51099891 MeV, 0.105658367 and 1.77682 GeV
+quark mixing: ud, us, cd, cs | 0.9738, 0.2272, 0.2271, 0.9730; tb: 1
+strong coupling | table in CT10.info; 0.1180 at the mass of the Z boson
+parton densities | CT10, member 0
+scale of densities and coupling | mass of the Z or W boson; sum of the masses of the Higgs and the other boson; mass of the top quark
+cuts, lepton pairs | mass above 20 GeV (Z), both pT above 0.1 GeV
+
+@inline 0.42,0.36 | Numerical parameters.
+quantity | value
+least energy of a hard photon or gluon | 0.0001 of half the energy of the quarks
+mass of the quarks in the radiation | photons 0.7 GeV (Z) and 0.066 GeV (W); gluons 0.1 GeV (Z), 0.3 GeV for b and 0.05 GeV for light quarks (single top)
+mass of the quarks from a gluon, single top | 0.1 GeV
+single top quarks, points for each shift | 5 000 000 with a quark, 200 000 with a gluon in the initial state
+Z and W, points for each shift | totals 1 000 000, figures 2 000 000, QCD 3 times 1 000 000
+random shifts | 8
+
+## The commands
+
+**All results**
+
+@code
+escript comparison/sanc/mcsanc.escript CT10
+
+The random numbers have a fixed seed, so the digits are the same in every run. The output is stored in comparison/sanc/results/mcsanc.md.
+
+**One part**
+
+@code
+escript comparison/sanc/mcsanc.escript CT10 totals
+
+@inline 0.14,0.44,0.2 | The parts, with the time on a computer with 20 cores that also does other work.
+part | content | time
+totals | Z, W and Higgs with Z or W, lowest order and QCD | 5 seconds
+pieces | table 4 of arXiv:1207.4400 | 2 seconds
+top_qcd | single top quarks, QCD | 13 minutes
+top_weak | single top quarks, electroweak | 13 minutes
+weak | Z and W, electroweak | 16 minutes
+figures | the curves of both papers | 31 minutes
+
+## One result in one command
+
+@code
+erl -noshell -pa _build/default/lib/pq/ebin -eval '
+  #{born := B, delta := D} = pq_hadron:cross({hw, 1},
+      #{pdf => "CT10/CT10_0000.dat", info => "CT10/CT10.info"}),
+  io:format("~.4f pb, QCD ~.2f per cent~n", [B, 100 * D]),
+  halt().'
+
+This prints
+
+@code
+0.9281 pb, QCD 17.47 per cent
+
+This is the production of a Higgs boson with a W boson of positive charge: 0.9277(1) pb and 17.47(3) % in the paper. Other processes are z, {w, 1}, {w, -1}, hz, {hw, -1}, {top_s, 1} and {top_s, -1}; the number is the charge of the W boson, or 1 for top and -1 for antitop quarks. For {top_s, _} the result is only the part of the initial state.
+
+## The Lean 4 certificates
+
+This part needs Docker, about 12 GB of disk and 16 GB of memory; the image takes 15 to 30 minutes to build the first time.
+
+@code
+git clone https://github.com/quanterall/erlang-lean4.git ../erlang-lean4
+docker build -t lean-check ../erlang-lean4/docker
+LEAN_CHECK_SRC=../erlang-lean4 sh examples/lean/certify_all.sh \
+    mcsanc.lean
+
+Every theorem must be reported as valid, and the last line must be "summary: 1 of 1 certificates valid".
+
+The script, the published values and the stored output are in the folder comparison/sanc [@sanc].
+
+# Conclusion
+
+The integrator's QCD part is confirmed: all cross sections agree, with a small exception for Z production, where MCFM and PQCF agree with each other. One percentage in the tables is a misprint. The electroweak part is confirmed for Z production, in the total and as a function of the mass, and for the s channel of single top quarks. For W production and for the t channel the published corrections should be checked by the authors.

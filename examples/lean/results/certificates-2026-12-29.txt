@@ -24,5 +24,13 @@ renesance_pp.lean: valid in 5290 ms
   PqcfRenesancePp.scheme valid
   PqcfRenesancePp.angle valid
   PqcfRenesancePp.interpolation valid
+mcsanc.lean: valid in 6394 ms
+  PqcfMcsanc.scale valid
+  PqcfMcsanc.s_channel valid
+  PqcfMcsanc.splitting valid
+  PqcfMcsanc.collinear valid
+  PqcfMcsanc.pieces valid
+  PqcfMcsanc.antitop valid
+  PqcfMcsanc.top valid
 
-summary: 3 of 3 certificates valid
+summary: 4 of 4 certificates valid
