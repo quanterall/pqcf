@@ -10,9 +10,10 @@
 -define(PI, 3.141592653589793).
 -define(GEV2_PB, 3.8937937e8).
 
-%% options as in pq_dy_gq (boson, charge, beams, cuts, densities with a gluon) and alphas; the scale is the pair's mass; cut, mq: as in pq_dy_z, both drop out
+%% options as in pq_dy_gq (boson, charge, beams, cuts, densities with a gluon) and alphas; the scale is the pair's mass; cut, mq: as in pq_dy_z, both drop out when they are small; mq moves the
+%% result for W production by 0.1 % of the lowest order at 0.7 GeV
 -spec parameters(map()) -> map().
-parameters(O) -> maps:merge((pq_dy_gq:parameters(#{}))#{mq => 0.7, alphas => 0.118, cut => 1.0e-4, points => 200000}, O).
+parameters(O) -> maps:merge((pq_dy_gq:parameters(#{}))#{mq => 0.1, alphas => 0.118, cut => 1.0e-4, points => 200000}, O).
 
 %% #{born => {pb, error}, gluons => in the final state, quarks => with a gluon in the initial state, delta => their sum; in parts of the lowest order}
 -spec run(map()) -> map().
