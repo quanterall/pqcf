@@ -4,7 +4,7 @@
 %% Interpolation: cubic Hermite polynomials in log x and log Q^2. Slopes: average, the mean of the differences to both neighbours, as in LHAPDF 6; or
 %% parabola, that of the parabola through three nodes, as in the programs that came with the MRST and MSTW grids and were used through LHAPDF 5.
 -module(pq_pdf).
--export([load/1, load/2, xf/4, luminosity/5, slice/3, slopes/3]).
+-export([greatest/1, load/1, load/2, xf/4, luminosity/5, slice/3, slopes/3]).
 -export_type([set/0]).
 
 %% subgrids in Q: {logarithms of x, logarithms of Q^2, #{flavour => values by x, then Q}}
@@ -29,6 +29,10 @@ grid(B) ->
 once([X, X | Xs], Rows, N) -> {Same, Rest} = lists:split(N, Rows), {Same, _} = lists:split(N, Rest), once([X | Xs], Rest, N);
 once(Xs, Rows, _) -> {Xs, Rows}.
 num(X) -> try binary_to_float(X) catch error:badarg -> case binary:split(X, [<<"e">>, <<"E">>]) of [M, E] -> binary_to_float(<<M/binary, ".0e", E/binary>>); [M] -> float(binary_to_integer(M)) end end.
+
+%% the greatest scale of the grid
+-spec greatest(set()) -> float().
+greatest(Set) -> lists:max([math:exp(element(tuple_size(Qs), Qs) / 2) || {_, Qs, _} <- Set]).
 
 %% x f(x, Q); flavour: 1..5 = d u s c b, negative: antiquarks, 21: gluon
 -spec xf(integer(), float(), float(), set()) -> float().

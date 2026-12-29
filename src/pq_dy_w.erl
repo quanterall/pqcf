@@ -74,7 +74,7 @@ flavours(#{charge := C, beams := B}) -> Ids = [C * I || I <- [2, 4, -1, -3]], ca
 
 %% {log x, x f of these flavours for one scale after the other, logarithms of the scales, which flavour stands for each in the second beam}
 densities(#{scale := Sc, mw := W, energy := E, beams := B} = P, Set) ->
-    Ids = flavours(P), Mus = case Sc of pair -> pq_dy_gq:scales(E); mw -> [W] end, All = [pq_pdf:slice(Ids, M, Set) || M <- Mus],
+    Ids = flavours(P), Mus = case Sc of pair -> pq_dy_gq:scales(E, Set); mw -> [W] end, All = [pq_pdf:slice(Ids, M, Set) || M <- Mus],
     {element(1, hd(All)), lists:append([F || {_, F} <- All]), [math:log(M) || M <- Mus], case B of pp -> [0, 1, 2, 3]; ppbar -> [4, 5, 6, 7, 0, 1, 2, 3] end}.
 
 hard_table(O) ->

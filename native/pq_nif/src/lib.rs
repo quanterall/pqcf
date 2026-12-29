@@ -2111,12 +2111,19 @@ fn fsr_sum<'a>(env: Env<'a>, v: Vec<f64>, c: Vec<Vec<f64>>, lum: Vec<Vec<f64>>, 
     }))
 }
 
+/// the 20 parameters of the loops below; two more are the charges with which quarks and leptons radiate
+fn with_charges(v: Vec<f64>) -> NifResult<([f64; 20], Option<[f64; 2]>)> {
+    let charges = if v.len() == 22 { Some([v[20], v[21]]) } else { None };
+    let first: Vec<f64> = if charges.is_some() { v[..20].to_vec() } else { v };
+    Ok((first.try_into().map_err(|_| rustler::Error::BadArg)?, charges))
+}
+
 /// gamma_quark_sum([mq, ml, MV, GV, E, mass, pt+, pt-, eta+, eta-, alpha, norm, limits of four histograms (8)], Neutral, {lnX, [[{V, Slope}]], [[{V, Slope}]], lnScales, SecondBeam},
 /// [{Quark, Antiquark, Weight, Class}], [{Quark, Weight, Class, Anti}], Bins, Lattice, N) -> {ok, {[Lowest, Photon, Quarks, TwoPhotonsChanged, TwoPhotons], Lattice1}}: the loop of pq_dy_gq (gq.rs)
 #[rustler::nif(schedule = "DirtyCpu")]
 #[allow(clippy::type_complexity, clippy::too_many_arguments)]
 fn gamma_quark_sum<'a>(env: Env<'a>, v: Vec<f64>, neutral: Vec<Vec<f64>>, pdf: (Vec<f64>, Vec<Vec<(f64, f64)>>, Vec<Vec<(f64, f64)>>, Vec<f64>, Vec<usize>), pairs: Vec<(usize, usize, f64, usize)>, quarks: Vec<(usize, f64, usize, bool)>, bins: Vec<usize>, lattice: Vec<f64>, n: u64) -> NifResult<Term<'a>> {
-    let v: [f64; 20] = v.try_into().map_err(|_| rustler::Error::BadArg)?;
+    let (v, charges) = with_charges(v)?;
     let mut x: [f64; 6] = lattice.try_into().map_err(|_| rustler::Error::BadArg)?;
     let bins: [usize; 4] = bins.try_into().map_err(|_| rustler::Error::BadArg)?;
     let neutral: Vec<[f64; 5]> = neutral.into_iter().map(|c| c.try_into().map_err(|_| rustler::Error::BadArg)).collect::<Result<_, _>>()?;
@@ -2127,7 +2134,7 @@ fn gamma_quark_sum<'a>(env: Env<'a>, v: Vec<f64>, neutral: Vec<Vec<f64>>, pdf: (
         return Err(rustler::Error::BadArg);
     }
     let p = gq::Par {
-        mq: v[0], ml: v[1], mv: v[2], gv: v[3], energy: v[4], mass: v[5], pt: [v[6], v[7]], eta: [v[8], v[9]], alpha: v[10], norm: v[11],
+        mq: v[0], ml: v[1], mv: v[2], gv: v[3], energy: v[4], mass: v[5], pt: [v[6], v[7]], eta: [v[8], v[9]], alpha: v[10], norm: v[11], charges,
         hist: [[v[12], v[13]], [v[14], v[15]], [v[16], v[17]], [v[18], v[19]]], bins, neutral, lx, pdf, change, scales, other, pairs, quarks,
     };
     Ok(guarded(env, || {
@@ -2143,7 +2150,7 @@ fn gamma_quark_sum<'a>(env: Env<'a>, v: Vec<f64>, neutral: Vec<Vec<f64>>, pdf: (
 #[allow(clippy::type_complexity, clippy::too_many_arguments)]
 fn z_production_sum<'a>(env: Env<'a>, v: Vec<f64>, neutral: Vec<Vec<f64>>, pdf: (Vec<f64>, Vec<Vec<(f64, f64)>>, Vec<Vec<(f64, f64)>>, Vec<f64>, Vec<usize>), pairs: Vec<(usize, usize, f64, usize)>, tables: (Vec<f64>, Vec<Vec<Vec<f64>>>, Vec<Vec<Vec<f64>>>), bins: Vec<usize>, lattice: Vec<f64>, n: u64) -> NifResult<Term<'a>> {
     let bad = |_| rustler::Error::BadArg;
-    let v: [f64; 20] = v.try_into().map_err(bad)?;
+    let (v, charges) = with_charges(v)?;
     let mut x: [f64; 8] = lattice.try_into().map_err(bad)?;
     let bins: [usize; 4] = bins.try_into().map_err(|_| rustler::Error::BadArg)?;
     let neutral: Vec<[f64; 5]> = neutral.into_iter().map(|c| c.try_into().map_err(|_| rustler::Error::BadArg)).collect::<Result<_, _>>()?;
@@ -2158,7 +2165,7 @@ fn z_production_sum<'a>(env: Env<'a>, v: Vec<f64>, neutral: Vec<Vec<f64>>, pdf: 
     }
     let two = |t: Vec<Vec<Vec<f64>>>| -> Result<[Vec<Vec<f64>>; 2], rustler::Error> { t.try_into().map_err(|_| rustler::Error::BadArg) };
     let g = gq::Par {
-        mq: v[0], ml: v[1], mv: v[2], gv: v[3], energy: v[4], mass: v[5], pt: [v[6], v[7]], eta: [v[8], v[9]], alpha: 0.0, norm: v[11],
+        mq: v[0], ml: v[1], mv: v[2], gv: v[3], energy: v[4], mass: v[5], pt: [v[6], v[7]], eta: [v[8], v[9]], alpha: 0.0, norm: v[11], charges,
         hist: [[v[12], v[13]], [v[14], v[15]], [v[16], v[17]], [v[18], v[19]]], bins, neutral, lx, pdf, change, scales, other, pairs, quarks: vec![],
     };
     let p = zpp::Par { g, cut: v[10], le, weak: two(weak)?, between: two(between)? };

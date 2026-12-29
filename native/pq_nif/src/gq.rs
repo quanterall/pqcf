@@ -26,6 +26,8 @@ pub struct Par {
     pub alpha: f64,
     /// W: the lowest order of the partons is norm s / |s - M^2 + i M G|^2; Z: norm times s times ncpair's strength; in pb
     pub norm: f64,
+    /// charges with which quarks and leptons radiate, if not their electric ones: 1 and 0 for gluons
+    pub charges: Option<[f64; 2]>,
     /// empty for the W; for up and down quarks: product of charges and the Z's couplings, as ncpair
     pub neutral: Vec<[f64; 5]>,
     /// logarithms of the densities' scales; with more than one the scale is the pair's mass
@@ -70,7 +72,7 @@ pub fn beam2(p: &Par, t: &[Vec<(f64, f64)>], x: f64, mass2: f64) -> Vec<f64> {
 
 pub fn neutral(p: &Par, class: usize) -> ncpair::Par {
     let q = if class == 0 { 2.0 / 3.0 } else { -1.0 / 3.0 };
-    ncpair::Par { s: 1.0, m: [p.mq, p.ml], mz: p.mv, gz: p.gv, q: [q, -1.0], c: p.neutral[class], cut: 0.0, pair: 0.0 }
+    ncpair::Par { s: 1.0, m: [p.mq, p.ml], mz: p.mv, gz: p.gv, q: p.charges.unwrap_or([q, -1.0]), c: p.neutral[class], cut: 0.0, pair: 0.0 }
 }
 
 /// the pair's l+ and other lepton in the partons' system with rapidity y, for two orientations
@@ -260,7 +262,7 @@ mod tests {
         let run = |mq: f64| {
             let lx: Vec<f64> = (0..41).map(|i| -11.0 + 11.0 * i as f64 / 40.0).collect();
             let flat = |c: f64| -> Vec<(f64, f64)> { lx.iter().map(|x| (c * (1.0 - x.exp()), -c * x.exp())).collect() };
-            let p = Par { mq, ml: 0.1, mv: 80.4, gv: 2.1, energy: 2000.0, mass: 20.0, pt: [20.0, 20.0], eta: [1.0e3, 1.0e3], hist: [[0.0, 1.0]; 4], bins: [1; 4], alpha: 1.0 / 137.0, norm: 1.0,
+            let p = Par { mq, ml: 0.1, mv: 80.4, gv: 2.1, energy: 2000.0, mass: 20.0, pt: [20.0, 20.0], eta: [1.0e3, 1.0e3], hist: [[0.0, 1.0]; 4], bins: [1; 4], alpha: 1.0 / 137.0, norm: 1.0, charges: None,
                 neutral: vec![], pdf: vec![flat(1.0), flat(1.0)], change: vec![flat(0.0), flat(0.0)], lx, pairs: vec![], quarks: vec![(0, 1.0, 0, false)], scales: vec![0.0], other: vec![0, 1] };
             sum(&p, &mut [0.1, 0.2, 0.3, 0.4, 0.5, 0.6], 160000)[1][0]
         };

@@ -7,7 +7,7 @@
 %%   photon:  alpha / (2 pi) sum Q^2 int dz / z q(x / z) (1 + (1 - z)^2) / z (log(mu^2 / mq^2) - 2 log z - 1), only for the neutral current, with gamma gamma -> l- l+.
 %% The mass drops out. gamma gamma -> l- l+ itself is given apart (run/1, two_photons). The event loop is in Rust (native/pq_nif/src/gq.rs).
 -module(pq_dy_gq).
--export([parameters/1, tables/1, scales/1, run/1]).
+-export([parameters/1, tables/1, scales/2, run/1]).
 
 -define(PI, 3.141592653589793).
 -define(GEV2_PB, 3.8937937e8).
@@ -26,7 +26,7 @@ parameters(O) ->
 -spec tables(map()) -> {[float()], [[{float(), float()}]], [[{float(), float()}]], [float()], [non_neg_integer()]}.
 tables(O) ->
     #{boson := B, mq := Mq, alpha := Al, pdf := File, slopes := Sl, charge := Ch, beams := Beams, photons := Ph, energy := E} = P = parameters(O), Set = pq_pdf:load(File, Sl), N = pq_top_gluon:legendre(12),
-    Half = [case B of w -> Ch * I; z -> I end || I <- flavours(B)], Qs = Half ++ [-I || I <- Half], Nh = length(Half), Mus = case scale(P) of pair -> scales(E); M -> [M] end, All = [I || I <- [1, 2, 3, 4, 5, -1, -2, -3, -4, -5]],
+    Half = [case B of w -> Ch * I; z -> I end || I <- flavours(B)], Qs = Half ++ [-I || I <- Half], Nh = length(Half), Mus = case scale(P) of pair -> scales(E, Set); M -> [M] end, All = [I || I <- [1, 2, 3, 4, 5, -1, -2, -3, -4, -5]],
     {Lx, _} = pq_pdf:slice([hd(Qs)], hd(Mus), Set),
     One = fun(Mu) ->
         {_, F} = pq_pdf:slice(Qs, Mu, Set), G = case Ph of true -> element(2, pq_pdf:slice([22], Mu, Set)); false -> [[{0.0, 0.0} || _ <- Lx]] end, L = 2 * math:log(Mu / Mq), Xf = fun(I, X) -> pq_pdf:xf(I, min(X, 1.0), Mu, Set) end,
@@ -42,8 +42,9 @@ tables(O) ->
     {Fs, Changes} = lists:unzip(pq_top_weak:spread(One, Mus)), Same = lists:seq(0, 2 * Nh - 1),
     {Lx, lists:append(Fs), lists:append(Changes), [math:log(M) || M <- Mus], case Beams of pp -> Same; ppbar -> [(I + Nh) rem (2 * Nh) || I <- Same] end ++ [2 * Nh]}.
 
-%% scales for the mass of the pair: dense around the W and Z
-scales(E) -> [30 * math:pow(1.07, J) || J <- lists:seq(0, 27)] ++ [200 * math:pow(E / 200, J / 10) || J <- lists:seq(0, 9)].
+%% scales for the mass of the pair, not above the grid's greatest: dense around the W and Z
+-spec scales(float(), pq_pdf:set()) -> [float()].
+scales(E, Set) -> Top = 0.999 * pq_pdf:greatest(Set), lists:usort([min(M, Top) || M <- [30 * math:pow(1.07, J) || J <- lists:seq(0, 27)] ++ [200 * math:pow(E / 200, J / 10) || J <- lists:seq(0, 9)]]).
 
 scale(#{scale := M}) -> M;
 scale(#{boson := w, mw := M}) -> M;

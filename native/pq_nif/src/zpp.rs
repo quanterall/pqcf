@@ -1,6 +1,11 @@
 //! p p -> gamma, Z -> l- l+ with one-loop electroweak corrections, cuts and histograms: the loop of pq_dy_z.erl. Densities, cuts and histograms are those of gq.rs.
+//! With gq's charges set, that is for gluons from the quarks (pq_dy_qcd.erl), every event comes with the opposite weight at the kinematics without the gluon, where
+//! the quark on the gluon's side has lost its energy. The rate of these events with the virtual and soft part and the MS-bar subtraction is a convolution of the
+//! densities, the fourth sum.
 use crate::gq::{self, beam2, densities, mass, neutral, put};
+use crate::eehard::V4;
 use crate::ncpair;
+use crate::topline::dot;
 use crate::wpp::four;
 use std::f64::consts::PI;
 
@@ -93,12 +98,26 @@ fn pair(p: &Par, s: f64, ws: f64, u: &[f64; 8], o: &mut Out) {
         let q = neutral(g, class);
         let (e, d) = q.strengths(s);
         let r = ws / s * 2.0 * ym * 2.0 * cm * g.norm * s * 3.0 / 8.0 * (e * (1.0 - c) * (1.0 - c) + d * (1.0 + c) * (1.0 + c));
-        let photons = table(&p.le, &p.between[class], s, z) + q.q[0] * q.q[0] * one_pair(s, g.mq, p.cut) + one_pair(s, g.ml, p.cut);
+        let photons = if g.charges.is_some() { 0.0 } else { table(&p.le, &p.between[class], s, z) + q.q[0] * q.q[0] * one_pair(s, g.mq, p.cut) + q.q[1] * q.q[1] * one_pair(s, g.ml, p.cut) };
         for (h, v) in [(0, r), (1, r * table(&p.le, &p.weak[class], s, z)), (2, r * photons)] {
             put(g, &mut o[h], &l, &n, y, &l0[class].map(|x| x * v));
         }
         put(g, &mut o[3], &l, &n, y, &[r * (l1[class][0] + l2[class][0]), r * (l1[class][1] + l2[class][1])]);
     }
+}
+
+fn l_dot(a: &V4, b: &V4) -> f64 {
+    2.0 * dot(a, b)
+}
+
+/// ncpair::squared for a photon of quarks with charge 1 over the strength at s1, averaged over the directions of massless leptons; t, u: twice the products of
+/// the photon's momentum with the quarks'
+pub fn averaged(s: f64, s1: f64, t: f64, u: f64, m: f64) -> f64 {
+    8.0 / 3.0 * s1 * ((s * s + s1 * s1) / (t * u) - 2.0 - 2.0 * m * m * s1 * (1.0 / (t * t) + 1.0 / (u * u)))
+}
+
+fn up_or(up: &ncpair::Par, class: usize, with: &impl Fn(usize) -> ncpair::Par) -> ncpair::Par {
+    if class == 0 { up.clone() } else { with(class) }
 }
 
 fn photon(p: &Par, s: f64, ws: f64, u: &[f64; 8], channel: usize, o: &mut [f64]) {
@@ -107,7 +126,7 @@ fn photon(p: &Par, s: f64, ws: f64, u: &[f64; 8], channel: usize, o: &mut [f64])
     let up = with(0);
     let Some((w, s1, q, l, k)) = ncpair::event(&up, &[u[3], u[4], u[5], u[6], u[7]], channel) else { return };
     let (plus, minus) = (l[1], l[0]);
-    if plus[1].hypot(plus[2]) < g.pt[0] || minus[1].hypot(minus[2]) < g.pt[1] {
+    if g.charges.is_none() && (plus[1].hypot(plus[2]) < g.pt[0] || minus[1].hypot(minus[2]) < g.pt[1]) {
         return;
     }
     let tau = s / (g.energy * g.energy);
@@ -117,10 +136,57 @@ fn photon(p: &Par, s: f64, ws: f64, u: &[f64; 8], channel: usize, o: &mut [f64])
     let (a, b) = (densities(g, &g.pdf, tau.sqrt() * y.exp(), s1), beam2(g, &g.pdf, tau.sqrt() * (-y).exp(), s1));
     let lum = luminosities(g, &a, &b);
     let mut v = [0.0; 2];
+    let mut back = [0.0; 2];
+    // the angle of l+ in the leptons' system to the axis between the quarks (Collins and Soper), which both collinear limits share
+    let (t, v2) = (l_dot(&q[0], &k), l_dot(&q[1], &k));
+    let c = ((plus[0] + plus[3]) * (minus[0] - minus[3]) - (plus[0] - plus[3]) * (minus[0] + minus[3])) / (s1 * (s1 + k[1] * k[1] + k[2] * k[2])).sqrt();
     for class in 0..2 {
-        let r = ws / s * 2.0 * ym * g.norm * w * 16.0 * PI * PI * 3.0 / (4.0 * s) * ncpair::squared(&if class == 0 { up.clone() } else { with(1) }, s1, &q, &l, &k);
+        let r = ws / s * 2.0 * ym * g.norm * w * 16.0 * PI * PI * 3.0 / (4.0 * s) * ncpair::squared(&up_or(&up, class, &with), s1, &q, &l, &k);
         v[0] += lum[class][0] * r;
         v[1] += lum[class][1] * r;
+        if g.charges.is_some() {
+            let (e, d) = up_or(&up, class, &with).strengths(s1);
+            let share = 3.0 / 4.0 * (e * (1.0 - c) * (1.0 - c) + d * (1.0 + c) * (1.0 + c));
+            let r = ws / s * 2.0 * ym * g.norm * w * 16.0 * PI * PI * 3.0 / (4.0 * s) * averaged(s, s1, t, v2, g.mq) * share;
+            back[0] -= lum[class][0] * r;
+            back[1] -= lum[class][1] * r;
+        }
     }
     put(g, o, &plus, &minus, y, &v);
+    if g.charges.is_some() {
+        let (h, t) = (s1.sqrt() / 2.0, (1.0 - c * c).max(0.0).sqrt());
+        let (l, n) = ([h, h * t, 0.0, h * c], [h, -h * t, 0.0, -h * c]);
+        // the quark is along + z in the first orientation and along - z in the second
+        let shift = 0.5 * (s1 / s).ln() * k[3].signum();
+        put(g, o, &l, &n, y + shift, &[back[0], 0.0]);
+        put(g, o, &l, &n, y - shift, &[0.0, back[1]]);
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::topline::split;
+
+    /// six directions of the leptons average polynomials of the third degree exactly
+    #[test]
+    fn average_over_leptons() {
+        let m = 0.5;
+        for (s, x, c) in [(1.0e4f64, 0.6f64, 0.3f64), (1.0e4, 0.9, -0.8), (4.0e4, 0.2, 0.9995), (1.0e4, 0.7, 0.0)] {
+            let (s1, rs) = (x * s, s.sqrt());
+            let e = (s - s1) / (2.0 * rs);
+            let k = [e, e * (1.0 - c * c).sqrt(), 0.0, e * c];
+            let pi = (s / 4.0 - m * m).sqrt();
+            let q: [V4; 2] = [[rs / 2.0, 0.0, 0.0, pi], [rs / 2.0, 0.0, 0.0, -pi]];
+            let pq = [rs - e, -k[1], 0.0, -k[3]];
+            let p = ncpair::Par { s, m: [m, 1.0e-4], mz: 91.2, gz: 2.5, q: [1.0, 0.0], c: [-2.0 / 3.0, 0.8, -0.35, -0.6, 0.5], cut: 0.0, pair: 0.0 };
+            let mut v = 0.0;
+            for (cl, phi) in [(1.0, 0.0), (-1.0, 0.0), (0.0, 0.0), (0.0, PI / 2.0), (0.0, PI), (0.0, 1.5 * PI)] {
+                let (a, b) = split(&pq, s1, &k, (1.0e-4, 1.0e-4), cl, phi);
+                v += ncpair::squared(&p, s1, &q, &[a, b], &k) / 6.0;
+            }
+            let w = averaged(s, s1, l_dot(&q[0], &k), l_dot(&q[1], &k), m) * p.strength(s1);
+            assert!((v / w - 1.0).abs() < 3.0e-3, "{}", v / w);
+        }
+    }
 }
