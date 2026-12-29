@@ -28,6 +28,11 @@ docker run --rm -u $(id -u):$(id -g) -e PQCF_COMMIT=$(git rev-parse --short HEAD
   erl -noshell -pa _build/default/lib/*/ebin -pa /tmp -eval "<script>:main(\"comparison/holographic\"), halt()."'
 ```
 
+A second program, [mesons.escript](mesons.escript), recalculates the other numbers of the three papers on mesons (soft wall, hard wall,
+Sakai-Sugimoto): higher spins, the pion's own equations, both fits, scalar mesons, couplings. `rebar3 compile`, then
+`escript comparison/holographic/mesons.escript soft` (or `hard`, `fit`, `sakai`), up to one minute each; the output is in [results](results). A report
+on each of the three papers: [docs/reports/holographic](../../docs/reports/holographic/README.md).
+
 It rewrites the result file. `git diff` then shows whether anything changed: only the commit line, the date and the
 times should. The first run also compiles PQCF, which takes about a minute.
 
@@ -99,7 +104,7 @@ whose terms have gaps was summed too few terms. Fixed (2c971f2), with a test; HA
 - **Precision.** Soft wall, hard wall and Sakai-Sugimoto are computed to 25-30 digits; brane and Weyl are exact. Gubser-Nellore
   and improved holographic QCD are integrated at 12 digits and compared with papers that give 2-4 digits: they are
   numerical results at that precision.
-- **Open questions** are stated in each file: the hard wall's f_pi (the paper keeps the quark mass) and one a1 mass;
+- **Open questions** are stated in each file: one a1 mass of the hard wall;
   the last 0.6 % of the improved holographic QCD ratios.
 - **Independent cross-checks.** The SciPy solutions quoted in SAKAI.md, HARDWALL.md and GUBSER.md were run
   separately and are not yet scripts in this repository. The checks against SymPy and mpmath of the engine's series,
