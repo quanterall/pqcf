@@ -1,6 +1,7 @@
 title: A giant magnon-like solution in Sch₅ × S⁵, recalculated and checked with Lean 4: the formulas of arXiv:1711.09252
 date: 2026-12-27
 source: 1711.09252
+compared: giant magnon-like string in Sch₅ × S⁵
 keywords: AdS/CFT, giant magnons, dispersion relation, finite-size corrections, PQCF, Rust, Lean 4, reproduction, Schrödinger space, dipole deformation
 abstract: We recalculate the giant magnon-like string in the Schrödinger space Sch₅ × S⁵, published by Ahn and Bozhilov [@1711.09252]. The reference values are integrals computed in PQCF at more than 390 bits. The solution, the conserved charges and the dispersion relation at infinite size agree with the paper. Its main result, the leading finite-size correction (4.20), is confirmed without deformation, β = 0. For β ≠ 0 it is not the leading correction: the paper expands in the ratio E/K of elliptic integrals, which vanishes only logarithmically with ε. The exact charges give a correction of order 1/J, much larger than the exponential one. We give it in closed form, and Lean 4 proves it.
 

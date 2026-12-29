@@ -1,6 +1,7 @@
 title: Finite-size effect of dyonic giant magnons in N = 6 super Chern-Simons theory, recalculated and checked with Lean 4: the formulas of arXiv:0810.2079
 date: 2026-12-27
 source: 0810.2079
+compared: dispersion relation of dyonic giant magnons, AdS₄ × CP³
 keywords: AdS/CFT, giant magnons, dispersion relation, finite-size corrections, PQCF, Rust, Lean 4, reproduction, Chern-Simons-matter theory, Lüscher corrections
 abstract: We recalculate the finite-size correction to the dispersion relation of dyonic giant magnons on AdS₄ × CP³, published by Ahn and Bozhilov [@0810.2079]. The reference values are integrals computed in PQCF at more than 390 bits. The dispersion relation from classical strings, (2.18), agrees with the paper, and so do both angular momenta and the momentum. The energy in (2.15) is printed twice too large. The paper’s second derivation, from the S-matrix, is given in several forms on page 11. We find that they do not agree with each other as printed, and give the numerical factors, and the shift of the length by the charge Q, with which they do. Lean 4 proves these relations for all parameters.
 

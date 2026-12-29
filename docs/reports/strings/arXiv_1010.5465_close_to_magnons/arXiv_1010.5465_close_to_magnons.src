@@ -1,6 +1,7 @@
 title: Close to the giant magnons, recalculated and checked with Lean 4: the subleading finite-size correction of arXiv:1010.5465
 date: 2026-12-27
 source: 1010.5465
+compared: finite-size strings on R × S³ to the subleading order
 keywords: AdS/CFT, giant magnons, strings, finite-size corrections, PQCF, Rust, Lean 4, reproduction, Neumann-Rosochatius system
 abstract: We recalculate the finite-size corrections to the energy of strings on R × S³ published by Bozhilov [@1010.5465]. The reference values are computed in PQCF at more than 390 bits from integrals and from the exact solution at small ε. The exact charges and the leading correction, with one and two angular momenta, agree with the paper. Its subleading correction for one angular momentum does not. The paper notes that it contradicts the earlier result of Arutyunov, Frolov and Zamaklar for the ordinary giant magnon and leaves the reason open. We find that the earlier result is right. The paper leaves out one contribution: the next order of ε as a function of the angular momentum. For a non-zero additional angle its expansion also lacks terms of the form ε² log³ε, and three coefficients of ε² log²ε are wrong. We give the corrected subleading correction for every value of the additional angle.
 

@@ -1,6 +1,7 @@
 title: Two-loop QED and QCD corrections to light-by-light scattering recalculated: the sign and size of the results of arXiv:2409.09640
 date: 2026-12-27
 source: 2409.09640
+compared: γγ → γγ, two loops
 keywords: light-by-light scattering, photon collider, polarised photons, SANC, SANCphot, PQCF, reproduction, two-loop corrections, QCD
 abstract: We recalculate the two-loop QED and QCD corrections to γγ → γγ at a photon collider published with SANCphot [@2409.09640]. All 18 published corrections agree with ours in size, within 0.3 published errors, and all 18 have the opposite sign. Our sign follows from the statement in the original paper on the two-loop amplitudes about its own result, which PQCF reproduces. The QCD values need a strong coupling of 0.1176, not the printed 0.176. The calculation treats the top quark as massless, which is not a good approximation at these energies.
 

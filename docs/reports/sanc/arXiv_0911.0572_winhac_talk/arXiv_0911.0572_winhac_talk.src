@@ -1,6 +1,7 @@
 title: W production with photons and electroweak corrections: the statements of a talk on WINHAC recalculated
 date: 2026-12-29
 source: 0911.0572
+compared: a talk on the event generator WINHAC: three statements in numbers, and the papers behind them
 keywords: WINHAC, HORACE, SANC, W boson mass, multiphoton radiation, electroweak corrections, transverse momentum, PQCF, Lean 4, reproduction
 abstract: The talk arXiv:0911.0572 presents the event generator WINHAC. It has no tables and no figures, but its text makes statements in numbers. We test those we can with PQCF, an open library in Erlang and Rust, also against the papers behind them. (1) Photons of higher order move the W boson's mass by about 10 MeV: we find 6 to 10 MeV downwards for muons, where HORACE has 9.4 MeV. (2) Electroweak corrections reach 20 to 30 per cent at large transverse momentum: we reproduce the two tables of the paper cited for this, if the correction is calculated with the coupling of the Fermi constant and not with that at low energy. (3) The scheme for photons from the quarks differs from the usual one by less than 0.05 per cent: this holds for the total rate, but not for leptons above 50 GeV, where these photons add 1.3 to 1.7 per cent.
 

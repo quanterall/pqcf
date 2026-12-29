@@ -1,6 +1,7 @@
 title: Finite-size giant magnons and singlet scalars on higher string levels, recalculated and checked with Lean 4: the formulas of arXiv:1108.3812
 date: 2026-12-27
 source: 1108.3812
+compared: singlet scalars on higher string levels
 keywords: AdS/CFT, giant magnons, three-point functions, finite-size corrections, PQCF, Rust, Lean 4, reproduction, string levels
 abstract: We recalculate the structure constants of two finite-size giant magnons and a singlet scalar operator on a higher string level n = q − 1, in AdS₅ × S⁵ and in its TsT deformation, published by Bozhilov [@1108.3812]. All 21 comparisons with worldsheet integrals, computed in PQCF to about 45 digits, agree with the paper as printed: the explicit results for q = 1, 2, 3 with one and two spins, those for q = 1, 2 in the deformed background, and the general formulas (2.10) and (3.13) for q = 1 to 4. Lean 4 certifies the roots, the Lagrangian and the reduction of the q-th power to moments.
 

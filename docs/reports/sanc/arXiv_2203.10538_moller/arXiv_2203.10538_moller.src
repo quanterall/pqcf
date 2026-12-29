@@ -1,6 +1,7 @@
 title: Polarised Møller scattering recalculated: the lowest-order and hard-photon cross sections of arXiv:2203.10538
 date: 2026-12-27
 source: 2203.10538
+compared: e⁻e⁻, μ⁺μ⁺
 keywords: electroweak corrections, polarised beams, electron-positron collider, SANC, PQCF, reproduction, Møller scattering, muon collider
 abstract: We recalculate the lowest-order cross sections of polarised e⁻e⁻ → e⁻e⁻ and μ⁺μ⁺ → μ⁺μ⁺ scattering published by the SANC group [@2203.10538], from 250 GeV to 3 TeV, and the hard-photon cross sections at 250 GeV. All 27 lowest-order values and all 5 hard-photon values agree. For antimuons the agreement requires that the polarisation in the table's head is read as that of the corresponding μ⁻: with the definition in the paper's text the columns (0.8, 0.8) and (−0.8, −0.8) are exchanged. The one-loop corrections are not recalculated here.
 

@@ -1,6 +1,7 @@
 title: Leading finite-size effects on three-point correlators in TsT-deformed AdS₅ × S⁵, recalculated and checked with Lean 4: the formulas of arXiv:1304.2139
 date: 2026-12-27
 source: 1304.2139
+compared: leading finite-size corrections, TsT-deformed
 keywords: AdS/CFT, giant magnons, three-point functions, finite-size corrections, PQCF, Rust, Lean 4, reproduction, TsT transformation, Appell functions
 abstract: We recalculate the leading finite-size corrections to the structure constants of two giant magnons with a primary scalar, a dilaton of momentum j, or a singlet scalar on the string level n = q − 1, in the TsT-deformed AdS₅ × S⁵ background, published by Bozhilov [@1304.2139]. The reference values are worldsheet integrals computed in PQCF. The parameters of the solution and the results for primary scalars with j ≥ 3 agree with the paper, as do (A.2) and (A.5) for j = 1 and 2. Four things need correction: a misplaced factor in the final dilaton formula, after (3.18); the coefficients of ε for the five string levels, which lack the order-ε term of the angular momentum; (A.3), where the exact value is 0; and a bracket in (A.4). All corrected forms agree with the integrals. Lean 4 proves the vanishing in (A.3) as a theorem about an integral, and the simplified coefficients for the string levels.
 

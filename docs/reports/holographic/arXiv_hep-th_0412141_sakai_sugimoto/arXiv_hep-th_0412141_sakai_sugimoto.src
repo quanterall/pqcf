@@ -1,6 +1,7 @@
 title: Low energy hadron physics in holographic QCD recalculated: the numbers of arXiv:hep-th/0412141
 date: 2026-12-30
 source: hep-th/0412141
+compared: the model of Sakai and Sugimoto
 keywords: holographic QCD, Sakai-Sugimoto model, D4-branes, D8-branes, vector mesons, scalar mesons, Skyrme model, KSRF relation, PQCF, Lean 4, reproduction
 abstract: The paper arXiv:hep-th/0412141 derives the physics of light mesons from D8-branes in a background of D4-branes, the model of Sakai and Sugimoto. We recalculate its numbers with PQCF, an open library in Erlang and Rust. The squared masses of four vector and axial-vector mesons and of two scalar mesons agree with the published values, and we give them with 19 digits. The couplings of the ρ meson to itself and to two pions, the constant of the Skyrme term and the two combinations that test the relations of hidden local symmetry agree as well. Two printed numbers carry a rounding error because they were calculated from rounded values: the ratio of the squared masses of the a₁ and ρ mesons is 2.34, not 2.4, and the product of the two couplings is 0.71, not 0.72. The analytic prefactors are certified in Lean 4.
 

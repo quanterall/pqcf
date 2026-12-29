@@ -1,6 +1,7 @@
 title: e⁺e⁻ → μ⁺μ⁻ and τ⁺τ⁻ at 5 and 7 GeV recalculated: lowest order, vacuum polarisation and radiation logarithms of arXiv:2206.09469
 date: 2026-12-27
 source: 2206.09469
+compared: e⁺e⁻ → μ⁺μ⁻, τ⁺τ⁻ at 5 and 7 GeV
 keywords: electroweak corrections, polarised beams, tau-charm factory, initial-state radiation, leading logarithms, vacuum polarisation, SANC, PQCF, reproduction, lepton pairs
 abstract: We recalculate three parts of the cross sections of muon and τ pairs at 5 and 7 GeV published by the SANC group [@2206.09469]: the lowest order with polarised electrons, the vacuum polarisation, and the leading logarithms of initial-state radiation in the second and third order, with the paper's cuts on angles and mass. All 12 polarised lowest-order values, the more precise values for muons, and all 12 logarithmic corrections with their two sums agree; the largest difference is two units of the last printed digit. The third-order corrections show that they were calculated with the coefficient −1/9 of one term, for which the evolution equations give 2/9; the effect is 0.003 % of the cross section. The logarithm used for muon pairs is questioned as well, with an effect of 0.09 %. The complete one-loop corrections are not recalculated.
 

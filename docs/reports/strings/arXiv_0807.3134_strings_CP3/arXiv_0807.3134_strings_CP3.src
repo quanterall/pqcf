@@ -1,6 +1,7 @@
 title: Strings on AdS₄ × CP³ and the Neumann-Rosochatius system, recalculated and checked with Lean 4: the formulas of arXiv:0807.3134
 date: 2026-12-27
 source: 0807.3134
+compared: giant magnons and single spikes on R × CP³
 keywords: AdS/CFT, giant magnons, strings, finite-size corrections, PQCF, Rust, Lean 4, reproduction, single spikes, complex sine-Gordon, ABJM theory
 abstract: We recalculate the giant magnons and single spikes with two angular momenta on R × CP³ published by Ahn, Bozhilov and Rashkov [@0807.3134]. The reference values are computed in PQCF at more than 390 bits from integrals and from the exact solution at small ε. The dispersion relations of both, with their leading finite-size corrections, agree with the paper. The energy of the giant magnon is printed with a factor 2 too much; the formula for the spike is right. A factor 2 has to be removed from the phase of the solutions. In the appendix, κ must be replaced by κ/2 in the parameters of the single spike.
 

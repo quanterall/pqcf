@@ -1,6 +1,7 @@
 title: The thesis “P-Branes Dynamics, AdS/CFT and Correlation Functions”, recalculated and checked with Lean 4: the formulas of arXiv:1507.06762
 date: 2026-12-28
 source: 1507.06762
+compared: the thesis on p-branes, AdS/CFT and correlation functions
 keywords: p-branes, D-branes, AdS/CFT correspondence, giant magnons, finite-size corrections, three-point functions, G₂ holonomy, PQCF, Rust, Lean 4, reproduction
 abstract: We recalculate the formulas of the thesis of Bozhilov [@1507.06762], which collects the results of 30 papers. Of its 1001 displayed equations, 947 stand word for word in the papers. For 811 formulas read from the thesis, we make 975 comparisons with reference values computed in PQCF: 854 agree as printed. For 101 of the other 121, a corrected form agrees. The differences are those of the papers, and the thesis repeats them. Many angles that are kept constant are not free, and one example, a D-string at a fixed radius of AdS₅, is not a solution. One misprint is corrected in the thesis: a factor 1/2 in the relation between the angles of a magnon in a TsT-transformed background. But the new form requires another value of a constant than a formula next to it. This is the only new difference. The step and the conditions for fixed coordinates are proved in Lean 4.
 

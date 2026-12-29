@@ -1,6 +1,7 @@
 title: e⁺e⁻ → ZH beyond one loop recalculated: radiation logarithms to the fourth order and three electroweak schemes of arXiv:2105.11708
 date: 2026-12-27
 source: 2105.11708
+compared: e⁺e⁻ → ZH beyond one loop
 keywords: electroweak corrections, initial-state radiation, leading logarithms, structure functions, electron-positron collider, SANC, PQCF, reproduction, Higgs boson
 abstract: We recalculate the higher-order corrections to e⁺e⁻ → ZH published by the SANC group [@2105.11708]: the leading logarithms of photon and lepton-pair radiation from the second to the fourth order at 240 and 250 GeV, and the weak corrections in three electroweak schemes. PQCF uses its own method for the logarithms, without a cut between soft and hard photons. All 14 published logarithmic corrections agree within 0.0015 % of the cross section, that is 1.5 units of the last printed digit, and all 18 values of the scheme comparison agree within two units. Two points in the formulas are questioned: the coefficient of one third-order term, which has no visible effect on the numbers, and the logarithm used for muon pairs, which changes the correction by 0.03 to 0.04 %.
 

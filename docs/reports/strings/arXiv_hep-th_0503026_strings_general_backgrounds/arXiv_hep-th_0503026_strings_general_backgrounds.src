@@ -1,6 +1,7 @@
 title: Exact string solutions in general backgrounds with a 2-form field, recalculated and checked with Lean 4: the formulas of hep-th/0503026
 date: 2026-12-27
 source: hep-th/0503026
+compared: strings in backgrounds with a 2-form field
 keywords: AdS/CFT, string theory, curved backgrounds, 2-form field, Killing vectors, exact solutions, PQCF, Rust, Lean 4, reproduction
 abstract: We recalculate the reduction of string dynamics in backgrounds with a metric and a 2-form field that have isometries, and the exact solutions that follow, published by Bozhilov [@hep-th/0503026]. The reference values are computed in PQCF from the Polyakov Lagrangian, in a background without further symmetry. Of 132 formulas compared, 130 agree with the paper: all constraints, momenta, effective potentials, reduced equations and solutions, for the dependence on τ and on σ, and for tensionless strings. The other two rows come from one wrong sign, in an equation of motion that is not used later. The central steps are also proved in Lean 4.
 

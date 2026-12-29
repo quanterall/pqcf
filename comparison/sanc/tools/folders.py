@@ -4,7 +4,7 @@ With check nothing is written; the exit code is 1 if a file is missing or out of
 import pathlib, re, sys
 ROOT = pathlib.Path(__file__).resolve().parents[3]; S = ROOT / 'docs/reports/sanc'; CERT = 'examples/lean/certificates/'; CHECK = sys.argv[1:] == ['check']
 REFS = {k: t for k, t in re.findall(r'(?m)^\{"([^"]+)",\s*\{"((?:[^"\\]|\\.)*)"', (ROOT / 'docs/reports/refs.config').read_text())}
-FOUND = {i: (what.strip(), res.strip()) for i, what, res in re.findall(r'(?m)^\| \[[^\]]*\]\(sanc/(arXiv_[^/)]+)/[^)]*\)[^|]*\| ([^|]*)\| (.*) \|$', (ROOT / 'docs/reports/README.md').read_text())}
+FOUND = {i: res.strip() for i, _, res in re.findall(r'(?m)^\| \[[^\]]*\]\(sanc/(arXiv_[^/)]+)/[^)]*\)[^|]*\| ([^|]*)\| (.*) \|$', (ROOT / 'docs/reports/README.md').read_text())}
 stale = []
 
 def put(path, data):
@@ -32,7 +32,7 @@ def results(src):
 
 rows = []
 for d in sorted(p for p in S.iterdir() if p.is_dir() and p.name.startswith('arXiv_')):
-    n = d.name; src = (d / (n + '.src')).read_text(); pid = re.search(r'(?m)^source: (.*)$', src)[1]; cite = REFS[pid]; what, found = FOUND[n]
+    n = d.name; src = (d / (n + '.src')).read_text(); pid = re.search(r'(?m)^source: (.*)$', src)[1]; cite = REFS[pid]; what, found = re.search(r'(?m)^compared: (.*)$', src)[1], FOUND[n]
     lean = [x for x in dict.fromkeys(re.findall(r'\b\w+\.lean\b', src)) if (ROOT / CERT / x).exists()]; progs, res = programs(src), results(src); assert lean and progs, n
     t = [f'# arXiv:{pid}', '', f'{cite} [arXiv:{pid}](https://arxiv.org/abs/{pid})', '', f'Compared: {what}.', '', '| file | content |', '| --- | --- |',
          f'| [{n}.pdf]({n}.pdf) | the report; also as [Markdown]({n}.md) and [LaTeX]({n}.tex), built from [the source]({n}.src) |']
@@ -49,10 +49,10 @@ for d in sorted(p for p in S.iterdir() if p.is_dir() and p.name.startswith('arXi
           f'Result: {found}.', '', 'The report has the details, in the section "How to reproduce the results".', '']
     put(d / 'README.md', '\n'.join(t).encode())
     show = lambda ps: ', '.join(ps)
-    rows.append((order(pid), f'| [{pid}](https://arxiv.org/abs/{pid}) | {what} | [folder]({n}) | [report]({n}/{n}.pdf) | ' + (show([f'[{p.split("/")[-1]}]({n}/{p.split("/")[-1]})' for p in res]) or show([link(p, S, p.split('/', 1)[1]) for p in pages])) + ' | '
+    rows.append((order(pid), f'| [{pid}](https://arxiv.org/abs/{pid}) | {cite} | [folder]({n}) | [report]({n}/{n}.pdf) | ' + (show([f'[{p.split("/")[-1]}]({n}/{p.split("/")[-1]})' for p in res]) or show([link(p, S, p.split('/', 1)[1]) for p in pages])) + ' | '
                  + show([link(p, S) for p in progs if p.endswith('.escript')]) + ' | ' + show([link(CERT + x, S) for x in lean]) + ' |'))
 put(S / 'README.md', '\n'.join(['# The papers of the SANC group and papers compared with SANC', '',
     'One folder for each paper, from the oldest to the newest. It has the report, the stored output, and a README with links to the program, the published values and the Lean 4 certificates, and with the commands.',
     'The programs serve several papers and are in [comparison](../../../comparison); the certificates are in [examples/lean/certificates](../../../examples/lean/certificates).',
-    'What was found in each paper is in the table of [docs/reports](../README.md#sanc).', '', '| arXiv | compared | folder | report | results | program | certificates |', '| --- | --- | --- | --- | --- | --- | --- |', *[r[1] for r in sorted(rows)], '']).encode())
+    'What was found in each paper is in the table of [docs/reports](../README.md#sanc).', '', '| arXiv | paper | folder | report | results | program | certificates |', '| --- | --- | --- | --- | --- | --- | --- |', *[r[1] for r in sorted(rows)], '']).encode())
 print(len(rows), 'folders', *(['out of date:', *stale] if stale else [])); sys.exit(1 if stale else 0)

@@ -1,6 +1,7 @@
 title: W and Z production before the parton shower: photons from the protons and the cross sections of SANC recalculated
 date: 2026-12-29
 source: 1011.5444
+compared: W and Z production before the parton shower, photons from the protons, SANC
 keywords: Drell-Yan process, W boson, Z boson, photon-induced processes, electroweak corrections, SANC, parton shower, parton densities, PQCF, Lean 4, reproduction
 abstract: The paper [@1011.5444] connects the generator SANC with the parton showers of Herwig++ and Pythia 8 for W and Z production at 14 TeV. We recalculate its results before the shower: the cross sections with two sets of cuts, the processes that start with a photon from a proton, and the electroweak correction for the W boson. The table for photons in Z production is confirmed, and so is an earlier table of the same group for W production. We also find why the paper's lowest order for Z production differs from that of the group it is compared with: the masses are defined differently. Other results do not agree. The W cross section fits only without the printed cut on the neutrino's direction. The Z cross section with wide cuts is 12 % larger in the paper. The curves for photons in W production are about 0.5 percentage points above ours, and they fit neither the earlier table nor the paper's own curve for the complete correction. The complete correction for the W boson is −2.0 per cent in our calculation and −2.4 in the paper's table, while the paper's own curve gives about −1.5.
 

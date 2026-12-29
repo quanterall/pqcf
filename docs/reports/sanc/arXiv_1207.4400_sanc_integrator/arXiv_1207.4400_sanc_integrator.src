@@ -1,6 +1,7 @@
 title: SANC's integrator for the LHC, QCD and electroweak contributions: the paper of 2012 recalculated
 date: 2026-12-29
 source: 1207.4400
+compared: the integrator MCSANC for the LHC: Z, W, H Z, H W and single top quarks
 keywords: Drell-Yan process, W boson, Z boson, Higgs boson, single top quark, QCD corrections, electroweak corrections, MCSANC, SANC, MCFM, LHC, parton densities, PQCF, Lean 4, reproduction
 abstract: The paper [@1207.4400] presents the integrator MCSANC with first-order QCD and electroweak corrections for the production of Z and W bosons, of a Higgs boson with a Z or W boson, and of single top quarks at the LHC. We recalculate its tables and two figures with a separate program. All ten lowest-order cross sections agree within 0.1 %. Nine of the ten QCD corrections agree with the paper's cross sections; for Z production we find 1.31 %, as the program MCFM does, and not 1.49 %. The QCD correction for antitop quarks in the t channel is printed as −4.08 %, but the paper's own cross sections give −4.98 %, and we find −4.88 %. The seven values of the paper's table 4 that we calculated agree for both charges within 0.1 %. Electroweak corrections agree for Z production, for top quarks in the s channel and, within about 0.3 percentage points, for three curves over the mass of the muon pair. They differ for W production (−0.3 % instead of −1.2 and −1.5 %) and for the t channel (−1.2 % instead of +3.6 %). The electroweak corrections for Higgs production are not compared.
 

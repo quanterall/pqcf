@@ -1,6 +1,7 @@
 title: Classical string solutions and the string/field theory duality, recalculated and checked with Lean 4: the formulas of hep-th/0307113
 date: 2026-12-27
 source: hep-th/0307113
+compared: exact string solutions as functions of τ, pulsating strings
 keywords: AdS/CFT, string theory, pulsating strings, 2-form field, Killing vectors, tensionless strings, PQCF, Rust, Lean 4, reproduction
 abstract: We recalculate the exact string solutions in backgrounds with isometries and a 2-form field, and their examples in AdS₅ × S⁵, published by Aleksandrova and Bozhilov [@hep-th/0307113]. The reference values are computed in PQCF from the Polyakov Lagrangian, in a background without further symmetry and in the metrics of the examples. Of 88 formulas compared, 83 agree with the paper, among them all effective potentials and general solutions. Three others have corrected forms that agree: a sign in an equation of motion, and a term with the energy in a tensionless limit. The last two show that the energy is not conserved in the examples with t = τ and a constant worldsheet metric, unless the radius is constant. The central steps are also proved in Lean 4.
 

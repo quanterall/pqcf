@@ -1,6 +1,7 @@
 title: String solutions in AdS₃ × S³ × S³ × S¹ with a B-field, recalculated and checked with Lean 4: the formulas of arXiv:1611.00041
 date: 2026-12-27
 source: 1611.00041
+compared: strings in AdS₃ × S³ × S³ × S¹ with a B-field
 keywords: AdS/CFT, giant magnons, strings, finite-size corrections, PQCF, Rust, Lean 4, reproduction, AdS3/CFT2, NS-NS flux, Lauricella functions
 abstract: We recalculate the string solutions in AdS₃ × S³ × S³ × S¹ with a B-field published by Bozhilov [@1611.00041]. Most formulas agree with reference values computed in PQCF at more than 390 bits; seven need corrections, among them the angular momenta expressed by Lauricella functions. There is also a problem with the starting point. The B-field, taken over from another paper, contains a misprint: two denominators have cos ϕ and sin ϕ in place of their squares. With the printed field, the three-form flux on each sphere is not proportional to the volume form, so that the background does not solve the field equations. With the correct field the equation on the spheres is a cubic, the solutions are elliptic, and Lauricella functions are not needed. Lean 4 proves this and the corrected polynomial of degree ten.
 

@@ -1,6 +1,7 @@
 title: The benchmark tables of SANCscope recalculated: the width of Z → b anti-b and the angular distribution of u anti-d → e⁺ν
 date: 2026-12-28
 source: hep-ph/0411186
+compared: SANCscope: Z → b b̄, u d̄ → e⁺ν over the angle
 keywords: Z boson decay, charged-current Drell-Yan process, electroweak corrections, angular distribution, helicity amplitudes, SANC, PQCF, Lean 4, reproduction
 abstract: The paper [@hep-ph/0411186] describes version 1.00 of the SANC system and gives two benchmark tables for its users. We recalculate both with our own program. The paper does not print the input; we infer it from the numbers, and the two tables turn out to use different masses of the W boson. The decay width of a Z boson into two b quarks agrees in all six printed figures: at lowest order, with virtual and soft photons, and at one loop. For the production of a positron and a neutrino from two quarks, all fifteen lowest-order values agree within one unit of the last figure. The one-loop values at 40 and 120 GeV agree within 0.02 per cent of the lowest order at four of five angles, and within 0.5 and 0.04 per cent at the fifth. At 80 GeV, next to the resonance, ours are lower by a constant 0.08 per cent. The totals of a later SANC paper differ from ours at this energy in the same way. The helicity amplitudes printed for four decays give the known sums over spins; this is proved with Lean 4.
 

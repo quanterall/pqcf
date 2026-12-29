@@ -1,6 +1,7 @@
 title: Classical string solutions and the string/field theory duality II, recalculated and checked with Lean 4: the formulas of hep-th/0308087
 date: 2026-12-27
 source: hep-th/0308087
+compared: exact string solutions as functions of σ, strings in an AdS black hole
 keywords: AdS/CFT, string theory, spinning strings, AdS black hole, R-charges, 2-form field, tensionless strings, PQCF, Rust, Lean 4, reproduction
 abstract: We recalculate the exact string solutions that depend on σ, in backgrounds with isometries and a 2-form field, and their four examples, published by Aleksandrova and Bozhilov [@hep-th/0308087]. The reference values are computed in PQCF from the Polyakov Lagrangian, in a background without further symmetry and in the metrics of the examples. Of 161 formulas compared, 153 agree with the paper: the general solutions, the strings in AdS₅ and AdS₃, and the integrals of the new solutions. Six others, all for the string in the AdS₅ black hole, have corrected forms that agree. The last two concern the string in AdS₅ × S⁵: its constants of the motion are constant only if some parameters vanish, and then three of the nine R-charges are zero. The central steps are also proved in Lean 4.
 

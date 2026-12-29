@@ -1,6 +1,7 @@
 title: Leading finite-size corrections to structure constants in η-deformed AdS₅ × S⁵, recalculated and checked with Lean 4: the formulas of arXiv:1601.00127
 date: 2026-12-27
 source: 1601.00127
+compared: leading finite-size corrections, η-deformed
 keywords: AdS/CFT, giant magnons, three-point functions, finite-size corrections, PQCF, Rust, Lean 4, reproduction, η-deformation, hypergeometric functions
 abstract: We recalculate the leading finite-size corrections to the structure constants of two giant magnons with a dilaton of momentum j or a primary scalar in η-deformed AdS₅ × S⁵, published by Bozhilov [@1601.00127]. The reference values are worldsheet integrals computed in PQCF. The exact forms, the parameters of the solution, the general formula for the dilaton, its case j = 2 and its limit without deformation agree with the paper. Two things need correction: a factor 4 in the dilaton formula for j = 1, and the part of the primary scalar’s correction that is proportional to f, which is counted twice, in the general formula and for j = 1. The corrected forms agree with the integrals. Lean 4 proves that the two terms with f are equal. For primary scalars with j = 2, where the printed formulas have a pole, we give the result without deformation.
 

@@ -1,6 +1,7 @@
 title: A lepton pair, a Higgs boson and a photon at one loop recalculated: the tables of hep-ph/0702115
 date: 2026-12-28
 source: hep-ph/0702115
+compared: e⁻e⁺ → γH, H → μ⁻μ⁺γ, e⁻γ → e⁻H
 keywords: Higgs boson, photon, electron-photon collisions, radiative Higgs decay, one-loop amplitude, SANC, PQCF, Lean 4, reproduction
 abstract: The paper [@hep-ph/0702115] treats three processes with one amplitude: the production of a Higgs boson with a photon in electron-positron annihilation, the decay of a Higgs boson to a muon pair and a photon, and the production of a Higgs boson by an electron and a photon. Without the small masses of the leptons all three start at one loop. We recalculate them from Feynman diagrams. The form factors printed in the paper agree with our amplitude to seven digits in all three regions. The decay agrees within 0.1 to 0.9 %, and the production by an electron and a photon within 1.2 % with the paper and with an earlier calculation. The cross section of the annihilation does not agree. The paper's figure is 5 to 28 % below our result at 500 GeV and 2 to 5 % above it at 1500 GeV, although we use the same formulas. A calculation of 1996 by another group supports our result. The sum of the loops and the lowest order of the decay also differs, by a fixed part of the lowest order. We could not find the cause of either difference.
 

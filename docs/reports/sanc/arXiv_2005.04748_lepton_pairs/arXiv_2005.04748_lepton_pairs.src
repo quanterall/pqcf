@@ -1,6 +1,7 @@
 title: Polarised e⁺e⁻ → μ⁺μ⁻ recalculated: the lowest-order and hard-photon cross sections of arXiv:2005.04748
 date: 2026-12-27
 source: 2005.04748
+compared: e⁺e⁻ → μ⁺μ⁻
 keywords: electroweak corrections, polarised beams, electron-positron collider, SANC, PQCF, reproduction, muon pairs
 abstract: We recalculate the lowest-order and hard-photon cross sections of muon pair production with polarised beams published by the SANC group [@2005.04748]. All 30 lowest-order values, in the α(0) and the Gμ scheme, agree within two printed errors, 29 of them within one. For the hard photons the paper compares SANC, CalcHEP and WHIZARD, which differ from each other by up to 1.5 % for equal beam helicities; there PQCF agrees with SANC. The weak and the complete one-loop corrections are not recalculated here.
 

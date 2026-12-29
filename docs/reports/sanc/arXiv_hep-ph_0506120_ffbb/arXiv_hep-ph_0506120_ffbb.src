@@ -1,6 +1,7 @@
 title: A fermion pair with a Higgs and a Z boson at one loop recalculated: the tables of hep-ph/0506120
 date: 2026-12-28
 source: hep-ph/0506120
+compared: e⁻e⁺ → ZH and H → f f̄ Z
 keywords: Higgs boson, Z boson, Higgs-strahlung, Higgs boson decay, electroweak corrections, bremsstrahlung, SANC, CompHEP, PQCF, Lean 4, reproduction
 abstract: The paper [@hep-ph/0506120] adds processes with two fermions and two bosons to the SANC system. We recalculate its numerical tables with our own program. The one-loop correction to ZH production in electron-positron annihilation agrees in all eight rows within 0.00002 per cent, for Higgs bosons between 100 and 800 GeV. The decay of a Higgs boson into an electron pair and a Z boson agrees to 0.00005 in the relative correction, also where the correction is ten times the lowest order. Hard photons agree within 7 parts in 100,000 in the decay and within the Monte Carlo errors in production. The figure for the decay into four muons agrees within 0.6 per cent for heavy Higgs bosons and within 4 per cent for light ones; its curves for single resonances cannot be reproduced below the threshold for two Z bosons. Two input parameters that the paper does not state were inferred. Two printed numbers and two printed formulas contain slips. The comparison with the generator Prophecy4f is not repeated.
 

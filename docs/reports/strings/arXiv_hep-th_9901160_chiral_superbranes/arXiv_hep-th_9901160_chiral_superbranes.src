@@ -1,6 +1,7 @@
 title: Chiral tensionless superbranes in ten dimensions, recalculated and checked with Lean 4: the formulas of hep-th/9901160
 date: 2026-12-28
 source: hep-th/9901160
+compared: tensionless superbranes with several supersymmetries
 keywords: string theory, null branes, extended supersymmetry, kappa-symmetry, harmonic superspace, BRST charge, Grassmann algebra, PQCF, Rust, Lean 4, reproduction
 abstract: We recalculate the theory of tensionless superbranes with several supersymmetries of the same chirality in ten dimensions, published by Bozhilov [@hep-th/9901160]. The calculation in PQCF is exact. It uses anticommuting fields, explicit σ-matrices and rational harmonic variables, for two supersymmetries. Of 104 formulas compared, 95 agree with the paper as printed, among them the action, all its symmetries and both solutions of the equations of motion. The other nine agree after a correction. The main one is a product of two σ-matrices in one bracket, which must not be antisymmetrised. It also enters the BRST charge, which squares to zero only with this change. Two further signs do not fit the paper’s own conventions. The central steps are also proved in Lean 4.
 

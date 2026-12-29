@@ -1,6 +1,7 @@
 title: Finite-size giant magnons with dilatons and primary scalars of any momentum, recalculated and checked with Lean 4: the formulas of arXiv:1107.2645
 date: 2026-12-27
 source: 1107.2645
+compared: dilatons and primary scalars of momentum j
 keywords: AdS/CFT, giant magnons, three-point functions, finite-size corrections, PQCF, Rust, Lean 4, reproduction, hypergeometric functions
 abstract: We recalculate the structure constants of two finite-size dyonic giant magnons with a dilaton or a primary scalar operator of momentum j, in AdS₅ × S⁵ and in its TsT deformation, published by Bozhilov [@1107.2645]. All 23 comparisons with worldsheet integrals, computed in PQCF to about 45 digits for j = 1, 2, 3, agree with the paper as printed. We add one result: for the primary scalar with j = 1 the hypergeometric form reduces to π²u²/√((1 − u²)W). It vanishes for one spin at every size. Lean 4 proves this as a theorem about the integral, and certifies the parametrisation of the infinite-size limit.
 

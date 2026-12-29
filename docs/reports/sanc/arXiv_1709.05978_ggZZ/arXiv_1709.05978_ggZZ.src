@@ -1,6 +1,7 @@
 title: The process γγ → ZZ in SANC recalculated: the cross-section components of arXiv:1709.05978
 date: 2026-12-27
 source: 1709.05978
+compared: γγ → ZZ
 keywords: light-by-light scattering, photon collider, polarised photons, SANC, SANCphot, PQCF, reproduction, Z pairs, Higgs boson
 abstract: We recalculate the cross section of γγ → ZZ and its polarisation components published by the SANC group [@1709.05978]. The paper gives four components as curves, which we read from the figures' files and compare at 12 energies each. Two agree to 0.05 % of the curve's maximum, one to 0.2 % and one to 1.2 %. The formulas printed for the cross sections have the flux factors of γγ → γZ, not those of γγ → ZZ; the curves follow the right ones.
 

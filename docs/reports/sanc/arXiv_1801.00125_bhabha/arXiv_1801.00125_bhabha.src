@@ -1,6 +1,7 @@
 title: Polarised Bhabha scattering recalculated: the lowest-order and hard-photon cross sections of arXiv:1801.00125
 date: 2026-12-27
 source: 1801.00125
+compared: e⁺e⁻ → e⁺e⁻
 keywords: electroweak corrections, polarised beams, electron-positron collider, SANC, PQCF, reproduction, Bhabha scattering
 abstract: We recalculate the lowest-order and hard-photon cross sections of polarised Bhabha scattering, e⁺e⁻ → e⁺e⁻, published by the SANC group [@1801.00125], with PQCF, a separate program. All 12 lowest-order values at 250, 500 and 1000 GeV agree within two units of the last printed digit, and all 12 hard-photon values agree within the errors. The comparison shows that the published tables were computed with a Z mass of 91.1867 GeV, not with the printed 91.1876 GeV. The virtual corrections, and with them the complete one-loop cross sections, are not recalculated here.
 

@@ -1,6 +1,7 @@
 title: Finite-size giant magnons on γ-deformed AdS₄ × CP³, recalculated and checked with Lean 4: the formulas of arXiv:1106.3686
 date: 2026-12-27
 source: 1106.3686
+compared: dispersion relation of dyonic giant magnons, γ-deformed AdS₄ × CP³
 keywords: AdS/CFT, giant magnons, dispersion relation, finite-size corrections, PQCF, Rust, Lean 4, reproduction, Chern-Simons-matter theory, deformed CP³
 abstract: We recalculate the finite-size giant magnons with two angular momenta on γ-deformed AdS₄ × CP³, published by Ahn and Bozhilov [@1106.3686]. The reference values are computed in PQCF at more than 390 bits from the metric, the Virasoro constraints and the momentum densities. The solution, the charges, the angles, the relation between the angle Φ and the winding, and the dispersion relation with its leading finite-size correction all agree with the paper. One intermediate coefficient, χp₁ in (3.4), needs an additional factor 1/(1 − u₀²). Lean 4 proves that the solution satisfies the second Virasoro constraint in the deformed background, for all parameters, and that the factor is missing.
 

@@ -1,6 +1,7 @@
 title: QCD corrections to W and Z production in SANC: the paper of 2009 recalculated
 date: 2026-12-29
 source: 0901.2785
+compared: W and Z production with QCD corrections, SANC and MCFM
 keywords: Drell-Yan process, W boson, Z boson, QCD corrections, SANC, MCFM, LHC, parton densities, PQCF, Lean 4, reproduction
 abstract: A paper of 2009 compares the QCD corrections to W and Z production at the LHC in the SANC system with the program MCFM. We recalculate its formulas and its two figures with PQCF, an open library in Erlang and Rust. For Z production with cuts we find 242.5 ± 0.4 pb; both programs of the paper give the same within 0.1 pb. For W production with a muon between 25 and 50 GeV we find 1764.3 ± 1.1 pb; SANC gives 1767.9 pb and MCFM 1759.2 pb. The two programs differ mainly just above the cut of 25 GeV, and there our result agrees with SANC. One printed formula, the constant for virtual and soft gluons, lacks a term π²/2. This would change the cross sections by more than a quarter, but the published curves contain the right value, so only the printed formula is wrong.
 

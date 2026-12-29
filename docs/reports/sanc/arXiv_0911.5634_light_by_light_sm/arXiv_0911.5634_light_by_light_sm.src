@@ -1,6 +1,7 @@
 title: Light-by-light scattering in the Standard Model with SANC: amplitudes and cross sections recalculated
 date: 2026-12-29
 source: 0911.5634
+compared: light-by-light scattering in the Standard Model, 0.1 MeV to 2 TeV
 keywords: light-by-light scattering, Standard Model, W boson, helicity amplitudes, SANC, PQCF, Lean 4, reproduction
 abstract: A paper of 2009 gives the amplitudes for the scattering of light by light in the Standard Model from the SANC system, and shows cross sections from 0.1 MeV to 2 TeV. We recalculate both with PQCF, an open library in Erlang. All ten printed amplitudes, for loops of W bosons and of fermions, agree with ours to 12 digits or better. The curves agree with our cross sections within the accuracy of reading them from a picture, over 6 orders of magnitude in the cross section. For this, three labels must be changed: one figure uses the coupling 1/128 and not 1/137.036 as the text says, another has the axes in GeV and fb and not in MeV and pb, and it does not contain the factor 1/2 for identical photons. In the appendix one integral has a wrong sign for a small mass, and the last term of the general box integral gives a wrong imaginary part.
 

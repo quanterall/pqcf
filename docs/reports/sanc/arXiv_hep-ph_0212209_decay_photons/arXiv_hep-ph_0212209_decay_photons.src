@@ -1,6 +1,7 @@
 title: Photons in Z, Higgs and W decays: the comparison of SANC with KORALZ and PHOTOS recalculated
 date: 2026-12-29
 source: hep-ph/0212209
+compared: photons in Z, Higgs and W decays, SANC with KORALZ and PHOTOS
 keywords: bremsstrahlung, Z decay, Higgs decay, W decay, SANC, KORALZ, PHOTOS, PQCF, Lean 4, reproduction
 abstract: A paper of 2002 compares the emission of one photon in the decays of Z, Higgs and W bosons to muons, calculated with SANC, with the programs KORALZ and PHOTOS. We recalculate its twelve figures with PQCF, an open library in Erlang and Rust. For the Z boson the ratio of SANC to KORALZ is 1 within the errors, as it must be if both are complete. For the Higgs boson the paper found that PHOTOS works much better than expected. We can explain this: for massless fermions the weight of PHOTOS is equal to the complete result, which is proved with Lean 4. For the W boson we reproduce the shape of all four curves, but PHOTOS gave about 2 to 3 per cent more photons than our reconstruction of its weight, by one common factor that we cannot explain.
 

@@ -1,6 +1,7 @@
 title: Electroweak corrections to W and Z production at the LHC: the tuned comparison of SANC, HORACE, WGRAD2 and ZGRAD2 recalculated
 date: 2026-12-29
 source: 1310.3644
+compared: W and Z production at the LHC: SANC, HORACE, WGRAD2, ZGRAD2
 keywords: SANC, HORACE, WGRAD2, ZGRAD2, Drell-Yan, W boson, Z boson, electroweak corrections, LHC, PQCF, Lean 4, reproduction
 abstract: The paper arXiv:1310.3644 reviews the SANC system and shows its electroweak corrections to W and Z production at 14 TeV next to those of HORACE, WGRAD2 and ZGRAD2 in eight figures. We calculate all eight distributions with PQCF, an open library in Erlang and Rust. The total corrections agree with SANC and HORACE within 0.03 percentage points for the W boson, and with SANC within 0.02 points for the Z boson, where HORACE is about 0.1 points lower. The curves of SANC agree with ours within 0.05 points on average. ZGRAD2 differs by up to 4 points near the Z peak. The input is not printed in the paper; it is that of two workshops. The remaining ten figures, on photons from leptons, are those of an earlier paper that we compared before.
 

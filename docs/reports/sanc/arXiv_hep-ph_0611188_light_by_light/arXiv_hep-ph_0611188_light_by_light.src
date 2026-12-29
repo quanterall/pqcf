@@ -1,6 +1,7 @@
 title: Light-by-light scattering in SANC: form factors, integrals and the total cross section recalculated
 date: 2026-12-29
 source: hep-ph/0611188
+compared: light-by-light scattering through a loop of fermions
 keywords: light-by-light scattering, QED, form factors, helicity amplitudes, SANC, PQCF, Lean 4, reproduction
 abstract: A paper of 2006 describes the scattering of light by light through a loop of fermions in the SANC system. For massless fermions it prints seven form factors, five helicity amplitudes, a table of 15 integrals and the total cross section. We check them with PQCF, an open library in Erlang. The amplitudes follow from the form factors; the proof assistant Lean 4 verifies this for all energies and angles. They agree with the amplitudes of PQCF, which come from another source. All 15 integrals are correct if the limits are 0 and 1; the paper prints −1 and 1. The total cross section is correct as well. It contains a factor 1/2 for the two identical photons, which the printed differential cross section does not contain.
 

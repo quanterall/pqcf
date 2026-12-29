@@ -1,6 +1,7 @@
 title: Three-point correlation functions in η-deformed AdS₅ × S⁵, recalculated and checked with Lean 4: the formulas of arXiv:1502.00610
 date: 2026-12-27
 source: 1502.00610
+compared: dilatons, primary scalars and string levels, η-deformed
 keywords: AdS/CFT, giant magnons, three-point functions, finite-size corrections, PQCF, Rust, Lean 4, reproduction, η-deformation, Appell functions
 abstract: We recalculate the structure constants of two finite-size giant magnons with a primary scalar, a dilaton of momentum j, or a singlet scalar on the string level n = q − 1, in η-deformed AdS₅ × S⁵, published by Bozhilov [@1502.00610]. The reference values are worldsheet integrals computed in PQCF at more than 390 bits. All formulas with deformation, given by Appell’s function F₁ of two variables, agree with the paper for j = 1, 2, 3 and q = 1 to 4, and so do the special cases. One formula is wrong: the limit of the primary scalar without deformation, on page 8, is printed as the formula for the dilaton. The limit of the paper’s own general formula is correct, and we give it.
 

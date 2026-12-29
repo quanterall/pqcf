@@ -1,6 +1,7 @@
 title: Polarised e⁺e⁻ → ZH recalculated: lowest order, hard photons and the complete one-loop correction of arXiv:1812.10965
 date: 2026-12-27
 source: 1812.10965
+compared: e⁺e⁻ → ZH
 keywords: electroweak corrections, polarised beams, electron-positron collider, SANC, PQCF, reproduction, Higgs boson
 abstract: We recalculate the cross sections of e⁺e⁻ → ZH with polarised beams published by the SANC group [@1812.10965]: the lowest order, the hard photons and the complete correction of order α, all derived anew in PQCF. All 12 lowest-order values agree. The complete correction agrees within the printed error at 250 GeV, and within 0.03 % of the lowest-order cross section at 500 GeV. At 1 TeV PQCF is 0.15 to 0.18 % lower. A later paper of the same group [@2001.10755] has values that agree with PQCF there, so the published 1 TeV corrections are the ones in doubt. One hard-photon value at 250 GeV, 47.6 fb, contradicts the others in its own table and should be about 96.7 fb.
 

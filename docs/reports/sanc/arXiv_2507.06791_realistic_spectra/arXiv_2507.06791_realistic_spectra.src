@@ -1,6 +1,7 @@
 title: SANCphot with realistic photon spectra examined: the analytic totals of arXiv:2507.06791 and a separate simulation of the photon beams
 date: 2026-12-27
 source: 2507.06791
+compared: realistic photon beams
 keywords: light-by-light scattering, photon collider, polarised photons, SANC, SANCphot, PQCF, reproduction, CAIN, Compton scattering
 abstract: We examine the SANCphot results for photon colliders with realistic photon spectra [@2507.06791]. Of the 12 cross sections with the analytic spectrum, nine agree with PQCF to 10⁻⁴, one to 2·10⁻⁴, and the two for γγ → γZ with linear polarisation do not agree, as in the group's earlier paper. The first table of the paper contradicts its second and third. For the realistic spectra the authors use the program CAIN; PQCF's own simulation gives the same picture, with an rms difference of 11 %, because the paper leaves some settings open. While testing against CAIN itself we found two errors in its linear mode.
 

@@ -1,6 +1,7 @@
 title: Three-point functions of finite-size giant magnons and the dilaton, recalculated and checked with Lean 4: the formulas of arXiv:1105.3084
 date: 2026-12-27
 source: 1105.3084
+compared: finite-size giant magnons and the dilaton, AdS₅ × S⁵
 keywords: AdS/CFT, giant magnons, three-point functions, finite-size corrections, PQCF, Rust, Lean 4, reproduction
 abstract: We recalculate the structure constants of two finite-size giant magnons and the zero-momentum dilaton in AdS₅ × S⁵ published by Ahn and Bozhilov [@1105.3084]. All 43 comparisons, of closed forms, charges and expansions with worldsheet integrals computed in PQCF to about 45 digits, agree with the paper, except for one sign: in (3.6) the product χp χm contains +v²W², not −v²W². The error is confined to that line. The paper’s main statement, that the structure constant is (16/3) times the derivative of the dimension with respect to the coupling, holds for the dyonic magnon at every size tested, not only to leading order in ε as shown in the paper. Lean 4 certifies the corrected relation, and the reduction of the integral to (2.4) once its two moments are given.
 

@@ -1,6 +1,7 @@
 title: Improving PHOTOS for leptonic W decays with SANC: the correction weight recalculated
 date: 2026-12-29
 source: hep-ph/0303260
+compared: the correction of PHOTOS for W decays
 keywords: bremsstrahlung, W decay, SANC, PHOTOS, gauge invariance, PQCF, Lean 4, reproduction
 abstract: A paper of 2003 finds which part of the amplitude for a photon in the decay of a W boson is missing in the program PHOTOS, and gives a simple weight that corrects it. We recalculate all its curves with PQCF, an open library in Erlang and Rust. The printed amplitude is right, and the part that the paper drops can be dropped without breaking gauge invariance. All six curves that compare simplified forms of the SANC calculation with the complete one agree with ours within the errors. The five curves with PHOTOS agree in shape, but PHOTOS gave about 2.4 per cent more photons than our reconstruction of its weight. We also give the missing part in closed form for a massless lepton.
 

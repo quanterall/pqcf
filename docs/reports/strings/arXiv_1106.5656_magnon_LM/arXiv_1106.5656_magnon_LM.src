@@ -1,6 +1,7 @@
 title: Three-point functions of giant magnons in the Lunin-Maldacena background, recalculated and checked with Lean 4: the formulas of arXiv:1106.5656
 date: 2026-12-27
 source: 1106.5656
+compared: finite-size giant magnons and the dilaton, Lunin-Maldacena background
 keywords: AdS/CFT, giant magnons, three-point functions, finite-size corrections, PQCF, Rust, Lean 4, reproduction, TsT transformation
 abstract: We recalculate the structure constant of two finite-size giant magnons and the zero-momentum dilaton in the TsT-deformed AdS₅ × S⁵ background, published by Ahn and Bozhilov [@1106.5656]. 15 of 16 comparisons with worldsheet integrals, computed in PQCF to about 45 digits, agree with the paper: the Lagrangian, the energy, both angular momenta, both angles, and the expansions for large angular momentum. The exact result (2.12) needs a small correction: the factor in front of E(1 − ε) is χp − χn, not its square root. The expansions (3.10) and (3.11) are right, so they were not computed from the misprinted form. Lean 4 certifies the corrected form for all parameters, once the two moments of the integral are given.
 

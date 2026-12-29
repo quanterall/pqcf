@@ -1,6 +1,7 @@
 title: The action of tensionless superbranes, recalculated and checked with Lean 4: the formulas of hep-th/9901153
 date: 2026-12-28
 source: hep-th/9901153
+compared: action, κ-symmetry and solutions of tensionless superbranes
 keywords: string theory, null branes, supersymmetry, kappa-symmetry, exact solutions, Grassmann algebra, PQCF, Rust, Lean 4, reproduction
 abstract: We recalculate the action, the symmetries and the classical solutions of tensionless superbranes with one supersymmetry in ten dimensions, published by Bozhilov [@hep-th/9901153]. The calculation in PQCF is exact and uses anticommuting fields and explicit σ-matrices. All 39 formulas compared agree with the paper as printed. They include the equations of motion, the solution for constant multipliers and the solution for a string with any multipliers, the invariance under supersymmetry, diffeomorphisms and κ-transformations, the algebra of two κ-transformations on the equations of motion, and the stress tensor. The central steps are also proved in Lean 4.
 

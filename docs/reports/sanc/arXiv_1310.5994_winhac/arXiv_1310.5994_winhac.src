@@ -1,6 +1,7 @@
 title: Drell-Yan processes with WINHAC: the electroweak corrections at large transverse momentum recalculated
 date: 2026-12-29
 source: 1310.5994
+compared: W production with the event generator WINHAC above six values of the muon's transverse momentum
 keywords: W boson, Drell-Yan process, electroweak corrections, WINHAC, SANC, QED radiation, exponentiation, parton densities, PQCF, Lean 4, reproduction
 abstract: The paper [@1310.5994] presents the event generator WINHAC and gives electroweak corrections for the production of W bosons at 14 TeV, above six values of the muon's transverse momentum. We recalculate the parts of its two tables without a parton shower. The paper does not name its parton densities, scale and cuts; its twelve cross sections at the lowest order single out one choice among those we tried, and agree with it within 0.07 per cent where the paper is precise. The first order alone does not give the published corrections. With the weak correction as a factor of the photons, and with a second photon in leading logarithms, we find −2.750 and −2.613 per cent above 25 GeV for the two charges, where the paper has −2.748(3) and −2.612(3). Eleven of twelve corrections agree within about two of the paper's errors, one within three. The weak part is 1 to 2 per cent of itself larger than in the paper, which is not explained. The results with the parton shower of PYTHIA are not compared.
 

@@ -1,6 +1,7 @@
 title: The program mcsanc 1.01 for the LHC: tables and figures recalculated
 date: 2026-12-29
 source: 1301.3687
+compared: the program mcsanc 1.01: the same tables, and curves of Z production over the mass and the transverse momentum
 keywords: Drell-Yan process, W boson, Z boson, Higgs boson, single top quark, QCD corrections, electroweak corrections, mcsanc, SANC, MCFM, LHC, distributions, PQCF, Lean 4, reproduction
 abstract: The paper [@1301.3687] describes the program mcsanc 1.01 for cross sections at the LHC with first-order QCD and electroweak corrections, and tests it against the program MCFM. We recalculate its tables and the figures for Z production with a separate program. Five curves agree: the QCD correction, and the QCD and electroweak corrections together, over the mass of the muon pair, and the electroweak and QCD corrections and the lowest order over the transverse momentum of a muon. For the transverse momentum this holds only if the paper's bins begin about 0.14 GeV higher than the axis says. The tables are those of an earlier paper [@1207.4400]. All lowest-order cross sections and nine of ten QCD corrections agree; for Z production PQCF and MCFM agree with each other. The QCD correction for antitop quarks in the t channel is misprinted, −4.08 % instead of −4.98 %. The electroweak corrections agree for the Z boson and for top quarks in the s channel, and differ for the W boson and in the t channel. Those for Higgs production are not compared.
 
