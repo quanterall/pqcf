@@ -5,6 +5,8 @@ published values and the input; their output is in `results`. Each paper has its
 [`docs/reports/sanc`](../../docs/reports/sanc/README.md) with the report, a copy of the output and the commands; `python3 comparison/sanc/tools/folders.py` updates
 their READMEs, the copies and the index, `... folders.py check` tells whether they are up to date.
 
+The quoted errors were tested by runs with other random numbers: [error_check.md](results/error_check.md), with `tools/errors.py`.
+
 | paper | script | output |
 | --- | --- | --- |
 | [arXiv:2105.11708](https://arxiv.org/abs/2105.11708), e⁺e⁻ → ZH beyond one loop | `zh.escript` | [zh.md](results/zh.md) |

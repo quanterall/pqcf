@@ -1,11 +1,12 @@
 #!/usr/bin/env escript
 %% cbar c -> g gamma g with polarised quarks at 24, 91 and 500 GeV, https://arxiv.org/abs/2506.09700. Ten seconds with Rust.
-%%   rebar3 compile && escript comparison/sanc/prompt.escript [Millions of points]
+%%   rebar3 compile && escript comparison/sanc/prompt.escript [Millions of points [Seed]]
+%% Seed: another start of the random numbers, default 1; use 1001, 2001, ..., because neighbouring numbers share starts
 main(Args) ->
     ok = io:setopts([{encoding, unicode}]),
     [code:add_patha(D) || D <- filelib:wildcard("_build/default/lib/*/ebin")],
     {ok, M, B} = compile:file(filename:join(filename:dirname(escript:script_name()), "sanc"), [binary]), {module, M} = code:load_binary(M, "", B),
-    N = case Args of [K | _] -> sanc:num(K); _ -> 1 end, O = #{points => round(N * 1000000)},
+    {N, Seed} = case Args of [K, S | _] -> {sanc:num(K), list_to_integer(S)}; [K] -> {sanc:num(K), 1}; _ -> {1, 1} end, O = #{points => round(N * 1000000), seed => Seed},
     % the paper has the antiquark first
     [begin
          #{'--' := {A, Da}, '-+' := {C, Dc}, '+-' := {E, De}, '++' := {F, Df}} = pq_qq_prompt:helicity_totals(Rs, O), {T, Dt} = pq_qq_prompt:total(Rs, {0, 0}, O),

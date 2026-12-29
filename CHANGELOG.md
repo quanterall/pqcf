@@ -10,6 +10,9 @@ the public API is additive.
 - `comparison/sanc/mcsanc.escript` averaged the QCD curves of Z production over the seeds 1, 2 and 3, where only 15 of the 24 starts of the
   random numbers are different: `rand:seed` gives neighbouring seeds of different processes the same state. The seeds are now 1, 101 and 201, with 24 different
   starts. The reports on arXiv:1207.4400 and arXiv:1301.3687 have the new numbers; no conclusion changed.
+- The quoted errors of all SANC comparisons with random shifts were tested by runs with other starts (`comparison/sanc/results/error_check.md`,
+  `comparison/sanc/tools/errors.py`). Most hold. The reports on arXiv:2207.04332, arXiv:1310.3644, arXiv:2506.09700 and arXiv:1301.3687 are corrected;
+  the scripts of the first three have the start as an argument.
 - `pq_dy_w:lowest/1` ignored the option `beams => ppbar` and gave the result for two protons; it now has the antiproton. `run/1` was right.
 - **`pq_lbl` lost all precision for loops much heavier than the energy.** Below about 1 GeV the muon, tau, quark and W loops of
   the full set gave rounding noise in place of the cross section. For s < m²/4 the amplitudes now come from their exact
