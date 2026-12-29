@@ -39,6 +39,7 @@ mod gt;
 mod decays;
 mod wpp;
 mod evolve;
+mod shift;
 mod zpol;
 mod pairs;
 mod zpp;
@@ -2194,6 +2195,19 @@ fn z_production_sum<'a>(env: Env<'a>, v: Vec<f64>, neutral: Vec<Vec<f64>>, pdf: 
     Ok(guarded(env, || {
         let o = zpp::sum(&p, &mut x, n);
         (atoms::ok(), (o.to_vec(), x.to_vec())).encode(env)
+    }))
+}
+
+/// w_shift_spectrum({Mass, Width, Power}, {From, To, Steps}, L, Orders, Relative resolution) -> {ok, Numbers}: the loops of pq_w_shift (shift.rs)
+#[rustler::nif(schedule = "DirtyCpu")]
+fn w_shift_spectrum(env: Env<'_>, boson: (f64, f64, f64), range: (f64, f64, usize), l: f64, orders: usize, resolution: f64) -> NifResult<Term<'_>> {
+    let ((w, g, power), (a, b, steps)) = (boson, range);
+    if !(1..=20_000).contains(&steps) || !(w > 0.0 && g > 0.0 && a > 0.0 && b > a && b.is_finite()) || !(0.0..=1.0).contains(&resolution) || orders > 20 || !l.is_finite() || !(0.0..=50.0).contains(&power) {
+        return Err(rustler::Error::BadArg);
+    }
+    Ok(guarded(env, || {
+        let h = (b / a).ln() / steps as f64;
+        (atoms::ok(), shift::smear(&shift::photons(&shift::lowest(w, g, power, a, b, steps), h, l, orders), resolution / h)).encode(env)
     }))
 }
 

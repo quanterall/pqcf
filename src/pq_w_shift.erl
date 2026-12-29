@@ -10,8 +10,8 @@
 
 -define(PI, 3.141592653589793).
 
-%% mw, gw, ml, alpha: masses, width, coupling; power: the partons' luminosity falls like M^-power; resolution: relative; window, bins: of the fit;
-%% range, steps: of the grid in the transverse mass, upper: greatest mass of the pair
+%% mw, gw, ml, alpha: masses, width, coupling; power: the partons' luminosity falls like M^-power, a float; resolution: relative; window, bins: of the fit;
+%% range, steps: of the grid in the transverse mass, which also ends the mass of the pair
 -spec parameters(map()) -> map().
 parameters(O) ->
     maps:merge(#{mw => 80.423, gw => 2.12, ml => 0.10565836, alpha => 1 / 137.03599976, power => 3.0, resolution => 0.0, window => {65.0, 100.0}, bins => 100, range => {55.0, 300.0}, steps => 2400}, O).
@@ -20,37 +20,11 @@ parameters(O) ->
 -spec strength(map()) -> float().
 strength(O) -> #{mw := W, ml := Ml, alpha := A} = parameters(O), A / 2 / ?PI * (2 * math:log(W / Ml) - 1).
 
-%% events above the transverse masses of the grid, in all directions the share (3 c + c^3) / 4 with c = sqrt(1 - m^2 / M^2) for a pair of mass M
-lowest(#{mw := W, gw := G, power := P, range := {A, B}, steps := N}) ->
-    H = math:log(B / A) / N, At = fun(T) -> W * W + W * G * math:tan(T) end, Lo = math:atan((A * A - W * W) / W / G), Hi = math:atan((B * B - W * W) / W / G), K = 1500,
-    Ps = [{S, math:pow(S, 1 - (P + 1) / 2)} || J <- lists:seq(0, K - 1), S <- [At(Lo + (J + 0.5) * (Hi - Lo) / K)]],
-    [begin M2 = math:pow(A * math:exp(H * I), 2), lists:sum([begin C = math:sqrt(1 - M2 / S), V * C * (3 + C * C) / 4 end || {S, V} <- Ps, S > M2]) / K end || I <- lists:seq(0, N)].
-
-%% weights of N(m exp(j h)) - N(m), j = 1 .. N, for linear pieces; x = exp(-2 u)
-kernel(H, N) ->
-    F = fun(U) -> X = math:exp(-2 * U), 2 * X * (1 + X * X) / (1 - X) end, Gs = pq_top_gluon:legendre(6),
-    Cell = fun(J) -> Vs = [{(1 + T) / 2, W * H / 2 * F(H * (J + (1 + T) / 2))} || {T, W} <- Gs], {lists:sum([V * (1 - Y) || {Y, V} <- Vs]), lists:sum([V * Y || {Y, V} <- Vs])} end,
-    Cs = [Cell(J) || J <- lists:seq(0, N)], [U + D || {{_, U}, {D, _}} <- lists:zip(lists:droplast(Cs), tl(Cs))].
-
-apply_kernel(Ws, Ns) -> tails(Ns, Ws).
-tails([], _) -> [];
-tails([N0 | T], Ws) -> [emit(T, Ws, N0, 0.0) | tails(T, Ws)].
-emit([X | T], [W | Ws], N0, S) -> emit(T, Ws, N0, S + W * (X - N0));
-emit([], Ws, N0, S) -> S - N0 * lists:sum(Ws).
-
 %% events above each transverse mass of the grid with photons of the order lowest, first, second ... as a number, or all
 -spec spectrum(non_neg_integer() | all, map()) -> [{float(), float()}].
 spectrum(Order, O) ->
-    #{range := {A, B}, steps := N, resolution := R} = P = parameters(O), H = math:log(B / A) / N, L = strength(P), Ws = [L * W || W <- kernel(H, N)], N0 = lowest(P),
-    Add = fun(X, Y) -> lists:zipwith(fun(U, V) -> U + V end, X, Y) end, Last = case Order of all -> 5; _ -> Order end,
-    {_, Sum} = lists:foldl(fun(J, {T, S}) -> T1 = [V / J || V <- apply_kernel(Ws, T)], {T1, Add(S, T1)} end, {N0, N0}, lists:seq(1, Last)),
-    lists:zip([A * math:exp(H * I) || I <- lists:seq(0, N)], smear(R / H, Sum)).
-
-%% a Gauss function of log m with the width S steps; the ends keep their values
-smear(S, Ns) when S < 0.5 -> Ns;
-smear(S, Ns) ->
-    T = list_to_tuple(Ns), N = tuple_size(T), K = ceil(5 * S), Gs = [{J, math:exp(-J * J / 2 / S / S)} || J <- lists:seq(-K, K)], Sum = lists:sum([G || {_, G} <- Gs]),
-    [lists:sum([G * element(max(1, min(N, I + J)), T) || {J, G} <- Gs]) / Sum || I <- lists:seq(1, N)].
+    #{mw := W, gw := G, power := Pw, range := {A, B}, steps := N, resolution := R} = P = parameters(O),
+    {ok, Ns} = pq_nif:w_shift_spectrum({W, G, Pw}, {A, B, N}, strength(P), case Order of all -> 5; _ -> Order end, R), lists:zip([A * math:pow(B / A, I / N) || I <- lists:seq(0, N)], Ns).
 
 %% shares of the events of the window in its bins
 -spec share(non_neg_integer() | all, map()) -> [float()].
