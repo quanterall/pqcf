@@ -7,7 +7,7 @@
 %%   photon:  alpha / (2 pi) sum Q^2 int dz / z q(x / z) (1 + (1 - z)^2) / z (log(mu^2 / mq^2) - 2 log z - 1), only for the neutral current, with gamma gamma -> l- l+.
 %% The mass drops out. gamma gamma -> l- l+ itself is given apart (run/1, two_photons). The event loop is in Rust (native/pq_nif/src/gq.rs).
 -module(pq_dy_gq).
--export([parameters/1, tables/1, scales/2, run/1]).
+-export([parameters/1, tables/1, scales/2, scales/3, run/1]).
 
 -define(PI, 3.141592653589793).
 -define(GEV2_PB, 3.8937937e8).
@@ -42,9 +42,14 @@ tables(O) ->
     {Fs, Changes} = lists:unzip(pq_top_weak:spread(One, Mus)), Same = lists:seq(0, 2 * Nh - 1),
     {Lx, lists:append(Fs), lists:append(Changes), [math:log(M) || M <- Mus], case Beams of pp -> Same; ppbar -> [(I + Nh) rem (2 * Nh) || I <- Same] end ++ [2 * Nh]}.
 
-%% scales for the mass of the pair, not above the grid's greatest: dense around the W and Z
+%% scales for the mass of the pair, not above the grid's greatest: dense around the W and Z, from 30 GeV or the least mass below it. The loops keep the first
+%% table for smaller masses, so scale => pair needs Least when the cuts let masses below 30 GeV through
 -spec scales(float(), pq_pdf:set()) -> [float()].
-scales(E, Set) -> Top = 0.999 * pq_pdf:greatest(Set), lists:usort([min(M, Top) || M <- [30 * math:pow(1.07, J) || J <- lists:seq(0, 27)] ++ [200 * math:pow(E / 200, J / 10) || J <- lists:seq(0, 9)]]).
+scales(E, Set) -> scales(E, Set, 30.0).
+-spec scales(float(), pq_pdf:set(), float()) -> [float()].
+scales(E, Set, Least) ->
+    Top = 0.999 * pq_pdf:greatest(Set), Low = [Least * math:pow(30 / Least, J / 6) || Least < 30, J <- lists:seq(0, 5)],
+    lists:usort([min(M, Top) || M <- Low ++ [30 * math:pow(1.07, J) || J <- lists:seq(0, 27)] ++ [200 * math:pow(E / 200, J / 10) || J <- lists:seq(0, 9)]]).
 
 scale(#{scale := M}) -> M;
 scale(#{boson := w, mw := M}) -> M;
