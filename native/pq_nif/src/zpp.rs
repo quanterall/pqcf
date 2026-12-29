@@ -2,6 +2,7 @@
 //! With gq's charges set, that is for gluons from the quarks (pq_dy_qcd.erl), every event comes with the opposite weight at the kinematics without the gluon, where
 //! the quark on the gluon's side has lost its energy. The rate of these events with the virtual and soft part and the MS-bar subtraction is a convolution of the
 //! densities, the fourth sum.
+#![allow(clippy::needless_range_loop)] // the indices are those of the formulas
 use crate::gq::{self, beam2, densities, mass, neutral, put};
 use crate::eehard::V4;
 use crate::ncpair;
@@ -25,7 +26,7 @@ pub struct Par {
 pub type Out = [Vec<f64>; 4];
 
 /// barycentric formula at the Chebyshev nodes cos((j + 1/2) pi / n), cubic in the energy
-fn table(le: &[f64], t: &[Vec<f64>], s: f64, z: f64) -> f64 {
+pub fn table(le: &[f64], t: &[Vec<f64>], s: f64, z: f64) -> f64 {
     let n = t[0].len();
     let (mut a, mut b) = (0.0, 0.0);
     let x = s.ln() / 2.0;

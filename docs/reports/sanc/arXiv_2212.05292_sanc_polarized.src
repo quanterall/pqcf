@@ -1,0 +1,206 @@
+title: Electroweak corrections to Z production by polarized protons: SANC's asymmetries recalculated
+date: 2026-12-29
+source: 2212.05292
+keywords: SANC, ReneSANCe, polarized protons, Drell-Yan, Z boson, RHIC, spin asymmetry, electroweak corrections, PQCF, Lean 4, reproduction
+abstract: The SANC group calculated one-loop electroweak corrections to p p → l⁻l⁺ with longitudinally polarized protons at 500 GeV. We recalculate all curves of the asymmetries A_L and A_LL and of the cross sections for each helicity with PQCF, an open library in Erlang and Rust. The cross sections at the lowest order agree within about 0.1 per cent, the relative corrections within 0.04 percentage points on average. The figures belong to the Gμ scheme, not to α(0) as stated, their A_L has the opposite sign to its printed definition, and the names of the two leptons are exchanged. We also show that the absorption of photons into polarized densities needs a term for quarks whose helicity is flipped. It is too small to be seen in the figures.
+
+# Introduction
+
+Collisions of polarized protons show how the spin of the proton is shared by its quarks and antiquarks. W and Z bosons are useful for this, because they couple differently to quarks of the two helicities. The collider RHIC has measured such asymmetries [@1404.6880].
+
+The paper [@2212.05292] reviews the electroweak corrections to p p → l⁻l⁺ in the SANC system [@hep-ph/0411186]. Its only results are three curves: the relative correction of the single-spin asymmetry. They come from the longer paper [@2211.03561] of the same group, which has 18 more figures from the generator ReneSANCe [@2207.04332]. We recalculate the curves of both.
+
+# What is compared
+
+- **Compared**: at 500 GeV, over the rapidity of the lepton pair and the pseudorapidities of both leptons: the asymmetries A_L and A_LL at the lowest order and with the correction, the cross sections of the four combinations of the protons' helicities and without polarization, and their relative corrections. All curves are read from the coordinates in the figure files.
+- **Not compared**: the corrections of higher order, photons from the protons and other subjects that [@2212.05292] describes without numbers. Neither paper has a table of results.
+
+# Method
+
+## The quantities
+
+With σ(+−) for a first proton of helicity + and a second one of helicity −, and so on, the papers define
+
+- σ = (σ(++) + σ(+−) + σ(−+) + σ(−−)) / 4,
+- Δσ_L = (σ(++) + σ(+−) − σ(−+) − σ(−−)) / 4 and A_L = Δσ_L / σ,
+- Δσ_LL = (σ(++) − σ(+−) − σ(−+) + σ(−−)) / 4 and A_LL = Δσ_LL / σ.
+
+The parton densities are NNPDF2.3 [@1207.1303] without polarization and NNPDFpol1.1 [@1406.5539] for the differences of the helicities.
+
+## The correction
+
+The calculation extends that of our report on [@2207.04332]: the complete one-loop electroweak correction with one real photon, all lepton masses and cuts. The helicities of the quark and the antiquark are now kept apart, in the loops [@0711.0625] and in the squares of the amplitudes with a photon. The event loop is written in Rust.
+
+## Photons parallel to a quark
+
+A photon parallel to a quark gives a logarithm of the quark's mass. It belongs to the parton densities and is subtracted in the MS-bar scheme [@hep-ph/0109062]. [@2212.05292] prints one formula for this, for densities without polarization.
+
+For the differences of the helicities the formula needs one more term. A photon can flip the helicity of a light quark. The probability has no logarithm, but it does not vanish with the mass [@hep-ph/9505239]: it is α Q² / (2π) (1 − z), where z is the part of the momentum that the quark keeps. The sum of the helicities contains this part once, their difference with the opposite sign. The kernel for the difference is therefore smaller by 2 (1 − z).
+
+A test shows that the term is needed. If every quark and antiquark has the helicity of its proton, protons of equal helicity cannot produce a Z boson or a virtual photon. With the additional term the corrected cross section σ(++) is zero within the errors, without it it is not. We compare with the papers without the term, as they print it, and give its size.
+
+# Results
+
+## Setup of the figures
+
+@md comparison/sanc/results/sanc_polarized.md | ### Cross sections in pb | * | 1,2,3,4,5,6 | 0.2,0.15,0.18,0.08,0.08,0.08 | Lowest order in pb. The last three columns are the helicities of the protons as in the figures; the two mixed ones are equal.
+
+- **Scheme**: [@2211.03561] says that the scheme is α(0). The figures belong to the scheme Gμ. The cross sections differ by 7 per cent.
+- **Scale**: the densities are taken at the scale M_Z. With the mass of the lepton pair the cross section is 0.3 per cent larger. The papers name the scale only as M.
+- **Densities**: the text of the papers does not name them; we found the sets by trial. With NNPDF3.0 the total is 6.042 pb and A_L is 5 per cent larger than in the figures, with NNPDF4.0 the total is 6.380 pb. The set NNPDF2.3 gives 6.047 pb and A_L within 0.5 per cent. These numbers come from the part lowest with the other files.
+
+## Two conventions
+
+- **Sign of A_L**: with the definition above our A_L is negative and that of the figures positive, of the same size. The Z boson couples more strongly to quarks of helicity −, and in a proton of helicity + the up quarks mostly have helicity +, so that σ(++) + σ(+−) is the smaller part. The figures therefore count the helicity with the opposite sign. We reverse the sign of our A_L in all tables. A_LL does not change.
+- **Names of the leptons**: the figures named μ⁺ agree with our μ⁻ and the other way round. With the names of the figures the differences of A_L would be about fifty times larger. We found the same exchange in the paper on ReneSANCe [@2207.04332] and checked our names there with a separate integral.
+
+## Lowest order
+
+@md comparison/sanc/results/sanc_polarized.md | ### Curves | * | 1,2,3,4,5,6 | 0.17,0.13,0.1,0.13,0.1,0.15 | Asymmetries at the lowest order: means and roots of the mean squares of the differences, weighted with the cross section.
+
+@md comparison/sanc/results/sanc_polarized.md | ### Asymmetries over the rapidity | * | * | 0.12,0.2,0.14,0.14,0.14 | Asymmetries at the lowest order over the rapidity of the pair, every third bin.
+
+## Correction to the cross sections
+
+@md comparison/sanc/results/sanc_polarized.md | ### Totals | * | * | 0.14,0.24,0.14,0.15,0.14 | Correction to the total cross section and to the polarized sums. The last row is the sum over the bins of the figures.
+
+The correction without polarization agrees with the figures within 0.03 percentage points. The term with the flipped helicity changes the polarized sums by less than 0.02 percentage points.
+
+@md comparison/sanc/results/sanc_polarized.md | ### All curves | * | * | 0.2,0.16,0.08,0.08,0.08,0.08,0.08 | Figure minus PQCF for two couplings of the correction: mean and root of the mean square (rms) over the bins, weighted with the cross section. δ in percentage points, asymmetries in units of 0.001. The last column is our mean statistical error in a bin.
+
+With α(0) as the coupling of the correction the mean differences of the 15 curves δ are at most 0.04 percentage points. With the coupling of the scheme Gμ they are 0.14 to 0.19, all with the same sign. The correction is therefore calculated with α(0), also in the scheme Gμ. The changes of A_L and A_LL agree within 0.0001 on average.
+
+@md comparison/sanc/results/sanc_polarized.md | ### δ without polarization over the rapidity | * | * | 0.15,0.12,0.12,0.12 | Correction without polarization over the rapidity of the pair, in per cent.
+
+@md comparison/sanc/results/sanc_polarized.md | ### δ without polarization over the pseudorapidity called μ+ | * | * | 0.15,0.12,0.12,0.12 | The same over the pseudorapidity of the lepton that the figures call μ⁺, every fifth bin.
+
+## Correction to the asymmetry
+
+These are the three curves of [@2212.05292].
+
+@md comparison/sanc/results/sanc_polarized.md | ### δA_L over the rapidity | * | * | 0.15,0.12,0.12,0.12 | Relative correction of A_L over the rapidity of the pair, in per cent.
+
+@md comparison/sanc/results/sanc_polarized.md | ### δA_L over the pseudorapidity called μ+ | * | * | 0.15,0.12,0.12,0.12 | The same over the pseudorapidity of the lepton that the figures call μ⁺, every fifth bin.
+
+@md comparison/sanc/results/sanc_polarized.md | ### δA_L over the pseudorapidity called μ− | * | * | 0.15,0.12,0.12,0.12 | The same for the lepton that the figures call μ⁻.
+
+The curves agree in sign, size and shape. In a few bins near the edges A_L itself is close to zero, about 0.001 or less, and its relative correction means little: in the first bin of the rapidity 11 per cent and 23 per cent are a difference of 0.0001 in A_L, and in the first bin of the second table A_L goes through zero, so that the figure stops at 100 per cent. In the table from the rapidity −0.45 upwards the figure is on average 0.25 percentage points below our numbers, a change of A_L by about 0.0001. We did not find the reason.
+
+# How the calculation is checked
+
+- Without polarization the program gives the results of our earlier program for [@2207.04332]. This is a unit test, like the next three.
+- The quarks' mass drops out of all three sums.
+- With quarks and antiquarks of the helicity of their proton σ(++) vanishes, at the lowest order and with photons.
+- The weak corrections of the two helicities average to the known one without polarization.
+- In Rust: the squares for the four pairs of helicities add up to the whole, and a soft photon leaves the ratio of the helicities unchanged.
+- Lean 4, a proof assistant [@1910.09336], checks six statements [@lean]: the relations between the sums and the four cross sections, the products of polarized densities, the kernel with a flipped helicity, the case of equal helicities at the lowest order, the relative correction of an asymmetry, and that an asymmetry lies between −1 and 1. It does not certify the integration or the loop diagrams.
+
+# Limitations
+
+- Scheme, scale, densities and conventions are inferred from the numbers and not confirmed by the authors.
+- The points are read from figures. The errors of the figures are not printed; over the rapidity they are about 0.1 percentage points in δ, estimated from the scatter of the points.
+- The polarized densities have large uncertainties, which are not studied here. Corrections of the strong interaction [@hep-ph/9702263] [@hep-ph/9710508] are not included, as in the figures.
+- The term with the flipped helicity is derived and tested here; whether ReneSANCe contains it cannot be seen from the figures.
+- ReneSANCe was not run.
+- The text was written by an AI system from the calculations and has not been reviewed by a specialist.
+
+# How to reproduce the results
+
+## What you need
+
+A Linux machine with git, curl, Erlang/OTP 27, rebar3 and Rust (cargo); rebar3 compile builds the Rust library. No SANC program is needed. The parton densities are two files from the LHAPDF server [@1412.7420]; they are not part of our repository.
+
+@code
+git clone https://github.com/quanterall/pqcf.git
+cd pqcf
+git checkout dc94b45
+rebar3 compile
+for f in NNPDF23_nlo_as_0119 NNPDFpol11_100; do
+  curl -LO https://lhapdfsets.web.cern.ch/current/$f.tar.gz
+  tar xzf $f.tar.gz
+done
+
+All further commands are run in this folder. Without the checkout the newest version is used, which should give the same numbers.
+
+## Input parameters
+
+@inline 0.42,0.36 | Physical input.
+quantity | value
+energy | two protons, 500 GeV in all
+Fermi constant | 1.1663787 / 100 000 GeV⁻², scheme Gμ
+coupling of the photons | 1/137.035999084
+W and Z boson, mass | 80.379 and 91.1876 GeV
+Z boson, width | 2.4952 GeV, fixed
+Higgs boson and top quark, mass | 125.25 and 172.76 GeV
+quarks u, d, s, c, b, mass | 0.066, 0.066, 0.15, 1.67, 4.78 GeV
+electron, muon, tau, mass | 0.51099895 MeV, 0.1056583745, 1.77686 GeV
+parton densities | NNPDF23_nlo_as_0119 and NNPDFpol11_100, member 0
+scale of the densities | 91.1876 GeV
+cuts | pT of both leptons above 25 GeV, pseudorapidities below 2.5, mass of the pair above 50 GeV
+
+@inline 0.42,0.36 | Numerical parameters.
+quantity | value
+points for each shift | lowest order 200 000, correction 1 500 000
+random shifts | 8, seed 1
+least energy of a hard photon | 0.0001 of half the partons' energy
+mass of the quarks in the subtraction | 0.7 GeV
+
+## The commands
+
+**All results**
+
+@code
+P=NNPDF23_nlo_as_0119/NNPDF23_nlo_as_0119_0000.dat
+Q=NNPDFpol11_100/NNPDFpol11_100_0000.dat
+escript comparison/sanc/sanc_polarized.escript $P $Q
+
+This took about 10 to 15 minutes on a busy computer with 20 cores. The random numbers have a fixed seed, so the digits are the same in every run. The output is stored in comparison/sanc/results/sanc_polarized.md.
+
+**One part**
+
+@code
+escript comparison/sanc/sanc_polarized.escript $P $Q lowest
+escript comparison/sanc/sanc_polarized.escript $P $Q correction 100000
+
+The first takes less than a minute. The number after correction is that of the points for each shift; with 100 000 the errors are about 4 times larger.
+
+## One result in one command
+
+@code
+erl -noshell -pa _build/default/lib/pq/ebin -eval '
+  N = lists:duplicate(4, lists:duplicate(4, [0.0])),
+  R = pq_dy_zpol:run(#{scheme => gmu, scale => 91.1876,
+    pdf => "NNPDF23_nlo_as_0119/NNPDF23_nlo_as_0119_0000.dat",
+    polarized => "NNPDFpol11_100/NNPDFpol11_100_0000.dat",
+    gf => 1.1663787e-5, mw => 80.379, pt => {25.0, 25.0},
+    eta => {2.5, 2.5}, mass => 50.0, points => 100000,
+    tables => {[3.0, 5.0, 7.0, 9.0], N, N}}),
+  #{none := #{born := {A, _}}, first := #{born := {B, _}},
+    both := #{born := {C, _}}} = R,
+  io:format("~.3f pb, A_L ~.4f, A_LL ~.4f~n",
+    [A, B / A, C / A]), halt().'
+
+This prints
+
+@code
+6.047 pb, A_L -0.0479, A_LL -0.0567
+
+This is the lowest order. The option tables with zeros leaves out the loops; without it they are calculated, which takes some minutes. The option flip => false removes the term with the flipped helicity, and pq_dy_zpol:asymmetries(R) gives the asymmetries in bins with errors.
+
+## The Lean 4 certificates
+
+This part needs Docker, about 12 GB of disk and 16 GB of memory; the image takes 15 to 30 minutes to build the first time.
+
+@code
+git clone https://github.com/quanterall/erlang-lean4.git ../erlang-lean4
+docker build -t lean-check ../erlang-lean4/docker
+LEAN_CHECK_SRC=../erlang-lean4 sh examples/lean/certify_all.sh \
+    sanc_polarized.lean
+
+Every theorem must be reported as valid, and the last line must be "summary: 1 of 1 certificates valid".
+
+The script, the published values and the stored output are in the folder comparison/sanc [@sanc].
+
+# Conclusion
+
+All curves of both papers are reproduced: the asymmetries, the cross sections of each combination of helicities and their electroweak corrections. For this the scheme, the scale, the densities and two conventions had to be found from the numbers. A reader who uses the figures should know that A_L has the opposite sign to the printed definition and that μ⁺ and μ⁻ are exchanged. For polarized densities the subtraction of photons needs a further term, which is small here.

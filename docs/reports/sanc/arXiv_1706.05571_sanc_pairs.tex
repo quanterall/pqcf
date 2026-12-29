@@ -1,0 +1,442 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[utf8]{inputenc}\usepackage[T1]{fontenc}\usepackage{lmodern}\usepackage{mathptmx}\usepackage{textcomp}\makeatletter\begingroup\catcode39=13 \gdef\straight{\catcode39=13 \def'{\textquotesingle}}\endgroup\g@addto@macro\@noligs{\straight}\makeatother\usepackage[margin=2.2cm]{geometry}
+\usepackage{amsmath,amssymb,booktabs,longtable,array,xcolor}\usepackage[font=small,labelfont=bf]{caption}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\setlength{\emergencystretch}{3em}
+\title{\textbf{Additional lepton pairs in Z boson decays: PHOTOS, SANC and KORALW recalculated}}
+\author{Quanterall}
+\date{2026-12-29\\ \small Preprint. Calculated with PQCF; the text was written by an AI system from the calculations and is not yet reviewed by a specialist}
+\begin{document}\maketitle
+\begin{abstract}
+The paper arXiv:1706.05571 compares two programs, PHOTOS and SANC, for an additional lepton pair in Z \ensuremath{\rightarrow} l\ensuremath{^{-}}l\ensuremath{^{+}} at the LHC. They differ by a factor of about 1.5 to 2.2 at the maximum of the correction. We recalculate its formulas, curves and spectra with PQCF. The formula of the paper is the exact integral of its approximate matrix element. It gives the curves of PHOTOS within 0.03 percentage points on average, and 7 to 8 per cent more in the sum below the Z peak. SANC's curves follow from leading logarithms within about 1 per cent in the sum, except the curve for electron pairs from muons, which is a quarter lower and not explained. We also calculate the exact decay of a Z boson into four leptons, with all masses. It agrees with the spectra of KORALW in the paper, mostly within 1 to 3 per cent. Applied to the mass spectrum, the exact matrix element gives a correction close to that of PHOTOS and far from that of SANC. The paper had named such a test as an open task.
+\end{abstract}
+\noindent\textbf{Keywords:} SANC, PHOTOS, KORALW, Drell-Yan, Z boson, lepton pairs, final-state radiation, PQCF, Lean 4, reproduction
+
+\section{Introduction}
+When a Z boson decays into two leptons, one of them can radiate a virtual photon that becomes a second lepton pair. The process takes energy from the first pair and changes its mass spectrum by up to about one per cent. The mass of the W boson and the weak mixing angle are measured so precisely that this matters.
+
+
+The paper \cite{p1} adds such pairs to the generator PHOTOS \cite{p2} \cite{p3} and compares them with SANC \cite{p4} \cite{p5} and with KORALW \cite{p6}. The formulas and the method are explained further in \cite{p7}. We recalculate all three.
+
+
+\section{What is compared}
+\begin{itemize}
+\item \textbf{Compared}: the four figures with corrections from PHOTOS and SANC, the paper's own semi-analytic points for two formulas, the two figures for pairs below 1 GeV, and the six figures with spectra from KORALW and PHOTOS. All values are read from the coordinates in the figure files; the paper has no tables.
+\item \textbf{Not compared}: the two figures of the singlet channel, whose normalization is not given, and the four figures with ratios for a narrow peak, which are equal to one within their statistical errors.
+\end{itemize}
+
+\section{Method}
+\subsection{The correction}
+
+Let f(s) be the spectrum of the squared mass of the first pair at the lowest order, and k(s, Q) the probability that a pair of squared mass s radiates and keeps the squared mass Q. Virtual pairs are assumed to restore the total rate, as in the paper. The relative correction is then
+
+
+\ensuremath{\delta}(Q) = \ensuremath{\sum} f(s) k(s, Q) / f(Q) \ensuremath{-} P(Q),
+
+
+where the sum stands for the integral over s and P(Q) is the whole probability of a radiation at Q.
+
+
+The spectrum is that of p p \ensuremath{\rightarrow} \ensuremath{\gamma}, Z \ensuremath{\rightarrow} l\ensuremath{^{-}}l\ensuremath{^{+}} at 14 TeV up to 200 GeV, the range that the paper prints for its generator PYTHIA \cite{p8}. We use the densities NNPDF2.3 \cite{p9}.
+
+
+\subsection{Three forms of the probability}
+
+\begin{itemize}
+\item \textbf{Final state}: the paper's main formula, equation (BFactor) in its source. The matrix element is simplified to a product, the phase space is exact.
+\item \textbf{Initial state}: an older formula, which the paper takes over for comparison. It has the kinematics of a pair that is radiated before the Z boson is made.
+\item \textbf{Leading logarithms}: the formula of SANC, from \cite{p10} \cite{p11}: for both leptons together l² (2/3 P + R) with l = \ensuremath{\alpha} (L \ensuremath{-} 1) / (2\ensuremath{\pi}) and L = log(s / m²).
+\end{itemize}
+\subsection{The exact decay}
+
+For Z \ensuremath{\rightarrow} l\ensuremath{^{-}}l\ensuremath{^{+}}f\ensuremath{^{-}}f\ensuremath{^{+}} we calculate the amplitudes of all diagrams with one virtual photon, with all masses: either pair can radiate the other, and for four equal leptons the exchange is included. The event loop is written in Rust. The same loop can use the simplified matrix element, which checks the paper's formula.
+
+
+\section{Results}
+\subsection{The formula of the paper}
+
+With a Z boson of 91.1876 GeV the formula gives the same total probability as our integration of the simplified matrix element over the exact phase space. The unit tests require agreement within five statistical errors plus 0.1 per cent, for all four combinations of electrons and muons, also with a limit of 1 GeV for the energy of the pair.
+
+
+\subsection{Corrections to the mass spectrum}
+{\small\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.080\textwidth}>{\raggedright\arraybackslash}p{0.100\textwidth}>{\raggedright\arraybackslash}p{0.100\textwidth}>{\raggedright\arraybackslash}p{0.110\textwidth}>{\raggedright\arraybackslash}p{0.130\textwidth}>{\raggedright\arraybackslash}p{0.100\textwidth}>{\raggedright\arraybackslash}p{0.130\textwidth}@{}}
+\caption{Electron pairs in Z \ensuremath{\rightarrow} e\ensuremath{^{-}}e\ensuremath{^{+}}, \ensuremath{\delta} in per cent. The columns PHOTOS and SANC are the figures, all others are ours.}\\\toprule
+\textbf{M, GeV} & \textbf{final state} & \textbf{PHOTOS} & \textbf{initial state} & \textbf{leading logarithms} & \textbf{SANC} & \textbf{exact matrix element} \\\midrule
+\endfirsthead\toprule
+\textbf{M, GeV} & \textbf{final state} & \textbf{PHOTOS} & \textbf{initial state} & \textbf{leading logarithms} & \textbf{SANC} & \textbf{exact matrix element} \\\midrule
+\endhead\bottomrule\endfoot
+{}52.5 & 0.165 & 0.120 & 0.458 & 0.779 & 0.684 & 0.234 \\
+{}55.5 & 0.252 & 0.214 & 0.616 & 0.908 & 0.831 & 0.330 \\
+{}60.5 & 0.454 & 0.401 & 0.932 & 1.158 & 1.099 & 0.538 \\
+{}65.5 & 0.719 & 0.688 & 1.271 & 1.434 & 1.399 & 0.794 \\
+{}70.5 & 0.988 & 0.906 & 1.526 & 1.675 & 1.683 & 1.036 \\
+{}75.5 & 1.131 & 1.083 & 1.538 & 1.758 & 1.792 & 1.144 \\
+{}80.5 & 0.998 & 0.962 & 1.196 & 1.541 & 1.588 & 0.987 \\
+{}85.5 & 0.529 & 0.515 & 0.538 & 0.916 & 0.947 & 0.513 \\
+{}88.5 & 0.130 & 0.122 & 0.077 & 0.318 & 0.307 & 0.116 \\
+{}90.5 & \ensuremath{-}0.113 & \ensuremath{-}0.113 & \ensuremath{-}0.182 & \ensuremath{-}0.159 & \ensuremath{-}0.190 & \ensuremath{-}0.126 \\
+{}92.5 & \ensuremath{-}0.171 & \ensuremath{-}0.171 & \ensuremath{-}0.241 & \ensuremath{-}0.324 & -- & \ensuremath{-}0.184 \\
+{}95.5 & \ensuremath{-}0.144 & \ensuremath{-}0.142 & \ensuremath{-}0.213 & \ensuremath{-}0.260 & \ensuremath{-}0.273 & \ensuremath{-}0.157 \\
+{}100.5 & \ensuremath{-}0.116 & \ensuremath{-}0.119 & \ensuremath{-}0.181 & \ensuremath{-}0.201 & \ensuremath{-}0.211 & \ensuremath{-}0.129 \\
+{}110.5 & \ensuremath{-}0.089 & \ensuremath{-}0.103 & \ensuremath{-}0.150 & \ensuremath{-}0.149 & \ensuremath{-}0.157 & \ensuremath{-}0.102 \\
+\end{longtable}}
+{\small\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.080\textwidth}>{\raggedright\arraybackslash}p{0.100\textwidth}>{\raggedright\arraybackslash}p{0.100\textwidth}>{\raggedright\arraybackslash}p{0.110\textwidth}>{\raggedright\arraybackslash}p{0.130\textwidth}>{\raggedright\arraybackslash}p{0.100\textwidth}>{\raggedright\arraybackslash}p{0.130\textwidth}@{}}
+\caption{Muon pairs in Z \ensuremath{\rightarrow} e\ensuremath{^{-}}e\ensuremath{^{+}}, \ensuremath{\delta} in per cent. The table for Z \ensuremath{\rightarrow} \ensuremath{\mu}\ensuremath{^{-}}\ensuremath{\mu}\ensuremath{^{+}} is almost the same and is in the stored output.}\\\toprule
+\textbf{M, GeV} & \textbf{final state} & \textbf{PHOTOS} & \textbf{initial state} & \textbf{leading logarithms} & \textbf{SANC} & \textbf{exact matrix element} \\\midrule
+\endfirsthead\toprule
+\textbf{M, GeV} & \textbf{final state} & \textbf{PHOTOS} & \textbf{initial state} & \textbf{leading logarithms} & \textbf{SANC} & \textbf{exact matrix element} \\\midrule
+\endhead\bottomrule\endfoot
+{}52.5 & 0.048 & 0.035 & 0.120 & 0.229 & 0.203 & 0.059 \\
+{}55.5 & 0.070 & 0.059 & 0.158 & 0.267 & 0.244 & 0.081 \\
+{}60.5 & 0.120 & 0.102 & 0.231 & 0.339 & 0.321 & 0.129 \\
+{}65.5 & 0.181 & 0.183 & 0.303 & 0.420 & 0.408 & 0.185 \\
+{}70.5 & 0.234 & 0.211 & 0.347 & 0.489 & 0.490 & 0.232 \\
+{}75.5 & 0.249 & 0.238 & 0.328 & 0.513 & 0.527 & 0.242 \\
+{}80.5 & 0.196 & 0.188 & 0.229 & 0.450 & 0.463 & 0.189 \\
+{}85.5 & 0.080 & 0.079 & 0.077 & 0.268 & 0.276 & 0.076 \\
+{}88.5 & 0.005 & 0.006 & \ensuremath{-}0.008 & 0.093 & 0.089 & 0.003 \\
+{}90.5 & \ensuremath{-}0.025 & \ensuremath{-}0.024 & \ensuremath{-}0.041 & \ensuremath{-}0.046 & \ensuremath{-}0.056 & \ensuremath{-}0.027 \\
+{}92.5 & \ensuremath{-}0.029 & \ensuremath{-}0.029 & \ensuremath{-}0.044 & \ensuremath{-}0.095 & \ensuremath{-}0.097 & \ensuremath{-}0.030 \\
+{}95.5 & \ensuremath{-}0.026 & \ensuremath{-}0.025 & \ensuremath{-}0.042 & \ensuremath{-}0.076 & \ensuremath{-}0.080 & \ensuremath{-}0.028 \\
+{}100.5 & \ensuremath{-}0.023 & \ensuremath{-}0.021 & \ensuremath{-}0.038 & \ensuremath{-}0.059 & \ensuremath{-}0.061 & \ensuremath{-}0.024 \\
+{}110.5 & \ensuremath{-}0.019 & \ensuremath{-}0.021 & \ensuremath{-}0.033 & \ensuremath{-}0.044 & \ensuremath{-}0.047 & \ensuremath{-}0.021 \\
+\end{longtable}}
+{\small\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.080\textwidth}>{\raggedright\arraybackslash}p{0.100\textwidth}>{\raggedright\arraybackslash}p{0.100\textwidth}>{\raggedright\arraybackslash}p{0.110\textwidth}>{\raggedright\arraybackslash}p{0.130\textwidth}>{\raggedright\arraybackslash}p{0.100\textwidth}>{\raggedright\arraybackslash}p{0.130\textwidth}@{}}
+\caption{Electron pairs in Z \ensuremath{\rightarrow} \ensuremath{\mu}\ensuremath{^{-}}\ensuremath{\mu}\ensuremath{^{+}}, \ensuremath{\delta} in per cent.}\\\toprule
+\textbf{M, GeV} & \textbf{final state} & \textbf{PHOTOS} & \textbf{initial state} & \textbf{leading logarithms} & \textbf{SANC} & \textbf{exact matrix element} \\\midrule
+\endfirsthead\toprule
+\textbf{M, GeV} & \textbf{final state} & \textbf{PHOTOS} & \textbf{initial state} & \textbf{leading logarithms} & \textbf{SANC} & \textbf{exact matrix element} \\\midrule
+\endhead\bottomrule\endfoot
+{}52.5 & 0.123 & 0.106 & 0.375 & 0.779 & 0.519 & 0.186 \\
+{}55.5 & 0.191 & 0.157 & 0.505 & 0.908 & 0.621 & 0.263 \\
+{}60.5 & 0.352 & 0.307 & 0.769 & 1.158 & 0.825 & 0.433 \\
+{}65.5 & 0.570 & 0.553 & 1.058 & 1.434 & 1.052 & 0.647 \\
+{}70.5 & 0.801 & 0.725 & 1.283 & 1.675 & 1.270 & 0.857 \\
+{}75.5 & 0.940 & 0.887 & 1.312 & 1.758 & 1.341 & 0.965 \\
+{}80.5 & 0.856 & 0.810 & 1.043 & 1.541 & 1.201 & 0.854 \\
+{}85.5 & 0.477 & 0.461 & 0.492 & 0.916 & 0.712 & 0.465 \\
+{}88.5 & 0.131 & 0.124 & 0.086 & 0.318 & 0.239 & 0.119 \\
+{}90.5 & \ensuremath{-}0.094 & \ensuremath{-}0.096 & \ensuremath{-}0.154 & \ensuremath{-}0.159 & \ensuremath{-}0.136 & \ensuremath{-}0.105 \\
+{}92.5 & \ensuremath{-}0.150 & \ensuremath{-}0.150 & \ensuremath{-}0.211 & \ensuremath{-}0.324 & \ensuremath{-}0.260 & \ensuremath{-}0.161 \\
+{}95.5 & \ensuremath{-}0.125 & \ensuremath{-}0.125 & \ensuremath{-}0.184 & \ensuremath{-}0.260 & \ensuremath{-}0.211 & \ensuremath{-}0.136 \\
+{}100.5 & \ensuremath{-}0.099 & \ensuremath{-}0.117 & \ensuremath{-}0.156 & \ensuremath{-}0.201 & \ensuremath{-}0.165 & \ensuremath{-}0.111 \\
+{}110.5 & \ensuremath{-}0.075 & \ensuremath{-}0.075 & \ensuremath{-}0.129 & \ensuremath{-}0.149 & \ensuremath{-}0.129 & \ensuremath{-}0.087 \\
+\end{longtable}}
+{\small\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.090\textwidth}>{\raggedright\arraybackslash}p{0.090\textwidth}>{\raggedright\arraybackslash}p{0.170\textwidth}>{\raggedright\arraybackslash}p{0.110\textwidth}>{\raggedright\arraybackslash}p{0.100\textwidth}>{\raggedright\arraybackslash}p{0.110\textwidth}>{\raggedright\arraybackslash}p{0.120\textwidth}@{}}
+\caption{Ours minus published over all bins of 1 GeV from 50 to 120 GeV, in percentage points. The last column divides the sums over the bins from 50 to 88 GeV.}\\\toprule
+\textbf{emitting} & \textbf{emitted} & \textbf{ours} & \textbf{published} & \textbf{mean difference} & \textbf{mean absolute difference} & \textbf{sum of ours / published, 50 to 88 GeV} \\\midrule
+\endfirsthead\toprule
+\textbf{emitting} & \textbf{emitted} & \textbf{ours} & \textbf{published} & \textbf{mean difference} & \textbf{mean absolute difference} & \textbf{sum of ours / published, 50 to 88 GeV} \\\midrule
+\endhead\bottomrule\endfoot
+{}e\ensuremath{^{-}}e\ensuremath{^{+}} & e\ensuremath{^{-}}e\ensuremath{^{+}} & final state & PHOTOS & 0.0253 & 0.0289 & 1.070 \\
+{}e\ensuremath{^{-}}e\ensuremath{^{+}} & e\ensuremath{^{-}}e\ensuremath{^{+}} & exact matrix element & PHOTOS & 0.0414 & 0.0528 & 1.135 \\
+{}e\ensuremath{^{-}}e\ensuremath{^{+}} & e\ensuremath{^{-}}e\ensuremath{^{+}} & leading logarithms & SANC & 0.0137 & 0.0309 & 1.013 \\
+{}e\ensuremath{^{-}}e\ensuremath{^{+}} & e\ensuremath{^{-}}e\ensuremath{^{+}} & final state & own points & 0.0290 & 0.0290 & 1.050 \\
+{}e\ensuremath{^{-}}e\ensuremath{^{+}} & e\ensuremath{^{-}}e\ensuremath{^{+}} & initial state & own points & 0.0311 & 0.0314 & 1.041 \\
+{}e\ensuremath{^{-}}e\ensuremath{^{+}} & \ensuremath{\mu}\ensuremath{^{-}}\ensuremath{\mu}\ensuremath{^{+}} & final state & PHOTOS & 0.0056 & 0.0085 & 1.076 \\
+{}e\ensuremath{^{-}}e\ensuremath{^{+}} & \ensuremath{\mu}\ensuremath{^{-}}\ensuremath{\mu}\ensuremath{^{+}} & exact matrix element & PHOTOS & 0.0052 & 0.0097 & 1.083 \\
+{}e\ensuremath{^{-}}e\ensuremath{^{+}} & \ensuremath{\mu}\ensuremath{^{-}}\ensuremath{\mu}\ensuremath{^{+}} & leading logarithms & SANC & 0.0037 & 0.0089 & 1.011 \\
+{}\ensuremath{\mu}\ensuremath{^{-}}\ensuremath{\mu}\ensuremath{^{+}} & e\ensuremath{^{-}}e\ensuremath{^{+}} & final state & PHOTOS & 0.0205 & 0.0259 & 1.074 \\
+{}\ensuremath{\mu}\ensuremath{^{-}}\ensuremath{\mu}\ensuremath{^{+}} & e\ensuremath{^{-}}e\ensuremath{^{+}} & exact matrix element & PHOTOS & 0.0391 & 0.0515 & 1.158 \\
+{}\ensuremath{\mu}\ensuremath{^{-}}\ensuremath{\mu}\ensuremath{^{+}} & e\ensuremath{^{-}}e\ensuremath{^{+}} & leading logarithms & SANC & 0.1651 & 0.1956 & 1.344 \\
+{}\ensuremath{\mu}\ensuremath{^{-}}\ensuremath{\mu}\ensuremath{^{+}} & e\ensuremath{^{-}}e\ensuremath{^{+}} & final state & own points & 0.0313 & 0.0313 & 1.059 \\
+{}\ensuremath{\mu}\ensuremath{^{-}}\ensuremath{\mu}\ensuremath{^{+}} & e\ensuremath{^{-}}e\ensuremath{^{+}} & initial state & own points & 0.0282 & 0.0282 & 1.046 \\
+{}\ensuremath{\mu}\ensuremath{^{-}}\ensuremath{\mu}\ensuremath{^{+}} & \ensuremath{\mu}\ensuremath{^{-}}\ensuremath{\mu}\ensuremath{^{+}} & final state & PHOTOS & 0.0061 & 0.0083 & 1.077 \\
+{}\ensuremath{\mu}\ensuremath{^{-}}\ensuremath{\mu}\ensuremath{^{+}} & \ensuremath{\mu}\ensuremath{^{-}}\ensuremath{\mu}\ensuremath{^{+}} & exact matrix element & PHOTOS & 0.0059 & 0.0097 & 1.086 \\
+{}\ensuremath{\mu}\ensuremath{^{-}}\ensuremath{\mu}\ensuremath{^{+}} & \ensuremath{\mu}\ensuremath{^{-}}\ensuremath{\mu}\ensuremath{^{+}} & leading logarithms & SANC & 0.0038 & 0.0089 & 1.012 \\
+\end{longtable}}
+\begin{itemize}
+\item \textbf{PHOTOS}: the paper's formula gives its curves. Ours are 7 to 8 per cent higher in the sum below the peak, and 4 to 6 per cent higher than the paper's own points for the same formulas. The relative difference is greatest at small masses, where the result depends on the spectrum. The paper used events of PYTHIA, whose densities it does not name. With NNPDF4.0 our curve changes by at most 0.013 points, so the densities alone do not explain the difference.
+\item \textbf{SANC}: three of the four curves follow from the leading logarithms within 1.3 per cent in the sum. For this the mass before the radiation must be the scale of the logarithm, as \cite{p5} says, and the mass m must be that of the radiated leptons.
+\item \textbf{Electron pairs from muons}: here SANC's curve is 0.75 to 0.82 of its curve for electron pairs from electrons. The printed formula has only one mass. With the electron's mass the two curves would be equal, with the muon's mass the ratio would be about 0.29. We did not find the rule that SANC used.
+\item \textbf{Exact matrix element}: its correction is within about 0.1 points of the paper's formula everywhere and equal to it near the maximum. The curves of SANC and of the formula for the initial state are much higher. This supports PHOTOS for pairs from the final state.
+\end{itemize}
+\subsection{Pairs below one GeV}
+{\small\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.200\textwidth}>{\raggedright\arraybackslash}p{0.150\textwidth}>{\raggedright\arraybackslash}p{0.150\textwidth}@{}}
+\caption{Electron pairs of less than 1 GeV in Z \ensuremath{\rightarrow} e\ensuremath{^{-}}e\ensuremath{^{+}}, \ensuremath{\delta} in 0.001 per cent.}\\\toprule
+\textbf{M, GeV} & \textbf{ours} & \textbf{PHOTOS} \\\midrule
+\endfirsthead\toprule
+\textbf{M, GeV} & \textbf{ours} & \textbf{PHOTOS} \\\midrule
+\endhead\bottomrule\endfoot
+{}77.7--79.8 & 3.80 & 3.38 \\
+{}79.8--81.8 & 5.09 & 4.41 \\
+{}81.9--83.8 & 6.94 & 8.15 \\
+{}83.9--85.7 & 9.73 & 10.06 \\
+{}85.8--87.6 & 14.81 & 14.86 \\
+{}87.7--89.5 & 25.15 & 25.51 \\
+{}89.6--91.3 & 9.74 & 8.08 \\
+{}91.4--93.1 & \ensuremath{-}17.67 & \ensuremath{-}17.70 \\
+{}93.2--94.9 & \ensuremath{-}14.74 & \ensuremath{-}14.22 \\
+{}94.9--96.6 & \ensuremath{-}10.67 & \ensuremath{-}10.37 \\
+{}96.7--99.3 & \ensuremath{-}7.78 & \ensuremath{-}8.15 \\
+\end{longtable}}
+{\small\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.200\textwidth}>{\raggedright\arraybackslash}p{0.150\textwidth}>{\raggedright\arraybackslash}p{0.150\textwidth}@{}}
+\caption{Muon pairs of less than 1 GeV in Z \ensuremath{\rightarrow} \ensuremath{\mu}\ensuremath{^{-}}\ensuremath{\mu}\ensuremath{^{+}}, \ensuremath{\delta} in 0.001 per cent.}\\\toprule
+\textbf{M, GeV} & \textbf{ours} & \textbf{PHOTOS} \\\midrule
+\endfirsthead\toprule
+\textbf{M, GeV} & \textbf{ours} & \textbf{PHOTOS} \\\midrule
+\endhead\bottomrule\endfoot
+{}77.7--80.2 & 0.14 & 0.30 \\
+{}80.2--82.6 & 0.20 & 0.38 \\
+{}82.7--85.0 & 0.29 & 0.10 \\
+{}85.0--87.3 & 0.48 & 0.47 \\
+{}87.3--89.5 & 0.90 & 1.01 \\
+{}89.6--91.7 & 0.09 & 0.06 \\
+{}91.7--93.8 & \ensuremath{-}0.58 & \ensuremath{-}0.59 \\
+{}93.9--95.9 & \ensuremath{-}0.41 & \ensuremath{-}0.37 \\
+{}96.0--99.3 & \ensuremath{-}0.27 & \ensuremath{-}0.34 \\
+\end{longtable}}
+These two figures, like the six of the next section, draw every bin one width too low: the first bin of the spectra ends at zero. We move the values by one bin. Without this the largest value for electrons, 25.5, would stand where we find 14.8.
+
+
+\subsection{Spectra of the exact decay}
+{\small\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.070\textwidth}>{\raggedright\arraybackslash}p{0.070\textwidth}>{\raggedright\arraybackslash}p{0.100\textwidth}>{\raggedright\arraybackslash}p{0.100\textwidth}>{\raggedright\arraybackslash}p{0.080\textwidth}>{\raggedright\arraybackslash}p{0.110\textwidth}>{\raggedright\arraybackslash}p{0.100\textwidth}>{\raggedright\arraybackslash}p{0.080\textwidth}@{}}
+\caption{Squared mass of \ensuremath{\mu}\ensuremath{^{-}}\ensuremath{\mu}\ensuremath{^{+}} in Z \ensuremath{\rightarrow} e\ensuremath{^{-}}e\ensuremath{^{+}}\ensuremath{\mu}\ensuremath{^{-}}\ensuremath{\mu}\ensuremath{^{+}} divided by that of the Z boson: events of one million. Factorized is the sum of the simplified matrix elements for both sources, as in PHOTOS.}\\\toprule
+\textbf{from} & \textbf{to} & \textbf{exact} & \textbf{KORALW} & \textbf{ratio} & \textbf{factorized} & \textbf{PHOTOS} & \textbf{ratio} \\\midrule
+\endfirsthead\toprule
+\textbf{from} & \textbf{to} & \textbf{exact} & \textbf{KORALW} & \textbf{ratio} & \textbf{factorized} & \textbf{PHOTOS} & \textbf{ratio} \\\midrule
+\endhead\bottomrule\endfoot
+{}0.000 & 0.055 & 120273 & 119865 & 1.003 & 114869 & 115128 & 0.998 \\
+{}0.055 & 0.100 & 5006 & 4998 & 1.002 & 1400 & 1424 & 0.983 \\
+{}0.100 & 0.200 & 12342 & 12368 & 0.998 & 4789 & 4822 & 0.993 \\
+{}0.200 & 0.300 & 15022 & 15095 & 0.995 & 8590 & 8883 & 0.967 \\
+{}0.300 & 0.400 & 18714 & 18440 & 1.015 & 13608 & 13721 & 0.992 \\
+{}0.400 & 0.500 & 23883 & 23687 & 1.008 & 20245 & 20535 & 0.986 \\
+{}0.500 & 0.600 & 31457 & 30813 & 1.021 & 29419 & 29740 & 0.989 \\
+{}0.600 & 0.699 & 43517 & 43032 & 1.011 & 43255 & 43722 & 0.989 \\
+{}0.699 & 0.799 & 64805 & 63913 & 1.014 & 66744 & 67046 & 0.996 \\
+{}0.799 & 0.899 & 113126 & 112200 & 1.008 & 118466 & 118855 & 0.997 \\
+{}0.899 & 0.999 & 551853 & 558725 & 0.988 & 578615 & 580801 & 0.996 \\
+\end{longtable}}
+{\small\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.090\textwidth}>{\raggedright\arraybackslash}p{0.090\textwidth}>{\raggedright\arraybackslash}p{0.130\textwidth}>{\raggedright\arraybackslash}p{0.130\textwidth}>{\raggedright\arraybackslash}p{0.100\textwidth}>{\raggedright\arraybackslash}p{0.150\textwidth}@{}}
+\caption{The same for e\ensuremath{^{-}}e\ensuremath{^{+}}. The last column divides our factorized form by PHOTOS.}\\\toprule
+\textbf{from} & \textbf{to} & \textbf{exact} & \textbf{KORALW} & \textbf{ratio} & \textbf{ratio} \\\midrule
+\endfirsthead\toprule
+\textbf{from} & \textbf{to} & \textbf{exact} & \textbf{KORALW} & \textbf{ratio} & \textbf{ratio} \\\midrule
+\endhead\bottomrule\endfoot
+{}0.000 & 0.055 & 885828 & 868971 & 1.019 & 0.998 \\
+{}0.055 & 0.100 & 1765 & 1820 & 0.970 & 0.942 \\
+{}0.100 & 0.200 & 3890 & 3920 & 0.992 & 0.964 \\
+{}0.200 & 0.300 & 4629 & 4656 & 0.994 & 1.008 \\
+{}0.300 & 0.400 & 5663 & 5655 & 1.001 & 1.003 \\
+{}0.400 & 0.500 & 7033 & 7239 & 0.971 & 0.997 \\
+{}0.500 & 0.600 & 8883 & 8980 & 0.989 & 1.012 \\
+{}0.600 & 0.699 & 11504 & 11570 & 0.994 & 0.965 \\
+{}0.699 & 0.799 & 15498 & 15450 & 1.003 & 0.983 \\
+{}0.799 & 0.899 & 22510 & 22224 & 1.013 & 0.991 \\
+{}0.899 & 0.999 & 32798 & 33033 & 0.993 & 0.994 \\
+\end{longtable}}
+{\small\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.090\textwidth}>{\raggedright\arraybackslash}p{0.090\textwidth}>{\raggedright\arraybackslash}p{0.130\textwidth}>{\raggedright\arraybackslash}p{0.130\textwidth}>{\raggedright\arraybackslash}p{0.100\textwidth}>{\raggedright\arraybackslash}p{0.150\textwidth}@{}}
+\caption{The same for \ensuremath{\mu}\ensuremath{^{-}}\ensuremath{\mu}\ensuremath{^{+}}\ensuremath{\mu} in Z \ensuremath{\rightarrow} \ensuremath{\mu}\ensuremath{^{-}}\ensuremath{\mu}\ensuremath{^{+}}\ensuremath{\mu}\ensuremath{^{-}}\ensuremath{\mu}\ensuremath{^{+}}.}\\\toprule
+\textbf{from} & \textbf{to} & \textbf{exact} & \textbf{KORALW} & \textbf{ratio} & \textbf{ratio} \\\midrule
+\endfirsthead\toprule
+\textbf{from} & \textbf{to} & \textbf{exact} & \textbf{KORALW} & \textbf{ratio} & \textbf{ratio} \\\midrule
+\endhead\bottomrule\endfoot
+{}0.000 & 0.055 & 251955 & 256601 & 0.982 & 0.995 \\
+{}0.055 & 0.100 & 54950 & 56206 & 0.978 & 1.002 \\
+{}0.100 & 0.200 & 69172 & 71200 & 0.972 & 1.002 \\
+{}0.200 & 0.300 & 43670 & 44769 & 0.975 & 0.993 \\
+{}0.300 & 0.400 & 34008 & 35079 & 0.969 & 0.976 \\
+{}0.400 & 0.500 & 31177 & 31790 & 0.981 & 0.987 \\
+{}0.500 & 0.600 & 32931 & 33958 & 0.970 & 0.975 \\
+{}0.600 & 0.699 & 40887 & 41724 & 0.980 & 0.995 \\
+{}0.699 & 0.799 & 58721 & 58411 & 1.005 & 0.997 \\
+{}0.799 & 0.899 & 102989 & 101452 & 1.015 & 0.995 \\
+{}0.899 & 0.999 & 279541 & 273252 & 1.023 & 0.993 \\
+\end{longtable}}
+{\small\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.090\textwidth}>{\raggedright\arraybackslash}p{0.090\textwidth}>{\raggedright\arraybackslash}p{0.130\textwidth}>{\raggedright\arraybackslash}p{0.130\textwidth}>{\raggedright\arraybackslash}p{0.100\textwidth}>{\raggedright\arraybackslash}p{0.150\textwidth}@{}}
+\caption{The same for the two muons of equal charge.}\\\toprule
+\textbf{from} & \textbf{to} & \textbf{exact} & \textbf{KORALW} & \textbf{ratio} & \textbf{ratio} \\\midrule
+\endfirsthead\toprule
+\textbf{from} & \textbf{to} & \textbf{exact} & \textbf{KORALW} & \textbf{ratio} & \textbf{ratio} \\\midrule
+\endhead\bottomrule\endfoot
+{}0.000 & 0.055 & 678022 & 678909 & 0.999 & 0.995 \\
+{}0.055 & 0.100 & 104473 & 105154 & 0.994 & 0.994 \\
+{}0.100 & 0.200 & 105854 & 106652 & 0.993 & 0.995 \\
+{}0.200 & 0.300 & 48916 & 48718 & 1.004 & 1.008 \\
+{}0.300 & 0.400 & 26788 & 27347 & 0.980 & 1.009 \\
+{}0.400 & 0.500 & 15798 & 16136 & 0.979 & 1.006 \\
+{}0.500 & 0.600 & 9622 & 9605 & 1.002 & 1.011 \\
+{}0.600 & 0.699 & 5735 & 5798 & 0.989 & 0.978 \\
+{}0.699 & 0.799 & 3176 & 3287 & 0.966 & 0.916 \\
+{}0.799 & 0.899 & 1353 & 1458 & 0.928 & 1.037 \\
+{}0.899 & 0.999 & 262 & 272 & 0.963 & 0.923 \\
+\end{longtable}}
+\begin{itemize}
+\item The exact spectra agree with KORALW and the factorized ones with PHOTOS, although the two differ by a factor of up to about 3.6 from each other for \ensuremath{\mu}\ensuremath{^{-}}\ensuremath{\mu}\ensuremath{^{+}} of small mass.
+\item For three muons KORALW is 2 to 3 per cent higher than ours below half of the squared Z mass and lower above. The exchange of equal leptons does not explain this. It remains open.
+\item In the lowest interval for e\ensuremath{^{-}}e\ensuremath{^{+}} the figure has 1.9 per cent less events than ours; its bins add up to only 0.98 million.
+\end{itemize}
+{\small\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.200\textwidth}>{\raggedright\arraybackslash}p{0.300\textwidth}>{\raggedright\arraybackslash}p{0.250\textwidth}@{}}
+\caption{Probability of the additional pair relative to Z \ensuremath{\rightarrow} l\ensuremath{^{-}}l\ensuremath{^{+}} for a Z boson at rest, in per cent.}\\\toprule
+\textbf{final state} & \textbf{matrix element} & \textbf{probability} \\\midrule
+\endfirsthead\toprule
+\textbf{final state} & \textbf{matrix element} & \textbf{probability} \\\midrule
+\endhead\bottomrule\endfoot
+{}e\ensuremath{^{-}}e\ensuremath{^{+}}\ensuremath{\mu}\ensuremath{^{-}}\ensuremath{\mu}\ensuremath{^{+}} & exact & 0.28588 ± 0.00002 \\
+{}\ensuremath{\mu}\ensuremath{^{-}}\ensuremath{\mu}\ensuremath{^{+}}\ensuremath{\mu}\ensuremath{^{-}}\ensuremath{\mu}\ensuremath{^{+}} & exact & 0.03442 ± 0.00001 \\
+{}\ensuremath{\mu}\ensuremath{^{-}}\ensuremath{\mu}\ensuremath{^{+}}\ensuremath{\mu}\ensuremath{^{-}}\ensuremath{\mu}\ensuremath{^{+}} & factorized, one source & 0.03133 ± 0.00000 \\
+{}e\ensuremath{^{-}}e\ensuremath{^{+}}\ensuremath{\mu}\ensuremath{^{-}}\ensuremath{\mu}\ensuremath{^{+}} & exact, electrons radiate & 0.03318 ± 0.00000 \\
+{}e\ensuremath{^{-}}e\ensuremath{^{+}}\ensuremath{\mu}\ensuremath{^{-}}\ensuremath{\mu}\ensuremath{^{+}} & exact, muons radiate & 0.25295 ± 0.00002 \\
+{}\ensuremath{\mu}\ensuremath{^{-}}\ensuremath{\mu}\ensuremath{^{+}}\ensuremath{\mu}\ensuremath{^{-}}\ensuremath{\mu}\ensuremath{^{+}} & exact, one source & 0.03309 ± 0.00000 \\
+{}e\ensuremath{^{-}}e\ensuremath{^{+}}e\ensuremath{^{-}}e\ensuremath{^{+}} & exact, one source & 0.27774 ± 0.00002 \\
+\end{longtable}}
+
+\section{How the calculation is checked}
+\begin{itemize}
+\item The formulas for the final and the initial state agree for slow pairs, and both agree with the exact matrix element there.
+\item For different leptons the exact probability does not depend on which pair is called the first, and it is the sum of the two sources with a small interference.
+\item A correction changes the spectrum but not the total rate; the integral over a resonance vanishes within one per cent of the probability.
+\item In Rust: the current of the virtual photon is conserved, and the square for four equal leptons does not change when the two antileptons are exchanged.
+\item Lean 4, a proof assistant \cite{p12}, checks six statements \cite{p13}: the denominators of the lepton, the conservation of the simplified current, the greatest mass of the pair, the limit on its energy, the splitting function, and the sum over the spins of the pair. It does not certify the integration, the spectra or the exact matrix element.
+\end{itemize}
+
+\section{Limitations}
+\begin{itemize}
+\item The published values are read from figures. In the spectra a few bins per figure cannot be seen in the drawn line; they are interpolated from their neighbours.
+\item The virtual correction is not calculated but fixed by the total rate, for the exact matrix element too. Its ratio to the simplified one is calculated for a Z boson at rest and used for all masses.
+\item PHOTOS, SANC, KORALW and PYTHIA were not run. The densities of the paper's events are not known to us.
+\item Parton showers and photons in the same event are not included, as in the paper's setup.
+\item The text was written by an AI system from the calculations and has not been reviewed by a specialist.
+\end{itemize}
+
+\section{How to reproduce the results}
+\subsection{What you need}
+
+A Linux machine with git, curl, Erlang/OTP 27, rebar3 and Rust (cargo); rebar3 compile builds the Rust library. The parton densities are a file from the LHAPDF server \cite{p14}; it is not part of our repository.
+
+
+{\footnotesize\begin{verbatim}
+git clone https://github.com/quanterall/pqcf.git
+cd pqcf
+git checkout 8b94c94
+rebar3 compile
+curl -LO https://lhapdfsets.web.cern.ch/current/NNPDF23_nlo_as_0119.tar.gz
+tar xzf NNPDF23_nlo_as_0119.tar.gz
+\end{verbatim}}
+
+
+All further commands are run in this folder. Without the checkout the newest version is used, which should give the same numbers.
+
+
+\subsection{Input parameters}
+{\small\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.420\textwidth}>{\raggedright\arraybackslash}p{0.360\textwidth}@{}}
+\caption{Physical input.}\\\toprule
+\textbf{quantity} & \textbf{value} \\\midrule
+\endfirsthead\toprule
+\textbf{quantity} & \textbf{value} \\\midrule
+\endhead\bottomrule\endfoot
+{}energy & two protons, 14 TeV in all \\
+{}range of the spectrum & up to 200 GeV \\
+{}fine structure constant & 1/137.035999084 \\
+{}Z boson, mass and width & 91.1876 and 2.4952 GeV \\
+{}sine squared of the weak angle & 0.2312 \\
+{}electron and muon, mass & 0.51099895 MeV and 0.1056583745 GeV \\
+{}parton densities & NNPDF23\_nlo\_as\_0119, member 0, scale: mass of the pair \\
+\end{longtable}}
+{\small\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.420\textwidth}>{\raggedright\arraybackslash}p{0.360\textwidth}@{}}
+\caption{Numerical parameters.}\\\toprule
+\textbf{quantity} & \textbf{value} \\\midrule
+\endfirsthead\toprule
+\textbf{quantity} & \textbf{value} \\\midrule
+\endhead\bottomrule\endfoot
+{}points for each shift & 200 000 \\
+{}random shifts & 8, seed 1 \\
+{}bins of our spectra & 1000, added up to those of the figures \\
+\end{longtable}}
+\subsection{The commands}
+
+\textbf{All results}
+
+
+{\footnotesize\begin{verbatim}
+P=NNPDF23_nlo_as_0119/NNPDF23_nlo_as_0119_0000.dat
+escript comparison/sanc/sanc_pairs.escript $P
+\end{verbatim}}
+
+
+This takes about one minute. The random numbers have a fixed seed, so the digits are the same in every run. The output is stored in comparison/sanc/results/sanc\_pairs.md.
+
+
+\textbf{One part}
+
+
+{\footnotesize\begin{verbatim}
+escript comparison/sanc/sanc_pairs.escript $P spectrum
+escript comparison/sanc/sanc_pairs.escript $P soft
+escript comparison/sanc/sanc_pairs.escript $P decay 50000
+\end{verbatim}}
+
+
+The number after the part is that of the points for each shift.
+
+
+\subsection{One result in one command}
+
+This needs no parton densities.
+
+
+{\footnotesize\begin{verbatim}
+erl -noshell -pa _build/default/lib/pq/ebin -eval '
+  E = 0.51099895e-3, M = 0.1056583745,
+  #{probability := {P, D}} =
+    pq_pair_emission:decay(#{ml => E, mf => M, points => 100000}),
+  Q = pq_pair_emission:probability(91.1876, #{ml => E, mf => M})
+    + pq_pair_emission:probability(91.1876, #{ml => M, mf => E}),
+  io:format("exact ~.4f +- ~.4f %, factorized ~.4f %~n",
+    [100 * P, 100 * D, 100 * Q]), halt().'
+\end{verbatim}}
+
+
+This prints
+
+
+{\footnotesize\begin{verbatim}
+exact 0.2859 +- 0.0000 %, factorized 0.2732 %
+\end{verbatim}}
+
+
+The option matrix takes exact, first (only the first pair radiates), equal (four equal leptons) or a pair of factor and 0 (the simplified form). The option energy is a limit for the energy of the second pair, for the last form and for first.
+
+
+\subsection{The Lean 4 certificates}
+
+This part needs Docker, about 12 GB of disk and 16 GB of memory; the image takes 15 to 30 minutes to build the first time.
+
+
+{\footnotesize\begin{verbatim}
+git clone https://github.com/quanterall/erlang-lean4.git ../erlang-lean4
+docker build -t lean-check ../erlang-lean4/docker
+LEAN_CHECK_SRC=../erlang-lean4 sh examples/lean/certify_all.sh \
+    sanc_pairs.lean
+\end{verbatim}}
+
+
+Every theorem must be reported as valid, and the last line must be \textquotedbl{}summary: 1 of 1 certificates valid\textquotedbl{}.
+
+
+The script, the published values and the stored output are in the folder comparison/sanc \cite{p15}.
+
+
+\section{Conclusion}
+The difference between PHOTOS and SANC for additional pairs is explained: SANC uses leading logarithms, PHOTOS a simplified matrix element with the exact phase space. The exact matrix element, which reproduces the spectra of KORALW, gives a correction close to that of PHOTOS. Three points stay open: SANC's curve for electron pairs from muons, a difference of 4 to 8 per cent in the sums below the peak, and 2 to 3 per cent in one spectrum of KORALW.
+
+
+\begin{thebibliography}{99}\small
+\bibitem{p1} S. Antropov, A. Arbuzov, R. Sadykov, Z. Was. Extra lepton pair emission corrections to Drell-Yan processes in PHOTOS and SANC. Acta Phys.Polon. B48 (2017) 1469 (2017). \href{https://arxiv.org/abs/1706.05571}{arXiv:1706.05571}.
+\bibitem{p2} P. Golonka, Z. Was. PHOTOS Monte Carlo: a precision tool for QED corrections in Z and W decays. Eur.Phys.J.C45:97-107,2006 (2005). \href{https://arxiv.org/abs/hep-ph/0506026}{arXiv:hep-ph/0506026}.
+\bibitem{p3} N. Davidson, T. Przedzinski, Z. Was. PHOTOS Interface in C++; Technical and Physics Documentation. (2010). \href{https://arxiv.org/abs/1011.0937}{arXiv:1011.0937}.
+\bibitem{p4} A. Andonov, A. Arbuzov, D. Bardin and others. SANCscope -- v.1.00. Comput.Phys.Commun.174:481-517 (2006); Erratum-ibid.177:623-624,2007. \href{https://arxiv.org/abs/hep-ph/0411186}{arXiv:hep-ph/0411186}.
+\bibitem{p5} A. B. Arbuzov, R. R. Sadykov, Z. Was. QED Bremsstrahlung in decays of electroweak bosons. (2012). \href{https://arxiv.org/abs/1212.6783}{arXiv:1212.6783}.
+\bibitem{p6} S. Jadach, W. Placzek, M. Skrzypek, B. F. L. Ward, Z. Was. Monte Carlo Program KoralW 1.42 for All Four-Fermion Final States in e+e- Collisions. Comput.Phys.Commun. 119 (1999) 272-311 (1999). \href{https://arxiv.org/abs/hep-ph/9906277}{arXiv:hep-ph/9906277}.
+\bibitem{p7} S. Antropov. Effect of emission of extra lepton pair for precise measurement of W-boson mass. (2017). \href{https://arxiv.org/abs/1704.06203}{arXiv:1704.06203}.
+\bibitem{p8} T. Sjöstrand, S. Mrenna, P. Skands. A Brief Introduction to PYTHIA 8.1. Comput.Phys.Commun.178:852-867,2008 (2007). \href{https://arxiv.org/abs/0710.3820}{arXiv:0710.3820}.
+\bibitem{p9} R. D. Ball, V. Bertone, S. Carrazza and others. Parton distributions with LHC data. (2012). \href{https://arxiv.org/abs/1207.1303}{arXiv:1207.1303}.
+\bibitem{p10} A. B. Arbuzov. Higher order pair corrections to electron-positron annihilation. JHEP 0107 (2001) 043 (1999). \href{https://arxiv.org/abs/hep-ph/9907500}{arXiv:hep-ph/9907500}.
+\bibitem{p11} A. B. Arbuzov. Non-singlet splitting functions in QED. Phys.Lett.B470:252-258 (1999). \href{https://arxiv.org/abs/hep-ph/9908361}{arXiv:hep-ph/9908361}.
+\bibitem{p12} The mathlib Community. The Lean mathematical library. arXiv preprint (2019). \href{https://arxiv.org/abs/1910.09336}{arXiv:1910.09336}.
+\bibitem{p13} Quanterall. The Lean 4 certificates of PQCF, with what each one covers. \href{https://github.com/quanterall/pqcf/blob/main/examples/lean/certificates/MANIFEST.md}{certificates/MANIFEST.md}.
+\bibitem{p14} A. Buckley, J. Ferrando, S. Lloyd and others. LHAPDF6: parton density access in the LHC precision era. (2014). \href{https://arxiv.org/abs/1412.7420}{arXiv:1412.7420}.
+\bibitem{p15} Quanterall. PQCF's comparison with further SANC papers: scripts, published values and output. \href{https://github.com/quanterall/pqcf/blob/main/comparison/sanc/README.md}{comparison/sanc}.
+\end{thebibliography}
+\end{document}
