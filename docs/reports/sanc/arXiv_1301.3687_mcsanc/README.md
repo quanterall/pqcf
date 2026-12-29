@@ -12,7 +12,7 @@ Compared: the program mcsanc 1.01: the same tables, and curves of Z production o
 | [mcsanc_published.erl](../../../../comparison/sanc/mcsanc_published.erl) | the published values |
 | [mcsanc.lean](../../../../examples/lean/certificates/mcsanc.lean) | Lean 4 certificate |
 
-Run it, in the main folder of PQCF; the report was made at commit adddef8:
+Run it, in the main folder of PQCF; the report was made at commit a769101:
 
 ```sh
 rebar3 compile

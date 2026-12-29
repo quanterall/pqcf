@@ -55,15 +55,15 @@ The lowest order has a sharp edge at half the mass of the Z boson, 45.6 GeV. Her
 
 @md comparison/sanc/results/mcsanc.md | ## 14 TeV, pT: QCD, per cent | 1-50/3 | * | 0.14,0.14,0.14,0.14 | QCD correction over the transverse momentum. Every third bin.
 
-The QCD correction changes from −77 % to more than +400 % within 5 GeV. At the edge, the first order alone is not a good description of nature, but it is a sharp test of two programs. The root of the mean square of the difference is 2.9 percentage points for the QCD correction, with a mean statistical error of 1.5, and 0.24 for the electroweak correction. The largest differences of the QCD correction are where it changes most.
+The QCD correction changes from −76 % to more than +400 % within 5 GeV. At the edge, the first order alone is not a good description of nature, but it is a sharp test of two programs. The root of the mean square of the difference is 2.9 percentage points for the QCD correction, with a mean statistical error of 1.6, and 0.24 for the electroweak correction. The largest differences of the QCD correction are above 47 GeV, where it is largest; the greatest is 13 points at 49.4 GeV, with a correction of 437 % and an error of 4.
 
 ## The total cross sections
 
-@md comparison/sanc/results/mcsanc.md | ## Lowest order and QCD, pb and per cent | * | * | 0.09,0.08,0.09,0.06,0.07,0.08,0.08,0.08,0.09,0.08 | Cross sections in pb and QCD corrections in per cent of the lowest order.
+@md comparison/sanc/results/mcsanc.md | ## Lowest order and QCD, pb and per cent | * | * | 0.07,0.075,0.085,0.055,0.065,0.08,0.075,0.075,0.085,0.08 | Cross sections in pb and QCD corrections in per cent of the lowest order.
 
 @md comparison/sanc/results/mcsanc.md | ## Single top quarks, s channel, pb and per cent | * | * | 0.13,0.06,0.075,0.055,0.055,0.075,0.075,0.07,0.075,0.075 | Single top quarks in the s channel.
 
-@md comparison/sanc/results/mcsanc.md | ## Single top quarks, t channel, pb and per cent | * | * | 0.1,0.06,0.075,0.055,0.055,0.055,0.075,0.075,0.065,0.075,0.075 | Single top quarks in the t channel.
+@md comparison/sanc/results/mcsanc.md | ## Single top quarks, t channel, pb and per cent | * | * | 0.09,0.06,0.07,0.05,0.05,0.05,0.075,0.07,0.06,0.07,0.075 | Single top quarks in the t channel.
 
 Two points need attention. The QCD correction for Z production is 1.31 % in PQCF and 1.32 % from MCFM's cross section, not 1.49(3) %. And the −4.08(8) % for antitop quarks in the t channel is a misprint: the cross sections of the table give −4.98 %.
 
@@ -77,7 +77,7 @@ Two points need attention. The QCD correction for Z production is 1.31 % in PQCF
 
 # How the calculation is checked
 
-- The inclusive QCD corrections come from integrals over known formulas. For Z production, events with gluons give the same result: the test in our repository compares both, and at 14 TeV three runs give 1.307, 1.304 and 1.303 %, each with an error of 0.01, against 1.31 %.
+- The inclusive QCD corrections come from integrals over known formulas. For Z production, events with gluons give the same result: the test in our repository compares both, and at 14 TeV three runs with independent starts of the random numbers give 1.307, 1.304 and 1.298 %, each with an error of 0.01, against 1.31 %.
 - In the process with a gluon that splits into quarks, the small mass of these quarks drops out after the subtraction. This and the conservation of the gluon's current are tests in our repository.
 - The dependence on the quark mass of this process is the known logarithm, which a test in the Rust library compares with an integral.
 - For the t channel, the masses of the light quarks and the least energy of a gluon were changed by factors of 3 to 5; the results did not change within the errors.
@@ -102,7 +102,7 @@ A Linux machine with git, curl, Erlang/OTP 27, rebar3 and Rust (cargo); rebar3 c
 @code
 git clone https://github.com/quanterall/pqcf.git
 cd pqcf
-git checkout adddef8
+git checkout a769101
 rebar3 compile
 curl -LO https://lhapdfsets.web.cern.ch/current/CT10.tar.gz
 tar xzf CT10.tar.gz CT10/CT10_0000.dat CT10/CT10.info
@@ -133,7 +133,7 @@ least energy of a hard photon or gluon | 0.0001 of half the energy of the quarks
 mass of the quarks in the radiation | photons 0.7 GeV (Z) and 0.066 GeV (W); gluons 0.1 GeV (Z), 0.3 GeV for b and 0.05 GeV for light quarks (single top)
 mass of the quarks from a gluon, single top | 0.1 GeV
 single top quarks, points for each shift | 5 000 000 with a quark, 200 000 with a gluon in the initial state
-Z and W, points for each shift | totals 1 000 000, figures 2 000 000, QCD 3 times 1 000 000
+Z and W, points for each shift | totals 1 000 000, figures 2 000 000, QCD 3 times 1 000 000 with the seeds 1, 101 and 201
 random shifts | 8
 
 ## The commands
@@ -143,7 +143,7 @@ random shifts | 8
 @code
 escript comparison/sanc/mcsanc.escript CT10
 
-The random numbers have a fixed seed, so the digits are the same in every run. The output is stored in comparison/sanc/results/mcsanc.md.
+The random numbers have a fixed seed, so the digits are the same in every run. The output is stored in comparison/sanc/results/mcsanc.md. An earlier version of this report used the seeds 1, 2 and 3 for the QCD curves, which shared starts, so that the errors of these curves were given too small by a factor of 1.35. The conclusions are the same.
 
 **One part**
 
