@@ -29,7 +29,7 @@ part("z", Grid, N) ->
     P = O#{tables => pq_dy_z:tables(O), densities => pq_dy_z:densities(O)},
     Rs = [{L, Name, pq_dy_z:run(P#{ml => Ml})} || {L, Name, Ml} <- leptons()],
     sanc:table("Z boson: with cuts, lowest order in pb and correction in per cent", ["leptons", "quantity", "PQCF", "HORACE", "SANC", "ZGRAD2"], lists:append(
-        [[[Name, "lowest order", pm(B, Eb, 2) | [pm(V, E, 2) || {{V, E}, _, _} <- sanc_lhc_published:z(L)]], [Name, "correction", pm(100 * D, 100 * Ed, 2) | [pm(V, E, 2) || {_, _, {V, E}} <- sanc_lhc_published:z(L)]]]
+        [[[Name, "lowest order", pm(B, Eb, 2) | [pm(V, E, 2) || {{V, E}, _, _} <- sanc_lhc_published:z(L)]], [Name, "correction", pm(100 * D, 100 * Ed, 3) | [pm(V, E, 3) || {_, _, {V, E}} <- sanc_lhc_published:z(L)]]]
          || {L, Name, #{alpha := #{born := {B, Eb}, delta := {D, Ed}}}} <- Rs])),
     figures(z, "Z boson", [{L, Name, fun(H) -> [{100 * D, 100 * E} || {_, _, {D, E}} <- maps:get(H, R)] end} || {L, Name, R} <- Rs]);
 part("w", Grid, N) ->
