@@ -45,6 +45,7 @@ escript comparison/sanc/sancscope.escript                 # 1 minute, needs the 
 escript comparison/sanc/photos.escript cteq6l1_0000.dat   # 5 to 10 minutes, needs the Rust library and the grid of https://lhapdfsets.web.cern.ch/current/cteq6l1.tar.gz; one part: z_mu, z_el, z_calo, w_mu, w_el, w_calo, cutoff, scan_z or scan_w
 escript comparison/sanc/gamma_quark.escript MRST2004qed_proton_0000.dat   # needs the Rust library and the same grid as winhac.escript; one part: lowest, neutral, charged, curves_z, curves_w, w_cut1 or w_cut2
 escript comparison/sanc/renesance_pp.escript CT14nlo_0000.dat CT14qed_inc_proton_0000.dat   # needs the Rust library and two grids of LHAPDF; one part: photons, qcd, z or w
+escript comparison/sanc/lepton_names.escript CT14nlo_0000.dat   # which lepton is l+ in pq_dy_z, against a separate integral
 escript comparison/sanc/winhac.escript MRST2004qed_proton_0000.dat   # about 10 minutes, needs the Rust library and the grid of https://lhapdfsets.web.cern.ch/current/MRST2004qed_proton.tar.gz; one part: lowest, bracket, muon, electron or quarks
 escript comparison/sanc/jfun.escript
 escript comparison/sanc/top_weak.escript                  # 4 minutes; 1 as argument: 2 minutes with larger errors
