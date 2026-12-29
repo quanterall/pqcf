@@ -33,6 +33,7 @@ pub mod rpoly;
 pub mod rng;
 mod dycc;
 mod fsr;
+mod wpp;
 mod nudis;
 mod topline;
 pub mod toronto;
@@ -2105,6 +2106,30 @@ fn fsr_sum<'a>(env: Env<'a>, v: Vec<f64>, c: Vec<Vec<f64>>, lum: Vec<Vec<f64>>, 
         let o = fsr::sum(&p, &mut x, n);
         let ([a, b], [c, d]) = (o.born, o.photon);
         (atoms::ok(), ((a, b), (c, d), x.to_vec())).encode(env)
+    }))
+}
+
+/// w_production_sum([ml, mq, MW, GW, E, cut, lower, upper mass, pt, ptnu, eta, limits of three histograms (6)], [mix2 (4)], {lnX, [[{V, Slope}]]},
+/// {lnM, [[Weak]]}, {lnM, [Hard]}, Bins, Lattice, N) -> {ok, {[Lowest, Weak, Photons, Quarks], Lattice1}}: the loop of pq_dy_w (wpp.rs)
+#[rustler::nif(schedule = "DirtyCpu")]
+#[allow(clippy::type_complexity, clippy::too_many_arguments)]
+fn w_production_sum<'a>(env: Env<'a>, v: Vec<f64>, mix: Vec<f64>, pdf: (Vec<f64>, Vec<Vec<(f64, f64)>>), weak: (Vec<f64>, Vec<Vec<f64>>), hard: (Vec<f64>, Vec<f64>), bins: Vec<usize>, lattice: Vec<f64>, n: u64) -> NifResult<Term<'a>> {
+    let v: [f64; 17] = v.try_into().map_err(|_| rustler::Error::BadArg)?;
+    let mix: [f64; 4] = mix.try_into().map_err(|_| rustler::Error::BadArg)?;
+    let mut x: [f64; 8] = lattice.try_into().map_err(|_| rustler::Error::BadArg)?;
+    let bins: [usize; 3] = bins.try_into().map_err(|_| rustler::Error::BadArg)?;
+    let angles = weak.1.first().map_or(0, |r| r.len());
+    if n > 10_000_000 || bins.iter().any(|b| *b == 0 || *b > 1000) || pdf.0.len() < 2 || pdf.1.len() != 4 || pdf.1.iter().any(|t| t.len() != pdf.0.len()) || weak.0.len() < 4 || weak.1.len() != weak.0.len()
+        || angles == 0 || weak.1.iter().any(|r| r.len() != angles) || hard.0.len() < 4 || hard.1.len() != hard.0.len() {
+        return Err(rustler::Error::BadArg);
+    }
+    let p = wpp::Par {
+        ml: v[0], mq: v[1], mw: v[2], gw: v[3], energy: v[4], cut: v[5], range: [v[6], v[7]], pt: [v[8], v[9]], eta: v[10], hist: [[v[11], v[12]], [v[13], v[14]], [v[15], v[16]]],
+        lx: pdf.0, pdf: pdf.1, mix, lw: weak.0, weak: weak.1, lh: hard.0, hard: hard.1, bins,
+    };
+    Ok(guarded(env, || {
+        let o = wpp::sum(&p, &mut x, n);
+        (atoms::ok(), (o.to_vec(), x.to_vec())).encode(env)
     }))
 }
 

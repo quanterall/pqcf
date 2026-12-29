@@ -36,6 +36,10 @@ the public API is additive.
 
 ### Added
 
+- **`pq_dy_w`: W production at a proton collider with the complete one-loop electroweak correction** (`wpp.rs`). Totals and distributions in the transverse
+  mass and in the lepton's transverse momentum and pseudorapidity, with cuts and real parton densities, in the G_mu and alpha(0) schemes; the photons of the
+  incoming quarks are subtracted as in arXiv:0806.3822, or absorbed in MS-bar densities. `pq_pdf:load/2` offers the slopes of the MRST/MSTW programs besides
+  those of LHAPDF 6; `slice/3` and `slopes/3` prepare grids for the Rust loops. Compared with SANC and WINHAC (`comparison/sanc/winhac.escript`).
 - **`pq_dy_fsr`: photons from the leptons of Z and W bosons at a proton collider** (`fsr.rs`). Relative corrections to the distributions in the
   (transverse) mass and in the lepton's transverse momentum, with cuts, the lepton's mass, an optional recombination of electron and photon, and real parton
   densities. `pq_pdf` reads grids in the format of LHAPDF 6 (the grids are not part of PQCF). Compared with twelve curves of SANC in

@@ -52,6 +52,16 @@ pub fn sum(p: &Par, x: &mut [f64; 5], n: u64) -> (f64, Vec<f64>, Vec<f64>) {
 }
 
 fn point(p: &Par, u: &[f64; 5], channel: usize) -> Option<(f64, V4)> {
+    let (w, l, k) = event(p, &[u[0], u[1], u[2], u[3]], channel)?;
+    Some((w * photon(&amplitude(p), &p.q, &l, &k), l[2].p))
+}
+
+pub fn amplitude(p: &Par) -> Amplitude {
+    Amplitude { kind: 0, heavy: true, compound: false, rs: p.s.sqrt(), m: [0.0; 4], gt: 0.0, mw: p.mw, gw: p.gw, c: 1.0, cut: 0.0, charges: Some(p.q), real_products: false }
+}
+
+/// up, antidown, lepton, neutrino and the photon of one point, and the weight that belongs to the sum of squares
+pub fn event(p: &Par, u: &[f64; 4], channel: usize) -> Option<(f64, [Fermion; 4], V4)> {
     let [mu, md, mn, ml] = p.m;
     let (s, rs) = (p.s, p.s.sqrt());
     let lo = (mn + ml) * (mn + ml);
@@ -92,11 +102,10 @@ fn point(p: &Par, u: &[f64; 5], channel: usize) -> Option<(f64, V4)> {
         _ => b / (a + b) / (flat + peak),
     };
     let f = |leg, p, m| Fermion { leg, p, m };
-    let amplitude = Amplitude { kind: 0, heavy: true, compound: false, rs, m: [0.0; 4], gt: 0.0, mw: p.mw, gw: p.gw, c: 1.0, cut: 0.0, charges: Some(p.q), real_products: false };
-    let m = photon(&amplitude, &p.q, &[f(Leg::In, pu, mu), f(Leg::AntiIn, pd, md), f(Leg::AntiOut, pl, ml), f(Leg::Out, pn, mn)], &k);
+    let legs = [f(Leg::In, pu, mu), f(Leg::AntiIn, pd, md), f(Leg::AntiOut, pl, ml), f(Leg::Out, pn, mn)];
     // phase space over that of the pair at s alone, e^2 = (4 pi)^2 alpha / (4 pi); the lowest order's sum of squares is 16 (u.l)^2 -> 4 s^2 / 3 over the angles
     let w = d / (8.0 * PI * s) * wc / 2.0 * (kf / s1) * wl / 2.0 / (2.0 * PI) * share * w0 * w1 * w2;
-    Some((w * 16.0 * PI * PI * m * n(s) / (4.0 * s * s / 3.0), pl))
+    Some((w * 16.0 * PI * PI * n(s) / (4.0 * s * s / 3.0), legs, k))
 }
 
 /// d(hard photons) / d cos of the lepton's angle to the up quark at cos = c, without a Monte Carlo method, relative to the lowest order over all angles in units of

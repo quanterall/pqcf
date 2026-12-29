@@ -54,6 +54,33 @@
     "note": "Preprint. Calculated with PQCF; the text was written by an AI system from the calculations and is not yet reviewed by a specialist"
   },
   {
+    "id": "arXiv_0806.3822_winhac",
+    "title": "W production at the LHC with electroweak corrections: the results of SANC and WINHAC recalculated",
+    "authors": "Quanterall",
+    "date": "2026-12-29",
+    "kind": "Reproduction",
+    "source": {
+      "cite": "D. Bardin, S. Bondarenko, S. Jadach, L. Kalinovskaya, W. Placzek. Implementation of SANC EW corrections in WINHAC Monte Carlo generator. Acta Phys.Polon.B40:75-92,2009 (2008).",
+      "url": "https://arxiv.org/abs/0806.3822"
+    },
+    "file": "sanc/arXiv_0806.3822_winhac.pdf",
+    "pages": 8,
+    "abstract": "The paper compares two programs, SANC and WINHAC, for the production of a W boson that decays to a lepton and a neutrino, in proton-proton collisions at 14 TeV with the complete first-order electroweak correction. We calculate its two tables and twelve of its curves with a third program. The cross section at the lowest order agrees within the error of 0.02 pb out of 5419 pb, provided that the parton densities are interpolated as they were at the time; with the interpolation of the present LHAPDF library it is 2 pb larger. The complete correction is 3.749 per cent for muons and 1.968 per cent for electrons in the α(0) scheme; SANC has 3.741 and 1.952, WINHAC 3.745 and 1.966. The part with photons agrees with SANC within 0.002 percentage points. The remaining difference is in the purely weak part, where we find 5.737 per cent and the paper 5.722 to 5.729. We have not found the cause of this difference of 0.008 to 0.015 percentage points. One formula of the paper has a wrong charge in print: with it, the result would depend on the energy that separates soft from hard photons.",
+    "keywords": [
+      "W boson",
+      "Drell-Yan process",
+      "electroweak corrections",
+      "SANC",
+      "WINHAC",
+      "QED radiation",
+      "parton densities",
+      "PQCF",
+      "Lean 4",
+      "reproduction"
+    ],
+    "note": "Preprint. Calculated with PQCF; the text was written by an AI system from the calculations and is not yet reviewed by a specialist"
+  },
+  {
     "id": "arXiv_0903.1533_top_decays",
     "title": "Electroweak corrections to the decays of the top quark recalculated: the tables of arXiv:0903.1533",
     "authors": "Quanterall",
