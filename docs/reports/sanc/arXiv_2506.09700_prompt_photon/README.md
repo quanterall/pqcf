@@ -11,7 +11,7 @@ Compared: charm pair → gγg.
 | [prompt.escript](../../../../comparison/sanc/prompt.escript) | the program |
 | [qq_prompt.lean](../../../../examples/lean/certificates/qq_prompt.lean) | Lean 4 certificate |
 
-Run it, in the main folder of PQCF; the report was made at commit aa185f4:
+Run it, in the main folder of PQCF; the report was made at commit 3719200:
 
 ```sh
 rebar3 compile

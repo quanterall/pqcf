@@ -78,7 +78,7 @@ Quarks of equal helicity annihilate only because of their mass. The ratio of equ
 - The differences and questions raised here have not yet been discussed with the authors.
 - The text was written by an AI system from the calculations and has not been reviewed by a specialist.
 - This is one part of a cross section beyond the lowest order. It depends on the cuts, and is not a prediction for an experiment by itself.
-- The errors are estimated from eight shifted copies of the sampling lattice. The values for different helicities use the same points, so their errors are correlated.
+- The errors are estimated from eight shifted copies of the sampling lattice. The values for different helicities use the same points, so their errors are correlated. Thirteen runs with different starts of the random numbers scatter by 0.014 to 0.029 %. At 500 GeV the errors in our table are too small by factors of 1.6 to 2.4, and the values are about two of the true errors above the mean of all runs; at the other energies the errors are right within a third. The comparison with the paper does not depend on this.
 
 ## 7. How to reproduce the results
 
@@ -89,7 +89,7 @@ A Linux machine with git, Erlang/OTP 27 and rebar3. Rust (cargo) is recommended:
 ```sh
 git clone https://github.com/quanterall/pqcf.git
 cd pqcf
-git checkout aa185f4
+git checkout 3719200
 rebar3 compile
 ```
 
@@ -116,7 +116,7 @@ All further commands are run in this folder. Without the checkout the newest ver
 escript comparison/sanc/prompt.escript
 ```
 
-This takes about ten seconds with Rust on 20 processors. The optional argument is the number of points in millions for each of 8 copies of the sampling lattice; the tables were made with the default, 1. The same command gives the same digits. The output is stored in comparison/sanc/results/prompt.md. Without Rust 0.02 is a reasonable number; its errors are about 0.2 %, and it takes about a minute.
+This takes about ten seconds with Rust on 20 processors. The optional argument is the number of points in millions for each of 8 copies of the sampling lattice; the tables were made with the default, 1. A second argument, for example 1001, gives other starts of the random numbers; the default is 1, and neighbouring numbers share starts. The same command gives the same digits. The output is stored in comparison/sanc/results/prompt.md. Without Rust 0.02 is a reasonable number; its errors are about 0.2 %, and it takes about a minute.
 
 ### Another energy, polarisation or quark
 

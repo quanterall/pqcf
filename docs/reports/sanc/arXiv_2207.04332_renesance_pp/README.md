@@ -13,7 +13,7 @@ Compared: W and Z production at the LHC and the Tevatron, ReneSANCe and MCSANC.
 | [lepton_names.escript](../../../../comparison/sanc/lepton_names.escript) | the program |
 | [renesance_pp.lean](../../../../examples/lean/certificates/renesance_pp.lean) | Lean 4 certificate |
 
-Run it, in the main folder of PQCF; the report was made at commit 58ca720:
+Run it, in the main folder of PQCF; the report was made at commit 3719200:
 
 ```sh
 rebar3 compile
