@@ -2,8 +2,6 @@
 
 C. Ahn, P. Bozhilov. Three-point Correlation Function of Giant Magnons in the Lunin-Maldacena background (2011). [arXiv:1106.5656](https://arxiv.org/abs/1106.5656)
 
-Compared: finite-size giant magnons and the dilaton, Lunin-Maldacena background.
-
 | file | content |
 | --- | --- |
 | [arXiv_1106.5656_magnon_LM.pdf](arXiv_1106.5656_magnon_LM.pdf) | the report; also as [Markdown](arXiv_1106.5656_magnon_LM.md) and [LaTeX](arXiv_1106.5656_magnon_LM.tex), built from [the source](arXiv_1106.5656_magnon_LM.src) |

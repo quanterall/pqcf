@@ -2,8 +2,6 @@
 
 P. Bozhilov. Null Branes in Curved Backgrounds. Phys.Rev. D60 (1999) 125011. [arXiv:hep-th/9904208](https://arxiv.org/abs/hep-th/9904208)
 
-Compared: null branes in curved backgrounds, with five examples.
-
 | file | content |
 | --- | --- |
 | [arXiv_hep-th_9904208_null_branes_curved.pdf](arXiv_hep-th_9904208_null_branes_curved.pdf) | the report; also as [Markdown](arXiv_hep-th_9904208_null_branes_curved.md) and [LaTeX](arXiv_hep-th_9904208_null_branes_curved.tex), built from [the source](arXiv_hep-th_9904208_null_branes_curved.src) |

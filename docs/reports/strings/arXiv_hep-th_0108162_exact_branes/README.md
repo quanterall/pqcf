@@ -2,8 +2,6 @@
 
 P. Bozhilov. Exact Brane Solutions in Curved Backgrounds (2001). [arXiv:hep-th/0108162](https://arxiv.org/abs/hep-th/0108162)
 
-Compared: null branes and strings in Kasner and Kerr metrics.
-
 | file | content |
 | --- | --- |
 | [arXiv_hep-th_0108162_exact_branes.pdf](arXiv_hep-th_0108162_exact_branes.pdf) | the report; also as [Markdown](arXiv_hep-th_0108162_exact_branes.md) and [LaTeX](arXiv_hep-th_0108162_exact_branes.tex), built from [the source](arXiv_hep-th_0108162_exact_branes.src) |

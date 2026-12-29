@@ -2,8 +2,6 @@
 
 P. Bozhilov. On the Open String Ending on D-brane (2003). [arXiv:hep-th/0312093](https://arxiv.org/abs/hep-th/0312093)
 
-Compared: the same, with the Lagrangian of the extended constraints.
-
 | file | content |
 | --- | --- |
 | [arXiv_hep-th_0312093_open_string_dbrane.pdf](arXiv_hep-th_0312093_open_string_dbrane.pdf) | the report; also as [Markdown](arXiv_hep-th_0312093_open_string_dbrane.md) and [LaTeX](arXiv_hep-th_0312093_open_string_dbrane.tex), built from [the source](arXiv_hep-th_0312093_open_string_dbrane.src) |

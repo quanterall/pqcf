@@ -2,8 +2,6 @@
 
 C. Ahn, P. Bozhilov. Finite-size effects of Membranes on AdS₄ × S⁷. JHEP 0808, 054 (2008). [arXiv:0807.0566](https://arxiv.org/abs/0807.0566)
 
-Compared: finite-size membranes on AdS₄ × S⁷.
-
 | file | content |
 | --- | --- |
 | [arXiv_0807.0566_membranes_S7.pdf](arXiv_0807.0566_membranes_S7.pdf) | the report; also as [Markdown](arXiv_0807.0566_membranes_S7.md) and [LaTeX](arXiv_0807.0566_membranes_S7.tex), built from [the source](arXiv_0807.0566_membranes_S7.src) |

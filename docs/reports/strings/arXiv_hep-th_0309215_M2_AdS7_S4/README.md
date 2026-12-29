@@ -2,8 +2,6 @@
 
 P. Bozhilov. M2-brane Solutions in AdS₇ × S⁴. JHEP 0310 (2003) 032. [arXiv:hep-th/0309215](https://arxiv.org/abs/hep-th/0309215)
 
-Compared: M2-branes on AdS₇ × S⁴.
-
 | file | content |
 | --- | --- |
 | [arXiv_hep-th_0309215_M2_AdS7_S4.pdf](arXiv_hep-th_0309215_M2_AdS7_S4.pdf) | the report; also as [Markdown](arXiv_hep-th_0309215_M2_AdS7_S4.md) and [LaTeX](arXiv_hep-th_0309215_M2_AdS7_S4.tex), built from [the source](arXiv_hep-th_0309215_M2_AdS7_S4.src) |

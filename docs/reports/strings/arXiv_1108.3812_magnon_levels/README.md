@@ -2,8 +2,6 @@
 
 P. Bozhilov. Three-point correlators: finite-size giant magnons and singlet scalar operators on higher string levels (2011). [arXiv:1108.3812](https://arxiv.org/abs/1108.3812)
 
-Compared: singlet scalars on higher string levels.
-
 | file | content |
 | --- | --- |
 | [arXiv_1108.3812_magnon_levels.pdf](arXiv_1108.3812_magnon_levels.pdf) | the report; also as [Markdown](arXiv_1108.3812_magnon_levels.md) and [LaTeX](arXiv_1108.3812_magnon_levels.tex), built from [the source](arXiv_1108.3812_magnon_levels.src) |

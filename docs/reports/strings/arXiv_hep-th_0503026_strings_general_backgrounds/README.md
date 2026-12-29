@@ -2,8 +2,6 @@
 
 P. Bozhilov. String Solutions in General Backgrounds (2005). [arXiv:hep-th/0503026](https://arxiv.org/abs/hep-th/0503026)
 
-Compared: strings in backgrounds with a 2-form field.
-
 | file | content |
 | --- | --- |
 | [arXiv_hep-th_0503026_strings_general_backgrounds.pdf](arXiv_hep-th_0503026_strings_general_backgrounds.pdf) | the report; also as [Markdown](arXiv_hep-th_0503026_strings_general_backgrounds.md) and [LaTeX](arXiv_hep-th_0503026_strings_general_backgrounds.tex), built from [the source](arXiv_hep-th_0503026_strings_general_backgrounds.src) |

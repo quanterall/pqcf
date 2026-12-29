@@ -2,8 +2,6 @@
 
 P. Bozhilov. Rotating strings and D2-branes in type IIA reduction of M-theory on G₂ manifold and their semiclassical limits. JHEP 0608, 029 (2006). [arXiv:hep-th/0605157](https://arxiv.org/abs/hep-th/0605157)
 
-Compared: rotating strings and D2-branes from a G₂ manifold.
-
 | file | content |
 | --- | --- |
 | [arXiv_hep-th_0605157_strings_d2_branes_g2.pdf](arXiv_hep-th_0605157_strings_d2_branes_g2.pdf) | the report; also as [Markdown](arXiv_hep-th_0605157_strings_d2_branes_g2.md) and [LaTeX](arXiv_hep-th_0605157_strings_d2_branes_g2.tex), built from [the source](arXiv_hep-th_0605157_strings_d2_branes_g2.src) |

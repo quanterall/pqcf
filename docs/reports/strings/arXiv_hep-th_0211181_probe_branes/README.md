@@ -2,8 +2,6 @@
 
 P. Bozhilov. Probe Branes Dynamics: Exact Solutions in General Backgrounds. Nucl.Phys. B656 (2003) 199-225. [arXiv:hep-th/0211181](https://arxiv.org/abs/hep-th/0211181)
 
-Compared: probe p-branes and D-branes in general backgrounds.
-
 | file | content |
 | --- | --- |
 | [arXiv_hep-th_0211181_probe_branes.pdf](arXiv_hep-th_0211181_probe_branes.pdf) | the report; also as [Markdown](arXiv_hep-th_0211181_probe_branes.md) and [LaTeX](arXiv_hep-th_0211181_probe_branes.tex), built from [the source](arXiv_hep-th_0211181_probe_branes.src) |

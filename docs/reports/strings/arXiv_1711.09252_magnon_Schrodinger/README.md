@@ -2,8 +2,6 @@
 
 C. Ahn, P. Bozhilov. Giant magnon-like solution in Sch₅ × S⁵. Phys. Rev. D98, 106005 (2018). [arXiv:1711.09252](https://arxiv.org/abs/1711.09252)
 
-Compared: giant magnon-like string in Sch₅ × S⁵.
-
 | file | content |
 | --- | --- |
 | [arXiv_1711.09252_magnon_Schrodinger.pdf](arXiv_1711.09252_magnon_Schrodinger.pdf) | the report; also as [Markdown](arXiv_1711.09252_magnon_Schrodinger.md) and [LaTeX](arXiv_1711.09252_magnon_Schrodinger.tex), built from [the source](arXiv_1711.09252_magnon_Schrodinger.src) |

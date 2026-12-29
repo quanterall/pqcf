@@ -2,8 +2,6 @@
 
 P. Bozhilov. Spin chain from membrane and the Neumann-Rosochatius integrable system. Phys. Rev. D76, 106003 (2007). [arXiv:0706.1443](https://arxiv.org/abs/0706.1443)
 
-Compared: the SU(2) spin chain from a membrane on AdS₄ × S⁷.
-
 | file | content |
 | --- | --- |
 | [arXiv_0706.1443_spin_chain_membrane.pdf](arXiv_0706.1443_spin_chain_membrane.pdf) | the report; also as [Markdown](arXiv_0706.1443_spin_chain_membrane.md) and [LaTeX](arXiv_0706.1443_spin_chain_membrane.tex), built from [the source](arXiv_0706.1443_spin_chain_membrane.src) |

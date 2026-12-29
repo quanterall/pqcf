@@ -2,8 +2,6 @@
 
 P. Bozhilov. Membrane solutions in M-theory. JHEP 0508 (2005) 087. [arXiv:hep-th/0507149](https://arxiv.org/abs/hep-th/0507149)
 
-Compared: membranes in a generic background and on AdS₄ × S⁷.
-
 | file | content |
 | --- | --- |
 | [arXiv_hep-th_0507149_membrane_solutions.pdf](arXiv_hep-th_0507149_membrane_solutions.pdf) | the report; also as [Markdown](arXiv_hep-th_0507149_membrane_solutions.md) and [LaTeX](arXiv_hep-th_0507149_membrane_solutions.tex), built from [the source](arXiv_hep-th_0507149_membrane_solutions.src) |

@@ -2,8 +2,6 @@
 
 P. Bozhilov. More three-point correlators of giant magnons with finite size. JHEP 1108, 121 (2011). [arXiv:1107.2645](https://arxiv.org/abs/1107.2645)
 
-Compared: dilatons and primary scalars of momentum j.
-
 | file | content |
 | --- | --- |
 | [arXiv_1107.2645_magnon_momentum.pdf](arXiv_1107.2645_magnon_momentum.pdf) | the report; also as [Markdown](arXiv_1107.2645_magnon_momentum.md) and [LaTeX](arXiv_1107.2645_magnon_momentum.tex), built from [the source](arXiv_1107.2645_magnon_momentum.src) |

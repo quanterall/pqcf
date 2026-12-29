@@ -2,8 +2,6 @@
 
 P. Bozhilov. Tensionless branes and the null string critical dimension. Mod. Phys. Lett. A13, 2571 (1998). [arXiv:hep-th/9711136](https://arxiv.org/abs/hep-th/9711136)
 
-Compared: tensionless branes and the critical dimension of the null string.
-
 | file | content |
 | --- | --- |
 | [arXiv_hep-th_9711136_null_string_dimension.pdf](arXiv_hep-th_9711136_null_string_dimension.pdf) | the report; also as [Markdown](arXiv_hep-th_9711136_null_string_dimension.md) and [LaTeX](arXiv_hep-th_9711136_null_string_dimension.tex), built from [the source](arXiv_hep-th_9711136_null_string_dimension.src) |

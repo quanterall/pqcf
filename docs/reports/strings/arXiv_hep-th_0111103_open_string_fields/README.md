@@ -2,8 +2,6 @@
 
 P. Bozhilov. Exact String Solutions and the Open String - D-Brane System in Non-Constant Background Fields I (2001). [arXiv:hep-th/0111103](https://arxiv.org/abs/hep-th/0111103)
 
-Compared: open string on a D-brane in non-constant fields: solutions and brackets.
-
 | file | content |
 | --- | --- |
 | [arXiv_hep-th_0111103_open_string_fields.pdf](arXiv_hep-th_0111103_open_string_fields.pdf) | the report; also as [Markdown](arXiv_hep-th_0111103_open_string_fields.md) and [LaTeX](arXiv_hep-th_0111103_open_string_fields.tex), built from [the source](arXiv_hep-th_0111103_open_string_fields.src) |

@@ -2,8 +2,6 @@
 
 P. Bozhilov. Exact rotating membrane solutions on a G₂ manifold and their semiclassical limits. JHEP 0603, 001 (2006). [arXiv:hep-th/0511253](https://arxiv.org/abs/hep-th/0511253)
 
-Compared: rotating membranes on a G₂ manifold.
-
 | file | content |
 | --- | --- |
 | [arXiv_hep-th_0511253_membranes_g2.pdf](arXiv_hep-th_0511253_membranes_g2.pdf) | the report; also as [Markdown](arXiv_hep-th_0511253_membranes_g2.md) and [LaTeX](arXiv_hep-th_0511253_membranes_g2.tex), built from [the source](arXiv_hep-th_0511253_membranes_g2.src) |

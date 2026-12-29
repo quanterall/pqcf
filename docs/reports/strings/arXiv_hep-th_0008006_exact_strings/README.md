@@ -2,8 +2,6 @@
 
 P. Bozhilov. Exact String Solutions in Curved Backgrounds (2000). [arXiv:hep-th/0008006](https://arxiv.org/abs/hep-th/0008006)
 
-Compared: strings in backgrounds with Killing vectors.
-
 | file | content |
 | --- | --- |
 | [arXiv_hep-th_0008006_exact_strings.pdf](arXiv_hep-th_0008006_exact_strings.pdf) | the report; also as [Markdown](arXiv_hep-th_0008006_exact_strings.md) and [LaTeX](arXiv_hep-th_0008006_exact_strings.tex), built from [the source](arXiv_hep-th_0008006_exact_strings.src) |

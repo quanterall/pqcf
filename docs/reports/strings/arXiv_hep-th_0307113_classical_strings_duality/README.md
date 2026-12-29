@@ -2,8 +2,6 @@
 
 D. Aleksandrova, P. Bozhilov. On the Classical String Solutions and String/Field Theory Duality. JHEP 0308 (2003) 018. [arXiv:hep-th/0307113](https://arxiv.org/abs/hep-th/0307113)
 
-Compared: exact string solutions as functions of τ, pulsating strings.
-
 | file | content |
 | --- | --- |
 | [arXiv_hep-th_0307113_classical_strings_duality.pdf](arXiv_hep-th_0307113_classical_strings_duality.pdf) | the report; also as [Markdown](arXiv_hep-th_0307113_classical_strings_duality.md) and [LaTeX](arXiv_hep-th_0307113_classical_strings_duality.tex), built from [the source](arXiv_hep-th_0307113_classical_strings_duality.src) |

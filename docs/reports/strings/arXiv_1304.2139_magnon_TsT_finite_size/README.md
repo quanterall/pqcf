@@ -2,8 +2,6 @@
 
 P. Bozhilov. Leading finite-size effects on some three-point correlators in TsT-deformed AdS₅ × S⁵ (2013). [arXiv:1304.2139](https://arxiv.org/abs/1304.2139)
 
-Compared: leading finite-size corrections, TsT-deformed.
-
 | file | content |
 | --- | --- |
 | [arXiv_1304.2139_magnon_TsT_finite_size.pdf](arXiv_1304.2139_magnon_TsT_finite_size.pdf) | the report; also as [Markdown](arXiv_1304.2139_magnon_TsT_finite_size.md) and [LaTeX](arXiv_1304.2139_magnon_TsT_finite_size.tex), built from [the source](arXiv_1304.2139_magnon_TsT_finite_size.src) |

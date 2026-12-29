@@ -2,8 +2,6 @@
 
 C. Ahn, P. Bozhilov. Finite-size Effect of the Dyonic Giant Magnons in N=6 super Chern-Simons Theory. Phys. Rev. D79, 046008 (2009). [arXiv:0810.2079](https://arxiv.org/abs/0810.2079)
 
-Compared: dispersion relation of dyonic giant magnons, AdS₄ × CP³.
-
 | file | content |
 | --- | --- |
 | [arXiv_0810.2079_magnon_CP3.pdf](arXiv_0810.2079_magnon_CP3.pdf) | the report; also as [Markdown](arXiv_0810.2079_magnon_CP3.md) and [LaTeX](arXiv_0810.2079_magnon_CP3.tex), built from [the source](arXiv_0810.2079_magnon_CP3.src) |

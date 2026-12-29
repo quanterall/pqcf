@@ -2,8 +2,6 @@
 
 P. Bozhilov. Semiclassical structure constants in the η-deformed AdS₅ × S⁵: Leading finite-size corrections (2016). [arXiv:1601.00127](https://arxiv.org/abs/1601.00127)
 
-Compared: leading finite-size corrections, η-deformed.
-
 | file | content |
 | --- | --- |
 | [arXiv_1601.00127_eta_finite_size.pdf](arXiv_1601.00127_eta_finite_size.pdf) | the report; also as [Markdown](arXiv_1601.00127_eta_finite_size.md) and [LaTeX](arXiv_1601.00127_eta_finite_size.tex), built from [the source](arXiv_1601.00127_eta_finite_size.src) |

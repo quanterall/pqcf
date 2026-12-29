@@ -2,8 +2,6 @@
 
 P. Bozhilov, R. C. Rashkov. Magnon-Like Dispersion Relation from M-Theory. Nucl. Phys. B768, 193 (2007). [arXiv:hep-th/0607116](https://arxiv.org/abs/hep-th/0607116)
 
-Compared: a membrane with the dispersion relation of a giant magnon.
-
 | file | content |
 | --- | --- |
 | [arXiv_hep-th_0607116_magnon_M_theory.pdf](arXiv_hep-th_0607116_magnon_M_theory.pdf) | the report; also as [Markdown](arXiv_hep-th_0607116_magnon_M_theory.md) and [LaTeX](arXiv_hep-th_0607116_magnon_M_theory.tex), built from [the source](arXiv_hep-th_0607116_magnon_M_theory.src) |

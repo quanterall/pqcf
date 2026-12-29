@@ -2,8 +2,6 @@
 
 P. Bozhilov. N=1, D=10 Tensionless Superbranes II. Phys.Lett. B454 (1999) 27-30. [arXiv:hep-th/9901153](https://arxiv.org/abs/hep-th/9901153)
 
-Compared: action, κ-symmetry and solutions of tensionless superbranes.
-
 | file | content |
 | --- | --- |
 | [arXiv_hep-th_9901153_superbranes_action.pdf](arXiv_hep-th_9901153_superbranes_action.pdf) | the report; also as [Markdown](arXiv_hep-th_9901153_superbranes_action.md) and [LaTeX](arXiv_hep-th_9901153_superbranes_action.tex), built from [the source](arXiv_hep-th_9901153_superbranes_action.src) |

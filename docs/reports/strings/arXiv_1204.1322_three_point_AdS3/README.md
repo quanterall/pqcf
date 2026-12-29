@@ -2,8 +2,6 @@
 
 P. Bozhilov, P. Furlan, V. B. Petkova, M. Stanishkov. On the semiclassical 3-point function in AdS₃ (2012). [arXiv:1204.1322](https://arxiv.org/abs/1204.1322)
 
-Compared: 3-point function in Euclidean AdS₃ from the KZ equation.
-
 | file | content |
 | --- | --- |
 | [arXiv_1204.1322_three_point_AdS3.pdf](arXiv_1204.1322_three_point_AdS3.pdf) | the report; also as [Markdown](arXiv_1204.1322_three_point_AdS3.md) and [LaTeX](arXiv_1204.1322_three_point_AdS3.tex), built from [the source](arXiv_1204.1322_three_point_AdS3.src) |
