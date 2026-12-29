@@ -55,6 +55,7 @@ the input and what is printed; all these commands were run in a new clone. All r
 | [0812.4207](sanc/arXiv_0812.4207_sanc_modules.pdf) | SANC's modules: W production at 14 TeV | the unprinted setup is that of the TeV4LHC workshop; the corrections agree with the curves within the errors with the DIS scheme for the quarks' photons |
 | [hep-ph/0212209](sanc/arXiv_hep-ph_0212209_decay_photons.pdf) | photons in Z, Higgs and W decays, SANC with KORALZ and PHOTOS | all twelve curves confirmed; for the Higgs boson PHOTOS is exact for massless fermions; for W decays PHOTOS gave a factor of about 1.024 more photons, unexplained |
 | [hep-ph/0303260](sanc/arXiv_hep-ph_0303260_photos_w_decay.pdf) | the correction of PHOTOS for W decays | the amplitude, its parts and the correction weight are confirmed; the curves with PHOTOS agree up to the same factor of about 1.024 |
+| [2212.05292](sanc/arXiv_2212.05292_sanc_polarized.pdf) | Z production by polarized protons at 500 GeV, SANC (also 2211.03561) | lowest orders and asymmetries agree, the corrections within about 0.04 points; the figures belong to the scheme Gμ, not α(0), have the opposite sign of A_L and exchanged names of the leptons |
 
 ## String theory
 

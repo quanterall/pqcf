@@ -768,6 +768,34 @@
     "note": "Preprint. Calculated with PQCF; the text was written by an AI system from the calculations and is not yet reviewed by a specialist"
   },
   {
+    "id": "arXiv_2212.05292_sanc_polarized",
+    "title": "Electroweak corrections to Z production by polarized protons: SANC's asymmetries recalculated",
+    "authors": "Quanterall",
+    "date": "2026-12-29",
+    "kind": "Reproduction",
+    "source": {
+      "cite": "A. Arbuzov, S. Bondarenko, Y. Dydyshka and others. Electroweak Effects in Neutral Current Drell-Yan Processes within SANC System. (2022).",
+      "url": "https://arxiv.org/abs/2212.05292"
+    },
+    "file": "sanc/arXiv_2212.05292_sanc_polarized.pdf",
+    "pages": 8,
+    "abstract": "The SANC group calculated one-loop electroweak corrections to p p → l⁻l⁺ with longitudinally polarized protons at 500 GeV. We recalculate all curves of the asymmetries A_L and A_LL and of the cross sections for each helicity with PQCF, an open library in Erlang and Rust. The cross sections at the lowest order agree within about 0.1 per cent, the relative corrections within 0.04 percentage points on average. The figures belong to the Gμ scheme, not to α(0) as stated, their A_L has the opposite sign to its printed definition, and the names of the two leptons are exchanged. We also show that the absorption of photons into polarized densities needs a term for quarks whose helicity is flipped. It is too small to be seen in the figures.",
+    "keywords": [
+      "SANC",
+      "ReneSANCe",
+      "polarized protons",
+      "Drell-Yan",
+      "Z boson",
+      "RHIC",
+      "spin asymmetry",
+      "electroweak corrections",
+      "PQCF",
+      "Lean 4",
+      "reproduction"
+    ],
+    "note": "Preprint. Calculated with PQCF; the text was written by an AI system from the calculations and is not yet reviewed by a specialist"
+  },
+  {
     "id": "arXiv_2312.14766_small_angle_Bhabha",
     "title": "Small-angle Bhabha scattering for luminosity monitors recalculated: the first-order results of arXiv:2312.14766",
     "authors": "Quanterall",
