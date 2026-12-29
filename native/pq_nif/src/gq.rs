@@ -28,7 +28,11 @@ pub struct Par {
     pub norm: f64,
     /// empty for the W; for up and down quarks: product of charges and the Z's couplings, as ncpair
     pub neutral: Vec<[f64; 5]>,
-    /// x f(x) over ln x with slopes: quarks and the photon as the last one; what the collinear splittings add, in the same order
+    /// logarithms of the densities' scales; with more than one the scale is the pair's mass
+    pub scales: Vec<f64>,
+    /// for the second beam: which density stands for a flavour (an antiproton exchanges quarks and antiquarks)
+    pub other: Vec<usize>,
+    /// x f(x) over ln x with slopes, one scale after the other: quarks and the photon as the last one; what the collinear splittings add, in the same order
     pub lx: Vec<f64>,
     pub pdf: Vec<Vec<(f64, f64)>>,
     pub change: Vec<Vec<(f64, f64)>>,
@@ -38,17 +42,30 @@ pub struct Par {
     pub quarks: Vec<(usize, f64, usize, bool)>,
 }
 
-/// lowest order; photon and quark; lowest order with changed quarks; pairs from two photons with a changed one. Each: total and histograms, in pb
-pub type Out = [Vec<f64>; 4];
+/// lowest order; photon and quark; lowest order with changed quarks; pairs from two photons with a changed one, and with none. Each: total and histograms, in pb
+pub type Out = [Vec<f64>; 5];
 
 /// pq_dy_w's interpolation, constant below the first node and zero at the last
-fn densities(p: &Par, t: &[Vec<(f64, f64)>], x: f64) -> Vec<f64> {
-    let k = &p.lx;
+fn densities(p: &Par, t: &[Vec<(f64, f64)>], x: f64, mass2: f64) -> Vec<f64> {
+    let (k, m, ns) = (&p.lx, p.other.len(), p.scales.len());
     let x = x.ln().max(k[0]);
     if x >= k[k.len() - 1] {
-        return vec![0.0; t.len()];
+        return vec![0.0; m];
     }
-    t.iter().map(|v| crate::wpp::hermite(k, v, x)).collect()
+    let at = |j: usize, i: usize| crate::wpp::hermite(k, &t[j * m + i], x);
+    if ns == 1 {
+        return (0..m).map(|i| at(0, i)).collect();
+    }
+    let l = (0.5 * mass2.ln()).clamp(p.scales[0], p.scales[ns - 1]);
+    let j = p.scales.partition_point(|s| *s <= l).clamp(1, ns - 1) - 1;
+    let f = (l - p.scales[j]) / (p.scales[j + 1] - p.scales[j]);
+    (0..m).map(|i| (1.0 - f) * at(j, i) + f * at(j + 1, i)).collect()
+}
+
+/// the second beam
+fn beam2(p: &Par, t: &[Vec<(f64, f64)>], x: f64, mass2: f64) -> Vec<f64> {
+    let d = densities(p, t, x, mass2);
+    p.other.iter().map(|i| d[*i]).collect()
 }
 
 fn neutral(p: &Par, class: usize) -> ncpair::Par {
@@ -123,7 +140,7 @@ fn lowest(p: &Par, s: f64, ws: f64, u: &[f64; 6], o: &mut Out) {
     let y = ym * (2.0 * u[2] - 1.0);
     let (x1, x2) = (tau.sqrt() * y.exp(), tau.sqrt() * (-y).exp());
     let w = ws / s * 2.0 * ym;
-    let ([a, b], [da, db]) = ([densities(p, &p.pdf, x1), densities(p, &p.pdf, x2)], [densities(p, &p.change, x1), densities(p, &p.change, x2)]);
+    let ([a, b], [da, db]) = ([densities(p, &p.pdf, x1, s), beam2(p, &p.pdf, x2, s)], [densities(p, &p.change, x1, s), beam2(p, &p.change, x2, s)]);
     let cm = (1.0 - 4.0 * p.pt[0].max(p.pt[1]).powi(2) / s).max(0.0).sqrt();
     if cm == 0.0 {
         return;
@@ -150,13 +167,14 @@ fn lowest(p: &Par, s: f64, ws: f64, u: &[f64; 6], o: &mut Out) {
         put(p, &mut o[2], &l, &n, y, &[r * (a[i] * db[j] + da[i] * b[j]), r * (a[j] * db[i] + da[j] * b[i])]);
     }
     if !p.neutral.is_empty() && cm < 1.0 {
-        let g = p.pdf.len() - 1;
+        let g = p.other.len() - 1;
         let t = cm.atanh();
         let c = (t * (2.0 * u[3] - 1.0)).tanh();
         let (l, n) = pair(c);
         // d sigma / d cos = 2 pi alpha^2 / s (1 + c^2) / (1 - c^2); norm is pi alpha^2 / 9
         let r = p.alpha_two_photons() * 2.0 * PI / s * (1.0 + c * c) * 2.0 * t * w;
         put(p, &mut o[3], &l, &n, y, &[r * a[g] * db[g], r * da[g] * b[g]]);
+        put(p, &mut o[4], &l, &n, y, &[r * a[g] * b[g] / 2.0; 2]);
     }
 }
 
@@ -181,7 +199,7 @@ fn event(p: &Par, s1: f64, ws: f64, u: &[f64; 6], (along, high): (bool, bool), o
     let tau = s / (p.energy * p.energy);
     let ym = -tau.ln() / 2.0;
     let y = ym * (2.0 * u[2] - 1.0);
-    let (a, b) = (densities(p, &p.pdf, tau.sqrt() * y.exp()), densities(p, &p.pdf, tau.sqrt() * (-y).exp()));
+    let (a, b) = (densities(p, &p.pdf, tau.sqrt() * y.exp(), s1), beam2(p, &p.pdf, tau.sqrt() * (-y).exp(), s1));
     let m2 = p.mq * p.mq;
     let e = (s - m2) / (2.0 * rs);
     let (pa, k) = ([(s + m2) / (2.0 * rs), 0.0, 0.0, e], [e, 0.0, 0.0, -e]);
@@ -208,7 +226,7 @@ fn event(p: &Par, s1: f64, ws: f64, u: &[f64; 6], (along, high): (bool, bool), o
         return;
     }
     let back: V4 = std::array::from_fn(|i| -k[i]);
-    let g = p.pdf.len() - 1;
+    let g = p.other.len() - 1;
     let fm = |leg, p: V4, m| Fermion { leg, p, m };
     let mut done: [Option<f64>; 4] = [None; 4];
     let mut sum = [0.0; 2];
@@ -243,7 +261,7 @@ mod tests {
             let lx: Vec<f64> = (0..41).map(|i| -11.0 + 11.0 * i as f64 / 40.0).collect();
             let flat = |c: f64| -> Vec<(f64, f64)> { lx.iter().map(|x| (c * (1.0 - x.exp()), -c * x.exp())).collect() };
             let p = Par { mq, ml: 0.1, mv: 80.4, gv: 2.1, energy: 2000.0, mass: 20.0, pt: [20.0, 20.0], eta: [1.0e3, 1.0e3], hist: [[0.0, 1.0]; 4], bins: [1; 4], alpha: 1.0 / 137.0, norm: 1.0,
-                neutral: vec![], pdf: vec![flat(1.0), flat(1.0)], change: vec![flat(0.0), flat(0.0)], lx, pairs: vec![], quarks: vec![(0, 1.0, 0, false)] };
+                neutral: vec![], pdf: vec![flat(1.0), flat(1.0)], change: vec![flat(0.0), flat(0.0)], lx, pairs: vec![], quarks: vec![(0, 1.0, 0, false)], scales: vec![0.0], other: vec![0, 1] };
             sum(&p, &mut [0.1, 0.2, 0.3, 0.4, 0.5, 0.6], 160000)[1][0]
         };
         let [a, b, c] = std::thread::scope(|t| [0.4, 0.025, 0.0015625].map(|m| t.spawn(move || run(m))).map(|h| h.join().unwrap()));

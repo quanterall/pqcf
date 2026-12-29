@@ -473,7 +473,7 @@ fsr_sum(_Par, _Couplings, _Luminosities, _Bins, _Lattice, _N) -> erlang:nif_erro
 w_production_sum(_Par, _Mix, _Densities, _Weak, _Hard, _Bins, _Lattice, _N) -> erlang:nif_error(nif_not_loaded).
 
 %% N points of the loop of pq_dy_gq: totals and histograms of the lowest order, photon and quark, and the two collinear parts
--spec gamma_quark_sum([float()], [[float()]], {[float()], [[{float(), float()}]], [[{float(), float()}]]}, [{non_neg_integer(), non_neg_integer(), float(), 0 | 1}],
+-spec gamma_quark_sum([float()], [[float()]], {[float()], [[{float(), float()}]], [[{float(), float()}]], [float()], [non_neg_integer()]}, [{non_neg_integer(), non_neg_integer(), float(), 0 | 1}],
                       [{non_neg_integer(), float(), 0 | 1, boolean()}], [pos_integer()], [float()], pos_integer()) -> {ok, {[[float()]], [float()]}} | {error, term()}.
 gamma_quark_sum(_Par, _Neutral, _Densities, _Pairs, _Quarks, _Bins, _Lattice, _N) -> erlang:nif_error(nif_not_loaded).
 

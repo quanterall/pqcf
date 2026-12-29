@@ -16,14 +16,18 @@ load(File) -> load(File, average).
 
 -spec load(file:name_all(), average | parabola) -> set().
 load(File, Slopes) ->
-    {ok, Text} = file:read_file(File), [_Head | Blocks] = re:split(Text, "(?m)^\\s*---\\s*$", [{return, binary}]),
+    % CT14qed_inc_proton has numbers without a space between them in its lines for x = 1
+    {ok, Raw} = file:read_file(File), Text = re:replace(Raw, "([eE][+-]\\d\\d)(\\d\\.)", "\\1 \\2", [global, {return, binary}]), [_Head | Blocks] = re:split(Text, "(?m)^\\s*---\\s*$", [{return, binary}]),
     case [grid(B) || B <- Blocks, string:trim(B) =/= <<>>] of [] -> error({?MODULE, {no_grid, File}}); G -> [{Xs, Qs, F#{slopes => Slopes}} || {Xs, Qs, F} <- G] end.
 
 grid(B) ->
-    [Xs, Qs, Fs | Rows] = [string:lexemes(L, " \t\r") || L <- string:split(string:trim(B), "\n", all)], F = [binary_to_integer(X) || X <- Fs],
+    [Xs0, Qs, Fs | Rows0] = [string:lexemes(L, " \t\r") || L <- string:split(string:trim(B), "\n", all)], {Xs, Rows} = once(Xs0, Rows0, length(Qs)), F = [binary_to_integer(X) || X <- Fs],
     Lx = [math:log(num(X)) || X <- Xs], Lq = [2 * math:log(num(Q)) || Q <- Qs], V = [list_to_tuple([num(X) || X <- R]) || R <- Rows],
     length(V) =:= length(Lx) * length(Lq) orelse error({?MODULE, {bad_grid, length(V)}}), T = list_to_tuple(V),
     {list_to_tuple(Lx), list_to_tuple(Lq), maps:from_list([{Id, list_to_tuple([element(J, R) || R <- tuple_to_list(T)])} || {J, Id} <- lists:enumerate(F)])}.
+%% CT14qed_inc_proton has its first x twice, with the same values
+once([X, X | Xs], Rows, N) -> {Same, Rest} = lists:split(N, Rows), {Same, _} = lists:split(N, Rest), once([X | Xs], Rest, N);
+once(Xs, Rows, _) -> {Xs, Rows}.
 num(X) -> try binary_to_float(X) catch error:badarg -> case binary:split(X, [<<"e">>, <<"E">>]) of [M, E] -> binary_to_float(<<M/binary, ".0e", E/binary>>); [M] -> float(binary_to_integer(M)) end end.
 
 %% x f(x, Q); flavour: 1..5 = d u s c b, negative: antiquarks, 21: gluon
