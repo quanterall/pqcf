@@ -1,6 +1,7 @@
 title: Gluon corrections to decays and to the Drell-Yan process recalculated: the numbers and formulas of hep-ph/0610268
 date: 2026-12-28
 source: hep-ph/0610268
+compared: gluon corrections: W, Z, H and t decays, Drell-Yan
 keywords: QCD corrections, W boson decay, Z boson decay, Higgs boson decay, top quark decay, Drell-Yan process, SANC, PQCF, Lean 4, reproduction
 abstract: The paper [@hep-ph/0610268] describes the first QCD calculations with the SANC system. We recalculate its numbers with our own program. The corrections to the decays of W and Z bosons into quarks agree, with the masses of the quarks. The lowest-order widths of the top quark and the W boson agree to all printed digits after the input was inferred from them. The correction to the decay of a top quark into a bottom quark and an on-shell W boson does not agree: the paper has -7.32 per cent, we find -8.46 per cent. The paper's own formula gives -7.32 per cent, and we show which term is missing in it for a light bottom quark. The paper's correction to the complete decay with leptons, -8.48 per cent, is close to ours. The printed formulas for virtual and soft gluons in the Drell-Yan process lack a term with the square of pi, which is 22 per cent of the lowest order. We cannot tell whether the figures of the paper are affected.
 

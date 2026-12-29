@@ -2,6 +2,8 @@
 
 C. Ahn, P. Bozhilov. A HHL 3-point correlation function in the η-deformed AdS₅ × S⁵ (2014). [arXiv:1412.6668](https://arxiv.org/abs/1412.6668)
 
+Compared: the dilaton, η-deformed.
+
 | file | content |
 | --- | --- |
 | [arXiv_1412.6668_eta_dilaton.pdf](arXiv_1412.6668_eta_dilaton.pdf) | the report; also as [Markdown](arXiv_1412.6668_eta_dilaton.md) and [LaTeX](arXiv_1412.6668_eta_dilaton.tex), built from [the source](arXiv_1412.6668_eta_dilaton.src) |

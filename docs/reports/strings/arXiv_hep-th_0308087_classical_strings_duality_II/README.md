@@ -2,6 +2,8 @@
 
 D. Aleksandrova, P. Bozhilov. On the Classical String Solutions and String/Field Theory Duality II. Int.J.Mod.Phys. A19 (2004) 4475-4502. [arXiv:hep-th/0308087](https://arxiv.org/abs/hep-th/0308087)
 
+Compared: exact string solutions as functions of σ, strings in an AdS black hole.
+
 | file | content |
 | --- | --- |
 | [arXiv_hep-th_0308087_classical_strings_duality_II.pdf](arXiv_hep-th_0308087_classical_strings_duality_II.pdf) | the report; also as [Markdown](arXiv_hep-th_0308087_classical_strings_duality_II.md) and [LaTeX](arXiv_hep-th_0308087_classical_strings_duality_II.tex), built from [the source](arXiv_hep-th_0308087_classical_strings_duality_II.src) |

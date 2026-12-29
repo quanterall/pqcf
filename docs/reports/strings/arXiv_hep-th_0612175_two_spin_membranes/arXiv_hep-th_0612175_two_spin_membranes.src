@@ -1,6 +1,7 @@
 title: Two-spin magnon-like relations from M-theory, recalculated and checked with Lean 4: the formulas of arXiv:hep-th/0612175
 date: 2026-12-27
 source: hep-th/0612175
+compared: membranes with two-spin magnon-like relations
 keywords: AdS/CFT, membranes, M-theory, strings, PQCF, Rust, Lean 4, reproduction, giant magnons
 abstract: We recalculate the membrane configurations of Bozhilov [@hep-th/0612175] whose energy and two angular momenta satisfy relations like those of giant magnons. The reference values are computed in PQCF at more than 390 bits, from the membrane action and from integrals over the worldvolume. All 19 formulas compared agree with the paper: the equation of motion, both solutions, the charges, the three energy-charge relations and the four examples in S⁷. The energy-charge relation is also proved in Lean 4 for all parameters.
 

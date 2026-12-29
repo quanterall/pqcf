@@ -2,6 +2,8 @@
 
 C. Ahn, P. Bozhilov. Three-point Correlation functions of Giant magnons with finite size. Phys. Lett. B702, 286 (2011). [arXiv:1105.3084](https://arxiv.org/abs/1105.3084)
 
+Compared: finite-size giant magnons and the dilaton, AdS₅ × S⁵.
+
 | file | content |
 | --- | --- |
 | [arXiv_1105.3084_magnon_dilaton.pdf](arXiv_1105.3084_magnon_dilaton.pdf) | the report; also as [Markdown](arXiv_1105.3084_magnon_dilaton.md) and [LaTeX](arXiv_1105.3084_magnon_dilaton.tex), built from [the source](arXiv_1105.3084_magnon_dilaton.src) |

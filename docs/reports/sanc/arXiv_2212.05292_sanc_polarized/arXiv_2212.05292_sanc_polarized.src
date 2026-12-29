@@ -1,6 +1,7 @@
 title: Electroweak corrections to Z production by polarized protons: SANC's asymmetries recalculated
 date: 2026-12-29
 source: 2212.05292
+compared: Z production by polarized protons at 500 GeV, SANC (also 2211.03561)
 keywords: SANC, ReneSANCe, polarized protons, Drell-Yan, Z boson, RHIC, spin asymmetry, electroweak corrections, PQCF, Lean 4, reproduction
 abstract: The SANC group calculated one-loop electroweak corrections to p p → l⁻l⁺ with longitudinally polarized protons at 500 GeV. We recalculate all curves of the asymmetries A_L and A_LL and of the cross sections for each helicity with PQCF, an open library in Erlang and Rust. The cross sections at the lowest order agree within about 0.1 per cent, the relative corrections within 0.04 percentage points on average. The figures belong to the Gμ scheme, not to α(0) as stated, their A_L has the opposite sign to its printed definition, and the names of the two leptons are exchanged. We also show that the absorption of photons into polarized densities needs a term for quarks whose helicity is flipped. It is too small to be seen in the figures.
 

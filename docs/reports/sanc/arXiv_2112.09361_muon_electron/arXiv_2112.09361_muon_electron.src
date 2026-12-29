@@ -1,6 +1,7 @@
 title: Polarised muon-electron scattering recalculated: hard photons, lowest order and vacuum polarisation of arXiv:2112.09361
 date: 2026-12-27
 source: 2112.09361
+compared: μ⁻e⁻, μ⁺e⁻
 keywords: electroweak corrections, polarised beams, muon-electron scattering, muon-electron collider, SANC, PQCF, reproduction, vacuum polarisation
 abstract: We recalculate three parts of the electroweak corrections to polarised μ⁻e⁻ and μ⁺e⁻ scattering at 250 GeV published by the SANC group [@2112.09361]: the cross sections with a hard photon, the lowest order in two electroweak schemes, and the correction by vacuum polarisation. The hard-photon cross sections agree with the published ones of SANC, WHIZARD and CalcHEP within 1.6 combined errors for all polarisations. The 20 lowest-order values agree within 2.5 units of the last printed digit, and the ten vacuum-polarisation corrections in the α(0) scheme within 0.002 %. The other corrections, for which PQCF has no virtual amplitudes of this process yet, are not recalculated.
 

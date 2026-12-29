@@ -1,6 +1,7 @@
 title: The generator ReneSANCe recalculated: polarised e⁺e⁻ → ZH and Bhabha scattering of arXiv:2001.10755
 date: 2026-12-27
 source: 2001.10755
+compared: e⁺e⁻ → e⁺e⁻, ZH, polarised
 keywords: electroweak corrections, polarised beams, electron-positron collider, Monte Carlo generator, SANC, ReneSANCe, PQCF, reproduction, Higgs boson, Bhabha scattering
 abstract: We recalculate the reference cross sections of the Monte Carlo generator ReneSANCe [@2001.10755] for fully polarised beams at 250, 500 and 1000 GeV. For e⁺e⁻ → ZH every published value is compared: the lowest order, the hard photons, the sum of lowest order, virtual and soft corrections, and the complete one-loop cross section. All agree within the printed errors, one unit or two of the last digit, for both choices of the photon energy that separates soft and hard. This includes 1 TeV, where an earlier paper of the group differs from PQCF by 0.15 to 0.18 %; the present values settle that question. For Bhabha scattering the lowest-order and hard-photon cross sections agree, the 24 hard-photon values within 1.5 combined errors. One lowest-order value, 55.253 pb, is a misprint of 55.263 pb.
 

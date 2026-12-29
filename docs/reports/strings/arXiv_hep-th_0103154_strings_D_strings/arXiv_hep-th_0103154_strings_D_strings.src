@@ -1,6 +1,7 @@
 title: Exact string and D-string solutions in nontrivial backgrounds, recalculated and checked with Lean 4: the formulas of hep-th/0103154
 date: 2026-12-27
 source: hep-th/0103154
+compared: strings and D-strings in backgrounds with Killing vectors
 keywords: string theory, D-strings, curved backgrounds, Kalb-Ramond field, exact solutions, null strings, PQCF, Rust, Lean 4, reproduction
 abstract: We recalculate the exact solutions for strings and D-strings in backgrounds with Killing vectors and a B field, with their examples, published by Bozhilov [@hep-th/0103154]. The reference values are computed in PQCF from the gauge-fixed Lagrangians, in a background without further symmetry, and from the metrics of the examples. Of 134 comparisons, 118 agree with the paper, among them the general solutions with and without B field and for the D-string. Eleven others have corrected forms that agree. They concern a constraint, a term for two isometries, and details of the examples: signs, a power, and the B field of a fundamental string, which as printed does not solve the field equations. Coordinates that the examples keep fixed must solve their own equations of motion: angles must be π/2, and a D-string in AdS₅ cannot stay at a fixed radius while it moves in θ. The central steps are also proved in Lean 4.
 

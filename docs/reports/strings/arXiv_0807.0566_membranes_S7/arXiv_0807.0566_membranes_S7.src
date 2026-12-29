@@ -1,6 +1,7 @@
 title: Finite-size effects of membranes on AdS₄ × S⁷, recalculated and checked with Lean 4: the formulas of arXiv:0807.0566
 date: 2026-12-27
 source: 0807.0566
+compared: finite-size membranes on AdS₄ × S⁷
 keywords: AdS/CFT, giant magnons, strings, finite-size corrections, PQCF, Rust, Lean 4, reproduction, single spikes, complex sine-Gordon, membranes
 abstract: We recalculate the finite-size membranes on R × S⁷ published by Ahn and Bozhilov [@0807.0566], which behave like giant magnons and single spikes. The reference values are computed in PQCF at more than 390 bits from integrals and from the exact solution at small ε. The dispersion relations with their leading finite-size corrections agree with the paper, and so do the map to the complex sine-Gordon system and all results for the spike. For the magnon, the four coefficients v₁, v₂, u₁ and u₂ of the expansion of the parameters are wrong; we give the correct ones. They do not change the dispersion relation. The phases have a factor 2 too much, and two signs are wrong.
 

@@ -2,6 +2,8 @@
 
 A. Karch, E. Katz, D. T. Son, M. A. Stephanov. Linear confinement and AdS/QCD (2006). [arXiv:hep-ph/0602229](https://arxiv.org/abs/hep-ph/0602229)
 
+Compared: the soft wall: mesons with linear trajectories.
+
 | file | content |
 | --- | --- |
 | [arXiv_hep-ph_0602229_soft_wall.pdf](arXiv_hep-ph_0602229_soft_wall.pdf) | the report; also as [Markdown](arXiv_hep-ph_0602229_soft_wall.md) and [LaTeX](arXiv_hep-ph_0602229_soft_wall.tex), built from [the source](arXiv_hep-ph_0602229_soft_wall.src) |

@@ -2,6 +2,8 @@
 
 J. Erlich, E. Katz, D. T. Son, M. A. Stephanov. QCD and a holographic model of hadrons (2005). [arXiv:hep-ph/0501128](https://arxiv.org/abs/hep-ph/0501128)
 
+Compared: the hard wall: seven observables of the lightest mesons.
+
 | file | content |
 | --- | --- |
 | [arXiv_hep-ph_0501128_hard_wall.pdf](arXiv_hep-ph_0501128_hard_wall.pdf) | the report; also as [Markdown](arXiv_hep-ph_0501128_hard_wall.md) and [LaTeX](arXiv_hep-ph_0501128_hard_wall.tex), built from [the source](arXiv_hep-ph_0501128_hard_wall.src) |

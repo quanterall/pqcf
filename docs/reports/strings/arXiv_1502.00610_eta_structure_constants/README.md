@@ -2,6 +2,8 @@
 
 P. Bozhilov. Some three-point correlation functions in the η-deformed AdS₅ × S⁵. Int. J. Mod. Phys. A30, 1550224 (2016). [arXiv:1502.00610](https://arxiv.org/abs/1502.00610)
 
+Compared: dilatons, primary scalars and string levels, η-deformed.
+
 | file | content |
 | --- | --- |
 | [arXiv_1502.00610_eta_structure_constants.pdf](arXiv_1502.00610_eta_structure_constants.pdf) | the report; also as [Markdown](arXiv_1502.00610_eta_structure_constants.md) and [LaTeX](arXiv_1502.00610_eta_structure_constants.tex), built from [the source](arXiv_1502.00610_eta_structure_constants.src) |

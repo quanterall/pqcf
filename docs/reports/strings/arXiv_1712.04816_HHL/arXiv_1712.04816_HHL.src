@@ -1,6 +1,7 @@
 title: Semiclassical structure constants for AdS₄ × CP³ recalculated and checked with Lean 4: the formulas of arXiv:1712.04816
 date: 2026-12-27
 source: 1712.04816
+compared: structure constants of giant magnons in AdS₄ × CP³
 keywords: AdS/CFT, ABJM, giant magnons, three-point functions, finite-size corrections, Appell functions, PQCF, Lean 4, reproduction
 abstract: We recalculate the structure constants of two heavy giant magnons and one light operator in AdS₄ × CP³ published by Ahn and Bozhilov [@1712.04816]. Every closed form is compared with its defining worldsheet integral, computed with PQCF to about 40 digits. The main results for the dilaton with momentum, eqs. (3.7), (3.18), (3.24) and (3.25), and for singlet operators on RP³, eq. (5.4), are confirmed. Other formulas are not right as printed: a factor √π in (3.16), a factor 4 in (4.3), a Gamma function in (4.4), (4.6) and (4.7), a power of 4 in (5.3), three coefficients in the appendix, and the leading finite-size corrections in (3.21), (4.5), (5.5), (5.6) and (5.7). We give a corrected form for each, and all of them agree with the integrals. Lean 4 certifies the algebra of the backgrounds, the four reductions of the Appell functions as theorems about integrals, and the corrected finite-size coefficients except (3.21), as algebra from the standard expansions of the elliptic integrals.
 

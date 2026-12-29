@@ -2,6 +2,8 @@
 
 P. Bozhilov. Exact String Solutions in Nontrivial Backgrounds. Phys.Rev. D65 (2002) 026004. [arXiv:hep-th/0103154](https://arxiv.org/abs/hep-th/0103154)
 
+Compared: strings and D-strings in backgrounds with Killing vectors.
+
 | file | content |
 | --- | --- |
 | [arXiv_hep-th_0103154_strings_D_strings.pdf](arXiv_hep-th_0103154_strings_D_strings.pdf) | the report; also as [Markdown](arXiv_hep-th_0103154_strings_D_strings.md) and [LaTeX](arXiv_hep-th_0103154_strings_D_strings.tex), built from [the source](arXiv_hep-th_0103154_strings_D_strings.src) |

@@ -1,6 +1,7 @@
 title: Null branes in curved backgrounds, recalculated and checked with Lean 4: the formulas of hep-th/9904208
 date: 2026-12-28
 source: hep-th/9904208
+compared: null branes in curved backgrounds, with five examples
 keywords: null branes, tensionless strings, constraint algebra, BRST charge, Kerr metric, Taub-NUT metric, exact solutions, PQCF, Rust, Lean 4, reproduction
 abstract: We recalculate the classical theory of null branes in curved backgrounds, and the exact solutions for a null membrane in five spacetimes, published by Bozhilov [@hep-th/9904208]. The reference values are computed in PQCF from the Lagrangian and the metrics. Of 95 formulas compared, 84 agree with the paper, among them the constraint algebra, the BRST charge and all first integrals. Ten others have corrected forms that agree: the integrals for two coordinates have the wrong sign relative to τ, except for Taub-NUT spacetime. We also find that the solutions with constant θ hold only for special angles, and list them. The central steps are also proved in Lean 4.
 

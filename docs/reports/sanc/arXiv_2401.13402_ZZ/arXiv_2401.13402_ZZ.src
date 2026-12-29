@@ -1,6 +1,7 @@
 title: Polarised e⁺e⁻ → ZZ recalculated: lowest order, hard photons, QED and weak corrections of arXiv:2401.13402
 date: 2026-12-27
 source: 2401.13402
+compared: e⁺e⁻ → ZZ
 keywords: electroweak corrections, polarised beams, electron-positron collider, SANC, PQCF, reproduction, Z pairs
 abstract: We recalculate the cross sections of e⁺e⁻ → ZZ with polarised beams published by the SANC group [@2401.13402], with all parts of the one-loop correction derived anew in PQCF. The 21 weak corrections agree to 0.013 % of the lowest-order cross section or better, for energies of 250, 500 and 1000 GeV and seven combinations of polarisations, and all 21 QED corrections agree within the errors. Twenty of the 21 lowest-order values agree within 2.5 units of the last printed digit; the last, 0.94571 pb at 1 TeV, is a misprint of the decimal point for 0.094571 pb.
 

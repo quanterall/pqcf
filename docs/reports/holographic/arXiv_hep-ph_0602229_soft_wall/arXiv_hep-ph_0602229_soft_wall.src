@@ -1,6 +1,7 @@
 title: Linear confinement and AdS/QCD recalculated: the soft wall of arXiv:hep-ph/0602229
 date: 2026-12-30
 source: hep-ph/0602229
+compared: the soft wall: mesons with linear trajectories
 keywords: holographic QCD, AdS/QCD, soft wall, linear confinement, rho mesons, Regge trajectories, PQCF, Lean 4, reproduction
 abstract: The paper arXiv:hep-ph/0602229 introduces the soft wall, a holographic model in which the squared masses of mesons grow linearly with the radial number and the spin. We recalculate its results with PQCF, an open library in Erlang and Rust. The squared masses 4(n + S) are confirmed for five spins and four levels each, to 19 digits, by a numerical solution that does not use the closed form. The decay constants of the rho mesons agree to 15 digits. The mass term of a field of spin S and the potential are confirmed algebraically. One formula has to be corrected: the distance of neighbouring levels in the classical limit, equation (18), is 2π divided by the integral, not π. As printed it gives 2 for the paper's own model, where the distance is 4. No result of the paper depends on it.
 

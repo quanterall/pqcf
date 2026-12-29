@@ -1,6 +1,7 @@
 title: Hard gluon radiation in prompt-photon production recalculated: the cross sections of arXiv:2506.09700
 date: 2026-12-27
 source: 2506.09700
+compared: charm pair → gγg
 keywords: prompt photons, gluon bremsstrahlung, polarised quarks, helicity amplitudes, SANC, PQCF, reproduction
 abstract: We recalculate the cross sections for the annihilation of a charm quark and its antiquark into a photon and two gluons, published in [@2506.09700] for the SANC system. PQCF calculates the tree-level amplitudes with massive quarks numerically, for each helicity and each colour order. All 15 cross sections, for unpolarised quarks and four helicity combinations at 24, 91 and 500 GeV, agree with ReneSANCe, CalcHEP and WHIZARD within 1.4 units of the last printed digit. PQCF's values have statistical errors of about 0.02 %, against 0.1 to 1 % for the published ones. The photon and rapidity distributions, which the paper shows as figures, are not compared.
 

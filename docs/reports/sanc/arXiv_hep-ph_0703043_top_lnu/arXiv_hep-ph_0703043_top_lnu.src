@@ -1,6 +1,7 @@
 title: The decay of a top quark to b l ν with one-loop corrections recalculated: the tables of arXiv:hep-ph/0703043
 date: 2026-12-28
 source: hep-ph/0703043
+compared: t → b l ν
 keywords: top quark, semileptonic decay, electroweak corrections, cascade approximation, hard photons, W width, SANC, CompHEP, PQCF, Lean 4, reproduction
 abstract: The paper [@hep-ph/0703043] gives the one-loop electroweak corrections to the decay of a top quark to a b quark, a lepton and a neutrino, calculated with the SANC system. We recalculate its tables from Feynman diagrams and simulated photons. The lowest order and the corrections to the two single decays, t → W b and W → e ν, agree to all printed digits in both input schemes. The complete correction does not: the paper has 7.47 %, PQCF 7.00 %. A later SANC paper has 6.99 % for the same input. The difference is 2α/π, a constant that we had seen before when the width of the W boson replaces the mass of the photon. The table of hard photons fits a tau lepton, which the paper does not say. The paper explains the much lower numbers of CompHEP by a simplified treatment of the W boson. PQCF confirms this for photons above 1 GeV, but only in part for softer ones.
 

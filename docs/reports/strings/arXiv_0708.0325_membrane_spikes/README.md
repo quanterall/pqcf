@@ -2,6 +2,8 @@
 
 P. Bozhilov, R. C. Rashkov. On the multi-spin magnon and spike solutions from membranes. Nucl. Phys. B794, 429 (2008). [arXiv:0708.0325](https://arxiv.org/abs/0708.0325)
 
+Compared: membranes that behave like single spikes and giant magnons.
+
 | file | content |
 | --- | --- |
 | [arXiv_0708.0325_membrane_spikes.pdf](arXiv_0708.0325_membrane_spikes.pdf) | the report; also as [Markdown](arXiv_0708.0325_membrane_spikes.md) and [LaTeX](arXiv_0708.0325_membrane_spikes.tex), built from [the source](arXiv_0708.0325_membrane_spikes.src) |

@@ -1,6 +1,7 @@
 title: Tensionless superbranes in ten dimensions, recalculated and checked with Lean 4: the constraints and the BRST charge of hep-th/9806134
 date: 2026-12-28
 source: hep-th/9806134
+compared: constraints and BRST charge of tensionless superbranes
 keywords: string theory, null branes, supersymmetry, harmonic superspace, constraints, BRST charge, Grassmann algebra, PQCF, Rust, Lean 4, reproduction
 abstract: We recalculate the Hamiltonian formulation of tensionless superbranes with one supersymmetry in ten dimensions, published by Bozhilov [@hep-th/9806134]. All brackets are computed exactly in PQCF, with anticommuting fields, explicit σ-matrices and rational harmonic variables. Of 70 formulas compared, 61 agree with the paper as printed, and the other nine agree after a correction. The main one concerns a product of two σ-matrices, which is antisymmetrised in the paper. The full product is needed in one bracket, in the BRST charge and in two of its ghost parts. With this change, the charge squares to zero, and it is of first rank, as the paper states. Without it, it does not. Two further signs do not fit the paper’s own conventions. The central steps are also proved in Lean 4.
 

@@ -2,6 +2,8 @@
 
 C. Ahn, P. Bozhilov. Finite-Size Dyonic Giant Magnons in TsT-transformed AdS₅ × S⁵. JHEP 1007, 048 (2010). [arXiv:1005.2508](https://arxiv.org/abs/1005.2508)
 
+Compared: dispersion relation of dyonic giant magnons, TsT-transformed AdS₅ × S⁵.
+
 | file | content |
 | --- | --- |
 | [arXiv_1005.2508_magnon_twisted.pdf](arXiv_1005.2508_magnon_twisted.pdf) | the report; also as [Markdown](arXiv_1005.2508_magnon_twisted.md) and [LaTeX](arXiv_1005.2508_magnon_twisted.tex), built from [the source](arXiv_1005.2508_magnon_twisted.src) |

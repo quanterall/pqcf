@@ -1,6 +1,7 @@
 title: One-loop corrections to the charged-current Drell-Yan process recalculated: the tables of arXiv:hep-ph/0506110
 date: 2026-12-28
 source: hep-ph/0506110
+compared: charged-current Drell-Yan process, free quarks
 keywords: Drell-Yan process, W boson, electroweak corrections, factorization scheme, hard photons, SANC, PQCF, Lean 4, reproduction
 abstract: The paper [@hep-ph/0506110] gives the one-loop electroweak corrections to the production of a W boson from two quarks that decays to a lepton and a neutrino, calculated with the SANC system. We recalculate its three tables for free quarks from Feynman diagrams and simulated photons. At six of seven energies between 40 GeV and 2 TeV all corrections agree to the printed digits or within 0.1 %. At 80 GeV, next to the resonance, the paper has 2.48 % and PQCF 2.41 %; an independent paper has 2.42 %. The paper's formula for hard photons is confirmed to five digits, and so are its 40 bins of the lepton's energy and angle. The results in the α(0) scheme need masses of 66 MeV for the light quarks, not the 4.85 MeV of the input that the paper refers to. Three formulas in the arXiv version have misprints that do not affect the tables; an erratum in the journal was not available to us. The two tables for protons need parton distributions that we did not have, and are not compared.
 

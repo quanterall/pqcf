@@ -1,6 +1,7 @@
 title: Electroweak corrections to single top quark production recalculated: the tables of arXiv:1008.1859
 date: 2026-12-28
 source: 1008.1859
+compared: single-top production, electroweak corrections
 keywords: single top, top quark, electroweak corrections, top quark width, W reggeization, SANC, CompHEP, PQCF, reproduction
 abstract: We recalculate the one-loop electroweak corrections to single top quark production at the level of quarks, published in [@1008.1859] for the SANC system. PQCF agrees with the paper for all lowest orders, for the s channel up to 7 TeV, for the subtraction of quark masses, for hard photons, and for every effect of the top quark's width, including that of 0.86 % in the decay. It does not agree with the complete corrections of the two t-channel processes. The paper has 9 to 10 % at all energies; PQCF has 7.0 % at 200 GeV, 0.8 % at 1 TeV and −6.9 % at 7 TeV for b u → t d. Two checks support PQCF. Its box diagrams change with the energy as the theory of W exchange at high energy demands, and its corrections are negative at typical LHC energies, as in an independent calculation by another group. The paper itself reports only rough agreement with earlier work in this channel.
 

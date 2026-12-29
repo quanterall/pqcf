@@ -1,6 +1,7 @@
 title: Exact brane solutions in curved backgrounds, recalculated and checked with Lean 4: the formulas of hep-th/0108162
 date: 2026-12-28
 source: hep-th/0108162
+compared: null branes and strings in Kasner and Kerr metrics
 keywords: null branes, string theory, exact solutions, Kasner metric, Kerr metric, BRST charge, isometries, PQCF, Rust, Lean 4, reproduction
 abstract: We recalculate the exact solutions for null branes and strings in curved backgrounds that Bozhilov reviewed and extended in a talk [@hep-th/0108162]. The reference values are computed in PQCF from the Lagrangians, the metrics and numerical integrals. Of 74 formulas compared, 68 agree with the paper, among them the constraint algebra, the BRST charge, the solutions with isometries and the new solution for a string with tension in the Kerr metric. Five others have corrected forms that agree: the position of an index in the equation of motion, a factor in a constraint and the sign of a series for the Kasner metric. We also find that a fixed angle in the Kerr metric is possible only for special values. The central steps are also proved in Lean 4.
 

@@ -1,6 +1,7 @@
 title: Integrable systems from membranes on AdS₄ × S⁷, recalculated and checked with Lean 4: the formulas of arXiv:0711.1524
 date: 2026-12-27
 source: 0711.1524
+compared: Neumann-Rosochatius system and SU(2) spin chain from membranes
 keywords: AdS/CFT, membranes, M-theory, strings, PQCF, Rust, Lean 4, reproduction, spin chains, integrable systems
 abstract: We recalculate the reductions of membranes on AdS₄ × S⁷ to the Neumann-Rosochatius system and to the continuous SU(2) spin chain, as summarised by Bozhilov [@0711.1524]. The reference values are computed in PQCF from the membrane action, its constraints and its momenta. All 15 formulas compared agree with the paper. Among them is the general Lagrangian, in which an earlier paper lacked the terms with time derivatives. The energy-charge relation and the central steps of the spin chain limit are also proved in Lean 4.
 

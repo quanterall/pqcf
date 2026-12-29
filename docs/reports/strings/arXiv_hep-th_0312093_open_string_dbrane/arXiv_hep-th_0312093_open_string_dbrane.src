@@ -1,6 +1,7 @@
 title: The open string ending on a D-brane in external fields, recalculated and checked with Lean 4: the formulas of hep-th/0312093
 date: 2026-12-27
 source: hep-th/0312093
+compared: the same, with the Lagrangian of the extended constraints
 keywords: string theory, D-branes, open strings, 2-form field, constraints, Poisson brackets, effective background, PQCF, Rust, Lean 4, reproduction
 abstract: We recalculate the solutions for an open string on a D-brane in external fields, and the constraint algebra that contains the condition for them, published by Bozhilov [@hep-th/0312093]. The reference values are computed in PQCF from the Lagrangian of the string and by a Legendre transform, in a background without further symmetry. Of 131 formulas compared, 116 agree with the paper, among them the solutions, their example and all Poisson brackets. Fourteen others have corrected forms that agree. Most of them have one reason: the effective 2-form field that the new constraint produces is not antisymmetric, as the paper assumes. We give the Lagrangian and the equations of motion that hold in general. The printed ones are right for a constant 2-form, and to first order in the new multipliers. The central steps are also proved in Lean 4.
 

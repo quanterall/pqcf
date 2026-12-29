@@ -1,6 +1,7 @@
 title: W and Z production at the LHC and the Tevatron with electroweak and QCD corrections: ReneSANCe and MCSANC recalculated
 date: 2026-12-29
 source: 2207.04332
+compared: W and Z production at the LHC and the Tevatron, ReneSANCe and MCSANC
 keywords: Drell-Yan process, W boson, Z boson, electroweak corrections, QCD corrections, ReneSANCe, MCSANC, SANC, LHC, Tevatron, parton densities, PQCF, Lean 4, reproduction
 abstract: The paper [@2207.04332] presents the event generator ReneSANCe for collisions of protons and antiprotons and compares it with the integrator MCSANC. We recalculate its tables and most of its curves with a separate program. The lowest-order cross sections agree within about 0.01 %. The complete electroweak corrections for W and Z production, for electrons and muons, at two colliders and in two schemes agree within 0.03 percentage points in all cases. Twenty-two curves read from the figures agree within the statistical errors of the calculations, two of them only if the names of the two leptons in the paper's figures are exchanged. The QCD corrections agree within 0.2 percentage points. The scale of the parton densities, which the paper does not state, must be the mass of the lepton pair. One open point remains: the small part of W production that starts with a photon and a quark is 3 to 4 % different. One entry of the last table is a copying error.
 

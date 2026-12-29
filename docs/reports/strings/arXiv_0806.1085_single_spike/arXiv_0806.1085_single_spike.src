@@ -1,6 +1,7 @@
 title: Finite-size effects for the single spike, recalculated and checked with Lean 4: the formulas of arXiv:0806.1085
 date: 2026-12-27
 source: 0806.1085
+compared: finite-size single spikes and giant magnons on R × S³
 keywords: AdS/CFT, giant magnons, strings, finite-size corrections, PQCF, Rust, Lean 4, reproduction, single spikes, complex sine-Gordon
 abstract: We recalculate the finite-size giant magnons and single spikes on R × S² and R × S³ published by Ahn and Bozhilov [@0806.1085]. The reference values are computed in PQCF at more than 390 bits from integrals and from the exact solution at small ε. The main result, the leading finite-size correction to the relation between the energy and the angle of a single spike with one or two angular momenta, agrees with the paper. So do all charges, all expansion coefficients and the map to the complex sine-Gordon system. Corrections are needed for the phases of the finite-size solutions: a factor 2, the sign convention of the elliptic integral of the third kind, and a prefactor. One square is missing in the energy of the magnon.
 

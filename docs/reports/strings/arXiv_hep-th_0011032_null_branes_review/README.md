@@ -2,6 +2,8 @@
 
 P. Bozhilov. Null p-Branes (2000). [arXiv:hep-th/0011032](https://arxiv.org/abs/hep-th/0011032)
 
+Compared: the review of null p-branes.
+
 | file | content |
 | --- | --- |
 | [arXiv_hep-th_0011032_null_branes_review.pdf](arXiv_hep-th_0011032_null_branes_review.pdf) | the report; also as [Markdown](arXiv_hep-th_0011032_null_branes_review.md) and [LaTeX](arXiv_hep-th_0011032_null_branes_review.tex), built from [the source](arXiv_hep-th_0011032_null_branes_review.src) |

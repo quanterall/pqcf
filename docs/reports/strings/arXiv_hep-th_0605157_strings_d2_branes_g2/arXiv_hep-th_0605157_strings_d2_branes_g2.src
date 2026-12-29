@@ -1,6 +1,7 @@
 title: Rotating strings and D2-branes from a G₂ manifold, recalculated and checked with Lean 4: the formulas of hep-th/0605157
 date: 2026-12-27
 source: hep-th/0605157
+compared: rotating strings and D2-branes from a G₂ manifold
 keywords: M-theory, G2 holonomy, membranes, type IIA strings, D2-branes, Lauricella functions, PQCF, Rust, Lean 4, reproduction
 abstract: We recalculate the rotating strings and D2-branes in the type IIA reduction of M-theory on a G₂ manifold, published by Bozhilov [@hep-th/0605157]. The reference values are computed in PQCF from the ten-dimensional metric, the constraints and integrals over the radius. Of 128 comparisons, 101 agree with the paper, among them all leading energy-charge relations of the strings and those of the D2-branes wound on the angles. The limit of the energy of the first D2-brane has the factor 2/3 in place of 2√3. As a result, 2³/3⁵ must be 2³·3 in (5.8), (5.22) and their analogue. The angles that the paper keeps constant are not free: their own equations of motion allow only special values, mostly multiples of π/2. The central steps are also proved in Lean 4.
 

@@ -2,6 +2,8 @@
 
 P. Bozhilov. Integrable systems from membranes on AdS₄ × S⁷. Fortsch. Phys. 56, 373 (2008). [arXiv:0711.1524](https://arxiv.org/abs/0711.1524)
 
+Compared: Neumann-Rosochatius system and SU(2) spin chain from membranes.
+
 | file | content |
 | --- | --- |
 | [arXiv_0711.1524_integrable_membranes.pdf](arXiv_0711.1524_integrable_membranes.pdf) | the report; also as [Markdown](arXiv_0711.1524_integrable_membranes.md) and [LaTeX](arXiv_0711.1524_integrable_membranes.tex), built from [the source](arXiv_0711.1524_integrable_membranes.src) |

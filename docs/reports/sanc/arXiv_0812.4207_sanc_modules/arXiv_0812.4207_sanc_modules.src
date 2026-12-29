@@ -1,6 +1,7 @@
 title: Distributions of SANC's event generator for W production: setup found and curves reproduced
 date: 2026-12-29
 source: 0812.4207
+compared: SANC's modules: W production at 14 TeV
 keywords: SANC, WINHAC, HORACE, Drell-Yan, W boson, LHC, electroweak corrections, DIS scheme, PQCF, Lean 4, reproduction
 abstract: The paper of 2008 describes the standard modules of the SANC system. Its only results are figures. Four of them show W production at a proton collider with one-loop electroweak corrections, but the paper does not print the energy, the input or the cuts. We find the setup by calculation with PQCF, an open library in Erlang and Rust: it is that of the tuned comparison of the TeV4LHC workshop, for 14 TeV and in the scheme with α(0). With the photons of the quarks subtracted in the DIS scheme, the corrections as functions of the transverse mass and of the muon's transverse momentum agree with the curves within the statistical errors; below the peak the mean differences are 0.018 ± 0.015 and 0.026 ± 0.014 percentage points. We also compare with the numbers of three programs from the workshop, for two colliders and two leptons. Our corrections agree with those of HORACE within 0.005 percentage points in all four cases.
 

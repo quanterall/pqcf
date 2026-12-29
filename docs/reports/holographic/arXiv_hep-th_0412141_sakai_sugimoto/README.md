@@ -2,6 +2,8 @@
 
 T. Sakai, S. Sugimoto. Low energy hadron physics in holographic QCD (2005). [arXiv:hep-th/0412141](https://arxiv.org/abs/hep-th/0412141)
 
+Compared: the model of Sakai and Sugimoto.
+
 | file | content |
 | --- | --- |
 | [arXiv_hep-th_0412141_sakai_sugimoto.pdf](arXiv_hep-th_0412141_sakai_sugimoto.pdf) | the report; also as [Markdown](arXiv_hep-th_0412141_sakai_sugimoto.md) and [LaTeX](arXiv_hep-th_0412141_sakai_sugimoto.tex), built from [the source](arXiv_hep-th_0412141_sakai_sugimoto.src) |

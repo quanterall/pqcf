@@ -1,6 +1,7 @@
 title: Rotating membranes on a G₂ manifold, recalculated and checked with Lean 4: the formulas of hep-th/0511253
 date: 2026-12-27
 source: hep-th/0511253
+compared: rotating membranes on a G₂ manifold
 keywords: M-theory, G2 holonomy, membranes, type IIA strings, D2-branes, Lauricella functions, PQCF, Rust, Lean 4, reproduction
 abstract: We recalculate the exact rotating membranes on a manifold of G₂ holonomy and their energy-charge relations, published by Bozhilov [@hep-th/0511253]. The reference values are computed in PQCF from the metric, the constraints and integrals over the radius. Of 181 comparisons, 152 agree with the paper. This includes the exact solutions, apart from two misprints, all exact momenta and the relations (4.11), (4.19), (4.27) and (4.48). Two results change in kind. In (4.34) the term next to the leading one is positive, not negative. In (4.40) to (4.43) the difference E − K grows as ln K and is not constant. The fifth and sixth membrane satisfy the constraints but not the equations of motion of the constant angles θ and θ*. The central steps are also proved in Lean 4.
 

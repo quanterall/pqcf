@@ -1,6 +1,7 @@
 title: The subtracted box functions for the production of Wγ by quarks recalculated: the J functions of arXiv:1411.6845
 date: 2026-12-27
 source: 1411.6845
+compared: box functions of quarks → Wγ
 keywords: one-loop integrals, box diagrams, infrared divergences, mass singularities, SANC, LoopTools, PQCF, reproduction
 abstract: We recalculate the functions J with subtracted singularities, which [@1411.6845] introduces for the box diagrams of the production of a W boson and a photon by quarks. PQCF evaluates the paper's closed forms at arbitrary precision and, independently, the box and triangle integrals with small quark masses. All 30 numbers of the paper's three tables are confirmed, those from SANC to 10 digits or better. Where the paper's comparison with LoopTools agrees to 7 or 8 digits only, the difference is of the size that quark masses of about 10⁻⁵ GeV cause. One relation is printed with a wrong sign, and the rows of one table belong to the other of its two topologies, in the convention of the other tables. Neither affects the closed forms.
 

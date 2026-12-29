@@ -2,6 +2,8 @@
 
 P. Bozhilov. Leading finite-size effects on some three-point correlators in AdS₅ × S⁵ (2012). [arXiv:1212.3485](https://arxiv.org/abs/1212.3485)
 
+Compared: leading finite-size corrections, AdS₅ × S⁵.
+
 | file | content |
 | --- | --- |
 | [arXiv_1212.3485_magnon_finite_size.pdf](arXiv_1212.3485_magnon_finite_size.pdf) | the report; also as [Markdown](arXiv_1212.3485_magnon_finite_size.md) and [LaTeX](arXiv_1212.3485_magnon_finite_size.tex), built from [the source](arXiv_1212.3485_magnon_finite_size.src) |

@@ -2,6 +2,8 @@
 
 P. Bozhilov. P-Branes Dynamics, AdS/CFT and Correlation Functions (2015). [arXiv:1507.06762](https://arxiv.org/abs/1507.06762)
 
+Compared: the thesis on p-branes, AdS/CFT and correlation functions.
+
 | file | content |
 | --- | --- |
 | [arXiv_1507.06762_thesis.pdf](arXiv_1507.06762_thesis.pdf) | the report; also as [Markdown](arXiv_1507.06762_thesis.md) and [LaTeX](arXiv_1507.06762_thesis.tex), built from [the source](arXiv_1507.06762_thesis.src) |

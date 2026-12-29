@@ -2,6 +2,8 @@
 
 P. Bozhilov. Close to the Giant Magnons (2010). [arXiv:1010.5465](https://arxiv.org/abs/1010.5465)
 
+Compared: finite-size strings on R × S³ to the subleading order.
+
 | file | content |
 | --- | --- |
 | [arXiv_1010.5465_close_to_magnons.pdf](arXiv_1010.5465_close_to_magnons.pdf) | the report; also as [Markdown](arXiv_1010.5465_close_to_magnons.md) and [LaTeX](arXiv_1010.5465_close_to_magnons.tex), built from [the source](arXiv_1010.5465_close_to_magnons.src) |

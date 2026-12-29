@@ -1,6 +1,7 @@
 title: M2-brane solutions on AdS₇ × S⁴, recalculated and checked with Lean 4: the formulas of hep-th/0309215
 date: 2026-12-27
 source: hep-th/0309215
+compared: M2-branes on AdS₇ × S⁴
 keywords: M-theory, membranes, AdS/CFT, exact solutions, elliptic functions, PQCF, Rust, Lean 4, reproduction
 abstract: We recalculate the M2-brane solutions on AdS₇ × S⁴ and the general formulas behind them, published by Bozhilov [@hep-th/0309215]. The reference values are computed in PQCF from the membrane action, its momenta and its Euler-Lagrange equations. Of 103 formulas compared, 98 agree with the paper, among them the solutions in general gauges, except for a sign in (3.24), and all formulas of the appendix that we compared. In addition, three relations need the factor 1/(2π)² with the energy. The solutions in linear gauges have a problem of principle: their energy, treated as constant, changes as the membrane moves. The central steps are also proved in Lean 4.
 

@@ -2,6 +2,8 @@
 
 P. Bozhilov, B. Dimitrov. Null Strings and Membranes in Demianski-Newman Background. Phys.Lett. B472 (2000) 54-58. [arXiv:hep-th/9909092](https://arxiv.org/abs/hep-th/9909092)
 
+Compared: null strings and membranes in the Demianski-Newman metric.
+
 | file | content |
 | --- | --- |
 | [arXiv_hep-th_9909092_demianski_newman.pdf](arXiv_hep-th_9909092_demianski_newman.pdf) | the report; also as [Markdown](arXiv_hep-th_9909092_demianski_newman.md) and [LaTeX](arXiv_hep-th_9909092_demianski_newman.tex), built from [the source](arXiv_hep-th_9909092_demianski_newman.src) |

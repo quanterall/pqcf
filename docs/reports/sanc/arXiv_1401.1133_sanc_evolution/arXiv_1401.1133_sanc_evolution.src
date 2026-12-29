@@ -1,6 +1,7 @@
 title: Evolution of parton densities with photons: QCDNUM+QED recalculated
 date: 2026-12-29
 source: 1401.1133
+compared: evolution of parton densities with photons, QCDNUM+QED
 keywords: SANC, QCDNUM, parton densities, DGLAP evolution, photon density, QED corrections, MRST2004QED, APFEL, PQCF, Lean 4, reproduction
 abstract: The paper arXiv:1401.1133 adds photons to the evolution of parton densities in the program QCDNUM and compares the result with partonevolution, MRST2004QED and APFEL. We repeat the evolution with a new solver in PQCF, an open library in Erlang and Rust. Without photons it reproduces the benchmark tables of the Les Houches workshop, 330 numbers of five digits, within 0.00007 relative up to x = 0.7. With photons it reproduces the paper's figures within their resolution and most curves of relative differences within 0.1 percentage points. The paper explains a difference of 1 to 2 per cent in the photon density by lepton densities. We find another reason: the printed splitting function of the photon has no colour factor and no leptons, and this alone gives the published curve within 0.01 points. The start of the comparison with APFEL is at 2 GeV², not at 2 GeV as stated.
 

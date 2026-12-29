@@ -2,6 +2,8 @@
 
 C. Ahn, P. Bozhilov. Finite-size Giant Magnons on AdS₄ × CP³_γ (2011). [arXiv:1106.3686](https://arxiv.org/abs/1106.3686)
 
+Compared: dispersion relation of dyonic giant magnons, γ-deformed AdS₄ × CP³.
+
 | file | content |
 | --- | --- |
 | [arXiv_1106.3686_magnon_CP3_gamma.pdf](arXiv_1106.3686_magnon_CP3_gamma.pdf) | the report; also as [Markdown](arXiv_1106.3686_magnon_CP3_gamma.md) and [LaTeX](arXiv_1106.3686_magnon_CP3_gamma.tex), built from [the source](arXiv_1106.3686_magnon_CP3_gamma.src) |

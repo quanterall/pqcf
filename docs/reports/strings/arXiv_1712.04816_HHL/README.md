@@ -2,6 +2,8 @@
 
 C. Ahn, P. Bozhilov. Some semiclassical structure constants for AdS₄ × CP³ (2017). [arXiv:1712.04816](https://arxiv.org/abs/1712.04816)
 
+Compared: structure constants of giant magnons in AdS₄ × CP³.
+
 | file | content |
 | --- | --- |
 | [arXiv_1712.04816_HHL.pdf](arXiv_1712.04816_HHL.pdf) | the report; also as [Markdown](arXiv_1712.04816_HHL.md) and [LaTeX](arXiv_1712.04816_HHL.tex), built from [the source](arXiv_1712.04816_HHL.src) |

@@ -1,6 +1,7 @@
 title: Probe branes in general backgrounds, recalculated and checked with Lean 4: the formulas of hep-th/0211181
 date: 2026-12-28
 source: hep-th/0211181
+compared: probe p-branes and D-branes in general backgrounds
 keywords: probe branes, D-branes, Dirac-Born-Infeld action, exact solutions, effective potential, first integrals, PQCF, Rust, Lean 4, reproduction
 abstract: We recalculate the dynamics of probe p-branes and Dp-branes in general backgrounds, published by Bozhilov [@hep-th/0211181]. The reference values are computed in PQCF from one Lagrangian for the membrane and the D2-brane, in a background without any special form. Of 116 formulas compared, 112 agree with the paper, among them all results for p-branes and the explicit solutions. The other four agree after a correction. The main one concerns the D-brane action without a square root: it must contain det(G(ij) + F(ij)) and not det G(ij), and the two differ when the total field along the brane is not zero. One term in the linear gauge has the wrong sign, in the energy and in the potential. The solutions with one varying coordinate need a further condition. The central steps are also proved in Lean 4.
 

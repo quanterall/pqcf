@@ -2,6 +2,8 @@
 
 P. Bozhilov. String solutions in AdS₃ × S³ × S³ × S¹ with B-field. Int. J. Mod. Phys. A32, 1750007 (2017). [arXiv:1611.00041](https://arxiv.org/abs/1611.00041)
 
+Compared: strings in AdS₃ × S³ × S³ × S¹ with a B-field.
+
 | file | content |
 | --- | --- |
 | [arXiv_1611.00041_AdS3_S3_S3_S1.pdf](arXiv_1611.00041_AdS3_S3_S3_S1.pdf) | the report; also as [Markdown](arXiv_1611.00041_AdS3_S3_S3_S1.md) and [LaTeX](arXiv_1611.00041_AdS3_S3_S3_S1.tex), built from [the source](arXiv_1611.00041_AdS3_S3_S3_S1.src) |

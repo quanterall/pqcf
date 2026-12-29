@@ -1,6 +1,7 @@
 title: Leading finite-size effects on three-point correlators in AdS₅ × S⁵, recalculated and checked with Lean 4: the formulas of arXiv:1212.3485
 date: 2026-12-27
 source: 1212.3485
+compared: leading finite-size corrections, AdS₅ × S⁵
 keywords: AdS/CFT, giant magnons, three-point functions, finite-size corrections, PQCF, Rust, Lean 4, reproduction, Legendre polynomials
 abstract: We recalculate the leading finite-size corrections to the structure constants of two giant magnons with a primary scalar, a dilaton of momentum j, or a singlet scalar on the string level n = q − 1, published by Bozhilov [@1212.3485]. The reference values are worldsheet integrals computed in PQCF. The results for primary scalars and dilatons agree with the paper, except for one coefficient in the dilaton with j = 1. For the ten string levels in (3.14) and (3.15) the leading terms are right, but the coefficients of ε are not: they lack the term of order ε in the relation between ε and the angular momentum. With it, the coefficients change in a simple way and those of the squared angular momentum vanish. Lean 4 proves the corrected coefficients for all ten levels and every momentum, starting from the standard expansions of the elliptic integrals.
 

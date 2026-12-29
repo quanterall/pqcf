@@ -1,6 +1,7 @@
 title: Tensionless branes and the critical dimension of the null string, recalculated and checked with Lean 4: the formulas of hep-th/9711136
 date: 2026-12-28
 source: hep-th/9711136
+compared: tensionless branes and the critical dimension of the null string
 keywords: string theory, null strings, null branes, BRST quantisation, critical dimension, central extension, PQCF, Rust, Lean 4, reproduction
 abstract: We recalculate the quantisation of tensionless branes published by Bozhilov [@hep-th/9711136]. The Poisson brackets are computed exactly in PQCF, with anticommuting ghost fields, and the central terms from the two-point functions of the vacuum. Of 58 formulas compared, 54 agree with the paper, among them the BRST charge, the solution of the equations of motion and the algebra of the Fourier modes. The critical dimension 26 of the null string and the number 25 + p for a subalgebra are confirmed, and so is the result that the full algebra of a brane allows no such term. With the vacuum as printed, the central terms and one constant have the opposite sign; exchanging the two vacuum states repairs this. The algebra proposed for several supersymmetries violates a Jacobi identity. The central steps are also proved in Lean 4.
 

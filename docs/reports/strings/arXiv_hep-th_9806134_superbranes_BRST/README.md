@@ -2,6 +2,8 @@
 
 P. Bozhilov. N=1, D=10 Tensionless Superbranes I. Phys.Lett. B440 (1998) 35-42. [arXiv:hep-th/9806134](https://arxiv.org/abs/hep-th/9806134)
 
+Compared: constraints and BRST charge of tensionless superbranes.
+
 | file | content |
 | --- | --- |
 | [arXiv_hep-th_9806134_superbranes_BRST.pdf](arXiv_hep-th_9806134_superbranes_BRST.pdf) | the report; also as [Markdown](arXiv_hep-th_9806134_superbranes_BRST.md) and [LaTeX](arXiv_hep-th_9806134_superbranes_BRST.tex), built from [the source](arXiv_hep-th_9806134_superbranes_BRST.src) |

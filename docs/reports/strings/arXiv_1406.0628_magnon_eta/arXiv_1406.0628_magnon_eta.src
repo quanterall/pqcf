@@ -1,6 +1,7 @@
 title: Finite-size giant magnons on η-deformed AdS₅ × S⁵, recalculated and checked with Lean 4: the formulas of arXiv:1406.0628
 date: 2026-12-27
 source: 1406.0628
+compared: finite-size giant magnons, η-deformed AdS₅ × S⁵
 keywords: AdS/CFT, giant magnons, dispersion relation, finite-size corrections, PQCF, Rust, Lean 4, reproduction, η-deformation, elliptic integrals
 abstract: We recalculate the finite-size giant magnons with one and two angular momenta on the η-deformed AdS₅ × S⁵ background, published by Ahn and Bozhilov [@1406.0628]. The reference values are integrals of the conserved densities on the solution, computed in PQCF at more than 390 bits. All 28 comparisons agree with the paper: the four roots of the first integral, the energy, both angular momenta and the angle of the dyonic solution, the small-ε expansions, and the dispersion relation with its leading finite-size correction. Lean 4 proves that the printed symmetric functions of the roots follow from the energy constraint, for all parameters, and the algebra of the leading solution.
 

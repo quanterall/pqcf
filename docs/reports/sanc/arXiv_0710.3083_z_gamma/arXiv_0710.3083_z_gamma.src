@@ -1,6 +1,7 @@
 title: A fermion pair, a Z boson and a photon with one-loop corrections recalculated: the tables of arXiv:0710.3083
 date: 2026-12-28
 source: 0710.3083
+compared: f f̄ → Zγ, Z → μ⁻μ⁺γ, e⁻γ → e⁻Z
 keywords: Z boson, photon, electron-photon collisions, radiative Z decay, electroweak corrections, hard photons, SANC, PQCF, Lean 4, reproduction
 abstract: The paper [@0710.3083] gives one-loop electroweak corrections to three processes that are described by one amplitude: the annihilation of a fermion pair to a Z boson and a photon, the production of a Z boson by an electron and a photon, and the decay of a Z boson to a muon pair and a photon. We recalculate its tables from Feynman diagrams. All lowest orders agree. The production of a Z boson agrees completely: the corrections at five energies within the statistical errors, and the paper's comparison of three programs up to a constant 0.03 %, which comes from input that the paper does not list. Cross sections and widths with two photons agree for muons. The complete corrections of the annihilation do not agree. The paper's are higher, by 17 to 32 % of the lowest order for electrons and by less for quarks. The difference has the form of a hard photon within one degree of the beam. We could not find its cause. The correction to the mass distribution in the decay does not agree either.
 

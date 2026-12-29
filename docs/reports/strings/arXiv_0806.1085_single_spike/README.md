@@ -2,6 +2,8 @@
 
 C. Ahn, P. Bozhilov. Finite-size Effects for Single Spike. JHEP 0807, 105 (2008). [arXiv:0806.1085](https://arxiv.org/abs/0806.1085)
 
+Compared: finite-size single spikes and giant magnons on R × S³.
+
 | file | content |
 | --- | --- |
 | [arXiv_0806.1085_single_spike.pdf](arXiv_0806.1085_single_spike.pdf) | the report; also as [Markdown](arXiv_0806.1085_single_spike.md) and [LaTeX](arXiv_0806.1085_single_spike.tex), built from [the source](arXiv_0806.1085_single_spike.src) |

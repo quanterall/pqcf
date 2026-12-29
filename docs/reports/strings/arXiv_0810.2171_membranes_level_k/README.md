@@ -2,6 +2,8 @@
 
 C. Ahn, P. Bozhilov. M2-brane Perspective on N=6 Super Chern-Simons Theory at Level k. JHEP 0812, 049 (2008). [arXiv:0810.2171](https://arxiv.org/abs/0810.2171)
 
+Compared: membranes on AdS₄ × S⁷/Z_k.
+
 | file | content |
 | --- | --- |
 | [arXiv_0810.2171_membranes_level_k.pdf](arXiv_0810.2171_membranes_level_k.pdf) | the report; also as [Markdown](arXiv_0810.2171_membranes_level_k.md) and [LaTeX](arXiv_0810.2171_membranes_level_k.tex), built from [the source](arXiv_0810.2171_membranes_level_k.src) |

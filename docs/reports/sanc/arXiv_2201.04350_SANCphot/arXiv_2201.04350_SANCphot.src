@@ -1,6 +1,7 @@
 title: Light-by-light scattering at a photon collider recalculated: the total cross sections of arXiv:2201.04350
 date: 2026-12-27
 source: 2201.04350
+compared: γγ → γγ, γZ, ZZ
 keywords: light-by-light scattering, photon collider, polarised photons, SANC, SANCphot, PQCF, reproduction
 abstract: We recalculate all 33 total cross sections of γγ → γγ, γγ → γZ and γγ → ZZ at a photon collider published with the Monte Carlo program SANCphot [@2201.04350]. For γγ → γγ all 12 agree within two published errors. For γγ → ZZ eight of 9 agree within about one error and the ninth to 2·10⁻⁴. For γγ → γZ the six values with circular and mixed polarisation at 500 GeV and above agree to 10⁻⁴, those at 250 GeV to 0.15 %, but the four with linear polarisation are 3 to 20 % above ours. We give arguments that the latter are inconsistent with the other published values. We also report a sign misprint in the older amplitudes for γγ → γZ on which PQCF's calculation rests.
 

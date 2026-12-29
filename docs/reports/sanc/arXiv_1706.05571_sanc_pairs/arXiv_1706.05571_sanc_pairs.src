@@ -1,6 +1,7 @@
 title: Additional lepton pairs in Z boson decays: PHOTOS, SANC and KORALW recalculated
 date: 2026-12-29
 source: 1706.05571
+compared: additional lepton pairs in Z decays, SANC, PHOTOS and KORALW
 keywords: SANC, PHOTOS, KORALW, Drell-Yan, Z boson, lepton pairs, final-state radiation, PQCF, Lean 4, reproduction
 abstract: The paper arXiv:1706.05571 compares two programs, PHOTOS and SANC, for an additional lepton pair in Z → l⁻l⁺ at the LHC. They differ by a factor of about 1.5 to 2.2 at the maximum of the correction. We recalculate its formulas, curves and spectra with PQCF. The formula of the paper is the exact integral of its approximate matrix element. It gives the curves of PHOTOS within 0.03 percentage points on average, and 7 to 8 per cent more in the sum below the Z peak. SANC's curves follow from leading logarithms within about 1 per cent in the sum, except the curve for electron pairs from muons, which is a quarter lower and not explained. We also calculate the exact decay of a Z boson into four leptons, with all masses. It agrees with the spectra of KORALW in the paper, mostly within 1 to 3 per cent. Applied to the mass spectrum, the exact matrix element gives a correction close to that of PHOTOS and far from that of SANC. The paper had named such a test as an open task.
 

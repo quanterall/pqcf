@@ -1,6 +1,7 @@
 title: Fermion pairs in electron-positron annihilation at one loop recalculated: the tables of hep-ph/0207156
 date: 2026-12-28
 source: hep-ph/0207156
+compared: e⁻e⁺ → f f̄ with all masses
 keywords: electron-positron annihilation, top quark pairs, electroweak corrections, form factors, SANC, ZFITTER, PQCF, Lean 4, reproduction
 abstract: The paper [@hep-ph/0207156] describes the first calculation made with the SANC system: the production of a fermion pair in electron-positron annihilation with all one-loop corrections. We recalculate all of its numerical tables from Feynman diagrams with our own program. The cross sections of top quark pairs agree to eight digits without real photons and to seven digits with soft photons. The improved Born cross sections of eight channels between 100 and 1000 GeV agree within the rounding of the printed digits. The form factors of light quarks agree to the last digit or one unit of it, and those of the top quark within 0.0003, with these exceptions. Four imaginary parts of light quarks and one printed number of ZFITTER are misprinted, as the paper's own cross sections or its other rows show. At 400 GeV the imaginary parts of the top quark's form factors differ from ours by a constant that has no influence on the cross section. We could not explain it. Two inputs that the paper does not state, the mass of the Higgs boson and the running coupling, follow from its numbers.
 

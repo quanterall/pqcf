@@ -2,6 +2,8 @@
 
 C. Ahn, P. Bozhilov, R. C. Rashkov. Neumann-Rosochatius integrable system for strings on AdS₄ × CP³. JHEP 0809, 017 (2008). [arXiv:0807.3134](https://arxiv.org/abs/0807.3134)
 
+Compared: giant magnons and single spikes on R × CP³.
+
 | file | content |
 | --- | --- |
 | [arXiv_0807.3134_strings_CP3.pdf](arXiv_0807.3134_strings_CP3.pdf) | the report; also as [Markdown](arXiv_0807.3134_strings_CP3.md) and [LaTeX](arXiv_0807.3134_strings_CP3.tex), built from [the source](arXiv_0807.3134_strings_CP3.src) |

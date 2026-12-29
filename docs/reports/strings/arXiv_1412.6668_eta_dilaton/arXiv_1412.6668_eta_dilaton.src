@@ -1,6 +1,7 @@
 title: A three-point function of two giant magnons and the dilaton in η-deformed AdS₅ × S⁵, recalculated and checked with Lean 4: the formulas of arXiv:1412.6668
 date: 2026-12-27
 source: 1412.6668
+compared: the dilaton, η-deformed
 keywords: AdS/CFT, giant magnons, three-point functions, finite-size corrections, PQCF, Rust, Lean 4, reproduction, η-deformation, elliptic integrals
 abstract: We recalculate the structure constant of two finite-size giant magnons and the dilaton with zero momentum in η-deformed AdS₅ × S⁵, published by Ahn and Bozhilov [@1412.6668]. The reference values are worldsheet integrals computed in PQCF at more than 390 bits. The exact structure constant, its relation to the derivative of the dimension by the coupling, and all expansions for large angular momentum agree with the paper. The only difference is the overall sign of the momentum in (2.17), which has no effect on the other results. Lean 4 proves the algebra of the dilaton’s density and the sign of the angle’s density.
 

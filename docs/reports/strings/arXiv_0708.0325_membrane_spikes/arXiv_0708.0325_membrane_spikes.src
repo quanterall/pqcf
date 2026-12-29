@@ -1,6 +1,7 @@
 title: Multi-spin magnons and single spikes from membranes, recalculated and checked with Lean 4: the formulas of arXiv:0708.0325
 date: 2026-12-27
 source: 0708.0325
+compared: membranes that behave like single spikes and giant magnons
 keywords: AdS/CFT, membranes, M-theory, strings, PQCF, Rust, Lean 4, reproduction, giant magnons, single spikes
 abstract: We recalculate the membranes on AdS₄ × S⁷ that behave like single spikes and giant magnons, published by Bozhilov and Rashkov [@0708.0325]. The reference values are computed in PQCF at more than 390 bits from the membrane action, its constraints and integrals. The equations of motion, the charges and the dispersion relations in Section 3 agree with the paper. In the review of strings, a square root has to be removed from the turning point, a factor from one form of E − Tμ₁, and 1/sin γ must be 1/cos γ. In the summary of Section 4, two of the formulas for the spike differ from those of Section 3 by a factor √(1 − a²); Section 3 is right.
 

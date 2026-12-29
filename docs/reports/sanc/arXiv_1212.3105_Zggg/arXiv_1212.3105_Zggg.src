@@ -1,6 +1,7 @@
 title: The process γγ → γZ in SANC recalculated: the helicity cross sections of arXiv:1212.3105
 date: 2026-12-27
 source: 1212.3105
+compared: γγ → γZ
 keywords: light-by-light scattering, photon collider, polarised photons, SANC, SANCphot, PQCF, reproduction, Z boson
 abstract: We recalculate the cross sections of γγ → γZ for photons of equal and opposite helicity published by the SANC group [@1212.3105]. The paper gives them as curves. We read the 11 curves, for transverse and longitudinal Z bosons and for the W, the fermion loops and their sum, from the figures' files and compare them at 7 to 12 energies each. The largest difference is 0.2 to 1.2 % of a curve's maximum, close to the figures' resolution. The decay Z → γγγ, also treated in the paper, is not recalculated.
 

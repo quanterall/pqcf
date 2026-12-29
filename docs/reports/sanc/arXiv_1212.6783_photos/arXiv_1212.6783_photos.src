@@ -1,6 +1,7 @@
 title: Photons from the leptons of Z and W bosons at the LHC: the curves of SANC recalculated
 date: 2026-12-28
 source: 1212.6783
+compared: photons from the leptons of Z and W bosons, SANC and PHOTOS
 keywords: final-state radiation, QED bremsstrahlung, Z boson, W boson, Drell-Yan process, PHOTOS, SANC, parton densities, PQCF, Lean 4, reproduction
 abstract: The paper [@1212.6783] compares two programs, SANC and PHOTOS, for photons that are radiated by the leptons from Z and W bosons in proton-proton collisions at 7 TeV. It shows its results as figures only. We read twelve curves of SANC from the drawing coordinates in the paper's files and calculate them with our own program. The curves are the corrections with one photon to the distributions in the mass or transverse mass and in the transverse momentum of the lepton, for muons, for electrons and for electrons combined with near photons. All twelve agree, with a mean difference of 0.05 to 0.16 percentage points for corrections between −34 and +162 per cent. The agreement depends on the energy that separates soft from hard photons. The paper does not give this value for its figures; we infer 0.003 of half the boson's mass for the Z boson, and smaller values for the W boson. The effect of this parameter, which the paper shows in one more figure, is also reproduced. The formula printed for the separation of photons in W decays leaves a correction of −0.34 per cent where the text says zero; the curves correspond to the text.
 

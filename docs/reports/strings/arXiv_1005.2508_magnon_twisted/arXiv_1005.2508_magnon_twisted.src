@@ -1,6 +1,7 @@
 title: Finite-size dyonic giant magnons in TsT-transformed AdS₅ × S⁵, recalculated and checked with Lean 4: the formulas of arXiv:1005.2508
 date: 2026-12-27
 source: 1005.2508
+compared: dispersion relation of dyonic giant magnons, TsT-transformed AdS₅ × S⁵
 keywords: AdS/CFT, giant magnons, dispersion relation, finite-size corrections, PQCF, Rust, Lean 4, reproduction, TsT transformation, twisted boundary conditions
 abstract: We recalculate the finite-size giant magnons with two angular momenta and twisted boundary conditions, which describe strings on the TsT-transformed AdS₅ × S⁵ background, published by Ahn and Bozhilov [@1005.2508]. The reference values are integrals computed in PQCF at more than 390 bits. The dispersion relation with its leading finite-size correction agrees with the paper, and so do the energy, the angular momenta, the momentum and nearly all expansion coefficients. We determine the constant Λ, which the paper leaves open: it is 1/2 in the appendix. Three misprints are corrected: j² for u²j² in the cubic on page 6, a factor 2 in the twist angle δ, and sin²p for sin³p in one coefficient. Lean 4 proves the first and the last.
 

@@ -2,6 +2,8 @@
 
 P. Bozhilov. Neumann and Neumann-Rosochatius integrable systems from membranes on AdS₄ × S⁷. JHEP 0708, 073 (2007). [arXiv:0704.3082](https://arxiv.org/abs/0704.3082)
 
+Compared: Neumann and Neumann-Rosochatius systems from membranes on AdS₄ × S⁷.
+
 | file | content |
 | --- | --- |
 | [arXiv_0704.3082_Neumann_Rosochatius.pdf](arXiv_0704.3082_Neumann_Rosochatius.pdf) | the report; also as [Markdown](arXiv_0704.3082_Neumann_Rosochatius.md) and [LaTeX](arXiv_0704.3082_Neumann_Rosochatius.tex), built from [the source](arXiv_0704.3082_Neumann_Rosochatius.src) |

@@ -2,6 +2,8 @@
 
 C. Ahn, P. Bozhilov. Finite-size giant magnons on η-deformed AdS₅ × S⁵ (2014). [arXiv:1406.0628](https://arxiv.org/abs/1406.0628)
 
+Compared: finite-size giant magnons, η-deformed AdS₅ × S⁵.
+
 | file | content |
 | --- | --- |
 | [arXiv_1406.0628_magnon_eta.pdf](arXiv_1406.0628_magnon_eta.pdf) | the report; also as [Markdown](arXiv_1406.0628_magnon_eta.md) and [LaTeX](arXiv_1406.0628_magnon_eta.tex), built from [the source](arXiv_1406.0628_magnon_eta.src) |

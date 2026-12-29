@@ -1,6 +1,7 @@
 title: Exact string solutions in curved backgrounds, recalculated and checked with Lean 4: the formulas of hep-th/0008006
 date: 2026-12-27
 source: hep-th/0008006
+compared: strings in backgrounds with Killing vectors
 keywords: string theory, curved backgrounds, Killing vectors, exact solutions, null strings, PQCF, Rust, Lean 4, reproduction
 abstract: We recalculate the reduction of string dynamics in backgrounds with Killing vectors and the exact solutions that follow, published by Bozhilov [@hep-th/0008006]. The reference values are computed in PQCF from the gauge-fixed string Lagrangian in a background without further symmetry. Of 44 formulas compared, 38 agree with the paper, among them all equations of motion, the first integrals and the exact solution. Corrections are needed for a factor in a constraint, a term for two isometries, and a sign in the example for null strings. The momenta of the reduced Lagrangian are not conserved, but the solution does not use them. The central steps are also proved in Lean 4.
 

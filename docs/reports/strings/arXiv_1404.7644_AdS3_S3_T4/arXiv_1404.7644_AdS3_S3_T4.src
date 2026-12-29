@@ -1,6 +1,7 @@
 title: String solutions in AdS₃ × S³ × T⁴ with a B-field, recalculated and checked with Lean 4: the formulas of arXiv:1404.7644
 date: 2026-12-27
 source: 1404.7644
+compared: strings and dyonic giant magnons in AdS₃ × S³ × T⁴ with NS-NS flux
 keywords: AdS/CFT, giant magnons, strings, finite-size corrections, PQCF, Rust, Lean 4, reproduction, AdS3/CFT2, NS-NS flux
 abstract: We recalculate the string solutions in AdS₃ × S³ × T⁴ with NS-NS flux, and the finite-size correction to the energy of dyonic giant magnons on them, published by Ahn and Bozhilov [@1404.7644]. The reference values are computed in PQCF at more than 390 bits from the metric, the B-field and the Virasoro constraints. The charges and the dispersion relation with its leading finite-size correction agree with the paper. Six formulas need corrections. Five are misprints that do not affect the results. The sixth is the first Virasoro constraint in the general solution, which lacks the contribution of the motion on T⁴. Lean 4 proves the cubic equations of both subspaces, the solution of the conditions at infinite size, and the corrected constraint.
 

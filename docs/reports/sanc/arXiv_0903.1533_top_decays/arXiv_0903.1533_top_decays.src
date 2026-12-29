@@ -1,6 +1,7 @@
 title: Electroweak corrections to the decays of the top quark recalculated: the tables of arXiv:0903.1533
 date: 2026-12-27
 source: 0903.1533
+compared: top quark decays, electroweak corrections
 keywords: top quark, electroweak corrections, W boson, narrow width, complex mass, pole approximation, SANC, PQCF, reproduction
 abstract: We recalculate the complete one-loop electroweak corrections to t → b l ν and t → b u anti-d, and their approximations by the decays t → W b and W → f f', published in [@0903.1533] for the SANC system. For the decay to leptons PQCF finds 6.997 %, the paper 6.993 %. For the decay to quarks PQCF finds 7.012 %, the paper 7.182 %. The difference equals a term with π² in the correction of the light pair, the same that is missing in the paper's QCD correction. An independent check supports PQCF: for a very narrow W the complete correction becomes the sum of those of the two decays, for leptons and for quarks. The separate decays agree. We explain why the cascade with a complex W mass does not tend to them for a small width, and show that most of the published dependence on the width follows from classical photon currents.
 

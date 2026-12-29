@@ -1,6 +1,7 @@
 title: Semiclassical 3-point function in Euclidean AdS₃, recalculated and checked with Lean 4: the formulas of arXiv:1204.1322
 date: 2026-12-27
 source: 1204.1322
+compared: 3-point function in Euclidean AdS₃ from the KZ equation
 keywords: AdS/CFT, WZW model, Liouville theory, Knizhnik-Zamolodchikov equation, three-point functions, PQCF, Rust, Lean 4, reproduction
 abstract: We recalculate the classical limit of the three-point function in the Euclidean AdS₃ model, derived by Bozhilov, Furlan, Petkova and Stanishkov from the Knizhnik-Zamolodchikov equation [@1204.1322]. The reference values are computed in PQCF from the action, from the Ward identities, and from the integral for Υ. Of 53 formulas compared, 49 agree with the paper, among them the solutions, their normalisation, the action with sources and the final constant. The other four are side formulas: the limit of Υ lacks a term that cancels later, a factor belongs in the denominator, and two components have the opposite sign. The central steps are also proved in Lean 4.
 

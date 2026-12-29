@@ -1,6 +1,7 @@
 title: Probe branes and mirage cosmology, recalculated and checked with Lean 4: the formulas of hep-th/0206253
 date: 2026-12-28
 source: hep-th/0206253
+compared: probe branes and mirage cosmology
 keywords: probe branes, D-branes, mirage cosmology, Dirac-Born-Infeld action, effective potential, induced metric, PQCF, Rust, Lean 4, reproduction
 abstract: We recalculate the dynamics of probe branes in background fields that are not constant, and its use in mirage cosmology, published by Bozhilov [@hep-th/0206253]. The reference values are computed in PQCF from one Lagrangian for the membrane and the D2-brane, in a background without any special form. Of 45 formulas compared, 43 agree with the paper, among them all results for p-branes, the first integrals and the four metrics on the brane. The other two show one mistake in the D-brane action without a square root: it must contain det(G(ij) + F(ij)) and not det G(ij). The two differ when the total field along the brane is not zero, and then the potentials and one component of the metric change. The central steps are also proved in Lean 4.
 

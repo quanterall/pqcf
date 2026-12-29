@@ -2,6 +2,8 @@
 
 P. Bozhilov. Null Branes in String Theory Backgrounds. Phys.Rev. D62 (2000) 105001. [arXiv:hep-th/9911210](https://arxiv.org/abs/hep-th/9911210)
 
+Compared: null branes in string theory backgrounds.
+
 | file | content |
 | --- | --- |
 | [arXiv_hep-th_9911210_null_branes_strings.pdf](arXiv_hep-th_9911210_null_branes_strings.pdf) | the report; also as [Markdown](arXiv_hep-th_9911210_null_branes_strings.md) and [LaTeX](arXiv_hep-th_9911210_null_branes_strings.tex), built from [the source](arXiv_hep-th_9911210_null_branes_strings.src) |

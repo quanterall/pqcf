@@ -1,6 +1,7 @@
 title: Membrane solutions in M-theory, recalculated and checked with Lean 4: the formulas of hep-th/0507149
 date: 2026-12-27
 source: hep-th/0507149
+compared: membranes in a generic background and on AdS₄ × S⁷
 keywords: M-theory, membranes, AdS/CFT, exact solutions, elliptic functions, PQCF, Rust, Lean 4, reproduction
 abstract: We recalculate the reduction of membrane dynamics in a generic background and the exact solutions on AdS₄ × S⁷, published by Bozhilov [@hep-th/0507149]. The reference values are computed in PQCF from the membrane action, its momenta and its Euler-Lagrange equations. Of 57 formulas compared, 51 agree with the paper: the reduced Lagrangian, the momenta, the equations of motion, and the general solution with its trajectory. Corrections are needed for a sign in (2.20), the moduli of two solutions with one Jacobi function, and the energy of the general solution. The central steps are also proved in Lean 4.
 

@@ -2,6 +2,8 @@
 
 P. Bozhilov. D=10 Chiral Tensionless Super p-Branes. Mod.Phys.Lett. A14 (1999) 1335-1347. [arXiv:hep-th/9901160](https://arxiv.org/abs/hep-th/9901160)
 
+Compared: tensionless superbranes with several supersymmetries.
+
 | file | content |
 | --- | --- |
 | [arXiv_hep-th_9901160_chiral_superbranes.pdf](arXiv_hep-th_9901160_chiral_superbranes.pdf) | the report; also as [Markdown](arXiv_hep-th_9901160_chiral_superbranes.md) and [LaTeX](arXiv_hep-th_9901160_chiral_superbranes.tex), built from [the source](arXiv_hep-th_9901160_chiral_superbranes.src) |

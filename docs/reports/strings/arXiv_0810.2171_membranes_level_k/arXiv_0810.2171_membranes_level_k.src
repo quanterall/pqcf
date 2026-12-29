@@ -1,6 +1,7 @@
 title: Membranes on AdS₄ × S⁷/Z_k, recalculated and checked with Lean 4: the formulas of arXiv:0810.2171
 date: 2026-12-27
 source: 0810.2171
+compared: membranes on AdS₄ × S⁷/Z_k
 keywords: AdS/CFT, giant magnons, strings, finite-size corrections, PQCF, Rust, Lean 4, reproduction, single spikes, complex sine-Gordon, membranes, ABJM theory
 abstract: We recalculate the membrane configurations on R × S⁷/Z_k that behave like giant magnons and single spikes, published by Ahn and Bozhilov [@0810.2171]. The reference values are computed in PQCF at more than 390 bits from integrals and from the exact solution at small ε. The dispersion relations with their leading finite-size corrections agree with the paper, and so does the effective tension as a function of the level k and the ’t Hooft coupling. The phases of the finite-size solutions are printed with a factor 2 that must be 1.
 

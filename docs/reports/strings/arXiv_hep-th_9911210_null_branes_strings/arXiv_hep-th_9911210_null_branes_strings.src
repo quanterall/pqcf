@@ -1,6 +1,7 @@
 title: Null branes in string theory backgrounds, recalculated and checked with Lean 4: the formulas of hep-th/9911210
 date: 2026-12-28
 source: hep-th/9911210
+compared: null branes in string theory backgrounds
 keywords: null branes, tensionless branes, solitonic 5-brane, Appell functions, exact solutions, isometries, PQCF, Rust, Lean 4, reproduction
 abstract: We recalculate the exact solutions for null branes in string theory backgrounds, published by Bozhilov [@hep-th/9911210]. The reference values are computed in PQCF from the Lagrangian, the conserved momenta and numerical integrals. Of 40 formulas compared, 36 agree with the paper, among them the reduction with isometries, the general solution for many dimensions and the brane coordinates in the field of a 5-brane. Three others have corrected forms that agree: a sign in the solution for few dimensions when h is negative, and the constant in the time of the 5-brane solution, for which we give a simpler expression. A formula with a matrix exponential holds only if the matrices commute. The central steps are also proved in Lean 4.
 

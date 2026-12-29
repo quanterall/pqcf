@@ -1,6 +1,7 @@
 title: The neutral-current Drell-Yan process with one-loop corrections recalculated: the tables of arXiv:0711.0625
 date: 2026-12-28
 source: 0711.0625
+compared: q q̄ → μ⁻μ⁺
 keywords: Drell-Yan process, neutral current, electroweak corrections, muon pairs, Z resonance, initial-final interference, SANC, PQCF, Lean 4, reproduction
 abstract: The paper [@0711.0625] gives one-loop electroweak corrections to the production of a muon pair by a free quark and its antiquark, calculated with the SANC system. We recalculate its three tables from Feynman diagrams, for eight energies from 70 GeV to 14 TeV and two input schemes. All 48 cross sections of the lowest order agree within one or two units of the last digit, with a Z boson of 91.1876 GeV and not the printed 91.1867 GeV. The corrections agree within 0.2 % with the Fermi constant as input. With α(0) they differ by up to 0.44 % for the printed masses. The pattern of these differences is that of another Higgs mass: with 80 GeV, not the printed 150 GeV, both schemes agree within 0.06 % from 90 GeV to 2 TeV. A top quark of 179 GeV does nearly as well, so that the tables do not tell which input was used. The hard photons are confirmed by a separate simulation.
 

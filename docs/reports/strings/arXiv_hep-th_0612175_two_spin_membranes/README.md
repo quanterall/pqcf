@@ -2,6 +2,8 @@
 
 P. Bozhilov. A note on two-spin magnon-like energy-charge relations from M-theory viewpoint (2006). [arXiv:hep-th/0612175](https://arxiv.org/abs/hep-th/0612175)
 
+Compared: membranes with two-spin magnon-like relations.
+
 | file | content |
 | --- | --- |
 | [arXiv_hep-th_0612175_two_spin_membranes.pdf](arXiv_hep-th_0612175_two_spin_membranes.pdf) | the report; also as [Markdown](arXiv_hep-th_0612175_two_spin_membranes.md) and [LaTeX](arXiv_hep-th_0612175_two_spin_membranes.tex), built from [the source](arXiv_hep-th_0612175_two_spin_membranes.src) |

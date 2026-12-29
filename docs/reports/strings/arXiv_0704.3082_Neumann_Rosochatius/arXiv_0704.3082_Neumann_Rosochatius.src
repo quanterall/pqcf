@@ -1,6 +1,7 @@
 title: Neumann and Neumann-Rosochatius systems from membranes on AdS₄ × S⁷, recalculated and checked with Lean 4: the formulas of arXiv:0704.3082
 date: 2026-12-27
 source: 0704.3082
+compared: Neumann and Neumann-Rosochatius systems from membranes on AdS₄ × S⁷
 keywords: AdS/CFT, membranes, M-theory, strings, PQCF, Rust, Lean 4, reproduction, integrable systems
 abstract: We recalculate the reduction of five types of membranes on AdS₄ × S⁷ to the Neumann and Neumann-Rosochatius integrable systems, published by Bozhilov [@0704.3082]. The reference values are computed in PQCF from the membrane action, its constraints and the embedding. All reduced Lagrangians, Hamiltonians, constraints, charges and energy-charge relations agree with the paper. One intermediate formula, the general Lagrangian (3.26), lacks the terms with the time derivatives; the reduced Lagrangian after it contains them. That the constraints give the Hamiltonian is also proved in Lean 4.
 

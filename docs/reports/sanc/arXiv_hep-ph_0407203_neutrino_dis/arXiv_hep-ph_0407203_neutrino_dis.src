@@ -1,6 +1,7 @@
 title: Radiative corrections to neutrino deep inelastic scattering recalculated: the formulas of arXiv:hep-ph/0407203
 date: 2026-12-28
 source: hep-ph/0407203
+compared: neutrino deep inelastic scattering
 keywords: neutrino, deep inelastic scattering, electroweak corrections, leading logarithms, weak mixing angle, NuTeV, SANC, PQCF, Lean 4, reproduction
 abstract: The paper [@hep-ph/0407203] gives closed formulas for the one-loop electroweak corrections to neutrino scattering on quarks, made for the NOMAD experiment with the SANC system. We check all of them. Its four final formulas are right: PQCF finds the same numbers from diagrams and simulated photons, without using the formulas. Two intermediate results are misprinted. The virtual correction for antineutrinos must contain 4(2 − Q)²ζ(2), not 4(4 − Q + Q²)ζ(2), as the printed parts otherwise do not add up to the printed sum. The second-order logarithm for antineutrinos lacks a term of at most 0.01 % of the cross section. The couplings of the neutral current agree to 0.0001 at low momentum transfer, and both figures are reproduced to about 0.03 %. In table 1 the change to another input scheme has the opposite sign to that in an independent paper and in PQCF. The table's absolute values need parton distributions that we did not have, and are not checked.
 

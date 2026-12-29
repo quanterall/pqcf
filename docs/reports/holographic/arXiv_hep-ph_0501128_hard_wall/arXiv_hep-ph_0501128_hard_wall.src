@@ -1,6 +1,7 @@
 title: QCD and a holographic model of hadrons recalculated: the table of arXiv:hep-ph/0501128
 date: 2026-12-30
 source: hep-ph/0501128
+compared: the hard wall: seven observables of the lightest mesons
 keywords: holographic QCD, AdS/QCD, hard wall, chiral symmetry, pion decay constant, rho meson, a1 meson, PQCF, Lean 4, reproduction
 abstract: The paper arXiv:hep-ph/0501128 describes the lightest mesons by a holographic model with three free parameters and compares seven observables with experiment. We solve the equations of the model again with PQCF, an open library in Erlang and Rust, and repeat both fits. Thirteen of the fourteen values in the paper's table are confirmed; three of them are the input of the first fit. The exception is the mass of the a₁ meson in model A, 1358 MeV instead of 1363 MeV. The pion's decay constant depends on a cutoff that the text does not mention: the formula of the paper has a part that grows with the logarithm of the cutoff when the quarks have a mass. The published values 92.4 and 84.0 MeV belong to a cutoff of 10⁻¹⁰ per MeV. The pion's own equations give 91.98 and 83.49 MeV without a cutoff.
 

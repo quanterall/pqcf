@@ -1,6 +1,7 @@
 title: Polarised e⁺e⁻ → γγ recalculated: lowest order, hard photons, QED and weak corrections of arXiv:2211.11467
 date: 2026-12-27
 source: 2211.11467
+compared: e⁺e⁻ → γγ
 keywords: electroweak corrections, polarised beams, electron-positron collider, SANC, PQCF, reproduction, photon pairs
 abstract: We recalculate the cross sections of photon-pair production in polarised e⁺e⁻ annihilation published by the SANC group [@2211.11467], with the QED and weak corrections derived anew in PQCF. Thirteen of the 15 lowest-order values agree; the other two, at 160 and 365 GeV, differ in the last digits from both PQCF and BabaYaga. The weak corrections agree for unpolarised beams, but not for polarised ones, where the published values are inconsistent with the paper's own figure of the Z boson's contribution. Six of the nine QED corrections agree; three are 0.07 to 0.08 % higher in PQCF. Both differences are open.
 
