@@ -46,5 +46,13 @@ dy_qcd.lean: valid in 5886 ms
   PqcfDyQcd.missing valid
   PqcfDyQcd.effect valid
   PqcfDyQcd.lepton_mass valid
+lbl_sanc.lean: valid in 31781 ms
+  PqcfLbl.pppp valid
+  PqcfLbl.pppm valid
+  PqcfLbl.pmpm valid
+  PqcfLbl.pmmp valid
+  PqcfLbl.ppmm valid
+  PqcfLbl.table_limits valid
+  PqcfLbl.euler_heisenberg valid
 
-summary: 6 of 6 certificates valid
+summary: 7 of 7 certificates valid

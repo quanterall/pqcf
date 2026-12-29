@@ -135,6 +135,31 @@
     "note": "Preprint. Calculated with PQCF; the text was written by an AI system from the calculations and is not yet reviewed by a specialist"
   },
   {
+    "id": "arXiv_0911.5634_light_by_light_sm",
+    "title": "Light-by-light scattering in the Standard Model with SANC: amplitudes and cross sections recalculated",
+    "authors": "Quanterall",
+    "date": "2026-12-29",
+    "kind": "Reproduction",
+    "source": {
+      "cite": "D. Bardin, L. Kalinovskaya, E. Uglov. Standard Model light-by-light scattering in SANC: analytic and numeric evaluation. Phys.Atom.Nucl.73:1878-1888 (2010).",
+      "url": "https://arxiv.org/abs/0911.5634"
+    },
+    "file": "sanc/arXiv_0911.5634_light_by_light_sm.pdf",
+    "pages": 6,
+    "abstract": "A paper of 2009 gives the amplitudes for the scattering of light by light in the Standard Model from the SANC system, and shows cross sections from 0.1 MeV to 2 TeV. We recalculate both with PQCF, an open library in Erlang. All ten printed amplitudes, for loops of W bosons and of fermions, agree with ours to 12 digits or better. The curves agree with our cross sections within the accuracy of reading them from a picture, over 6 orders of magnitude in the cross section. For this, three labels must be changed: one figure uses the coupling 1/128 and not 1/137.036 as the text says, another has the axes in GeV and fb and not in MeV and pb, and it does not contain the factor 1/2 for identical photons. In the appendix one integral has a wrong sign for a small mass, and the last term of the general box integral gives a wrong imaginary part.",
+    "keywords": [
+      "light-by-light scattering",
+      "Standard Model",
+      "W boson",
+      "helicity amplitudes",
+      "SANC",
+      "PQCF",
+      "Lean 4",
+      "reproduction"
+    ],
+    "note": "Preprint. Calculated with PQCF; the text was written by an AI system from the calculations and is not yet reviewed by a specialist"
+  },
+  {
     "id": "arXiv_1008.1859_single_top",
     "title": "Electroweak corrections to single top quark production recalculated: the tables of arXiv:1008.1859",
     "authors": "Quanterall",
@@ -992,6 +1017,31 @@
       "Higgs boson decay",
       "top quark decay",
       "Drell-Yan process",
+      "SANC",
+      "PQCF",
+      "Lean 4",
+      "reproduction"
+    ],
+    "note": "Preprint. Calculated with PQCF; the text was written by an AI system from the calculations and is not yet reviewed by a specialist"
+  },
+  {
+    "id": "arXiv_hep-ph_0611188_light_by_light",
+    "title": "Light-by-light scattering in SANC: form factors, integrals and the total cross section recalculated",
+    "authors": "Quanterall",
+    "date": "2026-12-29",
+    "kind": "Reproduction",
+    "source": {
+      "cite": "D. Bardin, L. Kalinovskaya, V. Kolesnikov, E. Uglov. Light-by-light scattering in SANC. arXiv preprint (2006).",
+      "url": "https://arxiv.org/abs/hep-ph/0611188"
+    },
+    "file": "sanc/arXiv_hep-ph_0611188_light_by_light.pdf",
+    "pages": 5,
+    "abstract": "A paper of 2006 describes the scattering of light by light through a loop of fermions in the SANC system. For massless fermions it prints seven form factors, five helicity amplitudes, a table of 15 integrals and the total cross section. We check them with PQCF, an open library in Erlang. The amplitudes follow from the form factors; the proof assistant Lean 4 verifies this for all energies and angles. They agree with the amplitudes of PQCF, which come from another source. All 15 integrals are correct if the limits are 0 and 1; the paper prints −1 and 1. The total cross section is correct as well. It contains a factor 1/2 for the two identical photons, which the printed differential cross section does not contain.",
+    "keywords": [
+      "light-by-light scattering",
+      "QED",
+      "form factors",
+      "helicity amplitudes",
       "SANC",
       "PQCF",
       "Lean 4",

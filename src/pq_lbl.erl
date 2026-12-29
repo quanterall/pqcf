@@ -65,12 +65,18 @@ amplitudes(S0, T0, #{alpha := Al, fermions := Fs} = Par) ->
     S > 0 andalso T < 0 andalso U < 0 orelse error({pq_lbl, {not_physical, S0, T0}}),
     W = case maps:get(mw, Par, none) of
             none -> [];
-            Mw -> [{1.0, w_loop(loop(S, T, U, Mw * Mw))}]
+            Mw -> [{1.0, loop_amplitudes(w, S, T, U, Mw * Mw)}]
         end,
-    Loops = W ++ [{Nc * math:pow(Q, 4), f_loop(loop(S, T, U, M * M))} || {M, Nc, Q} <- Fs],
+    Loops = W ++ [{Nc * math:pow(Q, 4), loop_amplitudes(f, S, T, U, M * M)} || {M, Nc, Q} <- Fs],
     Sum = lists:foldl(fun({K, Vs}, Acc) -> [cadd(A, cscale(K, V)) || {A, V} <- lists:zip(Acc, Vs)] end,
                       lists:duplicate(5, {0.0, 0.0}), Loops),
     maps:from_list(lists:zip([pppp, pmpm, pmmp, pppm, ppmm], [cscale(Al * Al, A) || A <- Sum])).
+
+%% a heavy loop by its expansion: the closed forms cancel to order (s/m^2)^2
+loop_amplitudes(w, S, T, _, M2) when 4 * S < M2 -> [{A, 0.0} || A <- pq_lbl_low:w_loop(S, T, M2)];
+loop_amplitudes(f, S, T, _, M2) when 4 * S < M2 -> [{A, 0.0} || A <- pq_lbl_low:f_loop(S, T, M2)];
+loop_amplitudes(w, S, T, U, M2) -> w_loop(loop(S, T, U, M2));
+loop_amplitudes(f, S, T, U, M2) -> f_loop(loop(S, T, U, M2)).
 
 %% one loop's integrals; Bk, Ck by invariant, Dk by the invariant left out (D0(t, u) is ds)
 loop(S, T, U, M2) ->
