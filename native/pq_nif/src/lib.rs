@@ -35,6 +35,7 @@ mod dycc;
 mod fsr;
 mod gq;
 mod wpp;
+mod zpp;
 mod nudis;
 mod topline;
 pub mod toronto;
@@ -2131,6 +2132,38 @@ fn gamma_quark_sum<'a>(env: Env<'a>, v: Vec<f64>, neutral: Vec<Vec<f64>>, pdf: (
     };
     Ok(guarded(env, || {
         let o = gq::sum(&p, &mut x, n);
+        (atoms::ok(), (o.to_vec(), x.to_vec())).encode(env)
+    }))
+}
+
+/// z_production_sum([mq, ml, MZ, GZ, E, mass, pt+, pt-, eta+, eta-, cut, norm, limits of four histograms (8)], Neutral, {lnX, [[{V, Slope}]], [[{V, Slope}]], lnScales,
+/// SecondBeam}, [{Quark, Antiquark, Weight, Class}], {lnE, [WeakUp, WeakDown], [BetweenUp, BetweenDown]}, Bins, Lattice, N) -> {ok, {[Lowest, Weak, Photons, Changed], Lattice1}}:
+/// the loop of pq_dy_z (zpp.rs)
+#[rustler::nif(schedule = "DirtyCpu")]
+#[allow(clippy::type_complexity, clippy::too_many_arguments)]
+fn z_production_sum<'a>(env: Env<'a>, v: Vec<f64>, neutral: Vec<Vec<f64>>, pdf: (Vec<f64>, Vec<Vec<(f64, f64)>>, Vec<Vec<(f64, f64)>>, Vec<f64>, Vec<usize>), pairs: Vec<(usize, usize, f64, usize)>, tables: (Vec<f64>, Vec<Vec<Vec<f64>>>, Vec<Vec<Vec<f64>>>), bins: Vec<usize>, lattice: Vec<f64>, n: u64) -> NifResult<Term<'a>> {
+    let bad = |_| rustler::Error::BadArg;
+    let v: [f64; 20] = v.try_into().map_err(bad)?;
+    let mut x: [f64; 8] = lattice.try_into().map_err(bad)?;
+    let bins: [usize; 4] = bins.try_into().map_err(|_| rustler::Error::BadArg)?;
+    let neutral: Vec<[f64; 5]> = neutral.into_iter().map(|c| c.try_into().map_err(|_| rustler::Error::BadArg)).collect::<Result<_, _>>()?;
+    let (lx, pdf, change, scales, other) = pdf;
+    let (m, k) = (other.len(), lx.len());
+    let (le, weak, between) = tables;
+    let angles = weak.first().and_then(|t| t.first()).map_or(0, |r| r.len());
+    let whole = |t: &Vec<Vec<Vec<f64>>>| t.len() == 2 && t.iter().all(|c| c.len() == le.len() && c.iter().all(|r| r.len() == angles));
+    if n > 10_000_000 || bins.iter().any(|b| *b == 0 || *b > 1000) || k < 2 || m < 2 || scales.is_empty() || pdf.len() != m * scales.len() || change.len() != pdf.len() || other.iter().any(|i| *i >= m)
+        || pdf.iter().chain(&change).any(|t| t.len() != k) || neutral.len() != 2 || pairs.iter().any(|q| q.0 >= m || q.1 >= m || q.3 > 1) || le.len() < 4 || angles == 0 || !whole(&weak) || !whole(&between) {
+        return Err(rustler::Error::BadArg);
+    }
+    let two = |t: Vec<Vec<Vec<f64>>>| -> Result<[Vec<Vec<f64>>; 2], rustler::Error> { t.try_into().map_err(|_| rustler::Error::BadArg) };
+    let g = gq::Par {
+        mq: v[0], ml: v[1], mv: v[2], gv: v[3], energy: v[4], mass: v[5], pt: [v[6], v[7]], eta: [v[8], v[9]], alpha: 0.0, norm: v[11],
+        hist: [[v[12], v[13]], [v[14], v[15]], [v[16], v[17]], [v[18], v[19]]], bins, neutral, lx, pdf, change, scales, other, pairs, quarks: vec![],
+    };
+    let p = zpp::Par { g, cut: v[10], le, weak: two(weak)?, between: two(between)? };
+    Ok(guarded(env, || {
+        let o = zpp::sum(&p, &mut x, n);
         (atoms::ok(), (o.to_vec(), x.to_vec())).encode(env)
     }))
 }

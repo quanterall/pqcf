@@ -58,12 +58,18 @@ pub fn sum(p: &Par, x: &mut [f64; 5], n: u64) -> f64 {
 }
 
 fn point(p: &Par, u: &[f64; 5], channel: usize) -> f64 {
+    event(p, u, channel).map_or(0.0, |(w, s1, q, l, k)| w * 16.0 * PI * PI * squared(p, s1, &q, &l, &k) / (4.0 * p.s * p.s / 3.0 * p.strength(p.s)))
+}
+
+/// weight without the matrix element, the pair's mass^2, the momenta of quark and antiquark (along + z and - z), of l- and l+, and of the photon
+#[allow(clippy::type_complexity)]
+pub fn event(p: &Par, u: &[f64; 5], channel: usize) -> Option<(f64, f64, [V4; 2], [V4; 2], V4)> {
     let [mq, ml] = p.m;
     let (s, rs) = (p.s, p.s.sqrt());
     let lo = (4.0 * ml * ml).max(p.pair * p.pair);
     let (d0, d1) = (2.0 * p.cut * rs, s - lo);
     if d0 >= d1 {
-        return 0.0;
+        return None;
     }
     let smooth = |u: f64| (u * u * (3.0 - 2.0 * u), 6.0 * u * (1.0 - u));
     let ((v0, w0), (v1, w1), (v2, w2)) = (smooth(u[0]), smooth(u[1]), smooth(u[2]));
@@ -78,7 +84,7 @@ fn point(p: &Par, u: &[f64; 5], channel: usize) -> f64 {
     };
     let s1 = s - d;
     if s1 <= lo || d < d0 {
-        return 0.0;
+        return None;
     }
     // densities in d
     let (flat, peak, small) = (1.0 / (d * l), g / (((s1 - m2).powi(2) + g * g) * (tb - ta)), 1.0 / (s1 * low));
@@ -97,7 +103,7 @@ fn point(p: &Par, u: &[f64; 5], channel: usize) -> f64 {
     // phase space over that of the pair at s alone, e^2 = (4 pi)^2 alpha / (4 pi); the lowest order's sum of squares is 4 s^2 / 3 for each pair of
     // chiralities over the angles
     let w = d / (8.0 * PI * s) * wc / 2.0 * (kf / s1) * wl / 2.0 / (2.0 * PI) * share * w0 * w1 * w2;
-    w * 16.0 * PI * PI * squared(p, s1, &[q1, q2], &[l1, l2], &k) / (4.0 * s * s / 3.0 * p.strength(s))
+    Some((w, s1, [q1, q2], [l1, l2], k))
 }
 
 pub fn squared(p: &Par, s1: f64, q: &[V4; 2], l: &[V4; 2], k: &V4) -> f64 {

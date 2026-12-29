@@ -46,7 +46,7 @@ pub struct Par {
 pub type Out = [Vec<f64>; 5];
 
 /// pq_dy_w's interpolation, constant below the first node and zero at the last
-fn densities(p: &Par, t: &[Vec<(f64, f64)>], x: f64, mass2: f64) -> Vec<f64> {
+pub fn densities(p: &Par, t: &[Vec<(f64, f64)>], x: f64, mass2: f64) -> Vec<f64> {
     let (k, m, ns) = (&p.lx, p.other.len(), p.scales.len());
     let x = x.ln().max(k[0]);
     if x >= k[k.len() - 1] {
@@ -63,18 +63,18 @@ fn densities(p: &Par, t: &[Vec<(f64, f64)>], x: f64, mass2: f64) -> Vec<f64> {
 }
 
 /// the second beam
-fn beam2(p: &Par, t: &[Vec<(f64, f64)>], x: f64, mass2: f64) -> Vec<f64> {
+pub fn beam2(p: &Par, t: &[Vec<(f64, f64)>], x: f64, mass2: f64) -> Vec<f64> {
     let d = densities(p, t, x, mass2);
     p.other.iter().map(|i| d[*i]).collect()
 }
 
-fn neutral(p: &Par, class: usize) -> ncpair::Par {
+pub fn neutral(p: &Par, class: usize) -> ncpair::Par {
     let q = if class == 0 { 2.0 / 3.0 } else { -1.0 / 3.0 };
     ncpair::Par { s: 1.0, m: [p.mq, p.ml], mz: p.mv, gz: p.gv, q: [q, -1.0], c: p.neutral[class], cut: 0.0, pair: 0.0 }
 }
 
 /// the pair's l+ and other lepton in the partons' system with rapidity y, for two orientations
-fn put(p: &Par, h: &mut [f64], l: &V4, n: &V4, y: f64, w: &[f64; 2]) {
+pub fn put(p: &Par, h: &mut [f64], l: &V4, n: &V4, y: f64, w: &[f64; 2]) {
     let (a, b) = (l[1].hypot(l[2]), n[1].hypot(n[2]));
     if a < p.pt[0] || b < p.pt[1] || !(w[0] + w[1]).is_finite() {
         return;
@@ -127,7 +127,7 @@ pub fn sum(p: &Par, x: &mut [f64; 6], n: u64) -> Out {
 
 /// the pair's mass^2 s1, evenly in the resonance's arctangent or in its logarithm, and ds1 / du by the sum of both densities
 /// (the cuts on the transverse momenta give no lower limit, as the pair recoils against the quark)
-fn mass(p: &Par, u: f64, peak: bool) -> Option<(f64, f64)> {
+pub fn mass(p: &Par, u: f64, peak: bool) -> Option<(f64, f64)> {
     let (m2, g, lo, hi) = (p.mv * p.mv, p.mv * p.gv, (p.mass * p.mass).max(4.0 * p.ml * p.ml), p.energy * p.energy);
     let (ta, tb, l) = (((lo - m2) / g).atan(), ((hi - m2) / g).atan(), (hi / lo).ln());
     let s = if peak { m2 + g * (ta + (tb - ta) * u).tan() } else { lo * (l * u).exp() };

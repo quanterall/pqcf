@@ -13,7 +13,7 @@
 %%
 %% Internally the W's mass is the unit, and corrections are in units of alpha / (4 pi) with alpha(0).
 -module(pq_dy_nc).
--export([correction/1, boxes/1, born/1, quarks/1, leptons/1, interference/1, weak/1, hard/2, photons/1, input/1]).
+-export([angular/1, correction/1, boxes/1, born/1, quarks/1, leptons/1, interference/1, weak/1, hard/2, photons/1, input/1]).
 
 -define(PI, 3.141592653589793).
 -define(GEV2_PB, 3.893793e8).
@@ -92,6 +92,7 @@ integral(F, Hi, #{s := S, z := Z, g := G, least := Lo}) ->
 %%% Diagrams with both pairs
 
 %% an even number of nodes in the cosine between quark and l-, denser at both ends, with weights: {cos, weight}
+angles(L) when is_list(L) -> [{Y, 1.0} || C <- L, Y <- [C, -C]];
 angles(N) -> [{Z * (15 - 10 * Z * Z + 3 * Z * Z * Z * Z) / 8, W * 15 / 8 * (1 - Z * Z) * (1 - Z * Z)} || {Z, W} <- pq_top_gluon:legendre(N)].
 
 %% {T, U, direct(T) + crossed(U), - direct(U) - crossed(T)} at every angle, for equal and for different chiralities; for the W direct and crossed apart
@@ -109,13 +110,17 @@ boxes(O) ->
 box(K, M, I) -> case I of #{boxes := #{K := B}} -> B; _ -> boxes(M, I) end.
 
 %% the average of 2 Re A^* X over the angles with the lowest order's weight, over the lowest order; F: X at an angle and for a pair of chiralities
+average(F, Boxes, #{s := S, nodes := L} = I) when is_list(L) ->
+    maps:from_list([{1 + 2 * T / S, lists:sum([weight(H, T, U) * 2 * re(amplitude(S, H, I), F(H, B)) || H <- helicities()]) / lists:sum([weight(H, T, U) * re(A, A) || H <- helicities(), A <- [amplitude(S, H, I)]])}
+                    || {T, U, _, _, _, _, _} = B <- Boxes]);
 average(F, Boxes, #{s := S} = I) ->
-    Weight = fun({H, H}, _, U) -> U * U; (_, T, _) -> T * T end,
-    lists:sum([W * Weight(H, T, U) * 2 * re(amplitude(S, H, I), F(H, B)) || {T, U, W, _, _, _, _} = B <- Boxes, H <- helicities()]) / (2 / 3 * S * S * squared(S, I)).
+    lists:sum([W * weight(H, T, U) * 2 * re(amplitude(S, H, I), F(H, B)) || {T, U, W, _, _, _, _} = B <- Boxes, H <- helicities()]) / (2 / 3 * S * S * squared(S, I)).
+weight({H, H}, _, U) -> U * U;
+weight(_, T, _) -> T * T.
 at({H, H}, B) -> element(6, B);
 at(_, B) -> element(7, B).
 
--spec interference(map()) -> float().
+-spec interference(map()) -> float() | #{float() => float()}.
 interference(O) ->
     #{s := S, z := Z, g := G, q := Q, kp := Kp, cut := Cut} = I = input(O), {N, D} = ?LA, Zx = pq_top_weak:exact(Z), Bs = lists:zip(box(photons, {?LA, ?LA}, I), box(mixed, {?LA, Zx}, I)),
     % 8 Qq Ql [log(4 w^2 / la) log(t / u) + ..] for photons below w
@@ -127,11 +132,18 @@ interference(O) ->
                     [times(Kp * Q * Q, at(H, Pp)), mul(Res, plus(times(-2 * Q * (S - Z), at(H, Pz)), times(8 * Q * math:log(T / U), Lg)))])
         end,
     Values = maps:from_list([{{T, H}, F(H, B)} || {{T, _, _, _, _, _, _}, _} = B <- Bs, H <- helicities()]),
-    average(fun(H, {T, _, _, _, _, _, _}) -> maps:get({T, H}, Values) end, [P || {P, _} <- Bs], I) + hard(interference, O).
+    Av = average(fun(H, {T, _, _, _, _, _, _}) -> maps:get({T, H}, Values) end, [P || {P, _} <- Bs], I), case I of #{nodes := N0} when is_list(N0) -> Av; _ -> Av + hard(interference, O) end.
 
 %%% The weak part
 
--spec weak(map()) -> float().
+%% the weak correction and that of virtual and soft photons (below the cut) between the pairs at cosines of the angle between quark and l+, in parts of the
+%% lowest order in units of alpha / (4 pi). The cosines must be positive; the result has both signs: [{cosine, weak, between}].
+%% Option boxes: from boxes/1 with nodes => the cosines
+-spec angular(map()) -> [{float(), float(), float()}].
+angular(#{cosines := Cs} = O0) ->
+    O1 = O0#{nodes => [C * 1.0 || C <- Cs]}, O = case O1 of #{boxes := _} -> O1; _ -> O1#{boxes => boxes(O1)} end, {W, B} = {weak(O), interference(O)}, [{-Y, V, maps:get(Y, B)} || {Y, V} <- maps:to_list(W)].
+
+-spec weak(map()) -> float() | #{float() => float()}.
 weak(O) ->
     #{s := S, z := Z, q := Q, i3 := I3, kp := Kp, kz := Kz, scheme := Sch, ew := #{sw := Sw, cw := C, fermions := Fs} = Mo} = I = input(O), X = fun pq_top_weak:exact/1, S2 = Sw * Sw,
     [Zz, Ww] = [box(zz, {X(Z), X(Z)}, I), box(ww, {1, 1}, I)], #{ze := {_, Ze}, s := {_, Ds}, mz := {_, Dz}} = pq_ew:counterterms(Mo), {_, Dr} = pq_ew:delta_r(Mo),
@@ -156,8 +168,11 @@ weak(O) ->
                                  Zed = lists:foldl(fun plus/2, {Gq * Gl * (2 * Ze - Rr - (Self(zz) - Z * Dz) / (S - Z)), 0.0}, [times(Gl, Zq), times(Gq, Zl), times((Q * Gl - Gq) / S, Mix)]),
                                  {H, plus(Photon, times(1 / Gq / Gl, mul(resonance(S, H, I), Zed)))}
                              end || {Hq, Hl} = H <- helicities()]),
-    average(fun(H, B) -> plus(maps:get(H, Common), times(Kz * math:pow(element(1, pair(H, I)) * element(2, pair(H, I)), 2), at(H, B))) end, Zz, I)
-        + average(fun({l, l}, B) -> times(Kz / (4 * S2 * S2), element(if I3 > 0 -> 5; true -> 4 end, B)); (_, _) -> {0.0, 0.0} end, Ww, I).
+    add(average(fun(H, B) -> plus(maps:get(H, Common), times(Kz * math:pow(element(1, pair(H, I)) * element(2, pair(H, I)), 2), at(H, B))) end, Zz, I),
+        average(fun({l, l}, B) -> times(Kz / (4 * S2 * S2), element(if I3 > 0 -> 5; true -> 4 end, B)); (_, _) -> {0.0, 0.0} end, Ww, I)).
+
+add(A, B) when is_map(A) -> maps:map(fun(K, V) -> V + maps:get(K, B) end, A);
+add(A, B) -> A + B.
 
 %%% Photons with all masses
 

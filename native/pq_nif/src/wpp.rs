@@ -57,7 +57,7 @@ pub fn hermite(k: &[f64], v: &[(f64, f64)], x: f64) -> f64 {
 }
 
 /// Lagrange's polynomial through the four nodes around x
-fn four(k: &[f64], x: f64, f: impl Fn(usize) -> f64) -> f64 {
+pub fn four(k: &[f64], x: f64, f: impl Fn(usize) -> f64) -> f64 {
     let i = cell(k, x).clamp(1, k.len() - 3) - 1;
     (i..i + 4).map(|a| f(a) * (i..i + 4).filter(|b| *b != a).map(|b| (x - k[b]) / (k[a] - k[b])).product::<f64>()).sum()
 }
