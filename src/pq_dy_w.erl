@@ -55,7 +55,7 @@ subtraction(S, G, Y, R, Le, Q) ->
 -spec weak_table(map()) -> {[float()], [[float()]]}.
 weak_table(O) ->
     #{angles := N, pt := {P1, P2}, range := {Lo, Hi}} = parameters(O), Pt = max(P1, P2),
-    Least = 2 * Pt, Ms = [Least * X || Least > 40.0, X <- [1.0005, 1.02, 1.05]] ++ [M || Lo < 40.0, M <- [0.99 * Lo, 1.15 * Lo, 1.35 * Lo, 1.6 * Lo], M < 40.0] ++ [M || M <- [40.2, 42.0, 48.0, 56.0, 64.0, 70.0, 74.0, 77.0, 79.0, 79.6, 80.0, 80.25, 80.5, 80.75, 81.2, 82.0, 84.0, 88.0, 94.0, 102.0, 112.0, 125.0, 140.0, 155.0, 168.0, 176.0, 190.0, 215.0, 250.0, 300.0, 380.0, 500.0, 700.0, 1000.0, 1500.0, 2200.0], M < 1.2 * Hi, M > 1.06 * Least],
+    Least = 2 * Pt, Ms = [Least * X || Least > 40.0, X <- [1.0005, 1.02, 1.05]] ++ [M || Lo < 40.0, M <- [0.99 * Lo, 1.15 * Lo, 1.35 * Lo, 1.6 * Lo], M < 40.0] ++ [M || M <- [40.2, 42.0, 48.0, 56.0, 64.0, 70.0, 74.0, 77.0, 79.0, 79.6, 80.0, 80.25, 80.5, 80.75, 81.2, 82.0, 84.0, 88.0, 94.0, 102.0, 112.0, 125.0, 140.0, 155.0, 168.0, 176.0, 190.0, 215.0, 250.0, 300.0, 380.0, 500.0, 700.0, 1000.0, 1500.0, 2200.0], M < 1.2 * Hi, Least =< 40.0 orelse M > 1.06 * Least],
     {[math:log(M) || M <- Ms], [begin Cm = math:sqrt(1 - 4 * Pt * Pt / M / M), weak(M, [Cm * math:cos((J + 0.5) * ?PI / N) || J <- lists:seq(0, N - 1)], O) end || M <- Ms]}.
 
 %% photons harder than the cut without those of the quarks alone, over the lowest order at sqrt(s) = M, all angles, in units of alpha / pi
