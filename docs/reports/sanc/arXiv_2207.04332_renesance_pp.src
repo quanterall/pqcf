@@ -2,7 +2,7 @@ title: W and Z production at the LHC and the Tevatron with electroweak and QCD c
 date: 2026-12-29
 source: 2207.04332
 keywords: Drell-Yan process, W boson, Z boson, electroweak corrections, QCD corrections, ReneSANCe, MCSANC, SANC, LHC, Tevatron, parton densities, PQCF, Lean 4, reproduction
-abstract: The paper [@2207.04332] presents the event generator ReneSANCe for collisions of protons and antiprotons and compares it with the integrator MCSANC. We recalculate its tables and most of its curves with a separate program. All twelve lowest-order cross sections agree within 0.01 %. The complete electroweak corrections for W and Z production, for electrons and muons, at two colliders and in two schemes agree within 0.03 percentage points in all cases. Twenty-two curves read from the figures agree within the statistical errors of the calculations, two of them only if the names of the two leptons in the paper's figures are exchanged. The QCD corrections agree within @QCDMAX percentage points. The scale of the parton densities, which the paper does not state, must be the mass of the lepton pair. One open point remains: the small part of W production that starts with a photon and a quark is 3 to 4 % different. One entry of the last table is a copying error.
+abstract: The paper [@2207.04332] presents the event generator ReneSANCe for collisions of protons and antiprotons and compares it with the integrator MCSANC. We recalculate its tables and most of its curves with a separate program. The lowest-order cross sections agree within about 0.01 %. The complete electroweak corrections for W and Z production, for electrons and muons, at two colliders and in two schemes agree within 0.03 percentage points in all cases. Twenty-two curves read from the figures agree within the statistical errors of the calculations, two of them only if the names of the two leptons in the paper's figures are exchanged. The QCD corrections agree within 0.2 percentage points. The scale of the parton densities, which the paper does not state, must be the mass of the lepton pair. One open point remains: the small part of W production that starts with a photon and a quark is 3 to 4 % different. One entry of the last table is a copying error.
 
 # Introduction
 
@@ -59,7 +59,7 @@ The paper gives its corrections with an error of 0.01 for each program. The Z bo
 
 The curves cover large effects. For electrons from Z production the correction reaches 160 % at masses of about 78 GeV, where photons move events from the resonance to lower masses. The mean difference is at most 0.06 percentage points where the labels are clear.
 
-The mean square of the difference in units of our error is between 0.8 and 2.6. The value expected from our errors alone is 1.4 and not 1, because each error is estimated from only eight independent runs. The paper's curves have errors too, which are not given; the two programs differ from each other by amounts of similar size. Single bins differ by up to about five of our errors. We also divided each curve into five regions and averaged the differences in each. The largest deviations in units of our error are in Z production at the LHC for muons: −0.38 ± 0.10 percentage points for transverse momenta of 49 to 55 GeV, and +0.09 ± 0.02 for rapidities of the pair between 1.5 and 2. The errors from eight runs are too uncertain to say whether these are real.
+Where the labels are clear, the mean square of the difference in units of our error is between 0.8 and 2.6. The value expected from our errors alone is 1.4 and not 1, because each error is estimated from only eight independent runs. The paper's curves have errors too, which are not given; the two programs differ from each other by amounts of similar size. Single bins differ by up to about five of our errors. We also divided each curve into five regions and averaged the differences in each. The largest deviations in units of our error are in Z production at the LHC for muons: −0.38 ± 0.10 percentage points for transverse momenta of 49 to 55 GeV, and +0.09 ± 0.02 for rapidities of the pair between 1.5 and 2. The errors from eight runs are too uncertain to say whether these are real.
 
 @md comparison/sanc/results/renesance_pp.md | ## Z at the LHC, μ: mass | 5-149/12 | * | 0.17,0.13,0.1,0.13,0.13 | Z production at the LHC, muons: correction over the mass of the pair in per cent, every twelfth bin.
 
@@ -67,13 +67,21 @@ The mean square of the difference in units of our error is between 0.8 and 2.6. 
 
 ## The direction of the leptons from the Z boson
 
-The paper has one figure for the positive and one for the negative lepton. Our curve for the positive lepton does not agree with the figure for the positive one: the distance is 1.0 percentage point in the mean. It does agree with the figure for the negative one.
+The paper has one figure for the positive and one for the negative lepton. Our curve for the positive lepton does not agree with the figure for the positive one: the distance is 1.0 percentage point in the mean. It does agree with the figure for the negative one: the distance is 0.15 for electrons and 0.12 for muons, near our errors of 0.13 and 0.09. The mean square in the table, 4.0 for muons, is larger than for the other curves; in the region from 0.5 to 1 the mean difference is −0.14 ± 0.03.
 
 @md comparison/sanc/results/renesance_pp.md | ## Z at the LHC, μ: pseudorapidity of l+, against | 1-25/4 | * | 0.3,0.1,0.1,0.13,0.13 | Our correction for the positive muon and the paper's figure for the negative one, in per cent.
 
 @md comparison/sanc/results/renesance_pp.md | ## Z at the LHC, μ: pseudorapidity of l+, per cent | 1-25/4 | * | 0.3,0.1,0.1,0.13,0.13 | The same calculation and the paper's figure for the positive muon, in per cent.
 
-We think that the labels are exchanged in the paper. Quarks in protons have on average more momentum than antiquarks, and the negative lepton prefers the direction of the quark at masses above the resonance, so the two leptons are distributed differently. We looked for the error in our program first: the curve does not change by more than its error when the limit between soft and hard photons is changed by a factor of 30, which tests the relative sign of the parts that depend on the direction. An exchange of the names in the whole of our calculation would not be found in this way. The names follow from the couplings of the Z boson and the photon in the lowest order.
+We think that the labels are exchanged in the paper. Quarks in protons have on average more momentum than antiquarks, and above the resonance the negative lepton prefers the direction of the quark, so the two leptons are distributed differently. We looked for the error in our program first. The curve does not change by more than its error when the limit between soft and hard photons is changed by a factor of 30; this tests the relative sign of the parts that depend on the direction. To test which lepton is which, we calculated the lowest order again with a separate integral over the known angular distributions, for masses above 110 GeV:
+
+@inline 0.3,0.1,0.1,0.1,0.1,0.1 | Share of the events in five regions of the pseudorapidity (absolute value), lowest order, LHC.
+lepton | 0-0.5 | 0.5-1 | 1-1.5 | 1.5-2 | 2-2.5
+positive, program | 0.2732 | 0.2512 | 0.2102 | 0.1588 | 0.1065
+positive, integral | 0.2729 | 0.2517 | 0.2101 | 0.1589 | 0.1064
+negative, integral | 0.2197 | 0.2137 | 0.2027 | 0.1899 | 0.1739
+
+The program's positive lepton is the positive lepton of the integral. In W production, where the charged lepton cannot be confused with the neutrino, the curves over the pseudorapidity agree with the paper's labels.
 
 ## Photons from the protons
 
@@ -91,7 +99,9 @@ In the last table of the paper the lowest order of ReneSANCe for muons from W bo
 
 @md comparison/sanc/results/renesance_pp.md | ## First order in | * | * | 0.11,0.09,0.18,0.18,0.14,0.08 | First order in the strong coupling, in per cent of the lowest order.
 
-@QCDTEXT
+The parts are large and have opposite signs: for W+ at the LHC, +19.5 and −19.7 % leave −0.2 %. This makes the comparison sensitive. At the LHC all three sums agree with the paper within about one of our errors. At the Tevatron the differences are 0.15 and 0.16 percentage points; the paper gives an error of 0.1 there for each program.
+
+The table for the LHC in the scheme α(0) also has QCD corrections for muons, from ReneSANCe only: 7.25, 0.14 and 2.64 %. For electrons it gives 6.11, −0.20 and 1.83 %. The leptons do not take part in the strong interaction, so that the two sets should be equal at this precision. Our results agree with the electrons' values. The muons' values have no absolute correction in pb beside them; they may be left from a calculation with other settings.
 
 The strong coupling is 0.118 in our calculation, its value at the Z boson's mass in the set of densities. The paper does not give its value.
 
@@ -103,7 +113,7 @@ The strong coupling is 0.118 in our calculation, its value at the Z boson's mass
 - The mass of the quarks drops out of the photons' part.
 - Lean 4, a proof assistant [@1910.09336], checks eight statements, among them the averaged matrix element, its collinear limit and the relation between the two schemes [@lean]. It does not certify the integration.
 
-One technical point: the part with a gluon in the initial state depends weakly on the small quark mass. It changes the result for W production by 0.13 percentage points between 0.7 and 0.1 GeV. We use 0.1 GeV.
+One technical point: the part with a gluon in the initial state depends weakly on the small quark mass. For W+ at the LHC it is −19.56, −19.68, −19.73 and −19.75 % for masses of 0.7, 0.3, 0.1 and 0.03 GeV, with errors between 0.01 and 0.03. The change below 0.1 GeV is not significant, and we use this value. Our first calculation used 0.7 GeV and gave a sum of 0.05 ± 0.05 % for W+, which did not agree with the paper; this was the reason for the test.
 
 The file of the densities CT14qed has two small defects: numbers without a space between them in the lines for x = 1, and a first value of x that appears twice. Our reader accepts both; the values are not affected.
 
@@ -125,7 +135,7 @@ A Linux machine with git, curl, Erlang/OTP 27, rebar3 and Rust (cargo); rebar3 c
 @code
 git clone https://github.com/quanterall/pqcf.git
 cd pqcf
-git checkout @HASH
+git checkout 5202ce4
 rebar3 compile
 for s in CT14nlo CT14qed_inc_proton; do
   curl -LO https://lhapdfsets.web.cern.ch/current/$s.tar.gz
@@ -169,7 +179,7 @@ escript comparison/sanc/renesance_pp.escript \
     CT14nlo/CT14nlo_0000.dat \
     CT14qed_inc_proton/CT14qed_inc_proton_0000.dat
 
-This takes about @MIN minutes on a computer with 20 cores that also does other work. The random numbers have a fixed seed, so the digits are the same in every run. The output is stored in comparison/sanc/results/renesance_pp.md.
+This takes about 35 minutes on a computer with 20 cores that also does other work. The random numbers have a fixed seed, so the digits are the same in every run. The output is stored in comparison/sanc/results/renesance_pp.md.
 
 **One part**
 
@@ -179,6 +189,11 @@ escript comparison/sanc/renesance_pp.escript \
     CT14qed_inc_proton/CT14qed_inc_proton_0000.dat photons
 
 The parts are photons, qcd, z and w.
+
+**The names of the leptons**
+
+@code
+escript comparison/sanc/lepton_names.escript CT14nlo/CT14nlo_0000.dat
 
 ## One result in one command
 
@@ -196,9 +211,9 @@ erl -noshell -pa _build/default/lib/pq/ebin -eval '
 This prints
 
 @code
-@ONE
+455.3 pb, two photons 0.648 pb
 
-These are the first row of the table for photons: 455.19 and 0.648 pb in the paper. The option boson is w or z; beams => ppbar and energy => 1960.0 give the Tevatron; charge => -1 the W boson of negative charge. The complete corrections are the functions pq_dy_z:run, pq_dy_w:run and pq_dy_qcd:run.
+These are the first row of the table for photons, with fewer points: 455.19 and 0.648 pb in the paper. The option boson is w or z; beams => ppbar and energy => 1960.0 give the Tevatron; charge => -1 the W boson of negative charge. The complete corrections are the functions pq_dy_z:run, pq_dy_w:run and pq_dy_qcd:run.
 
 ## The Lean 4 certificates
 
