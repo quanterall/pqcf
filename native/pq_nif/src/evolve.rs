@@ -306,26 +306,27 @@ mod tests {
         }
     }
 
-    /// the matrix of a kernel applied to a power
+    /// the matrix of a kernel applied to a power; twice the nodes, at least eight times the accuracy
     #[test]
     fn convolution() {
-        let x: Vec<f64> = (0..120).map(|i| { let u = -11.5 + 17.0 * i as f64 / 119.0; u.exp() / (1.0 + u.exp()) }).collect();
+        for (n, limit) in [(120, 5.0e-4), (239, 5.0e-5)] {
+        let x: Vec<f64> = (0..n).map(|i| { let u = -11.5 + 17.0 * i as f64 / (n - 1) as f64; u.exp() / (1.0 + u.exp()) }).collect();
         let f = |x: f64| x.sqrt() * (1.0 - x).powi(4);
         let v: Vec<f64> = x.iter().map(|x| f(*x)).collect();
         for k in [0, 3, 4, 9] {
             let m = matrix(&KERNELS[k], 4.0, &x);
-            for i in [30, 70, 90] {
+            for i in [n / 4, 3 * n / 5, 3 * n / 4] {
                 let got: f64 = m[i].iter().zip(&v).map(|(a, b)| a * b).sum();
                 // with the plus distribution written out, geometric pieces towards z = 1
                 let kr = &KERNELS[k];
                 let mut s = f(x[i]) * ((kr.d)(4.0) + (kr.a)(1.0, 4.0) * (1.0 - x[i]).ln());
-                let d = 1.0 - x[i];
-                for j in 0..200 {
-                    let e = |j: i32| d * 0.8f64.powi(j);
-                    gauss(e(j + 1), e(j), |y, g| { let z = 1.0 - y; s += g * ((kr.r)(z, 4.0) * f(x[i] / z) + (kr.a)(1.0, 4.0) * (f(x[i] / z) - f(x[i])) / y); });
-                }
-                assert!((got - s).abs() < 2.0e-5 * (s.abs() + f(x[i])), "{k} {i} {got} {s}");
+                let mut piece = |z0: f64, z1: f64| gauss(z0, z1, |z, g| s += g * ((kr.r)(z, 4.0) * f(x[i] / z) + (kr.a)(1.0, 4.0) * (f(x[i] / z) - f(x[i])) / (1.0 - z)));
+                let q = (x[i] + 1.0) / 2.0;
+                (0..40).for_each(|j| piece(x[i] * (q / x[i]).powf(j as f64 / 40.0), x[i] * (q / x[i]).powf((j + 1) as f64 / 40.0)));
+                (0..30).for_each(|j| piece(1.0 - (1.0 - q) * 0.5f64.powi(j), 1.0 - (1.0 - q) * 0.5f64.powi(j + 1)));
+                assert!((got - s).abs() < limit * (s.abs() + f(x[i])), "{n} {k} {i} {got} {s}");
             }
+        }
         }
     }
 }
