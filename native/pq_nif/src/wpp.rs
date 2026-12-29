@@ -26,8 +26,9 @@ pub struct Par {
     /// ln x, and x f for each of u, c, anti-d, anti-s (and others for the second beam) with the slopes in ln x, one scale after the other
     pub lx: Vec<f64>,
     pub pdf: Vec<Vec<(f64, f64)>>,
-    /// logarithms of the scales; with more than one the scale is the mass of lepton and neutrino
+    /// logarithms of the scales; with more than one the scale is the mass of lepton and neutrino, or with the photon the quarks' energy
     pub scales: Vec<f64>,
+    pub with_photon: bool,
     /// which density stands for a flavour in the second beam
     pub other: Vec<usize>,
     /// squares of the mixing matrix: ud, us, cd, cs
@@ -43,8 +44,9 @@ pub struct Par {
     pub bins: [usize; 3],
 }
 
-/// for each kind (lowest order; weak; other virtual, soft and hard photons; the quarks' photons): total and histograms. The last two in units of alpha / pi
-pub type Out = [Vec<f64>; 4];
+/// for each kind (lowest order; weak; other virtual, soft and hard photons; the quarks' photons; the third with the weak correction as a factor of each event):
+/// total and histograms. The last three in units of alpha / pi
+pub type Out = [Vec<f64>; 5];
 
 fn cell(k: &[f64], x: f64) -> usize {
     k.partition_point(|y| *y <= x).clamp(1, k.len() - 1) - 1
@@ -212,9 +214,12 @@ fn point(p: &Par, u: &[f64; 8], channel: usize, o: &mut Out) {
         let (a, b) = pair(c);
         let v = w * share(c);
         p.put(&mut o[0], &a, &b, y, &times(v));
-        p.put(&mut o[1], &a, &b, y, &times(v * p.weak(s, z)));
+        let weak = p.weak(s, z);
+        p.put(&mut o[1], &a, &b, y, &times(v * weak));
         let h = four(&p.lh, s.ln() / 2.0, |i| p.hard[i]);
-        p.put(&mut o[2], &a, &b, y, &times(v * (soft_virtual(p, s, c) + h)));
+        let photons = v * (soft_virtual(p, s, c) + h);
+        p.put(&mut o[2], &a, &b, y, &times(photons));
+        p.put(&mut o[4], &a, &b, y, &times(photons * weak));
         p.put(&mut o[3], &a, &b, y, &times(v * quarks(p, s)));
     }
     // photons
@@ -227,19 +232,26 @@ fn point(p: &Par, u: &[f64; 8], channel: usize, o: &mut Out) {
         if !(rest.is_finite() && before.is_finite()) {
             continue;
         }
-        let now = if p.scales.len() == 1 {
+        let now = if p.scales.len() == 1 || p.with_photon {
             lum
         } else {
             let q: V4 = std::array::from_fn(|i| legs[2].p[i] + legs[3].p[i]);
             p.luminosity(x1, x2, dot(&q, &q))
         };
         p.put(&mut o[2], &legs[2].p, &legs[3].p, y, &now.map(|l| l * rest / 4.0));
+        // the weak correction at the quarks' energy and at the lepton's angle to them
+        let v = &legs[2].p;
+        let angle = v[3] / (v[1] * v[1] + v[2] * v[2] + v[3] * v[3]).sqrt();
+        let weak = if cm > 0.0 { p.weak(s, (angle / cm).clamp(-1.0, 1.0)) } else { 0.0 };
+        p.put(&mut o[4], &legs[2].p, &legs[3].p, y, &now.map(|l| l * rest / 4.0 * weak));
         p.put(&mut o[3], &legs[2].p, &legs[3].p, y, &now.map(|l| l * before / 4.0));
         if cm > 0.0 {
             for j in 0..ANGLES {
                 let c = cm * (2.0 * (u[7] + j as f64) / ANGLES as f64 - 1.0);
                 let (a, b) = pair(c);
-                p.put(&mut o[2], &a, &b, y, &times(-rest / 4.0 * share(c) / ANGLES as f64));
+                let v = -rest / 4.0 * share(c) / ANGLES as f64;
+                p.put(&mut o[2], &a, &b, y, &times(v));
+                p.put(&mut o[4], &a, &b, y, &times(v * p.weak(s, c / cm)));
             }
         }
     }

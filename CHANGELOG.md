@@ -36,6 +36,9 @@ the public API is additive.
 
 ### Added
 
+- **`pq_dy_ll`: photons of the lepton in leading logarithms for W production**, the first and the second order, and the lowest order without random
+  points. `pq_dy_w` has the scale `quarks` (the pair's mass with its photon), the result `product` (the weak correction as a factor of each event with
+  photons), and its table of the weak correction reaches 12 TeV. Compared with arXiv:1310.5994 (`comparison/sanc/winhac_lhc.escript`).
 - **`pq_hadron` and `pq_top_hadron`: inclusive cross sections at a proton collider** (`gt.rs`). Z, W, H Z, H W and single top quarks with the first order in the
   strong coupling, and the electroweak correction for single top quarks; `gt.rs` is the event loop of single top quarks from a gluon in the t channel. `pq_dy_qcd`
   gives distributions, `pq_dy_qcd` and `pq_dy_fsr` take a fixed scale of the densities, and the scale tables of `pq_dy_qcd` reach below 30 GeV. Compared with

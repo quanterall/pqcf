@@ -29,6 +29,7 @@ of its row says which results are numerical, and how they are checked instead.
 | pq_hadron | partial | mcsanc.lean | the scale logarithm, the integral of the s-channel matrix element, the integral of the splitting function, the sum of the pieces of a published table; the integration is not certified |
 | pq_icgem | infrastructure | | the ICGEM file reader (data, no mathematical claim) |
 | pq_top_hadron | partial | mcsanc.lean | the quark mass drops out after the subtraction, the correction that follows from two published cross sections; the event loop is a Monte Carlo method in Rust |
+| pq_dy_ll | partial | winhac_lhc.lean | the integral of the splitting function for a cross section 1 / p, two photons as half the square of one, the cut after the photon, the weak correction as a factor; the lowest order and the tables are numerical, compared with pq_dy_w |
 | pq_vec3 | partial | vec3.lean | a × b ⟂ a, b; Lagrange's identity; unit vectors have norm 1; mod2pi in [0, 2π); valid (10 Dec 2026) |
 | pq_kepler | partial | kepler.lean | the Stumpff series' float truncation and the identity (1 − zS)² = C(2 − zC); valid (10 Dec 2026); the propagation itself is numerical (checked against pq_jet) |
 | pq_zonal | partial | zonal.lean astro.lean | the acceleration is the gradient of the potential for every degree n and any axis (formal derivatives, proved term by term and summed by induction), with instances n = 2 .. 8 carrying P_n's coefficients; valid (10 Dec 2026); the prepared J2 closed form equals the degree-2 term (astro.lean) |
