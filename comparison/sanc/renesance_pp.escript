@@ -43,7 +43,7 @@ part("qcd", Grid, _) ->
 part("z", Grid, _) ->
     I = (maps:merge(input(), process(z)))#{pdf => Grid, pair => {50.0, 200.0}, transverse => {25.0, 55.0}, lepton => {0.0, 2.5}, rapidity => {0.0, 2.5}, bins => [150, 30, 25, 25], points => 1500000}, T = pq_dy_z:tables(maps:merge(I, collider(lhc))),
     Rs = lists:append([begin P = maps:merge(I, collider(C)), D = pq_dy_z:densities(P), [{C, z, L, pq_dy_z:run(P#{tables => T, densities => D, ml => lepton(L)})} || L <- [e, mu]] end || C <- [lhc, tevatron]]),
-    totals("Z", Rs), curves([{C, B, L, [{H, [{X, V} || {X, _, V} <- maps:get(H, R)]} || H <- [mass, transverse | [H || C =:= lhc, H <- [lepton, rapidity]]]]} || {C, B, L, R} <- Rs]);
+    totals("Z", Rs), curves([{C, B, L, [{H, [{X, V} || {X, _, V} <- maps:get(case H of other -> lepton; _ -> H end, R)]} || H <- [mass, transverse | [H || C =:= lhc, H <- [lepton, other, rapidity]]]]} || {C, B, L, R} <- Rs]);
 part("w", Grid, _) ->
     I = (maps:remove(boson, input()))#{pdf => Grid, eta => 2.5, range => {50.001, 2000.0}, mass => {50.0, 100.0}, transverse => {25.0, 55.0}, bins => [50, 30, 25], mq => 0.7, points => 1500000}, T = pq_dy_w:weak_table(I),
     Rs = lists:append([begin P = (maps:merge(I, collider(C)))#{charge => Q}, #{delta := Dq} = Qs = pq_dy_w:quarks_bins(P#{points => 600000}),
@@ -61,9 +61,9 @@ totals(N, Rs) ->
 %% Rs: [{collider, process, lepton, [{histogram, [{centre, {value, error}}]}]}]
 curves(Rs) ->
     All = [{C, B, L, H, V, renesance_pp_published:curve(C, B, L, H)} || {C, B, L, Hs} <- Rs, {H, V} <- Hs], Mean = fun(X) -> lists:sum(X) / length(X) end, [{_, B0, _, _, _, _} | _] = All,
-    sanc:table([name(B0), ": the curves, percentage points"], ["collider", "lepton", "curve", "bins", "mean difference", "mean size of it", "our error", "MCSANC to ReneSANCe"],
+    sanc:table([name(B0), ": the curves, percentage points"], ["collider", "lepton", "curve", "bins", "mean difference", "mean size of it", "our error", "mean square, in errors", "MCSANC to ReneSANCe"],
         [begin D = [100 * X - (M + R) / 2 || {{_, {X, _}}, M, R} <- lists:zip3(V, Ms, Re)],
-               [name(C), name(L), title(B, H), integer_to_list(length(V)), f(Mean(D), 3), f(Mean([abs(X) || X <- D]), 3), f(100 * Mean([E || {_, {_, E}} <- V]), 3), f(Mean([abs(M - R) || {M, R} <- lists:zip(Ms, Re)]), 3)] end || {C, B, L, H, V, {Ms, Re}} <- All]),
+               [name(C), name(L), title(B, H), integer_to_list(length(V)), f(Mean(D), 3), f(Mean([abs(X) || X <- D]), 3), f(100 * Mean([E || {_, {_, E}} <- V]), 3), f(Mean([X * X / (1.0e4 * E * E) || {X, {_, {_, E}}} <- lists:zip(D, V), E > 0]), 2), f(Mean([abs(M - R) || {M, R} <- lists:zip(Ms, Re)]), 3)] end || {C, B, L, H, V, {Ms, Re}} <- All]),
     [sanc:table([name(B), " at the ", name(C), ", ", name(L), ": ", title(B, H), ", per cent"], [title(B, H), "PQCF", "error", "MCSANC", "ReneSANCe"],
                 [[f(X, 2), f(100 * A, 2), f(100 * E, 2), f(M, 2), f(R, 2)] || {{X, {A, E}}, M, R} <- lists:zip3(V, Ms, Re)]) || {C, B, L, H, V, {Ms, Re}} <- All].
 
@@ -71,4 +71,5 @@ title(z, mass) -> "mass, GeV";
 title(_, mass) -> "transverse mass, GeV";
 title(_, transverse) -> "pT of l+, GeV";
 title(_, lepton) -> "pseudorapidity of l+";
+title(_, other) -> "pseudorapidity of l+, against the figure for l−";
 title(_, rapidity) -> "rapidity of the pair".

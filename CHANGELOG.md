@@ -36,6 +36,11 @@ the public API is additive.
 
 ### Added
 
+- **`pq_dy_z` and `pq_dy_qcd`: W and Z production with electroweak and QCD corrections** (`zpp.rs`, `wpp.rs`). `pq_dy_z` gives the
+  complete electroweak correction to Z production with cuts, real densities and distributions, `pq_dy_qcd` the first order in the strong
+  coupling for W and Z. `pq_dy_w` and `pq_dy_gq` take antiprotons, both charges and the pair's mass as scale; `pq_dy_nc:angular/1` gives
+  the correction at single angles; `pq_pdf` reads grids with numbers that are not separated. Compared with arXiv:2207.04332
+  (`comparison/sanc/renesance_pp.escript`).
 - **`pq_dy_gq`: photons from the protons in W and Z production** (`gq.rs`). gamma q -> q' l+ nu and gamma q -> q l- l+ with cuts, real densities with a photon, and
   the collinear parts subtracted in the MS-bar scheme; totals and distributions relative to the lowest order. Agrees with the tables of two groups in
   arXiv:0707.0423 and arXiv:1011.5444 (`comparison/sanc/gamma_quark.escript`). `pq_dy_w:quarks_bins/1` gives the quarks' photons as distributions, and

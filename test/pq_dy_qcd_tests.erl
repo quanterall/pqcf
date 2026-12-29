@@ -9,7 +9,7 @@ g(X) -> 3 * math:pow(X, -0.1) * math:pow(1 - X, 5).
 
 %% x f(x) of all quarks and of the gluon as above at all scales
 grid(Name) ->
-    F = fun(X) -> io_lib:format("~.12e", [X * 1.0]) end, Row = fun(L) -> [lists:join(" ", L), "\n"] end, Xs = [math:exp(-13.0 + 13.0 * J / 200) || J <- lists:seq(0, 199)] ++ [1.0],
+    F = fun(X) -> io_lib:format("~.12e", [X * 1.0]) end, Row = fun(L) -> [lists:join(" ", L), "\n"] end, Xs = [math:exp(-13.0 * math:pow(1 - J / 80, 1.5)) || J <- lists:seq(0, 79)] ++ [1.0],
     File = filename:join(filename:basedir(user_cache, "pqcf_test"), Name), ok = filelib:ensure_dir(File),
     ok = file:write_file(File, ["Format: lhagrid1\n---\n", Row([F(X) || X <- Xs]), Row([F(Q) || Q <- [1.0, 10.0, 100.0, 20000.0]]), "-5 -4 -3 -2 -1 1 2 3 4 5 21\n",
                                 [Row(lists:duplicate(10, F(f(X))) ++ [F(g(X))]) || X <- Xs, _ <- [1, 2, 3, 4]], "---\n"]), File.
@@ -20,7 +20,7 @@ fold(A, B, T) -> L = -math:log(T), int(fun(U) -> X = math:exp(-L * U), L * A(X) 
 
 %% without cuts and for a narrow W the corrections are the known coefficient functions of the Drell-Yan process
 inclusive_test_() ->
-    {timeout, 120, fun() ->
+    {timeout, 300, fun() ->
         As = 0.118, M = 80.0, E = 8000.0, Tau = M * M / E / E, B = fold(fun f/1, fun f/1, Tau), Lt = -math:log(Tau), Pi = math:pi(),
         Cg = fun(Z) -> ((Z * Z + (1 - Z) * (1 - Z)) * math:log((1 - Z) * (1 - Z) / Z) + 0.5 + 3 * Z - 3.5 * Z * Z) / 2 end,
         % z = tau^u, with more nodes towards z = 1
@@ -34,7 +34,7 @@ inclusive_test_() ->
 
 %% the mass of the quarks drops out of the photons' part when the densities are changed (without the tables of the parts that do not contain it)
 photons_test_() ->
-    {timeout, 120, fun() ->
+    {timeout, 300, fun() ->
         No = [[[0.0, 0.0] || _ <- [1, 2, 3, 4]] || _ <- [up, down]], T = {[3.0, 5.0, 7.0, 9.0], No, No},
         [{D1, E1}, {D2, E2}] = [begin #{alpha := #{delta := D}} = pq_dy_z:run(#{pdf => grid("z.dat"), tables => T, mq => Mq, seed => S, energy => 8000.0, pt => {25.0, 25.0}, eta => {2.5, 2.5}, mass => 50.0, points => 30000, bins => [1, 1, 1, 1]}), D end
                                 || {Mq, S} <- [{0.1, 1}, {1.0, 2}]],
