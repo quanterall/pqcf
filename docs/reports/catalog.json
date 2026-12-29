@@ -186,6 +186,38 @@
     "note": "Preprint. Calculated with PQCF; the text was written by an AI system from the calculations and is not yet reviewed by a specialist"
   },
   {
+    "id": "arXiv_1207.4400_sanc_integrator",
+    "title": "SANC's integrator for the LHC, QCD and electroweak contributions: the paper of 2012 recalculated",
+    "authors": "Quanterall",
+    "date": "2026-12-29",
+    "kind": "Reproduction",
+    "source": {
+      "cite": "D. Bardin, S. Bondarenko, P. Christova and others. SANC integrator in the progress: QCD and EW contributions. (2012).",
+      "url": "https://arxiv.org/abs/1207.4400"
+    },
+    "file": "sanc/arXiv_1207.4400_sanc_integrator.pdf",
+    "pages": 7,
+    "abstract": "The paper presents the integrator MCSANC with first-order QCD and electroweak corrections for the production of Z and W bosons, of a Higgs boson with a Z or W boson, and of single top quarks at the LHC. We recalculate its tables and two figures with a separate program. All ten lowest-order cross sections agree within 0.1 %. Nine of the ten QCD corrections agree with the paper's cross sections; for Z production we find 1.31 %, as the program MCFM does, and not 1.49 %. The QCD correction for antitop quarks in the t channel is printed as −4.08 %, but the paper's own cross sections give −4.98 %, and we find −4.88 %. The seven values of the paper's table 4 that we calculated agree for both charges within 0.1 %. Electroweak corrections agree for Z production, for top quarks in the s channel and, within about 0.3 percentage points, for three curves over the mass of the muon pair. They differ for W production (−0.3 % instead of −1.2 and −1.5 %) and for the t channel (−1.2 % instead of +3.6 %). The electroweak corrections for Higgs production are not compared.",
+    "keywords": [
+      "Drell-Yan process",
+      "W boson",
+      "Z boson",
+      "Higgs boson",
+      "single top quark",
+      "QCD corrections",
+      "electroweak corrections",
+      "MCSANC",
+      "SANC",
+      "MCFM",
+      "LHC",
+      "parton densities",
+      "PQCF",
+      "Lean 4",
+      "reproduction"
+    ],
+    "note": "Preprint. Calculated with PQCF; the text was written by an AI system from the calculations and is not yet reviewed by a specialist"
+  },
+  {
     "id": "arXiv_1212.3105_Zggg",
     "title": "The process γγ → γZ in SANC recalculated: the helicity cross sections of arXiv:1212.3105",
     "authors": "Quanterall",
@@ -232,6 +264,38 @@
       "PHOTOS",
       "SANC",
       "parton densities",
+      "PQCF",
+      "Lean 4",
+      "reproduction"
+    ],
+    "note": "Preprint. Calculated with PQCF; the text was written by an AI system from the calculations and is not yet reviewed by a specialist"
+  },
+  {
+    "id": "arXiv_1301.3687_mcsanc",
+    "title": "The program mcsanc 1.01 for the LHC: tables and figures recalculated",
+    "authors": "Quanterall",
+    "date": "2026-12-29",
+    "kind": "Reproduction",
+    "source": {
+      "cite": "S. G. Bondarenko, A. A. Sapronov. NLO EW and QCD proton-proton cross section calculations with mcsanc-v1.01. Comput.Phys.Commun. 184 (2013) 2343-2350 (2013).",
+      "url": "https://arxiv.org/abs/1301.3687"
+    },
+    "file": "sanc/arXiv_1301.3687_mcsanc.pdf",
+    "pages": 8,
+    "abstract": "The paper describes the program mcsanc 1.01 for cross sections at the LHC with first-order QCD and electroweak corrections, and tests it against the program MCFM. We recalculate its tables and the figures for Z production with a separate program. Five curves agree: the QCD correction, and the QCD and electroweak corrections together, over the mass of the muon pair, and the electroweak and QCD corrections and the lowest order over the transverse momentum of a muon. For the transverse momentum this holds only if the paper's bins begin about 0.14 GeV higher than the axis says. The tables are those of an earlier paper. All lowest-order cross sections and nine of ten QCD corrections agree; for Z production PQCF and MCFM agree with each other. The QCD correction for antitop quarks in the t channel is misprinted, −4.08 % instead of −4.98 %. The electroweak corrections agree for the Z boson and for top quarks in the s channel, and differ for the W boson and in the t channel. Those for Higgs production are not compared.",
+    "keywords": [
+      "Drell-Yan process",
+      "W boson",
+      "Z boson",
+      "Higgs boson",
+      "single top quark",
+      "QCD corrections",
+      "electroweak corrections",
+      "mcsanc",
+      "SANC",
+      "MCFM",
+      "LHC",
+      "distributions",
       "PQCF",
       "Lean 4",
       "reproduction"
