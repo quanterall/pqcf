@@ -46,6 +46,10 @@ the public API is additive.
 
 ### Added
 
+- **Reports on three papers on mesons in holographic models** (`docs/reports/holographic`): the soft wall arXiv:hep-ph/0602229, the hard wall arXiv:hep-ph/0501128
+  and the model of Sakai and Sugimoto arXiv:hep-th/0412141, with the program `comparison/holographic/mesons.escript`. The hard wall's pion decay
+  constant, pion mass and coupling to the ρ meson, open until now, agree with the paper.
+  - **Certificate**: `holographic_mesons.lean`.
 - **Check of arXiv:hep-ph/0209297** (`comparison/sanc/sanc_project.escript`): the propagators and the helicity amplitudes of the first SANC paper.
 - **DIS scheme for the photons of the quarks** (`pq_dy_w:quarks/1`, `quarks_bins/1`, `collinear/4`, option `scheme => dis`), with the Lean certificate `sanc_modules.lean`.
 - **Comparison with arXiv:0812.4207 and arXiv:0705.3251** (`comparison/sanc/sanc_modules.escript`): distributions of W production from SANC's event generator, and the tuned comparison of SANC, HORACE and WGRAD2.

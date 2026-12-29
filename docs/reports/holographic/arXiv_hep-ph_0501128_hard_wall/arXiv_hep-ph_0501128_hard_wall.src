@@ -1,0 +1,149 @@
+title: QCD and a holographic model of hadrons recalculated: the table of arXiv:hep-ph/0501128
+date: 2026-12-30
+source: hep-ph/0501128
+keywords: holographic QCD, AdS/QCD, hard wall, chiral symmetry, pion decay constant, rho meson, a1 meson, PQCF, Lean 4, reproduction
+abstract: The paper arXiv:hep-ph/0501128 describes the lightest mesons by a holographic model with three free parameters and compares seven observables with experiment. We solve the equations of the model again with PQCF, an open library in Erlang and Rust, and repeat both fits. Thirteen of the fourteen values in the paper's table are confirmed; three of them are the input of the first fit. The exception is the mass of the a₁ meson in model A, 1358 MeV instead of 1363 MeV. The pion's decay constant depends on a cutoff that the text does not mention: the formula of the paper has a part that grows with the logarithm of the cutoff when the quarks have a mass. The published values 92.4 and 84.0 MeV belong to a cutoff of 10⁻¹⁰ per MeV. The pion's own equations give 91.98 and 83.49 MeV without a cutoff.
+
+# Introduction
+
+Holographic models describe mesons as waves in a space with a fifth dimension [@hep-th/9711200], [@hep-th/9802150], [@hep-th/9802109]. Quarks are added by fields in this space [@hep-th/0205236], [@hep-ph/0304182]. The paper [@hep-ph/0501128] and, at the same time, [@hep-ph/0501218] built such a model for QCD from the symmetries alone. The fifth dimension z ends at a wall z = z_m. The model has three free parameters: the position of the wall, the quark mass m_q and the quark condensate σ. It is the starting point of the soft wall [@hep-ph/0602229] and of many extensions, for example [@hep-ph/0510388], [@hep-ph/0510268].
+
+The paper determines the parameters in two ways. Model A is a fit to the masses of the pion and the ρ meson and to the pion's decay constant. Model B is a fit to all seven observables. We solve the equations again and repeat both fits.
+
+# What is compared
+
+- Table II of the paper: the masses of the pion, the ρ and the a₁ meson, three decay constants and the coupling of a ρ meson to two pions, for models A and B.
+- The parameters of the two fits.
+- The rms errors, 15 % for model A and 9 % for model B.
+- The relation between the pion's mass and decay constant, equation (19).
+
+# Method
+
+All equations are written in the variable u = z/z_m and integrated over the logarithm of u with a method of high order, from the wall towards u = 0. The program uses 14 digits. A run with 20 digits gave the same tables.
+
+- The ρ meson is a Bessel function. Its mass is 2.4048/z_m.
+- The a₁ meson is the solution of equation (16) that vanishes at u = 0.
+- The pion is the solution of equations (17) and (18), without the approximation of a small pion mass. The program looks for the mass for which π − φ vanishes at u = 0.
+- The coupling of the ρ meson to two pions is the integral (22) over these solutions.
+- The pion's decay constant is calculated in two ways: from equation (20), as in the paper, and from the pion's own solution.
+
+The fits minimise the sum of the squared relative differences, as the paper's definition of the rms error suggests.
+
+# Results
+
+## The table of the paper
+
+@md comparison/holographic/results/mesons_hard.md | ## Table II in MeV | * | * | 0.19,0.12,0.13,0.15,0.13,0.15 | Table II with the parameters printed in the paper; masses and decay constants in MeV.
+
+With one exception every value agrees within the last printed digits, if one allows for the rounding of the printed parameters. In model A the value 1/z_m = 323 MeV gives 776.8 MeV for the ρ meson, while the fit was made to 775.8 MeV.
+
+The exception is the mass of the a₁ meson in model A. We find 1358 MeV, the paper has 1363 MeV. The rounding of the parameters does not explain this. The paper's value would need a condensate of about (328 MeV)³, and then the pion's decay constant would not be 92.4 MeV. An independent calculation with SciPy also gives 1358.2 MeV. We do not know the reason. Model B agrees.
+
+## The fits
+
+@md comparison/holographic/results/mesons_fit.md | ## Table II in MeV | * | * | 0.19,0.12,0.13,0.15,0.13,0.15 | Table II with the parameters of our own fits.
+
+@md comparison/holographic/results/mesons_fit.md | ## Parameters | * | * | 0.07,0.1,0.1,0.1,0.13,0.16,0.12 | Parameters and rms errors of our own fits. The paper has 323, 2.29 and 327 MeV for model A and 346, 2.3 and 308 MeV for model B.
+
+Model A is confirmed: all three parameters agree with the printed ones after rounding.
+
+For model B our minimum is at slightly different parameters, 343.5, 2.28 and 306.1 MeV. The rms error at the minimum is 8.6 %, with the paper's parameters 8.7 %. The minimum is flat, so both describe the data equally well.
+
+## The pion's decay constant
+
+@md comparison/holographic/results/mesons_hard.md | ## The pion's decay constant | * | * | 0.5,0.16,0.16 | The pion's decay constant in MeV with the printed parameters.
+
+Equation (20) takes the decay constant from the solution of the axial equation at zero momentum near z = 0. Without quark mass this has a limit. With a quark mass the solution has a part proportional to m_q² log z, and the result grows without limit when the cutoff is made smaller, by 0.07 MeV for each factor of ten.
+
+The paper's values agree with a cutoff of 10⁻¹⁰ per MeV. The text does not mention a cutoff value. The LaTeX source of the paper has this number in a sentence that was commented out, with the remark that the results are within 0.1 % of the limit of a vanishing cutoff. For the decay constant this limit does not exist. The effect is of second order in the quark mass, which the paper says it neglects.
+
+The pion's own equations give a decay constant without a cutoff: 91.98 MeV for model A and 83.49 MeV for model B, 0.5 to 0.6 % below the published values.
+
+## The pion's mass
+
+@md comparison/holographic/results/mesons_hard.md | ## The pion mass | * | * | 0.56,0.16,0.16 | The pion's mass in MeV with the printed parameters.
+
+The published masses agree with the exact solutions of the pion's equations. The relation of Gell-Mann, Oakes and Renner [@gmor], equation (19), holds in the limit of a small quark mass. With the printed parameters it gives a mass that is 1.4 to 2.2 % smaller.
+
+# Checks
+
+- The mass and the decay constant of the a₁ meson agree with an earlier program in PQCF that uses another form of the equation and another solver. The mass also agrees with SciPy.
+- The value of equation (20) without quark mass, 90.903 and 82.255 MeV, agrees with a power series and with SciPy.
+- The rms errors that follow from the paper's own table are 15.4 % and 8.6 %, in agreement with the printed 15 % and 9 %. This is certified in Lean 4 [@lean4], [@leancheck], together with the identity behind the pion's norm.
+
+# Limits
+
+- The measured values are those quoted in the paper of 2005. We did not replace them by newer ones.
+- The model's own accuracy is not tested. The paper expects corrections from terms that it neglects, in particular for the coupling of the ρ meson to pions.
+
+# How to reproduce the results
+
+## What you need
+
+A Linux machine with git, Erlang/OTP 27, rebar3 and Rust (cargo); rebar3 compile builds the Rust library. No other input is needed.
+
+@code
+git clone https://github.com/quanterall/pqcf.git
+cd pqcf
+git checkout 3dfc2fd
+rebar3 compile
+
+All further commands are run in this folder. Without the checkout the newest version is used, which should give the same numbers.
+
+## The commands
+
+@code
+escript comparison/holographic/mesons.escript hard
+escript comparison/holographic/mesons.escript fit
+
+The first command takes less than half a minute, the second about one minute. The output is stored in comparison/holographic/results as mesons_hard.md and mesons_fit.md.
+
+@inline 0.3,0.2,0.2 | Input parameters, in MeV.
+parameter | model A | model B
+1/z_m | 323 | 346
+m_q | 2.29 | 2.3
+σ^(1/3) | 327 | 308
+
+The coupling of the five-dimensional theory is 2π. The cutoff for equation (20) is 10⁻¹⁰ per MeV, for the other quantities 10⁻⁹ z_m. There are no random numbers.
+
+## One result in one command
+
+This gives the pion's decay constant of model A from equation (20) for three cutoffs per MeV.
+
+@code
+erl -noshell -pa _build/default/lib/pq/ebin -eval '
+  M = 2.29 / 323, S = math:pow(327 / 323, 3), U = {sym, u},
+  H = {add, [M, {mul, [S, {pow, U, 2}]}]},
+  F = [U, {mul, [{pow, U, 2}, {sym, y}]},
+       {mul, [4, {pow, {const, pi}, 2}, {pow, H, 2}, {sym, a}]}],
+  [begin
+     {ok, [_, A, Y]} = pq_jet:integrate(F, x, [u, a, y], 0, [1, 1, 0],
+                         math:log(323 * C), #{digits => 14}),
+     R = -pq_mp:to_float(Y) / pq_mp:to_float(A),
+     io:format("~p ~.3f~n", [C, 323 * math:sqrt(R) / 2 / math:pi()])
+   end || C <- [1.0e-8, 1.0e-10, 1.0e-12]], halt().'
+
+This prints:
+
+@code
+1.0e-8 92.297
+1.0e-10 92.427
+1.0e-12 92.558
+
+## The Lean 4 certificate
+
+This part needs Docker, about 12 GB of disk and 16 GB of memory; the image takes 15 to 30 minutes to build the first time.
+
+@code
+git clone https://github.com/quanterall/erlang-lean4.git ../erlang-lean4
+docker build -t lean-check ../erlang-lean4/docker
+LEAN_CHECK_SRC=../erlang-lean4 sh examples/lean/certify_all.sh \
+    holographic_mesons.lean
+
+Every theorem must be reported as valid, and the last line must be "summary: 1 of 1 certificates valid".
+
+The programs and the stored output are in the folder comparison/holographic [@holographic].
+
+# Conclusion
+
+The holographic model of the paper is reproduced, including the pion's equations and the two fits. A reader of the table should know two things. The mass of the a₁ meson in model A is 1358 MeV, not 1363 MeV. And the pion's decay constant contains a small part that depends on the cutoff, about 0.5 % for the published numbers.

@@ -1,0 +1,19 @@
+holographic_mesons.lean: valid in 9108 ms
+  PqcfHolographicMesons.soft_potential valid
+  PqcfHolographicMesons.soft_levels valid
+  PqcfHolographicMesons.soft_mass valid
+  PqcfHolographicMesons.soft_ratio valid
+  PqcfHolographicMesons.soft_distance valid
+  PqcfHolographicMesons.soft_quantisation valid
+  PqcfHolographicMesons.hard_pion valid
+  PqcfHolographicMesons.hard_norm valid
+  PqcfHolographicMesons.hard_rms valid
+  PqcfHolographicMesons.sakai_vectors valid
+  PqcfHolographicMesons.sakai_scalars valid
+  PqcfHolographicMesons.sakai_pion valid
+  PqcfHolographicMesons.sakai_skyrme valid
+  PqcfHolographicMesons.sakai_baryon valid
+  PqcfHolographicMesons.sakai_ksrf valid
+  PqcfHolographicMesons.sakai_squares valid
+
+summary: 1 of 1 certificates valid
