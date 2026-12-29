@@ -2202,7 +2202,9 @@ fn z_production_sum<'a>(env: Env<'a>, v: Vec<f64>, neutral: Vec<Vec<f64>>, pdf: 
 #[rustler::nif(schedule = "DirtyCpu")]
 fn w_shift_spectrum(env: Env<'_>, boson: (f64, f64, f64), range: (f64, f64, usize), l: f64, orders: usize, resolution: f64) -> NifResult<Term<'_>> {
     let ((w, g, power), (a, b, steps)) = (boson, range);
-    if !(1..=20_000).contains(&steps) || !(w > 0.0 && g > 0.0 && a > 0.0 && b > a && b.is_finite()) || !(0.0..=1.0).contains(&resolution) || orders > 20 || !l.is_finite() || !(0.0..=50.0).contains(&power) {
+    let (boson_ok, range_ok) = (w > 0.0 && g > 0.0 && w.is_finite() && g.is_finite() && (0.0..=50.0).contains(&power), a > 0.0 && b > a && b.is_finite() && (1..=20_000).contains(&steps));
+    let rest_ok = l.is_finite() && orders <= 20 && (0.0..=1.0).contains(&resolution);
+    if !boson_ok || !range_ok || !rest_ok {
         return Err(rustler::Error::BadArg);
     }
     Ok(guarded(env, || {

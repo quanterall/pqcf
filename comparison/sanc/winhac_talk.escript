@@ -2,9 +2,9 @@
 %% The statements in numbers of https://arxiv.org/abs/0911.0572 on W production with photons and electroweak corrections, and the papers behind them:
 %% https://arxiv.org/abs/hep-ph/0303102 (shift of the W's mass) and https://arxiv.org/abs/hep-ph/0109062 (large transverse momenta).
 %%   rebar3 compile && escript comparison/sanc/winhac_talk.escript Grid [shift|large|all [Points]]
-%% Grid: MRST2004qed_proton_0000.dat of https://lhapdfsets.web.cern.ch/current/MRST2004qed_proton.tar.gz; Points: for each of 8 random shifts (default 2000000)
+%% Grid: MRST2004qed_proton_0000.dat of https://lhapdfsets.web.cern.ch/current/MRST2004qed_proton.tar.gz; Points: for each of 8 random shifts (default 300000)
 main([Grid]) -> main([Grid, "all"]);
-main([Grid, Part]) -> main([Grid, Part, "2000000"]);
+main([Grid, Part]) -> main([Grid, Part, "300000"]);
 main([Grid, "all", N]) -> [main([Grid, P, N]) || P <- ["shift", "large"]];
 main([Grid, Part, N]) ->
     ok = io:setopts([{encoding, unicode}]), [code:add_patha(D) || D <- filelib:wildcard("_build/default/lib/*/ebin")],

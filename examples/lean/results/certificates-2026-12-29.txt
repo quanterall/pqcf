@@ -89,5 +89,24 @@ sanc_pairs.lean: valid in 7283 ms
   PqcfSancPairs.limit valid
   PqcfSancPairs.splitting valid
   PqcfSancPairs.spins valid
+sanc_evolution.lean: valid in 9540 ms
+  PqcfSancEvolution.splitting_momentum valid
+  PqcfSancEvolution.loss valid
+  PqcfSancEvolution.four_flavours valid
+  PqcfSancEvolution.running valid
+  PqcfSancEvolution.basis valid
+  PqcfSancEvolution.photons valid
+sanc_lhc.lean: valid in 4992 ms
+  PqcfSancLhc.cosine valid
+  PqcfSancLhc.least_mass valid
+  PqcfSancLhc.scheme valid
+  PqcfSancLhc.bins valid
+winhac_talk.lean: valid in 6832 ms
+  PqcfWinhacTalk.transverse_mass valid
+  PqcfWinhacTalk.share_derivative valid
+  PqcfWinhacTalk.share_ends valid
+  PqcfWinhacTalk.lost_energy valid
+  PqcfWinhacTalk.mean_energy valid
+  PqcfWinhacTalk.least_squares valid
 
-summary: 12 of 12 certificates valid
+summary: 15 of 15 certificates valid

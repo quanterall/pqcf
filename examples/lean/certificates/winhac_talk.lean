@@ -10,10 +10,13 @@ theorem transverse_mass (p x : ℝ) : 2 * (x * p) * p * (1 - (-1)) = x * (2 * p 
 
 /-- the share of events above a transverse mass, (3 c + c^3) / 4, has the lowest order's distribution 3 (1 + c^2) / 4 in the cosine as its derivative -/
 theorem share_derivative (c : ℝ) : HasDerivAt (fun c : ℝ => (3 * c + c ^ 3) / 4) (3 / 4 * (1 + c ^ 2)) c := by
-  have h := (((hasDerivAt_id c).const_mul 3).add ((hasDerivAt_id c).pow 3)).div_const 4
-  convert h using 1
-  simp
-  ring
+  have h : HasDerivAt (fun c : ℝ => (3 * c + c ^ 3) / 4) ((3 * 1 + ((3 : ℕ) : ℝ) * c ^ (3 - 1)) / 4) c :=
+    (((hasDerivAt_id' c).const_mul 3).add (hasDerivAt_pow 3 c)).div_const 4
+  refine h.congr_deriv ?_
+  first
+    | (norm_num; ring)
+    | (push_cast; ring)
+    | norm_num
 
 /-- it runs from 0 to 1 -/
 theorem share_ends : ((3 * 0 + 0 ^ 3) / 4 : ℝ) = 0 ∧ ((3 * 1 + 1 ^ 3) / 4 : ℝ) = 1 := by norm_num
