@@ -54,5 +54,13 @@ lbl_sanc.lean: valid in 31781 ms
   PqcfLbl.ppmm valid
   PqcfLbl.table_limits valid
   PqcfLbl.euler_heisenberg valid
+decay_photon.lean: valid in 5219 ms
+  PqcfDecayPhoton.presampling_cancels valid
+  PqcfDecayPhoton.angular_factor valid
+  PqcfDecayPhoton.velocity valid
+  PqcfDecayPhoton.weight_massless valid
+  PqcfDecayPhoton.truncated_above valid
+  PqcfDecayPhoton.photos_higgs valid
+  PqcfDecayPhoton.collinear_rate valid
 
-summary: 7 of 7 certificates valid
+summary: 8 of 8 certificates valid

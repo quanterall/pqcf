@@ -182,6 +182,7 @@ of its row says which results are numerical, and how they are checked instead.
 | pq_backend | infrastructure | | backend selection |
 | pq_convert | infrastructure | | format conversion |
 | pq_core | infrastructure | | configuration |
+| pq_decay_photon | partial | decay_photon.lean | the PHOTOS weight without its pre-sampling factors, its angular factor, the velocity in the frame of the pair, the correction weight for a massless lepton, the sign of the truncated amplitude's excess (its closed form was found numerically), PHOTOS equal to the complete rate for a Higgs boson and massless fermions, the rate along a fermion; the squared amplitudes and the integrals are numerical, checked against closed forms and the total rate 1 + 3α/4π |
 | pq_job | infrastructure | | jobs |
 | pq_job_sup | infrastructure | | job supervisor |
 | pq_json | infrastructure | | JSON |

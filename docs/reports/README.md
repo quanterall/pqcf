@@ -51,6 +51,8 @@ the input and what is printed; all these commands were run in a new clone. All r
 | [0901.2785](sanc/arXiv_0901.2785_dy_qcd.pdf) | W and Z production with QCD corrections, SANC and MCFM | Z: all three agree; W: within 0.3 %, near the cut SANC is confirmed; one printed constant lacks π²/2 |
 | [hep-ph/0611188](sanc/arXiv_hep-ph_0611188_light_by_light.pdf) | light-by-light scattering through a loop of fermions | form factors, amplitudes, 15 integrals and the total cross section are correct; the limits of the integrals are 0 and 1, not −1 and 1 |
 | [0911.5634](sanc/arXiv_0911.5634_light_by_light_sm.pdf) | light-by-light scattering in the Standard Model, 0.1 MeV to 2 TeV | all amplitudes and the curves agree; three labels of the figures and two formulas of the appendix need a correction |
+| [hep-ph/0212209](sanc/arXiv_hep-ph_0212209_decay_photons.pdf) | photons in Z, Higgs and W decays, SANC with KORALZ and PHOTOS | all twelve curves confirmed; for the Higgs boson PHOTOS is exact for massless fermions; for W decays PHOTOS gave a factor of about 1.024 more photons, unexplained |
+| [hep-ph/0303260](sanc/arXiv_hep-ph_0303260_photos_w_decay.pdf) | the correction of PHOTOS for W decays | the amplitude, its parts and the correction weight are confirmed; the curves with PHOTOS agree up to the same factor of about 1.024 |
 
 ## String theory
 

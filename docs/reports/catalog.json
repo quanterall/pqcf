@@ -891,6 +891,58 @@
     "note": "Preprint. Calculated with PQCF; the text was written by an AI system from the calculations and is not yet reviewed by a specialist"
   },
   {
+    "id": "arXiv_hep-ph_0212209_decay_photons",
+    "title": "Photons in Z, Higgs and W decays: the comparison of SANC with KORALZ and PHOTOS recalculated",
+    "authors": "Quanterall",
+    "date": "2026-12-29",
+    "kind": "Reproduction",
+    "source": {
+      "cite": "A. Andonov, S. Jadach, G. Nanava, Z. Was. Comparison of SANC with KORALZ and PHOTOS. Acta Phys.Polon. B34 (2003) 2665-2672 (2002).",
+      "url": "https://arxiv.org/abs/hep-ph/0212209"
+    },
+    "file": "sanc/arXiv_hep-ph_0212209_decay_photons.pdf",
+    "pages": 5,
+    "abstract": "A paper of 2002 compares the emission of one photon in the decays of Z, Higgs and W bosons to muons, calculated with SANC, with the programs KORALZ and PHOTOS. We recalculate its twelve figures with PQCF, an open library in Erlang and Rust. For the Z boson the ratio of SANC to KORALZ is 1 within the errors, as it must be if both are complete. For the Higgs boson the paper found that PHOTOS works much better than expected. We can explain this: for massless fermions the weight of PHOTOS is equal to the complete result, which is proved with Lean 4. For the W boson we reproduce the shape of all four curves, but PHOTOS gave about 2 to 3 per cent more photons than our reconstruction of its weight, by one common factor that we cannot explain.",
+    "keywords": [
+      "bremsstrahlung",
+      "Z decay",
+      "Higgs decay",
+      "W decay",
+      "SANC",
+      "KORALZ",
+      "PHOTOS",
+      "PQCF",
+      "Lean 4",
+      "reproduction"
+    ],
+    "note": "Preprint. Calculated with PQCF; the text was written by an AI system from the calculations and is not yet reviewed by a specialist"
+  },
+  {
+    "id": "arXiv_hep-ph_0303260_photos_w_decay",
+    "title": "Improving PHOTOS for leptonic W decays with SANC: the correction weight recalculated",
+    "authors": "Quanterall",
+    "date": "2026-12-29",
+    "kind": "Reproduction",
+    "source": {
+      "cite": "G. Nanava, Z. Was. How to use SANC to improve the PHOTOS Monte Carlo simulation of bremsstrahlung in leptonic W-Boson decays. Acta Phys.Polon. B34 (2003) 4561-4570 (2003).",
+      "url": "https://arxiv.org/abs/hep-ph/0303260"
+    },
+    "file": "sanc/arXiv_hep-ph_0303260_photos_w_decay.pdf",
+    "pages": 6,
+    "abstract": "A paper of 2003 finds which part of the amplitude for a photon in the decay of a W boson is missing in the program PHOTOS, and gives a simple weight that corrects it. We recalculate all its curves with PQCF, an open library in Erlang and Rust. The printed amplitude is right, and the part that the paper drops can be dropped without breaking gauge invariance. All six curves that compare simplified forms of the SANC calculation with the complete one agree with ours within the errors. The five curves with PHOTOS agree in shape, but PHOTOS gave about 2.4 per cent more photons than our reconstruction of its weight. We also give the missing part in closed form for a massless lepton.",
+    "keywords": [
+      "bremsstrahlung",
+      "W decay",
+      "SANC",
+      "PHOTOS",
+      "gauge invariance",
+      "PQCF",
+      "Lean 4",
+      "reproduction"
+    ],
+    "note": "Preprint. Calculated with PQCF; the text was written by an AI system from the calculations and is not yet reviewed by a specialist"
+  },
+  {
     "id": "arXiv_hep-ph_0407203_neutrino_dis",
     "title": "Radiative corrections to neutrino deep inelastic scattering recalculated: the formulas of arXiv:hep-ph/0407203",
     "authors": "Quanterall",
