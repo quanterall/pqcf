@@ -122,6 +122,16 @@ Each paper has its own folder in [strings](strings/README.md), with the report, 
 | [1711.09252](strings/arXiv_1711.09252_magnon_Schrodinger/arXiv_1711.09252_magnon_Schrodinger.pdf) ([files](strings/arXiv_1711.09252_magnon_Schrodinger)) | giant magnon-like string in Sch₅ × S⁵ | agrees at infinite size and for β = 0; for β ≠ 0 the leading finite-size correction is a power of 1/J, not exponential |
 | [1712.04816](strings/arXiv_1712.04816_HHL/arXiv_1712.04816_HHL.pdf) ([files](strings/arXiv_1712.04816_HHL)) | structure constants of giant magnons in AdS₄ × CP³ | the dilaton formulas agree; primary scalars, CP¹ singlets, five finite-size expansions and three appendix coefficients need corrections, given there; Lean 4 certificates |
 
+## Holographic models
+
+Each paper has its own folder in [holographic](holographic/README.md), with the report and the commands.
+
+| paper | subject | result |
+| --- | --- | --- |
+| [hep-ph/0602229](holographic/arXiv_hep-ph_0602229_soft_wall/arXiv_hep-ph_0602229_soft_wall.pdf) ([files](holographic/arXiv_hep-ph_0602229_soft_wall)) | the soft wall: mesons with linear trajectories | masses for five spins and decay constants agree; the distance of the levels, equation (18), needs 2π in place of π |
+| [hep-ph/0501128](holographic/arXiv_hep-ph_0501128_hard_wall/arXiv_hep-ph_0501128_hard_wall.pdf) ([files](holographic/arXiv_hep-ph_0501128_hard_wall)) | the hard wall: seven observables of the lightest mesons | 13 of 14 values and both fits agree; the a₁ mass of model A is 1358 MeV, not 1363; the pion's decay constant depends on a cutoff |
+| [hep-th/0412141](holographic/arXiv_hep-th_0412141_sakai_sugimoto/arXiv_hep-th_0412141_sakai_sugimoto.pdf) ([files](holographic/arXiv_hep-th_0412141_sakai_sugimoto)) | the model of Sakai and Sugimoto | all masses and couplings agree; two values calculated from rounded numbers change in the last digit |
+
 ## Studies
 
 A study compares several papers on one subject. Everything that belongs to it is in one folder.

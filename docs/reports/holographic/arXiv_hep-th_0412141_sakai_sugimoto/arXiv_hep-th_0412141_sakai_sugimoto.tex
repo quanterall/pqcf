@@ -1,0 +1,206 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[utf8]{inputenc}\usepackage[T1]{fontenc}\usepackage{lmodern}\usepackage{mathptmx}\usepackage{textcomp}\makeatletter\begingroup\catcode39=13 \gdef\straight{\catcode39=13 \def'{\textquotesingle}}\endgroup\g@addto@macro\@noligs{\straight}\makeatother\usepackage[margin=2.2cm]{geometry}
+\usepackage{amsmath,amssymb,booktabs,longtable,array,xcolor}\usepackage[font=small,labelfont=bf]{caption}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\setlength{\emergencystretch}{3em}
+\title{\textbf{Low energy hadron physics in holographic QCD recalculated: the numbers of arXiv:hep-th/0412141}}
+\author{Quanterall}
+\date{2026-12-30\\ \small Preprint. Calculated with PQCF; the text was written by an AI system from the calculations and is not yet reviewed by a specialist}
+\begin{document}\maketitle
+\begin{abstract}
+The paper arXiv:hep-th/0412141 derives the physics of light mesons from D8-branes in a background of D4-branes, the model of Sakai and Sugimoto. We recalculate its numbers with PQCF, an open library in Erlang and Rust. The squared masses of four vector and axial-vector mesons and of two scalar mesons agree with the published values, and we give them with 19 digits. The couplings of the \ensuremath{\rho} meson to itself and to two pions, the constant of the Skyrme term and the two combinations that test the relations of hidden local symmetry agree as well. Two printed numbers carry a rounding error because they were calculated from rounded values: the ratio of the squared masses of the a\ensuremath{_{1}} and \ensuremath{\rho} mesons is 2.34, not 2.4, and the product of the two couplings is 0.71, not 0.72. The analytic prefactors are certified in Lean 4.
+\end{abstract}
+\noindent\textbf{Keywords:} holographic QCD, Sakai-Sugimoto model, D4-branes, D8-branes, vector mesons, scalar mesons, Skyrme model, KSRF relation, PQCF, Lean 4, reproduction
+
+\section{Introduction}
+String theory on a background of D4-branes describes a gauge theory that is similar to QCD at low energies \cite{p1}. It follows from the correspondence between gauge theory and gravity \cite{p2}, \cite{p3}, \cite{p4}. Quarks are added by further branes \cite{p5}. Earlier models with D6 or D7-branes describe mesons with massive quarks \cite{p6}, \cite{p7}, \cite{p8}.
+
+
+The paper \cite{p9} uses D8-branes and anti-D8-branes. They join in the inner part of the space, and this breaks the chiral symmetry as in QCD. Its continuation \cite{p10} and the work on baryons \cite{p11} are based on the same equations. We recalculate the numbers of the first paper.
+
+
+\section{What is compared}
+\begin{itemize}
+\item The squared masses of vector and axial-vector mesons, equation (4.12), and of scalar mesons, equation (4.28), in units of the squared Kaluza-Klein mass.
+\item The three ratios of squared masses that the paper compares with experiment.
+\item The integrals for the coupling of three \ensuremath{\rho} mesons and of a \ensuremath{\rho} meson to two pions, equation (5.50).
+\item The constant b of the Skyrme term, equation (5.30).
+\item The combinations (5.73) and (5.75), which test two relations of hidden local symmetry, and the product (5.68).
+\item The analytic prefactors of the pion's decay constant, the Skyrme parameter, the couplings and the baryon mass.
+\end{itemize}
+
+\section{Method}
+The mesons are the solutions of two linear equations in the coordinate Z along the D8-brane, (3.28) and (4.15). In the variable (1 + Z²)\textasciicircum{}(1/3) both equations have polynomial coefficients. The program expands the solution in a series at Z = 0 and at infinity, continues both to a common point and looks for the values for which they fit together. For the scalar mesons a power of the variable is split off first, which makes one exponent at infinity zero.
+
+
+For the couplings the \ensuremath{\rho} meson's equation is integrated together with its norm and the two integrals, from Z = 0 and from infinity to Z = 1. The start at infinity uses the paper's expansion (4.10). The constant b is a single integral, calculated by quadrature \cite{p12}.
+
+
+\section{Results}
+\subsection{Masses}
+{\small\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.080\textwidth}>{\raggedright\arraybackslash}p{0.200\textwidth}>{\raggedright\arraybackslash}p{0.400\textwidth}>{\raggedright\arraybackslash}p{0.150\textwidth}@{}}
+\caption{Squared masses of vector mesons (even) and axial-vector mesons (odd) in units of the squared Kaluza-Klein mass.}\\\toprule
+\textbf{n} & \textbf{wave function} & \textbf{calculated} & \textbf{paper} \\\midrule
+\endfirsthead\toprule
+\textbf{n} & \textbf{wave function} & \textbf{calculated} & \textbf{paper} \\\midrule
+\endhead\bottomrule\endfoot
+{}1 & even & 6.6931449224429295863e-1 & 0.67 \\
+{}2 & odd & 1.5687657513917250772e0 & 1.6 \\
+{}3 & even & 2.8743225269007461014e0 & 2.9 \\
+{}4 & odd & 4.5461022691556623188e0 & 4.5 \\
+\end{longtable}}
+{\small\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.080\textwidth}>{\raggedright\arraybackslash}p{0.200\textwidth}>{\raggedright\arraybackslash}p{0.400\textwidth}>{\raggedright\arraybackslash}p{0.150\textwidth}@{}}
+\caption{Squared masses of scalar mesons (even) and pseudoscalar mesons (odd).}\\\toprule
+\textbf{n} & \textbf{wave function} & \textbf{calculated} & \textbf{paper} \\\midrule
+\endfirsthead\toprule
+\textbf{n} & \textbf{wave function} & \textbf{calculated} & \textbf{paper} \\\midrule
+\endhead\bottomrule\endfoot
+{}1 & even & 3.2606352104728979342e0 & 3.3 \\
+{}2 & odd & 5.3100242842455943752e0 & 5.3 \\
+{}3 & even & 7.7383082603527368463e0 & not given \\
+{}4 & odd & 1.0535393883148086348e1 & not given \\
+\end{longtable}}
+All six published values agree. The third and fourth value for the scalar mesons are new.
+
+
+\subsection{Ratios and couplings}
+{\small\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.600\textwidth}>{\raggedright\arraybackslash}p{0.180\textwidth}>{\raggedright\arraybackslash}p{0.120\textwidth}@{}}
+\caption{Ratios of masses, couplings and the constant of the Skyrme term.}\\\toprule
+\textbf{quantity} & \textbf{calculated} & \textbf{paper} \\\midrule
+\endfirsthead\toprule
+\textbf{quantity} & \textbf{calculated} & \textbf{paper} \\\midrule
+\endhead\bottomrule\endfoot
+{}a\ensuremath{_{1}} mass² / \ensuremath{\rho} mass² & 2.34384 & 2.4 \\
+{}\ensuremath{\rho}(1450) mass² / \ensuremath{\rho} mass² & 4.29443 & 4.3 \\
+{}a\ensuremath{_{0}}(1450) mass² / \ensuremath{\rho} mass² & 4.87160 & 4.9 \\
+{}integral of three \ensuremath{\rho} mesons, I(v³) & 0.44660 & 0.45 \\
+{}integral of a \ensuremath{\rho} meson and two pions, I(v\ensuremath{\pi}²) & 1.57991 & 1.6 \\
+{}I(v³) I(v\ensuremath{\pi}²) & 0.70558 & 0.72 \\
+{}\ensuremath{\pi} \ensuremath{\lambda}\ensuremath{_{1}} I(v\ensuremath{\pi}²)² / 4, two in the KSRF relation & 1.31215 & 1.3 \\
+{}\ensuremath{\pi} \ensuremath{\lambda}\ensuremath{_{1}} I(v\ensuremath{\pi}²) / (8 I(v³)), one for a universal coupling & 0.92984 & 0.93 \\
+{}constant b of the Skyrme term & 15.25328 & 15.25 \\
+\end{longtable}}
+Two numbers differ in the last digit. The paper calculates the ratio of the a\ensuremath{_{1}} and \ensuremath{\rho} mesons from the rounded values 1.6 and 0.67 and finds 2.4. The exact ratio is 2.34. The experimental value quoted in the paper is 2.51, so the model is 7 \% below experiment, not 4 \%. In the same way the product of the two couplings is 0.72 from the rounded values 0.45 and 1.6, but 0.71 from the exact ones.
+
+
+The two combinations of the couplings, 1.31 and 0.930, agree with the paper. The first one should be 2 if the relation of Kawarabayashi, Suzuki, Riazuddin and Fayyazuddin \cite{p13}, \cite{p14} held, the second one should be 1 for a universal coupling.
+
+
+\subsection{Analytic prefactors}
+
+We derived the prefactors again from the tension of the D8-brane and the parameters of the background. They agree with equations (5.32), (5.33), (5.44), (5.45) and (5.101). The coefficients of the expansions at infinity, (4.10) and (4.26), follow from the recursions in the paper.
+
+
+\section{Checks}
+\begin{itemize}
+\item An earlier calculation in PQCF gave the vector and axial-vector mesons with 25 digits. An independent calculation with SciPy agrees to 11 digits for the first four.
+\item The two halves of the \ensuremath{\rho} meson's wave function, from Z = 0 and from infinity, fit together at Z = 1 within the 16 digits of the comparison.
+\item A run with 20 digits instead of 14 for the couplings gave the same table.
+\item The Lean 4 certificate holographic\_mesons.lean \cite{p15}, \cite{p16} proves both expansions, the prefactors of the decay constant, of the Skyrme parameter and of the baryon mass, and the combination (5.73).
+\end{itemize}
+
+\section{Limits}
+\begin{itemize}
+\item The fermions of the appendix, the anomaly terms and the mass of the \ensuremath{\eta}' meson are not recalculated.
+\item The identification of the calculated states with measured mesons is taken from the paper.
+\end{itemize}
+
+\section{How to reproduce the results}
+\subsection{What you need}
+
+A Linux machine with git, Erlang/OTP 27, rebar3 and Rust (cargo); rebar3 compile builds the Rust library. No other input is needed.
+
+
+{\footnotesize\begin{verbatim}
+git clone https://github.com/quanterall/pqcf.git
+cd pqcf
+git checkout 3dfc2fd
+rebar3 compile
+\end{verbatim}}
+
+
+All further commands are run in this folder. Without the checkout the newest version is used, which should give the same numbers.
+
+
+\subsection{The commands}
+
+{\footnotesize\begin{verbatim}
+escript comparison/holographic/mesons.escript sakai
+\end{verbatim}}
+
+
+This takes about half a minute. The output is stored in comparison/holographic/results/mesons\_sakai.md. There are no random numbers.
+
+
+\subsection{One result in one command}
+
+This calculates the constant b of the Skyrme term, equation (5.30), with Z = tan t.
+
+
+{\footnotesize\begin{verbatim}
+cat > b.erl <<'END'
+-module(b).
+-export([main/0]).
+main() ->
+    T = {v, t}, Half = pq_mp:ldexp(pq_mp:pi(140), -1),
+    F = {'*', {'^', {f, cos, [T]}, {-4, 3}},
+              {'^', {'-', {'/', {'*', pi, pi}, 4}, {'*', T, T}}, 2}},
+    B = pq_mpk:integrate(F, t, #{}, 0, Half, [], 80),
+    io:format("~s~n", [pq_mp:to_string(pq_mp:ldexp(B, 1), 15)]).
+END
+erlc b.erl
+erl -noshell -pa _build/default/lib/pq/ebin -eval 'b:main(), halt().'
+\end{verbatim}}
+
+
+This prints:
+
+
+{\footnotesize\begin{verbatim}
+1.52532760332396e1
+\end{verbatim}}
+
+
+\subsection{The Lean 4 certificate}
+
+This part needs Docker, about 12 GB of disk and 16 GB of memory; the image takes 15 to 30 minutes to build the first time.
+
+
+{\footnotesize\begin{verbatim}
+git clone https://github.com/quanterall/erlang-lean4.git ../erlang-lean4
+docker build -t lean-check ../erlang-lean4/docker
+LEAN_CHECK_SRC=../erlang-lean4 sh examples/lean/certify_all.sh \
+    holographic_mesons.lean
+\end{verbatim}}
+
+
+Every theorem must be reported as valid, and the last line must be \textquotedbl{}summary: 1 of 1 certificates valid\textquotedbl{}.
+
+
+The programs and the stored output are in the folder comparison/holographic \cite{p17}.
+
+
+\section{Conclusion}
+The numbers of the model of Sakai and Sugimoto are confirmed. Only two values that were calculated from rounded numbers change: 2.34 instead of 2.4 for the ratio of the squared masses of the a\ensuremath{_{1}} and \ensuremath{\rho} mesons, and 0.71 instead of 0.72 for the product of the couplings.
+
+
+\begin{thebibliography}{99}\small
+\bibitem{p1} E. Witten. Anti-de Sitter space, thermal phase transition, and confinement in gauge theories. Adv. Theor. Math. Phys. 2, 505 (1998). \href{https://arxiv.org/abs/hep-th/9803131}{arXiv:hep-th/9803131}.
+\bibitem{p2} J. M. Maldacena. The Large N Limit of Superconformal Field Theories and Supergravity. Adv. Theor. Math. Phys. 2, 231 (1998). \href{https://arxiv.org/abs/hep-th/9711200}{arXiv:hep-th/9711200}.
+\bibitem{p3} E. Witten. Anti De Sitter Space And Holography. Adv. Theor. Math. Phys. 2, 253 (1998). \href{https://arxiv.org/abs/hep-th/9802150}{arXiv:hep-th/9802150}.
+\bibitem{p4} S. S. Gubser, I. R. Klebanov, A. M. Polyakov. Gauge Theory Correlators from Non-Critical String Theory. Phys. Lett. B428, 105 (1998). \href{https://arxiv.org/abs/hep-th/9802109}{arXiv:hep-th/9802109}.
+\bibitem{p5} A. Karch, E. Katz. Adding flavor to AdS/CFT. JHEP 0206, 043 (2002). \href{https://arxiv.org/abs/hep-th/0205236}{arXiv:hep-th/0205236}.
+\bibitem{p6} M. Kruczenski, D. Mateos, R. C. Myers, D. J. Winters. Meson Spectroscopy in AdS/CFT with Flavour. JHEP 0307, 049 (2003). \href{https://arxiv.org/abs/hep-th/0304032}{arXiv:hep-th/0304032}.
+\bibitem{p7} M. Kruczenski, D. Mateos, R. C. Myers, D. J. Winters. Towards a holographic dual of large-N QCD. JHEP 0405, 041 (2004). \href{https://arxiv.org/abs/hep-th/0311270}{arXiv:hep-th/0311270}.
+\bibitem{p8} J. Babington, J. Erdmenger, N. Evans, Z. Guralnik, I. Kirsch. Chiral symmetry breaking and pions in non-supersymmetric gauge/gravity duals. Phys. Rev. D 69, 066007 (2004). \href{https://arxiv.org/abs/hep-th/0306018}{arXiv:hep-th/0306018}.
+\bibitem{p9} T. Sakai, S. Sugimoto. Low energy hadron physics in holographic QCD. Prog. Theor. Phys. 113, 843 (2005). \href{https://arxiv.org/abs/hep-th/0412141}{arXiv:hep-th/0412141}.
+\bibitem{p10} T. Sakai, S. Sugimoto. More on a holographic dual of QCD. Prog. Theor. Phys. 114, 1083 (2005). \href{https://arxiv.org/abs/hep-th/0507073}{arXiv:hep-th/0507073}.
+\bibitem{p11} H. Hata, T. Sakai, S. Sugimoto, S. Yamato. Baryons from instantons in holographic QCD. Prog. Theor. Phys. 117, 1157 (2007). \href{https://arxiv.org/abs/hep-th/0701280}{arXiv:hep-th/0701280}.
+\bibitem{p12} H. Takahasi, M. Mori. Double exponential formulas for numerical integration. Publ. Res. Inst. Math. Sci. 9, 721 (1973). \href{https://doi.org/10.2977/prims/1195192451}{doi:10.2977/prims/1195192451}.
+\bibitem{p13} K. Kawarabayashi, M. Suzuki. Partially conserved axial-vector current and the decays of vector mesons. Phys. Rev. Lett. 16, 255 (1966). \href{https://doi.org/10.1103/PhysRevLett.16.255}{doi:10.1103/PhysRevLett.16.255}.
+\bibitem{p14} Riazuddin, Fayyazuddin. Algebra of current components and decay widths of \ensuremath{\rho} and K* mesons. Phys. Rev. 147, 1071 (1966). \href{https://doi.org/10.1103/PhysRev.147.1071}{doi:10.1103/PhysRev.147.1071}.
+\bibitem{p15} L. de Moura, S. Ullrich. The Lean 4 theorem prover and programming language. Automated Deduction, CADE 28, 625 (2021). \href{https://doi.org/10.1007/978-3-030-79876-5\_37}{doi:10.1007/978-3-030-79876-5\_37}.
+\bibitem{p16} Quanterall. lean-check: Lean 4 proof checking for Erlang/OTP. \href{https://github.com/quanterall/erlang-lean4}{github.com/quanterall/erlang-lean4}.
+\bibitem{p17} Quanterall. Holographic models: the programs and results. \href{https://github.com/quanterall/pqcf/tree/main/comparison/holographic}{comparison/holographic}.
+\end{thebibliography}
+\end{document}
