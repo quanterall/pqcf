@@ -1,7 +1,9 @@
 # More SANC papers
 
 Papers of the SANC group beside those of [`comparison/ee`](../ee/README.md) and [`comparison/lbl`](../lbl/README.md). The scripts have the
-published values and the input; their output is in `results`. A report on each paper is in [`docs/reports/sanc`](../../docs/reports/README.md).
+published values and the input; their output is in `results`. Each paper has its own folder in
+[`docs/reports/sanc`](../../docs/reports/sanc/README.md) with the report, a copy of the output and the commands; `python3 comparison/sanc/tools/folders.py` updates
+their READMEs, the copies and the index, `... folders.py check` tells whether they are up to date.
 
 | paper | script | output |
 | --- | --- | --- |

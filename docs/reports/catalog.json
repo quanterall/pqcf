@@ -9,7 +9,7 @@
       "cite": "D. Bardin, S. Bondarenko, L. Kalinovskaya, G. Nanava, L. Rumyantsev, W. von Schlippe. Electroweak radiative corrections to the three channels of the process f₁ anti-f₁ Z A → 0. Eur.Phys.J.C54:187-197,2008 (2007).",
       "url": "https://arxiv.org/abs/0710.3083"
     },
-    "file": "sanc/arXiv_0710.3083_z_gamma.pdf",
+    "file": "sanc/arXiv_0710.3083_z_gamma/arXiv_0710.3083_z_gamma.pdf",
     "pages": 7,
     "abstract": "The paper gives one-loop electroweak corrections to three processes that are described by one amplitude: the annihilation of a fermion pair to a Z boson and a photon, the production of a Z boson by an electron and a photon, and the decay of a Z boson to a muon pair and a photon. We recalculate its tables from Feynman diagrams. All lowest orders agree. The production of a Z boson agrees completely: the corrections at five energies within the statistical errors, and the paper's comparison of three programs up to a constant 0.03 %, which comes from input that the paper does not list. Cross sections and widths with two photons agree for muons. The complete corrections of the annihilation do not agree. The paper's are higher, by 17 to 32 % of the lowest order for electrons and by less for quarks. The difference has the form of a hard photon within one degree of the beam. We could not find its cause. The correction to the mass distribution in the decay does not agree either.",
     "keywords": [
@@ -36,7 +36,7 @@
       "cite": "A. Arbuzov, D. Bardin, S. Bondarenko and others. One-loop corrections to the Drell–Yan process in SANC (II). The neutral current case. Eur.Phys.J.C54:451-460,2008 (2007).",
       "url": "https://arxiv.org/abs/0711.0625"
     },
-    "file": "sanc/arXiv_0711.0625_drell_yan_nc.pdf",
+    "file": "sanc/arXiv_0711.0625_drell_yan_nc/arXiv_0711.0625_drell_yan_nc.pdf",
     "pages": 6,
     "abstract": "The paper gives one-loop electroweak corrections to the production of a muon pair by a free quark and its antiquark, calculated with the SANC system. We recalculate its three tables from Feynman diagrams, for eight energies from 70 GeV to 14 TeV and two input schemes. All 48 cross sections of the lowest order agree within one or two units of the last digit, with a Z boson of 91.1876 GeV and not the printed 91.1867 GeV. The corrections agree within 0.2 % with the Fermi constant as input. With α(0) they differ by up to 0.44 % for the printed masses. The pattern of these differences is that of another Higgs mass: with 80 GeV, not the printed 150 GeV, both schemes agree within 0.06 % from 90 GeV to 2 TeV. A top quark of 179 GeV does nearly as well, so that the tables do not tell which input was used. The hard photons are confirmed by a separate simulation.",
     "keywords": [
@@ -63,7 +63,7 @@
       "cite": "D. Bardin, S. Bondarenko, S. Jadach, L. Kalinovskaya, W. Placzek. Implementation of SANC EW corrections in WINHAC Monte Carlo generator. Acta Phys.Polon.B40:75-92,2009 (2008).",
       "url": "https://arxiv.org/abs/0806.3822"
     },
-    "file": "sanc/arXiv_0806.3822_winhac.pdf",
+    "file": "sanc/arXiv_0806.3822_winhac/arXiv_0806.3822_winhac.pdf",
     "pages": 8,
     "abstract": "The paper compares two programs, SANC and WINHAC, for the production of a W boson that decays to a lepton and a neutrino, in proton-proton collisions at 14 TeV with the complete first-order electroweak correction. We calculate its two tables and twelve of its curves with a third program. The cross section at the lowest order agrees within the error of 0.02 pb out of 5419 pb, provided that the parton densities are interpolated as they were at the time; with the interpolation of the present LHAPDF library it is 2 pb larger. The complete correction is 3.749 per cent for muons and 1.968 per cent for electrons in the α(0) scheme; SANC has 3.741 and 1.952, WINHAC 3.745 and 1.966. The part with photons agrees with SANC within 0.002 percentage points. The remaining difference is in the purely weak part, where we find 5.737 per cent and the paper 5.722 to 5.729. We have not found the cause of this difference of 0.008 to 0.015 percentage points. One formula of the paper has a wrong charge in print: with it, the result would depend on the energy that separates soft from hard photons.",
     "keywords": [
@@ -90,7 +90,7 @@
       "cite": "A. Andonov, A. Arbuzov, D. Bardin and others. Standard SANC Modules. Comput. Phys. Commun. 181, 305 (2010).",
       "url": "https://arxiv.org/abs/0812.4207"
     },
-    "file": "sanc/arXiv_0812.4207_sanc_modules.pdf",
+    "file": "sanc/arXiv_0812.4207_sanc_modules/arXiv_0812.4207_sanc_modules.pdf",
     "pages": 7,
     "abstract": "The paper of 2008 describes the standard modules of the SANC system. Its only results are figures. Four of them show W production at a proton collider with one-loop electroweak corrections, but the paper does not print the energy, the input or the cuts. We find the setup by calculation with PQCF, an open library in Erlang and Rust: it is that of the tuned comparison of the TeV4LHC workshop, for 14 TeV and in the scheme with α(0). With the photons of the quarks subtracted in the DIS scheme, the corrections as functions of the transverse mass and of the muon's transverse momentum agree with the curves within the statistical errors; below the peak the mean differences are 0.018 ± 0.015 and 0.026 ± 0.014 percentage points. We also compare with the numbers of three programs from the workshop, for two colliders and two leptons. Our corrections agree with those of HORACE within 0.005 percentage points in all four cases.",
     "keywords": [
@@ -118,7 +118,7 @@
       "cite": "A. Andonov, A. Arbuzov, S. B. P. Christova, V. Kolesnikov, G. Nanava, R. Sadykov. NLO QCD corrections to Drell-Yan processes in the SANC framework. Phys.Atom.Nucl.73:1761-1769,2010 (2009).",
       "url": "https://arxiv.org/abs/0901.2785"
     },
-    "file": "sanc/arXiv_0901.2785_dy_qcd.pdf",
+    "file": "sanc/arXiv_0901.2785_dy_qcd/arXiv_0901.2785_dy_qcd.pdf",
     "pages": 7,
     "abstract": "A paper of 2009 compares the QCD corrections to W and Z production at the LHC in the SANC system with the program MCFM. We recalculate its formulas and its two figures with PQCF, an open library in Erlang and Rust. For Z production with cuts we find 242.5 ± 0.4 pb; both programs of the paper give the same within 0.1 pb. For W production with a muon between 25 and 50 GeV we find 1764.3 ± 1.1 pb; SANC gives 1767.9 pb and MCFM 1759.2 pb. The two programs differ mainly just above the cut of 25 GeV, and there our result agrees with SANC. One printed formula, the constant for virtual and soft gluons, lacks a term π²/2. This would change the cross sections by more than a quarter, but the published curves contain the right value, so only the printed formula is wrong.",
     "keywords": [
@@ -146,7 +146,7 @@
       "cite": "D. Bardin, S. Bondarenko, P. Christova, L. Kalinovskaya, V. Kolesnikov, W. von Schlippe. SANCnews: top decays in QCD and EW sectors. Phys. Part. Nucl. Lett. 7, 72 (2010).",
       "url": "https://arxiv.org/abs/0903.1533"
     },
-    "file": "sanc/arXiv_0903.1533_top_decays.pdf",
+    "file": "sanc/arXiv_0903.1533_top_decays/arXiv_0903.1533_top_decays.pdf",
     "pages": 7,
     "abstract": "We recalculate the complete one-loop electroweak corrections to t → b l ν and t → b u anti-d, and their approximations by the decays t → W b and W → f f', published in for the SANC system. For the decay to leptons PQCF finds 6.997 %, the paper 6.993 %. For the decay to quarks PQCF finds 7.012 %, the paper 7.182 %. The difference equals a term with π² in the correction of the light pair, the same that is missing in the paper's QCD correction. An independent check supports PQCF: for a very narrow W the complete correction becomes the sum of those of the two decays, for leptons and for quarks. The separate decays agree. We explain why the cascade with a complex W mass does not tend to them for a small width, and show that most of the published dependence on the width follows from classical photon currents.",
     "keywords": [
@@ -172,7 +172,7 @@
       "cite": "D. Bardin, L. Kalinovskaya, E. Uglov. Standard Model light-by-light scattering in SANC: analytic and numeric evaluation. Phys.Atom.Nucl.73:1878-1888 (2010).",
       "url": "https://arxiv.org/abs/0911.5634"
     },
-    "file": "sanc/arXiv_0911.5634_light_by_light_sm.pdf",
+    "file": "sanc/arXiv_0911.5634_light_by_light_sm/arXiv_0911.5634_light_by_light_sm.pdf",
     "pages": 6,
     "abstract": "A paper of 2009 gives the amplitudes for the scattering of light by light in the Standard Model from the SANC system, and shows cross sections from 0.1 MeV to 2 TeV. We recalculate both with PQCF, an open library in Erlang. All ten printed amplitudes, for loops of W bosons and of fermions, agree with ours to 12 digits or better. The curves agree with our cross sections within the accuracy of reading them from a picture, over 6 orders of magnitude in the cross section. For this, three labels must be changed: one figure uses the coupling 1/128 and not 1/137.036 as the text says, another has the axes in GeV and fb and not in MeV and pb, and it does not contain the factor 1/2 for identical photons. In the appendix one integral has a wrong sign for a small mass, and the last term of the general box integral gives a wrong imaginary part.",
     "keywords": [
@@ -197,7 +197,7 @@
       "cite": "D. Bardin, S. Bondarenko, L. Kalinovskaya, V. Kolesnikov, W. von Schlippe. Electroweak Radiative Corrections to Single-top Production. Eur. Phys. J. C 71, 1533 (2011).",
       "url": "https://arxiv.org/abs/1008.1859"
     },
-    "file": "sanc/arXiv_1008.1859_single_top.pdf",
+    "file": "sanc/arXiv_1008.1859_single_top/arXiv_1008.1859_single_top.pdf",
     "pages": 8,
     "abstract": "We recalculate the one-loop electroweak corrections to single top quark production at the level of quarks, published in for the SANC system. PQCF agrees with the paper for all lowest orders, for the s channel up to 7 TeV, for the subtraction of quark masses, for hard photons, and for every effect of the top quark's width, including that of 0.86 % in the decay. It does not agree with the complete corrections of the two t-channel processes. The paper has 9 to 10 % at all energies; PQCF has 7.0 % at 200 GeV, 0.8 % at 1 TeV and −6.9 % at 7 TeV for b u → t d. Two checks support PQCF. Its box diagrams change with the energy as the theory of W exchange at high energy demands, and its corrections are negative at typical LHC energies, as in an independent calculation by another group. The paper itself reports only rough agreement with earlier work in this channel.",
     "keywords": [
@@ -223,7 +223,7 @@
       "cite": "P. Richardson, R. R. Sadykov, A. A. Sapronov, M. H. Seymour, P. Z. Skands. QCD parton showers and NLO EW corrections to Drell-Yan. (2010).",
       "url": "https://arxiv.org/abs/1011.5444"
     },
-    "file": "sanc/arXiv_1011.5444_gamma_quark.pdf",
+    "file": "sanc/arXiv_1011.5444_gamma_quark/arXiv_1011.5444_gamma_quark.pdf",
     "pages": 9,
     "abstract": "The paper connects the generator SANC with the parton showers of Herwig++ and Pythia 8 for W and Z production at 14 TeV. We recalculate its results before the shower: the cross sections with two sets of cuts, the processes that start with a photon from a proton, and the electroweak correction for the W boson. The table for photons in Z production is confirmed, and so is an earlier table of the same group for W production. We also find why the paper's lowest order for Z production differs from that of the group it is compared with: the masses are defined differently. Other results do not agree. The W cross section fits only without the printed cut on the neutrino's direction. The Z cross section with wide cuts is 12 % larger in the paper. The curves for photons in W production are about 0.5 percentage points above ours, and they fit neither the earlier table nor the paper's own curve for the complete correction. The complete correction for the W boson is −2.0 per cent in our calculation and −2.4 in the paper's table, while the paper's own curve gives about −1.5.",
     "keywords": [
@@ -251,7 +251,7 @@
       "cite": "D. Bardin, S. Bondarenko, P. Christova and others. Standard SANC modules for NLO QCD Radiative Corrections to Single-top Production. arXiv preprint (2011).",
       "url": "https://arxiv.org/abs/1110.3622"
     },
-    "file": "sanc/arXiv_1110.3622_top_quarks.pdf",
+    "file": "sanc/arXiv_1110.3622_top_quarks/arXiv_1110.3622_top_quarks.pdf",
     "pages": 8,
     "abstract": "We recalculate the first-order QCD corrections to the decays of the top quark and to its single production, published in for the SANC system. PQCF agrees with SANC for all lowest orders, for the decay to leptons, for the s channel and for both t-channel processes, with and without a width of the top quark in its propagator. One result differs: for the decay to a pair of quarks the paper has −19.9 %, PQCF −5.0 %. The difference is a term with π² in the correction of the light pair, whose value αs/π is well known. For hard gluons in the t channel at 1 and 7 TeV, where SANC and CompHEP differ by 0.3 %, PQCF confirms SANC. A formula of the paper for the regularisation by the width lacks a constant, which compensates a mismatch in the limit of zero width.",
     "keywords": [
@@ -276,7 +276,7 @@
       "cite": "D. Bardin, S. Bondarenko, P. Christova and others. SANC integrator in the progress: QCD and EW contributions. (2012).",
       "url": "https://arxiv.org/abs/1207.4400"
     },
-    "file": "sanc/arXiv_1207.4400_sanc_integrator.pdf",
+    "file": "sanc/arXiv_1207.4400_sanc_integrator/arXiv_1207.4400_sanc_integrator.pdf",
     "pages": 7,
     "abstract": "The paper presents the integrator MCSANC with first-order QCD and electroweak corrections for the production of Z and W bosons, of a Higgs boson with a Z or W boson, and of single top quarks at the LHC. We recalculate its tables and two figures with a separate program. All ten lowest-order cross sections agree within 0.1 %. Nine of the ten QCD corrections agree with the paper's cross sections; for Z production we find 1.31 %, as the program MCFM does, and not 1.49 %. The QCD correction for antitop quarks in the t channel is printed as −4.08 %, but the paper's own cross sections give −4.98 %, and we find −4.88 %. The seven values of the paper's table 4 that we calculated agree for both charges within 0.1 %. Electroweak corrections agree for Z production, for top quarks in the s channel and, within about 0.3 percentage points, for three curves over the mass of the muon pair. They differ for W production (−0.3 % instead of −1.2 and −1.5 %) and for the t channel (−1.2 % instead of +3.6 %). The electroweak corrections for Higgs production are not compared.",
     "keywords": [
@@ -308,7 +308,7 @@
       "cite": "D. Bardin, L. Kalinovskaya, E. Uglov. Zγγγ → 0 processes in SANC (2012).",
       "url": "https://arxiv.org/abs/1212.3105"
     },
-    "file": "sanc/arXiv_1212.3105_Zggg.pdf",
+    "file": "sanc/arXiv_1212.3105_Zggg/arXiv_1212.3105_Zggg.pdf",
     "pages": 4,
     "abstract": "We recalculate the cross sections of γγ → γZ for photons of equal and opposite helicity published by the SANC group. The paper gives them as curves. We read the 11 curves, for transverse and longitudinal Z bosons and for the W, the fermion loops and their sum, from the figures' files and compare them at 7 to 12 energies each. The largest difference is 0.2 to 1.2 % of a curve's maximum, close to the figures' resolution. The decay Z → γγγ, also treated in the paper, is not recalculated.",
     "keywords": [
@@ -333,7 +333,7 @@
       "cite": "A. B. Arbuzov, R. R. Sadykov, Z. Was. QED Bremsstrahlung in decays of electroweak bosons. (2012).",
       "url": "https://arxiv.org/abs/1212.6783"
     },
-    "file": "sanc/arXiv_1212.6783_photos.pdf",
+    "file": "sanc/arXiv_1212.6783_photos/arXiv_1212.6783_photos.pdf",
     "pages": 7,
     "abstract": "The paper compares two programs, SANC and PHOTOS, for photons that are radiated by the leptons from Z and W bosons in proton-proton collisions at 7 TeV. It shows its results as figures only. We read twelve curves of SANC from the drawing coordinates in the paper's files and calculate them with our own program. The curves are the corrections with one photon to the distributions in the mass or transverse mass and in the transverse momentum of the lepton, for muons, for electrons and for electrons combined with near photons. All twelve agree, with a mean difference of 0.05 to 0.16 percentage points for corrections between −34 and +162 per cent. The agreement depends on the energy that separates soft from hard photons. The paper does not give this value for its figures; we infer 0.003 of half the boson's mass for the Z boson, and smaller values for the W boson. The effect of this parameter, which the paper shows in one more figure, is also reproduced. The formula printed for the separation of photons in W decays leaves a correction of −0.34 per cent where the text says zero; the curves correspond to the text.",
     "keywords": [
@@ -361,7 +361,7 @@
       "cite": "S. G. Bondarenko, A. A. Sapronov. NLO EW and QCD proton-proton cross section calculations with mcsanc-v1.01. Comput.Phys.Commun. 184 (2013) 2343-2350 (2013).",
       "url": "https://arxiv.org/abs/1301.3687"
     },
-    "file": "sanc/arXiv_1301.3687_mcsanc.pdf",
+    "file": "sanc/arXiv_1301.3687_mcsanc/arXiv_1301.3687_mcsanc.pdf",
     "pages": 8,
     "abstract": "The paper describes the program mcsanc 1.01 for cross sections at the LHC with first-order QCD and electroweak corrections, and tests it against the program MCFM. We recalculate its tables and the figures for Z production with a separate program. Five curves agree: the QCD correction, and the QCD and electroweak corrections together, over the mass of the muon pair, and the electroweak and QCD corrections and the lowest order over the transverse momentum of a muon. For the transverse momentum this holds only if the paper's bins begin about 0.14 GeV higher than the axis says. The tables are those of an earlier paper. All lowest-order cross sections and nine of ten QCD corrections agree; for Z production PQCF and MCFM agree with each other. The QCD correction for antitop quarks in the t channel is misprinted, −4.08 % instead of −4.98 %. The electroweak corrections agree for the Z boson and for top quarks in the s channel, and differ for the W boson and in the t channel. Those for Higgs production are not compared.",
     "keywords": [
@@ -393,7 +393,7 @@
       "cite": "R. Sadykov, A. Arbuzov, D. Bardin and others. SANC system and its applications for LHC. (2013).",
       "url": "https://arxiv.org/abs/1310.3644"
     },
-    "file": "sanc/arXiv_1310.3644_sanc_lhc.pdf",
+    "file": "sanc/arXiv_1310.3644_sanc_lhc/arXiv_1310.3644_sanc_lhc.pdf",
     "pages": 8,
     "abstract": "The paper arXiv:1310.3644 reviews the SANC system and shows its electroweak corrections to W and Z production at 14 TeV next to those of HORACE, WGRAD2 and ZGRAD2 in eight figures. We calculate all eight distributions with PQCF, an open library in Erlang and Rust. The total corrections agree with SANC and HORACE within 0.03 percentage points for the W boson, and with SANC within 0.02 points for the Z boson, where HORACE is about 0.1 points lower. The curves of SANC agree with ours within 0.05 points on average. ZGRAD2 differs by up to 4 points near the Z peak. The input is not printed in the paper; it is that of two workshops. The remaining ten figures, on photons from leptons, are those of an earlier paper that we compared before.",
     "keywords": [
@@ -422,7 +422,7 @@
       "cite": "W. Placzek, S. Jadach, M. W. Krasny. Drell-Yan processes with WINHAC. (2013).",
       "url": "https://arxiv.org/abs/1310.5994"
     },
-    "file": "sanc/arXiv_1310.5994_winhac.pdf",
+    "file": "sanc/arXiv_1310.5994_winhac/arXiv_1310.5994_winhac.pdf",
     "pages": 7,
     "abstract": "The paper presents the event generator WINHAC and gives electroweak corrections for the production of W bosons at 14 TeV, above six values of the muon's transverse momentum. We recalculate the parts of its two tables without a parton shower. The paper does not name its parton densities, scale and cuts; its twelve cross sections at the lowest order single out one choice among those we tried, and agree with it within 0.07 per cent where the paper is precise. The first order alone does not give the published corrections. With the weak correction as a factor of the photons, and with a second photon in leading logarithms, we find −2.750 and −2.613 per cent above 25 GeV for the two charges, where the paper has −2.748(3) and −2.612(3). Eleven of twelve corrections agree within about two of the paper's errors, one within three. The weak part is 1 to 2 per cent of itself larger than in the paper, which is not explained. The results with the parton shower of PYTHIA are not compared.",
     "keywords": [
@@ -450,7 +450,7 @@
       "cite": "R. Sadykov. Impact of QED radiative corrections on Parton Distribution Functions. (2014).",
       "url": "https://arxiv.org/abs/1401.1133"
     },
-    "file": "sanc/arXiv_1401.1133_sanc_evolution.pdf",
+    "file": "sanc/arXiv_1401.1133_sanc_evolution/arXiv_1401.1133_sanc_evolution.pdf",
     "pages": 7,
     "abstract": "The paper arXiv:1401.1133 adds photons to the evolution of parton densities in the program QCDNUM and compares the result with partonevolution, MRST2004QED and APFEL. We repeat the evolution with a new solver in PQCF, an open library in Erlang and Rust. Without photons it reproduces the benchmark tables of the Les Houches workshop, 330 numbers of five digits, within 0.00007 relative up to x = 0.7. With photons it reproduces the paper's figures within their resolution and most curves of relative differences within 0.1 percentage points. The paper explains a difference of 1 to 2 per cent in the photon density by lepton densities. We find another reason: the printed splitting function of the photon has no colour factor and no leptons, and this alone gives the published curve within 0.01 points. The start of the comparison with APFEL is at 2 GeV², not at 2 GeV as stated.",
     "keywords": [
@@ -478,7 +478,7 @@
       "cite": "D. Bardin, L. Kalinovskaya, E. Uglov, W. von Schlippe. J functions for the process ud→WA. arXiv preprint (2014).",
       "url": "https://arxiv.org/abs/1411.6845"
     },
-    "file": "sanc/arXiv_1411.6845_J_functions.pdf",
+    "file": "sanc/arXiv_1411.6845_J_functions/arXiv_1411.6845_J_functions.pdf",
     "pages": 5,
     "abstract": "We recalculate the functions J with subtracted singularities, which introduces for the box diagrams of the production of a W boson and a photon by quarks. PQCF evaluates the paper's closed forms at arbitrary precision and, independently, the box and triangle integrals with small quark masses. All 30 numbers of the paper's three tables are confirmed, those from SANC to 10 digits or better. Where the paper's comparison with LoopTools agrees to 7 or 8 digits only, the difference is of the size that quark masses of about 10⁻⁵ GeV cause. One relation is printed with a wrong sign, and the rows of one table belong to the other of its two topologies, in the convention of the other tables. Neither affects the closed forms.",
     "keywords": [
@@ -503,7 +503,7 @@
       "cite": "S. Antropov, A. Arbuzov, R. Sadykov, Z. Was. Extra lepton pair emission corrections to Drell-Yan processes in PHOTOS and SANC. Acta Phys.Polon. B48 (2017) 1469 (2017).",
       "url": "https://arxiv.org/abs/1706.05571"
     },
-    "file": "sanc/arXiv_1706.05571_sanc_pairs.pdf",
+    "file": "sanc/arXiv_1706.05571_sanc_pairs/arXiv_1706.05571_sanc_pairs.pdf",
     "pages": 8,
     "abstract": "The paper arXiv:1706.05571 compares two programs, PHOTOS and SANC, for an additional lepton pair in Z → l⁻l⁺ at the LHC. They differ by a factor of about 1.5 to 2.2 at the maximum of the correction. We recalculate its formulas, curves and spectra with PQCF. The formula of the paper is the exact integral of its approximate matrix element. It gives the curves of PHOTOS within 0.03 percentage points on average, and 7 to 8 per cent more in the sum below the Z peak. SANC's curves follow from leading logarithms within about 1 per cent in the sum, except the curve for electron pairs from muons, which is a quarter lower and not explained. We also calculate the exact decay of a Z boson into four leptons, with all masses. It agrees with the spectra of KORALW in the paper, mostly within 1 to 3 per cent. Applied to the mass spectrum, the exact matrix element gives a correction close to that of PHOTOS and far from that of SANC. The paper had named such a test as an open task.",
     "keywords": [
@@ -530,7 +530,7 @@
       "cite": "D. Bardin, S. Bondarenko, P. Christova, L. Kalinovskaya, W. von Schlippe, E. Uglov. SANC: the process γγ → ZZ (2017).",
       "url": "https://arxiv.org/abs/1709.05978"
     },
-    "file": "sanc/arXiv_1709.05978_ggZZ.pdf",
+    "file": "sanc/arXiv_1709.05978_ggZZ/arXiv_1709.05978_ggZZ.pdf",
     "pages": 4,
     "abstract": "We recalculate the cross section of γγ → ZZ and its polarisation components published by the SANC group. The paper gives four components as curves, which we read from the figures' files and compare at 12 energies each. Two agree to 0.05 % of the curve's maximum, one to 0.2 % and one to 1.2 %. The formulas printed for the cross sections have the flux factors of γγ → γZ, not those of γγ → ZZ; the curves follow the right ones.",
     "keywords": [
@@ -556,7 +556,7 @@
       "cite": "D. Bardin, Ya. Dydyshka, L. Kalinovskaya, L. Rumyantsev, A. Arbuzov, R. Sadykov, S. Bondarenko. One-loop electroweak radiative corrections to polarized Bhabha scattering. Phys. Rev. D 98, 013001 (2018).",
       "url": "https://arxiv.org/abs/1801.00125"
     },
-    "file": "sanc/arXiv_1801.00125_bhabha.pdf",
+    "file": "sanc/arXiv_1801.00125_bhabha/arXiv_1801.00125_bhabha.pdf",
     "pages": 5,
     "abstract": "We recalculate the lowest-order and hard-photon cross sections of polarised Bhabha scattering, e⁺e⁻ → e⁺e⁻, published by the SANC group, with PQCF, a separate program. All 12 lowest-order values at 250, 500 and 1000 GeV agree within two units of the last printed digit, and all 12 hard-photon values agree within the errors. The comparison shows that the published tables were computed with a Z mass of 91.1867 GeV, not with the printed 91.1876 GeV. The virtual corrections, and with them the complete one-loop cross sections, are not recalculated here.",
     "keywords": [
@@ -580,7 +580,7 @@
       "cite": "S. Bondarenko, Ya. Dydyshka, L. Kalinovskaya, L. Rumyantsev, R. Sadykov, V. Yermolchyk. One-loop electroweak radiative corrections to polarized e⁺e⁻ → ZH. Phys. Rev. D 100, 073002 (2019).",
       "url": "https://arxiv.org/abs/1812.10965"
     },
-    "file": "sanc/arXiv_1812.10965_ZH.pdf",
+    "file": "sanc/arXiv_1812.10965_ZH/arXiv_1812.10965_ZH.pdf",
     "pages": 6,
     "abstract": "We recalculate the cross sections of e⁺e⁻ → ZH with polarised beams published by the SANC group: the lowest order, the hard photons and the complete correction of order α, all derived anew in PQCF. All 12 lowest-order values agree. The complete correction agrees within the printed error at 250 GeV, and within 0.03 % of the lowest-order cross section at 500 GeV. At 1 TeV PQCF is 0.15 to 0.18 % lower. A later paper of the same group has values that agree with PQCF there, so the published 1 TeV corrections are the ones in doubt. One hard-photon value at 250 GeV, 47.6 fb, contradicts the others in its own table and should be about 96.7 fb.",
     "keywords": [
@@ -604,7 +604,7 @@
       "cite": "R. Sadykov, V. Yermolchyk. Polarized NLO EW e⁺e⁻ cross section calculations with ReneSANCe-v1.0.0. arXiv preprint (2020).",
       "url": "https://arxiv.org/abs/2001.10755"
     },
-    "file": "sanc/arXiv_2001.10755_ReneSANCe.pdf",
+    "file": "sanc/arXiv_2001.10755_ReneSANCe/arXiv_2001.10755_ReneSANCe.pdf",
     "pages": 6,
     "abstract": "We recalculate the reference cross sections of the Monte Carlo generator ReneSANCe for fully polarised beams at 250, 500 and 1000 GeV. For e⁺e⁻ → ZH every published value is compared: the lowest order, the hard photons, the sum of lowest order, virtual and soft corrections, and the complete one-loop cross section. All agree within the printed errors, one unit or two of the last digit, for both choices of the photon energy that separates soft and hard. This includes 1 TeV, where an earlier paper of the group differs from PQCF by 0.15 to 0.18 %; the present values settle that question. For Bhabha scattering the lowest-order and hard-photon cross sections agree, the 24 hard-photon values within 1.5 combined errors. One lowest-order value, 55.253 pb, is a misprint of 55.263 pb.",
     "keywords": [
@@ -631,7 +631,7 @@
       "cite": "S. Bondarenko, Ya. Dydyshka, L. Kalinovskaya, R. Sadykov, V. Yermolchyk. One-loop electroweak radiative corrections to lepton pair production in polarized electron-positron collisions. Phys. Rev. D 102, 033004 (2020).",
       "url": "https://arxiv.org/abs/2005.04748"
     },
-    "file": "sanc/arXiv_2005.04748_lepton_pairs.pdf",
+    "file": "sanc/arXiv_2005.04748_lepton_pairs/arXiv_2005.04748_lepton_pairs.pdf",
     "pages": 5,
     "abstract": "We recalculate the lowest-order and hard-photon cross sections of muon pair production with polarised beams published by the SANC group. All 30 lowest-order values, in the α(0) and the Gμ scheme, agree within two printed errors, 29 of them within one. For the hard photons the paper compares SANC, CalcHEP and WHIZARD, which differ from each other by up to 1.5 % for equal beam helicities; there PQCF agrees with SANC. The weak and the complete one-loop corrections are not recalculated here.",
     "keywords": [
@@ -655,7 +655,7 @@
       "cite": "A. Arbuzov, S. Bondarenko, L. Kalinovskaya, R. Sadykov, V. Yermolchyk. Electroweak effects in e⁺ e⁻ → Z H process. arXiv preprint (2021).",
       "url": "https://arxiv.org/abs/2105.11708"
     },
-    "file": "sanc/arXiv_2105.11708_ZH_ISR.pdf",
+    "file": "sanc/arXiv_2105.11708_ZH_ISR/arXiv_2105.11708_ZH_ISR.pdf",
     "pages": 5,
     "abstract": "We recalculate the higher-order corrections to e⁺e⁻ → ZH published by the SANC group: the leading logarithms of photon and lepton-pair radiation from the second to the fourth order at 240 and 250 GeV, and the weak corrections in three electroweak schemes. PQCF uses its own method for the logarithms, without a cut between soft and hard photons. All 14 published logarithmic corrections agree within 0.0015 % of the cross section, that is 1.5 units of the last printed digit, and all 18 values of the scheme comparison agree within two units. Two points in the formulas are questioned: the coefficient of one third-order term, which has no visible effect on the numbers, and the logarithm used for muon pairs, which changes the correction by 0.03 to 0.04 %.",
     "keywords": [
@@ -681,7 +681,7 @@
       "cite": "S. Bondarenko, Ya. Dydyshka, L. Kalinovskaya, L. Rumyantsev, R. Sadykov, V. Yermolchyk. One-loop electroweak radiative corrections to polarized e⁺e⁻ → γZ process (2021).",
       "url": "https://arxiv.org/abs/2111.11490"
     },
-    "file": "sanc/arXiv_2111.11490_gammaZ.pdf",
+    "file": "sanc/arXiv_2111.11490_gammaZ/arXiv_2111.11490_gammaZ.pdf",
     "pages": 6,
     "abstract": "We recalculate the cross sections of e⁺e⁻ → γZ with polarised beams published by the SANC group, with all parts of the one-loop correction derived anew in PQCF. All 21 lowest-order values and all 21 weak corrections agree within the printed error, for energies of 250, 500 and 1000 GeV and seven combinations of beam polarisations. The 21 QED corrections agree to 0.04 % of the lowest-order cross section, 18 of them within two errors. The results in the Gμ scheme agree as well. Only one value is in doubt: a small hard-photon cross section at 1 TeV, 0.202 pb, which by symmetry must equal another in the same table, 0.206 pb.",
     "keywords": [
@@ -705,7 +705,7 @@
       "cite": "A. B. Arbuzov, S. G. Bondarenko, L. V. Kalinovskaya, L. A. Rumyantsev, V. L. Yermolchyk. Electroweak effects in polarized muon-electron scattering. arXiv preprint (2021).",
       "url": "https://arxiv.org/abs/2112.09361"
     },
-    "file": "sanc/arXiv_2112.09361_muon_electron.pdf",
+    "file": "sanc/arXiv_2112.09361_muon_electron/arXiv_2112.09361_muon_electron.pdf",
     "pages": 5,
     "abstract": "We recalculate three parts of the electroweak corrections to polarised μ⁻e⁻ and μ⁺e⁻ scattering at 250 GeV published by the SANC group: the cross sections with a hard photon, the lowest order in two electroweak schemes, and the correction by vacuum polarisation. The hard-photon cross sections agree with the published ones of SANC, WHIZARD and CalcHEP within 1.6 combined errors for all polarisations. The 20 lowest-order values agree within 2.5 units of the last printed digit, and the ten vacuum-polarisation corrections in the α(0) scheme within 0.002 %. The other corrections, for which PQCF has no virtual amplitudes of this process yet, are not recalculated.",
     "keywords": [
@@ -730,7 +730,7 @@
       "cite": "S. Bondarenko, L. Kalinovskaya, A. Sapronov. Monte-Carlo tool SANCphot for polarized γγ collision simulation (2022).",
       "url": "https://arxiv.org/abs/2201.04350"
     },
-    "file": "sanc/arXiv_2201.04350_SANCphot.pdf",
+    "file": "sanc/arXiv_2201.04350_SANCphot/arXiv_2201.04350_SANCphot.pdf",
     "pages": 6,
     "abstract": "We recalculate all 33 total cross sections of γγ → γγ, γγ → γZ and γγ → ZZ at a photon collider published with the Monte Carlo program SANCphot. For γγ → γγ all 12 agree within two published errors. For γγ → ZZ eight of 9 agree within about one error and the ninth to 2·10⁻⁴. For γγ → γZ the six values with circular and mixed polarisation at 500 GeV and above agree to 10⁻⁴, those at 250 GeV to 0.15 %, but the four with linear polarisation are 3 to 20 % above ours. We give arguments that the latter are inconsistent with the other published values. We also report a sign misprint in the older amplitudes for γγ → γZ on which PQCF's calculation rests.",
     "keywords": [
@@ -754,7 +754,7 @@
       "cite": "S. G. Bondarenko, L. V. Kalinovskaya, L. A. Rumyantsev, V. L. Yermolchyk. One-loop electroweak radiative corrections to polarized Møller scattering (2022).",
       "url": "https://arxiv.org/abs/2203.10538"
     },
-    "file": "sanc/arXiv_2203.10538_moller.pdf",
+    "file": "sanc/arXiv_2203.10538_moller/arXiv_2203.10538_moller.pdf",
     "pages": 5,
     "abstract": "We recalculate the lowest-order cross sections of polarised e⁻e⁻ → e⁻e⁻ and μ⁺μ⁺ → μ⁺μ⁺ scattering published by the SANC group, from 250 GeV to 3 TeV, and the hard-photon cross sections at 250 GeV. All 27 lowest-order values and all 5 hard-photon values agree. For antimuons the agreement requires that the polarisation in the table's head is read as that of the corresponding μ⁻: with the definition in the paper's text the columns (0.8, 0.8) and (−0.8, −0.8) are exchanged. The one-loop corrections are not recalculated here.",
     "keywords": [
@@ -779,7 +779,7 @@
       "cite": "A. Arbuzov, S. Bondarenko, Y. Dydyshka and others. Effects of electroweak radiative corrections in polarized low-energy electron-positron annihilation into lepton pairs. arXiv preprint (2022).",
       "url": "https://arxiv.org/abs/2206.09469"
     },
-    "file": "sanc/arXiv_2206.09469_tau_factory.pdf",
+    "file": "sanc/arXiv_2206.09469_tau_factory/arXiv_2206.09469_tau_factory.pdf",
     "pages": 5,
     "abstract": "We recalculate three parts of the cross sections of muon and τ pairs at 5 and 7 GeV published by the SANC group: the lowest order with polarised electrons, the vacuum polarisation, and the leading logarithms of initial-state radiation in the second and third order, with the paper's cuts on angles and mass. All 12 polarised lowest-order values, the more precise values for muons, and all 12 logarithmic corrections with their two sums agree; the largest difference is two units of the last printed digit. The third-order corrections show that they were calculated with the coefficient −1/9 of one term, for which the evolution equations give 2/9; the effect is 0.003 % of the cross section. The logarithm used for muon pairs is questioned as well, with an effect of 0.09 %. The complete one-loop corrections are not recalculated.",
     "keywords": [
@@ -806,7 +806,7 @@
       "cite": "S. Bondarenko, Y. Dydyshka, L. Kalinovskaya, R. Sadykov, V. Yermolchyk. Hadron-hadron collision mode in ReneSANCe-v1.3.0. arXiv preprint (2022).",
       "url": "https://arxiv.org/abs/2207.04332"
     },
-    "file": "sanc/arXiv_2207.04332_renesance_pp.pdf",
+    "file": "sanc/arXiv_2207.04332_renesance_pp/arXiv_2207.04332_renesance_pp.pdf",
     "pages": 9,
     "abstract": "The paper presents the event generator ReneSANCe for collisions of protons and antiprotons and compares it with the integrator MCSANC. We recalculate its tables and most of its curves with a separate program. The lowest-order cross sections agree within about 0.01 %. The complete electroweak corrections for W and Z production, for electrons and muons, at two colliders and in two schemes agree within 0.03 percentage points in all cases. Twenty-two curves read from the figures agree within the statistical errors of the calculations, two of them only if the names of the two leptons in the paper's figures are exchanged. The QCD corrections agree within 0.2 percentage points. The scale of the parton densities, which the paper does not state, must be the mass of the lepton pair. One open point remains: the small part of W production that starts with a photon and a quark is 3 to 4 % different. One entry of the last table is a copying error.",
     "keywords": [
@@ -837,7 +837,7 @@
       "cite": "S. Bondarenko, Ya. Dydyshka, L. Kalinovskaya, A. Kampf, L. Rumyantsev, R. Sadykov, V. Yermolchyk. One-loop radiative corrections to photon-pair production in polarized positron-electron annihilation. Phys. Rev. D 107, 073003 (2023).",
       "url": "https://arxiv.org/abs/2211.11467"
     },
-    "file": "sanc/arXiv_2211.11467_photon_pairs.pdf",
+    "file": "sanc/arXiv_2211.11467_photon_pairs/arXiv_2211.11467_photon_pairs.pdf",
     "pages": 6,
     "abstract": "We recalculate the cross sections of photon-pair production in polarised e⁺e⁻ annihilation published by the SANC group, with the QED and weak corrections derived anew in PQCF. Thirteen of the 15 lowest-order values agree; the other two, at 160 and 365 GeV, differ in the last digits from both PQCF and BabaYaga. The weak corrections agree for unpolarised beams, but not for polarised ones, where the published values are inconsistent with the paper's own figure of the Z boson's contribution. Six of the nine QED corrections agree; three are 0.07 to 0.08 % higher in PQCF. Both differences are open.",
     "keywords": [
@@ -861,7 +861,7 @@
       "cite": "A. Arbuzov, S. Bondarenko, Y. Dydyshka and others. Electroweak Effects in Neutral Current Drell-Yan Processes within SANC System. (2022).",
       "url": "https://arxiv.org/abs/2212.05292"
     },
-    "file": "sanc/arXiv_2212.05292_sanc_polarized.pdf",
+    "file": "sanc/arXiv_2212.05292_sanc_polarized/arXiv_2212.05292_sanc_polarized.pdf",
     "pages": 8,
     "abstract": "The SANC group calculated one-loop electroweak corrections to p p → l⁻l⁺ with longitudinally polarized protons at 500 GeV. We recalculate all curves of the asymmetries A_L and A_LL and of the cross sections for each helicity with PQCF, an open library in Erlang and Rust. The cross sections at the lowest order agree within about 0.1 per cent, the relative corrections within 0.04 percentage points on average. The figures belong to the Gμ scheme, not to α(0) as stated, their A_L has the opposite sign to its printed definition, and the names of the two leptons are exchanged. We also show that the absorption of photons into polarized densities needs a term for quarks whose helicity is flipped. It is too small to be seen in the figures.",
     "keywords": [
@@ -889,7 +889,7 @@
       "cite": "A. B. Arbuzov, S. G. Bondarenko, I. R. Boyko and others. SANC Monte Carlo programs for small-angle Bhabha scattering. arXiv preprint (2023).",
       "url": "https://arxiv.org/abs/2312.14766"
     },
-    "file": "sanc/arXiv_2312.14766_small_angle_Bhabha.pdf",
+    "file": "sanc/arXiv_2312.14766_small_angle_Bhabha/arXiv_2312.14766_small_angle_Bhabha.pdf",
     "pages": 5,
     "abstract": "We recalculate the first-order cross sections of small-angle Bhabha scattering published by the SANC group, which test the programs ReneSANCe and MCSANC. For the two event selections of the 1996 LEP workshop, PQCF agrees with BHLUMI within 1.4 of its errors in all ten cases. ReneSANCe's values for the selection without calorimeter are 0.03 to 0.05 % lower than PQCF's, more than their printed error. For the paper's own selections the photonic corrections agree within 0.005 % at 240 GeV and within 0.02 % at the Z pole. We confirm the paper's main point: 1.3 per mille of the accepted events have a lepton below the monitor's edge at 30 mrad, and 0.65·10⁻⁴ one below 10 mrad. One difference stays open: at 91.18 GeV the published lowest order is 0.015 % higher than ours.",
     "keywords": [
@@ -914,7 +914,7 @@
       "cite": "S. Bondarenko, Ya. Dydyshka, L. Kalinovskaya, R. Sadykov, V. Yermolchyk. One-loop electroweak radiative corrections to polarized e⁺e⁻ → ZZ process (2024).",
       "url": "https://arxiv.org/abs/2401.13402"
     },
-    "file": "sanc/arXiv_2401.13402_ZZ.pdf",
+    "file": "sanc/arXiv_2401.13402_ZZ/arXiv_2401.13402_ZZ.pdf",
     "pages": 5,
     "abstract": "We recalculate the cross sections of e⁺e⁻ → ZZ with polarised beams published by the SANC group, with all parts of the one-loop correction derived anew in PQCF. The 21 weak corrections agree to 0.013 % of the lowest-order cross section or better, for energies of 250, 500 and 1000 GeV and seven combinations of polarisations, and all 21 QED corrections agree within the errors. Twenty of the 21 lowest-order values agree within 2.5 units of the last printed digit; the last, 0.94571 pb at 1 TeV, is a misprint of the decimal point for 0.094571 pb.",
     "keywords": [
@@ -938,7 +938,7 @@
       "cite": "S. Bondarenko, A. Issadykov, L. Kalinovskaya, A. Sapronov, D. Seitova. Two-loop QED/QCD corrections for polarized γγ → γγ process in SANCphot (2024).",
       "url": "https://arxiv.org/abs/2409.09640"
     },
-    "file": "sanc/arXiv_2409.09640_two_loop.pdf",
+    "file": "sanc/arXiv_2409.09640_two_loop/arXiv_2409.09640_two_loop.pdf",
     "pages": 4,
     "abstract": "We recalculate the two-loop QED and QCD corrections to γγ → γγ at a photon collider published with SANCphot. All 18 published corrections agree with ours in size, within 0.3 published errors, and all 18 have the opposite sign. Our sign follows from the statement in the original paper on the two-loop amplitudes about its own result, which PQCF reproduces. The QCD values need a strong coupling of 0.1176, not the printed 0.176. The calculation treats the top quark as massless, which is not a good approximation at these energies.",
     "keywords": [
@@ -964,7 +964,7 @@
       "cite": "A. A. Kampf. Hard bremsstrahlung for the production of prompt photons. arXiv preprint (2025).",
       "url": "https://arxiv.org/abs/2506.09700"
     },
-    "file": "sanc/arXiv_2506.09700_prompt_photon.pdf",
+    "file": "sanc/arXiv_2506.09700_prompt_photon/arXiv_2506.09700_prompt_photon.pdf",
     "pages": 4,
     "abstract": "We recalculate the cross sections for the annihilation of a charm quark and its antiquark into a photon and two gluons, published in for the SANC system. PQCF calculates the tree-level amplitudes with massive quarks numerically, for each helicity and each colour order. All 15 cross sections, for unpolarised quarks and four helicity combinations at 24, 91 and 500 GeV, agree with ReneSANCe, CalcHEP and WHIZARD within 1.4 units of the last printed digit. PQCF's values have statistical errors of about 0.02 %, against 0.1 to 1 % for the published ones. The photon and rapidity distributions, which the paper shows as figures, are not compared.",
     "keywords": [
@@ -988,7 +988,7 @@
       "cite": "S. G. Bondarenko, A. Issadykov, L. V. Kalinovskaya, A. A. Sapronov. A realistic photon spectra in polarized γγ processes in SANCphot. Eur. Phys. J. C 85, 1165 (2025).",
       "url": "https://arxiv.org/abs/2507.06791"
     },
-    "file": "sanc/arXiv_2507.06791_realistic_spectra.pdf",
+    "file": "sanc/arXiv_2507.06791_realistic_spectra/arXiv_2507.06791_realistic_spectra.pdf",
     "pages": 5,
     "abstract": "We examine the SANCphot results for photon colliders with realistic photon spectra. Of the 12 cross sections with the analytic spectrum, nine agree with PQCF to 10⁻⁴, one to 2·10⁻⁴, and the two for γγ → γZ with linear polarisation do not agree, as in the group's earlier paper. The first table of the paper contradicts its second and third. For the realistic spectra the authors use the program CAIN; PQCF's own simulation gives the same picture, with an rms difference of 11 %, because the paper leaves some settings open. While testing against CAIN itself we found two errors in its linear mode.",
     "keywords": [
@@ -1014,7 +1014,7 @@
       "cite": "A. Andonov, D. Bardin, S. Bondarenko, P. Christova, L. Kalinovskaya, G. Nanava. Update of one-loop corrections for e⁺e⁻ → f anti-f, first run of SANC system. Phys.Part.Nucl.34:577-618,2003; Fiz.Elem.Chast.Atom.Yadra 34:1125-1195,2003 (2002).",
       "url": "https://arxiv.org/abs/hep-ph/0207156"
     },
-    "file": "sanc/arXiv_hep-ph_0207156_eeff.pdf",
+    "file": "sanc/arXiv_hep-ph_0207156_eeff/arXiv_hep-ph_0207156_eeff.pdf",
     "pages": 10,
     "abstract": "The paper describes the first calculation made with the SANC system: the production of a fermion pair in electron-positron annihilation with all one-loop corrections. We recalculate all of its numerical tables from Feynman diagrams with our own program. The cross sections of top quark pairs agree to eight digits without real photons and to seven digits with soft photons. The improved Born cross sections of eight channels between 100 and 1000 GeV agree within the rounding of the printed digits. The form factors of light quarks agree to the last digit or one unit of it, and those of the top quark within 0.0003, with these exceptions. Four imaginary parts of light quarks and one printed number of ZFITTER are misprinted, as the paper's own cross sections or its other rows show. At 400 GeV the imaginary parts of the top quark's form factors differ from ours by a constant that has no influence on the cross section. We could not explain it. Two inputs that the paper does not state, the mass of the Higgs boson and the running coupling, follow from its numbers.",
     "keywords": [
@@ -1040,7 +1040,7 @@
       "cite": "A. Andonov, D. Bardin, S. Bondarenko and others. Project SANC (former CalcPHEP): Support of Analytic and Numeric calculations for experiments at Colliders. (2002).",
       "url": "https://arxiv.org/abs/hep-ph/0209297"
     },
-    "file": "sanc/arXiv_hep-ph_0209297_sanc_project.pdf",
+    "file": "sanc/arXiv_hep-ph_0209297_sanc_project/arXiv_hep-ph_0209297_sanc_project.pdf",
     "pages": 5,
     "abstract": "The paper of 2002 that introduces the SANC system describes its plan and its method and contains few formulas and no results for processes. We check what can be checked with PQCF, an open library in Erlang and Rust. The propagators of the photon, Z and W boson in a general gauge are right; this is proved with Lean 4. The three printed amplitudes for the decay of a Z boson into two fermions agree with a calculation from the covariant form to 13 digits, for four fermion masses and with three form factors. They give the lowest-order widths of our library. The numbers of independent amplitudes for the decays of H, Z and W bosons, 1, 3 and 4, are also confirmed.",
     "keywords": [
@@ -1066,7 +1066,7 @@
       "cite": "A. Andonov, S. Jadach, G. Nanava, Z. Was. Comparison of SANC with KORALZ and PHOTOS. Acta Phys.Polon. B34 (2003) 2665-2672 (2002).",
       "url": "https://arxiv.org/abs/hep-ph/0212209"
     },
-    "file": "sanc/arXiv_hep-ph_0212209_decay_photons.pdf",
+    "file": "sanc/arXiv_hep-ph_0212209_decay_photons/arXiv_hep-ph_0212209_decay_photons.pdf",
     "pages": 5,
     "abstract": "A paper of 2002 compares the emission of one photon in the decays of Z, Higgs and W bosons to muons, calculated with SANC, with the programs KORALZ and PHOTOS. We recalculate its twelve figures with PQCF, an open library in Erlang and Rust. For the Z boson the ratio of SANC to KORALZ is 1 within the errors, as it must be if both are complete. For the Higgs boson the paper found that PHOTOS works much better than expected. We can explain this: for massless fermions the weight of PHOTOS is equal to the complete result, which is proved with Lean 4. For the W boson we reproduce the shape of all four curves, but PHOTOS gave about 2 to 3 per cent more photons than our reconstruction of its weight, by one common factor that we cannot explain.",
     "keywords": [
@@ -1093,7 +1093,7 @@
       "cite": "G. Nanava, Z. Was. How to use SANC to improve the PHOTOS Monte Carlo simulation of bremsstrahlung in leptonic W-Boson decays. Acta Phys.Polon. B34 (2003) 4561-4570 (2003).",
       "url": "https://arxiv.org/abs/hep-ph/0303260"
     },
-    "file": "sanc/arXiv_hep-ph_0303260_photos_w_decay.pdf",
+    "file": "sanc/arXiv_hep-ph_0303260_photos_w_decay/arXiv_hep-ph_0303260_photos_w_decay.pdf",
     "pages": 6,
     "abstract": "A paper of 2003 finds which part of the amplitude for a photon in the decay of a W boson is missing in the program PHOTOS, and gives a simple weight that corrects it. We recalculate all its curves with PQCF, an open library in Erlang and Rust. The printed amplitude is right, and the part that the paper drops can be dropped without breaking gauge invariance. All six curves that compare simplified forms of the SANC calculation with the complete one agree with ours within the errors. The five curves with PHOTOS agree in shape, but PHOTOS gave about 2.4 per cent more photons than our reconstruction of its weight. We also give the missing part in closed form for a massless lepton.",
     "keywords": [
@@ -1118,7 +1118,7 @@
       "cite": "A. B. Arbuzov, D. Y. Bardin, L. V. Kalinovskaya. Radiative Corrections to Neutrino Deep Inelastic Scattering Revisited. JHEP 0506, 078 (2005).",
       "url": "https://arxiv.org/abs/hep-ph/0407203"
     },
-    "file": "sanc/arXiv_hep-ph_0407203_neutrino_dis.pdf",
+    "file": "sanc/arXiv_hep-ph_0407203_neutrino_dis/arXiv_hep-ph_0407203_neutrino_dis.pdf",
     "pages": 8,
     "abstract": "The paper gives closed formulas for the one-loop electroweak corrections to neutrino scattering on quarks, made for the NOMAD experiment with the SANC system. We check all of them. Its four final formulas are right: PQCF finds the same numbers from diagrams and simulated photons, without using the formulas. Two intermediate results are misprinted. The virtual correction for antineutrinos must contain 4(2 − Q)²ζ(2), not 4(4 − Q + Q²)ζ(2), as the printed parts otherwise do not add up to the printed sum. The second-order logarithm for antineutrinos lacks a term of at most 0.01 % of the cross section. The couplings of the neutral current agree to 0.0001 at low momentum transfer, and both figures are reproduced to about 0.03 %. In table 1 the change to another input scheme has the opposite sign to that in an independent paper and in PQCF. The table's absolute values need parton distributions that we did not have, and are not checked.",
     "keywords": [
@@ -1145,7 +1145,7 @@
       "cite": "A. Andonov, A. Arbuzov, D. Bardin and others. SANCscope – v.1.00. Comput.Phys.Commun.174:481-517 (2006); Erratum-ibid.177:623-624,2007.",
       "url": "https://arxiv.org/abs/hep-ph/0411186"
     },
-    "file": "sanc/arXiv_hep-ph_0411186_sancscope.pdf",
+    "file": "sanc/arXiv_hep-ph_0411186_sancscope/arXiv_hep-ph_0411186_sancscope.pdf",
     "pages": 6,
     "abstract": "The paper describes version 1.00 of the SANC system and gives two benchmark tables for its users. We recalculate both with our own program. The paper does not print the input; we infer it from the numbers, and the two tables turn out to use different masses of the W boson. The decay width of a Z boson into two b quarks agrees in all six printed figures: at lowest order, with virtual and soft photons, and at one loop. For the production of a positron and a neutrino from two quarks, all fifteen lowest-order values agree within one unit of the last figure. The one-loop values at 40 and 120 GeV agree within 0.02 per cent of the lowest order at four of five angles, and within 0.5 and 0.04 per cent at the fifth. At 80 GeV, next to the resonance, ours are lower by a constant 0.08 per cent. The totals of a later SANC paper differ from ours at this energy in the same way. The helicity amplitudes printed for four decays give the known sums over spins; this is proved with Lean 4.",
     "keywords": [
@@ -1171,7 +1171,7 @@
       "cite": "A. Arbuzov, D. Bardin, S. Bondarenko and others. One-loop corrections to the Drell-Yan process in SANC (I). The charged current case. Eur.Phys.J.C46:407-412,2006; Erratum-ibid.C50:505,2007; Erratum-ibid.C50:505-505,2007 (2005).",
       "url": "https://arxiv.org/abs/hep-ph/0506110"
     },
-    "file": "sanc/arXiv_hep-ph_0506110_drell_yan_cc.pdf",
+    "file": "sanc/arXiv_hep-ph_0506110_drell_yan_cc/arXiv_hep-ph_0506110_drell_yan_cc.pdf",
     "pages": 6,
     "abstract": "The paper gives the one-loop electroweak corrections to the production of a W boson from two quarks that decays to a lepton and a neutrino, calculated with the SANC system. We recalculate its three tables for free quarks from Feynman diagrams and simulated photons. At six of seven energies between 40 GeV and 2 TeV all corrections agree to the printed digits or within 0.1 %. At 80 GeV, next to the resonance, the paper has 2.48 % and PQCF 2.41 %; an independent paper has 2.42 %. The paper's formula for hard photons is confirmed to five digits, and so are its 40 bins of the lepton's energy and angle. The results in the α(0) scheme need masses of 66 MeV for the light quarks, not the 4.85 MeV of the input that the paper refers to. Three formulas in the arXiv version have misprints that do not affect the tables; an erratum in the journal was not available to us. The two tables for protons need parton distributions that we did not have, and are not compared.",
     "keywords": [
@@ -1197,7 +1197,7 @@
       "cite": "D. Bardin, S. Bondarenko, L. Kalinovskaya, G. Nanava, L. Rumyantsev, W. von Schlippe. SANCnews: Sector ffbb. Comput.Phys.Commun.177:738-756,2007 (2005).",
       "url": "https://arxiv.org/abs/hep-ph/0506120"
     },
-    "file": "sanc/arXiv_hep-ph_0506120_ffbb.pdf",
+    "file": "sanc/arXiv_hep-ph_0506120_ffbb/arXiv_hep-ph_0506120_ffbb.pdf",
     "pages": 8,
     "abstract": "The paper adds processes with two fermions and two bosons to the SANC system. We recalculate its numerical tables with our own program. The one-loop correction to ZH production in electron-positron annihilation agrees in all eight rows within 0.00002 per cent, for Higgs bosons between 100 and 800 GeV. The decay of a Higgs boson into an electron pair and a Z boson agrees to 0.00005 in the relative correction, also where the correction is ten times the lowest order. Hard photons agree within 7 parts in 100,000 in the decay and within the Monte Carlo errors in production. The figure for the decay into four muons agrees within 0.6 per cent for heavy Higgs bosons and within 4 per cent for light ones; its curves for single resonances cannot be reproduced below the threshold for two Z bosons. Two input parameters that the paper does not state were inferred. Two printed numbers and two printed formulas contain slips. The comparison with the generator Prophecy4f is not repeated.",
     "keywords": [
@@ -1225,7 +1225,7 @@
       "cite": "A. Andonov, A. Arbuzov, S. Bondarenko, P. Christova, V. Kolesnikov, R. Sadykov. QCD branch in SANC. (2006).",
       "url": "https://arxiv.org/abs/hep-ph/0610268"
     },
-    "file": "sanc/arXiv_hep-ph_0610268_qcd.pdf",
+    "file": "sanc/arXiv_hep-ph_0610268_qcd/arXiv_hep-ph_0610268_qcd.pdf",
     "pages": 6,
     "abstract": "The paper describes the first QCD calculations with the SANC system. We recalculate its numbers with our own program. The corrections to the decays of W and Z bosons into quarks agree, with the masses of the quarks. The lowest-order widths of the top quark and the W boson agree to all printed digits after the input was inferred from them. The correction to the decay of a top quark into a bottom quark and an on-shell W boson does not agree: the paper has -7.32 per cent, we find -8.46 per cent. The paper's own formula gives -7.32 per cent, and we show which term is missing in it for a light bottom quark. The paper's correction to the complete decay with leptons, -8.48 per cent, is close to ours. The printed formulas for virtual and soft gluons in the Drell-Yan process lack a term with the square of pi, which is 22 per cent of the lowest order. We cannot tell whether the figures of the paper are affected.",
     "keywords": [
@@ -1252,7 +1252,7 @@
       "cite": "D. Bardin, L. Kalinovskaya, V. Kolesnikov, E. Uglov. Light-by-light scattering in SANC. arXiv preprint (2006).",
       "url": "https://arxiv.org/abs/hep-ph/0611188"
     },
-    "file": "sanc/arXiv_hep-ph_0611188_light_by_light.pdf",
+    "file": "sanc/arXiv_hep-ph_0611188_light_by_light/arXiv_hep-ph_0611188_light_by_light.pdf",
     "pages": 5,
     "abstract": "A paper of 2006 describes the scattering of light by light through a loop of fermions in the SANC system. For massless fermions it prints seven form factors, five helicity amplitudes, a table of 15 integrals and the total cross section. We check them with PQCF, an open library in Erlang. The amplitudes follow from the form factors; the proof assistant Lean 4 verifies this for all energies and angles. They agree with the amplitudes of PQCF, which come from another source. All 15 integrals are correct if the limits are 0 and 1; the paper prints −1 and 1. The total cross section is correct as well. It contains a factor 1/2 for the two identical photons, which the printed differential cross section does not contain.",
     "keywords": [
@@ -1277,7 +1277,7 @@
       "cite": "D. Bardin, S. Bondarenko, L. Kalinovskaya, G. Nanava, L. Rumyantsev. The three channels of the process f₁ anti-f₁ H A → 0 in the SANC framework. Eur.Phys.J.C52:83-92,2007 (2007).",
       "url": "https://arxiv.org/abs/hep-ph/0702115"
     },
-    "file": "sanc/arXiv_hep-ph_0702115_h_gamma.pdf",
+    "file": "sanc/arXiv_hep-ph_0702115_h_gamma/arXiv_hep-ph_0702115_h_gamma.pdf",
     "pages": 8,
     "abstract": "The paper treats three processes with one amplitude: the production of a Higgs boson with a photon in electron-positron annihilation, the decay of a Higgs boson to a muon pair and a photon, and the production of a Higgs boson by an electron and a photon. Without the small masses of the leptons all three start at one loop. We recalculate them from Feynman diagrams. The form factors printed in the paper agree with our amplitude to seven digits in all three regions. The decay agrees within 0.1 to 0.9 %, and the production by an electron and a photon within 1.2 % with the paper and with an earlier calculation. The cross section of the annihilation does not agree. The paper's figure is 5 to 28 % below our result at 500 GeV and 2 to 5 % above it at 1500 GeV, although we use the same formulas. A calculation of 1996 by another group supports our result. The sum of the loops and the lowest order of the decay also differs, by a fixed part of the lowest order. We could not find the cause of either difference.",
     "keywords": [
@@ -1303,7 +1303,7 @@
       "cite": "A. Arbuzov, D. Bardin, S. Bondarenko and others. SANCnews: Sector 4f, Charged Current. Eur.Phys.J.C51:585-591,2007 (2007).",
       "url": "https://arxiv.org/abs/hep-ph/0703043"
     },
-    "file": "sanc/arXiv_hep-ph_0703043_top_lnu.pdf",
+    "file": "sanc/arXiv_hep-ph_0703043_top_lnu/arXiv_hep-ph_0703043_top_lnu.pdf",
     "pages": 6,
     "abstract": "The paper gives the one-loop electroweak corrections to the decay of a top quark to a b quark, a lepton and a neutrino, calculated with the SANC system. We recalculate its tables from Feynman diagrams and simulated photons. The lowest order and the corrections to the two single decays, t → W b and W → e ν, agree to all printed digits in both input schemes. The complete correction does not: the paper has 7.47 %, PQCF 7.00 %. A later SANC paper has 6.99 % for the same input. The difference is 2α/π, a constant that we had seen before when the width of the W boson replaces the mass of the photon. The table of hard photons fits a tau lepton, which the paper does not say. The paper explains the much lower numbers of CompHEP by a simplified treatment of the W boson. PQCF confirms this for photons above 1 GeV, but only in part for softer ones.",
     "keywords": [
