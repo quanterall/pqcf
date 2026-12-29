@@ -43,6 +43,7 @@ the input and what is printed; all these commands were run in a new clone. All r
 | [hep-ph/0411186](sanc/arXiv_hep-ph_0411186_sancscope.pdf) | SANCscope: Z → b b̄, u d̄ → e⁺ν over the angle | the three widths agree in all six figures; the angular distribution within 0.02 % of the lowest order at 40 and 120 GeV except at cos θ = 0.9; 0.08 % lower at 80 GeV; the two tables use different, unprinted input |
 | [1212.6783](sanc/arXiv_1212.6783_photos.pdf) | photons from the leptons of Z and W bosons, SANC and PHOTOS | twelve curves read from the figures agree within 0.05 to 0.16 percentage points on average; the energy between soft and hard photons is not printed and inferred; the printed formula for W decays leaves −0.34 % where the text says zero |
 | [0806.3822](sanc/arXiv_0806.3822_winhac.pdf) | p p → W⁺ → l⁺ν with electroweak corrections, SANC and WINHAC | lowest order within 0.01 pb of 5419 with the interpolation of the older density programs; photon part within 0.002 percentage points of SANC; weak part 0.015 higher than printed, open; a wrong charge in the printed interference formula |
+| [1011.5444](sanc/arXiv_1011.5444_gamma_quark.pdf) | W and Z production before the parton shower, photons from the protons, SANC | the table for Z production agrees in all six rows, an earlier table for W production (0707.0423) too; the W cross section fits only without the printed neutrino cut, one Z cross section is 12 % higher than ours, and the paper's W correction differs between its table and its curves |
 
 ## String theory
 

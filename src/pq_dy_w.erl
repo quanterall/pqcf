@@ -7,7 +7,7 @@
 %% The weak correction is what remains of the diagrams of pq_cc_oneloop and soft photons after the subtraction; it is tabulated in the energy and the
 %% lepton's angle. The event loop is in Rust (native/pq_nif/src/wpp.rs).
 -module(pq_dy_w).
--export([parameters/1, weak/3, weak_table/1, hard_rate/2, lowest/1, run/1, quarks/1]).
+-export([parameters/1, weak/3, weak_table/1, hard_rate/2, lowest/1, run/1, quarks/1, quarks_bins/1]).
 
 -define(PI, 3.141592653589793).
 -define(GEV2_PB, 3.8937937e8).
@@ -54,8 +54,8 @@ subtraction(S, G, Y, R, Le, Q) ->
 %% {log sqrt(s), the weak correction at the Chebyshev nodes of cos over the greatest cosine that passes the cuts}
 -spec weak_table(map()) -> {[float()], [[float()]]}.
 weak_table(O) ->
-    #{angles := N, pt := {P1, P2}, range := {_, Hi}} = parameters(O), Pt = max(P1, P2),
-    Ms = [M || M <- [40.2, 42.0, 48.0, 56.0, 64.0, 70.0, 74.0, 77.0, 79.0, 79.6, 80.0, 80.25, 80.5, 80.75, 81.2, 82.0, 84.0, 88.0, 94.0, 102.0, 112.0, 125.0, 140.0, 155.0, 168.0, 176.0, 190.0, 215.0, 250.0, 300.0, 380.0, 500.0, 700.0, 1000.0, 1500.0, 2200.0], M < 1.2 * Hi],
+    #{angles := N, pt := {P1, P2}, range := {Lo, Hi}} = parameters(O), Pt = max(P1, P2),
+    Ms = [M || Lo < 40.0, M <- [0.99 * Lo, 1.15 * Lo, 1.35 * Lo, 1.6 * Lo], M < 40.0] ++ [M || M <- [40.2, 42.0, 48.0, 56.0, 64.0, 70.0, 74.0, 77.0, 79.0, 79.6, 80.0, 80.25, 80.5, 80.75, 81.2, 82.0, 84.0, 88.0, 94.0, 102.0, 112.0, 125.0, 140.0, 155.0, 168.0, 176.0, 190.0, 215.0, 250.0, 300.0, 380.0, 500.0, 700.0, 1000.0, 1500.0, 2200.0], M < 1.2 * Hi],
     {[math:log(M) || M <- Ms], [begin Cm = math:sqrt(1 - 4 * Pt * Pt / M / M), weak(M, [Cm * math:cos((J + 0.5) * ?PI / N) || J <- lists:seq(0, N - 1)], O) end || M <- Ms]}.
 
 %% photons harder than the cut without those of the quarks alone, over the lowest order at sqrt(s) = M, all angles, in units of alpha / pi
@@ -112,15 +112,21 @@ run(O) ->
 %%   f -> f - alpha / (2 pi) Q^2 int dz / z f(x / z) [(1 + z^2) / (1 - z) (log(MW^2 / mq^2) - 1 - 2 log(1 - z))]_+.
 %% The mass mq drops out. The lowest order with changed densities is bilinear in them, so that a difference of two signs has no error
 -spec quarks(map()) -> {float(), float()}.
-quarks(O) ->
-    #{ml := Ml, mq := Mq, mw := W, gw := G, alpha0 := Al, energy := E, cut := Cut, range := {R1, R2}, pt := {P1, P2}, eta := Eta, pdf := File, slopes := Sl, points := Np, copies := C, seed := Seed} = P = parameters(O),
+quarks(O) -> maps:get(delta, quarks_bins(O#{bins => [1, 1, 1]})).
+
+%% the same with the distributions of run/1: #{delta => {value, error}, mass | transverse | eta => [{value, error}]}
+-spec quarks_bins(map()) -> map().
+quarks_bins(O) ->
+    #{ml := Ml, mq := Mq, mw := W, gw := G, alpha0 := Al, energy := E, cut := Cut, range := {R1, R2}, pt := {P1, P2}, eta := Eta, mass := {M1, M2}, transverse := {T1, T2}, bins := Bs, pdf := File, slopes := Sl, points := Np, copies := C, seed := Seed} = P = parameters(O),
     Set = pq_pdf:load(File, Sl), Ids = [{2, 2 / 3}, {4, 2 / 3}, {-1, 1 / 3}, {-3, 1 / 3}], {Lx, F} = pq_pdf:slice([I || {I, _} <- Ids], W, Set), L = 2 * math:log(W / Mq) - 1, Zero = {[3.0, 4.0, 5.0, 8.0], lists:duplicate(4, [0.0])},
     Change = pq_top_weak:spread(fun({I, Q}) -> [Al / 2 / ?PI * Q * Q * collinear(math:exp(X), fun(Y) -> pq_pdf:xf(I, min(Y, 1.0), W, Set) end, L) || X <- Lx] end, Ids), Self = self(),
-    Par = [float(X) || X <- [Ml, Mq, W, G, E, Cut, R1, R2, P1, P2, Eta, 0, 1, 0, 1, 0, 1]], Mix = [math:pow(maps:get(K, P), 2) || K <- [vud, vus, vcd, vcs]],
-    With = fun(Sign) -> {Lx, [pq_pdf:slopes(Sl, Lx, [V - Sign * D || {{V, _}, D} <- lists:zip(A, B)]) || {A, B} <- lists:zip(F, Change)]} end,
-    Sum = fun(J, Pdf, N) -> _ = rand:seed(exsss, {Seed, J, 807}), {ok, {R, _}} = pq_nif:w_production_sum(Par, Mix, Pdf, Zero, {element(1, Zero), [0.0, 0.0, 0.0, 0.0]}, [1, 1, 1], [rand:uniform() || _ <- lists:seq(1, 8)], N), [hd(X) || X <- R] end,
-    Pids = [spawn_link(fun() -> [B, _, _, Q] = Sum(J, {Lx, F}, Np), M = Np div 5, [[U | _], [D | _], [B1 | _]] = [Sum(J, X, M) || X <- [With(1), With(-1), {Lx, F}]], Self ! {self(), Al / ?PI * Q / B + (U - D) / 2 / B1} end) || J <- lists:seq(1, C)],
-    pq_top_gluon:stat([receive {Pid, X} -> X end || Pid <- Pids]).
+    Par = [float(X) || X <- [Ml, Mq, W, G, E, Cut, R1, R2, P1, P2, Eta, M1, M2, T1, T2, 0, Eta]], Mix = [math:pow(maps:get(K, P), 2) || K <- [vud, vus, vcd, vcs]],
+    Over = fun(_, +0.0) -> 0.0; (X, Y) -> X / Y end, With = fun(Sign) -> {Lx, [pq_pdf:slopes(Sl, Lx, [V - Sign * D || {{V, _}, D} <- lists:zip(A, B)]) || {A, B} <- lists:zip(F, Change)]} end,
+    Sum = fun(J, Pdf, N) -> _ = rand:seed(exsss, {Seed, J, 807}), {ok, {R, _}} = pq_nif:w_production_sum(Par, Mix, Pdf, Zero, {element(1, Zero), [0.0, 0.0, 0.0, 0.0]}, Bs, [rand:uniform() || _ <- lists:seq(1, 8)], N), R end,
+    Pids = [spawn_link(fun() -> [B, _, _, Q] = Sum(J, {Lx, F}, Np), M = Np div 5, [[U | _], [D | _], [B1 | _]] = [Sum(J, X, M) || X <- [With(1), With(-1), {Lx, F}]],
+                                Self ! {self(), [Al / ?PI * Over(Qi, Bi) + Over((Ui - Di) / 2, B1i) || {{Qi, Bi}, {Ui, Di, B1i}} <- lists:zip(lists:zip(Q, B), lists:zip3(U, D, B1))]} end) || J <- lists:seq(1, C)],
+    [Total | Rest] = [pq_top_gluon:stat(X) || X <- transpose([receive {Pid, X} -> X end || Pid <- Pids])], [Nm, Nt, Ne] = Bs, {Ma, Ot} = lists:split(Nm, Rest), {Tr, Et} = lists:split(Nt, Ot), Ne = length(Et),
+    #{delta => Total, mass => Ma, transverse => Tr, eta => Et}.
 
 %% int_x^1 dz K(z) (F(x / z) - F(x)) - F(x) int_0^x dz K(z), F = x f
 collinear(X, _, _) when X > 0.999 -> 0.0;

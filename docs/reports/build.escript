@@ -8,7 +8,7 @@
 %%   @code                                                             then lines of commands, printed as they are
 %%   @inline WIDTHS | CAPTION                                          then a line of heads and lines of cells
 %%   @qed NAME | TEXT BEFORE THE PUBLISHED TABLE | CAPTION              data/qed_NAME.txt against the published rows in comparison/ee/README.md
-%%   @md FILE | TEXT BEFORE THE TABLE | ROWS | COLUMNS | WIDTHS | CAPTION    a table of a README; rows "3-8" or "*"
+%%   @md FILE | TEXT BEFORE THE TABLE | ROWS | COLUMNS | WIDTHS | CAPTION    a table of a README; rows "3-8", "1-50/4" (every fourth) or "*"
 %% [@key] cites refs.config; the numbers follow the order of the citations.
 main(Ids0) ->
     ok = io:setopts([{encoding, unicode}]),
@@ -95,7 +95,8 @@ table("md", [File, Before, Rows, Cols, Widths, Cap]) ->
     {match, [T]} = re:run(After, "^ *\\|.*(\n *\\|.*)*", [multiline, {capture, first, binary}]),
     [Head, _ | Body] = [cells(L) || L <- string:split(T, "\n", all)],
     Is = case Cols of <<"*">> -> lists:seq(1, length(Head)); _ -> [binary_to_integer(X) || X <- string:lexemes(Cols, ",")] end,
-    Rs = case Rows of <<"*">> -> Body; _ -> [A, Z] = [binary_to_integer(X) || X <- string:lexemes(Rows, "-")], lists:sublist(Body, A, Z - A + 1) end,
+    Rs = case Rows of <<"*">> -> Body; _ -> [A, Z | St] = [binary_to_integer(X) || X <- string:lexemes(Rows, "-/")], Step = case St of [] -> 1; [N0] -> N0 end,
+                               [R || {J, R} <- lists:enumerate(Body), J >= A, J =< Z, (J - A) rem Step =:= 0] end,
     Pick = fun(R) -> [lists:nth(I, R) || I <- Is] end, Ws = [num(binary_to_list(W)) || W <- string:lexemes(Widths, ",")], true = length(Ws) =:= length(Is),
     {table, cite(Cap), lists:zip(Pick(Head), Ws), [Pick(R) || R <- Rs]}.
 
