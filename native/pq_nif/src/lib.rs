@@ -38,6 +38,8 @@ mod gq;
 mod gt;
 mod decays;
 mod wpp;
+mod evolve;
+mod shift;
 mod zpol;
 mod pairs;
 mod zpp;
@@ -2193,6 +2195,39 @@ fn z_production_sum<'a>(env: Env<'a>, v: Vec<f64>, neutral: Vec<Vec<f64>>, pdf: 
     Ok(guarded(env, || {
         let o = zpp::sum(&p, &mut x, n);
         (atoms::ok(), (o.to_vec(), x.to_vec())).encode(env)
+    }))
+}
+
+/// w_shift_spectrum({Mass, Width, Power}, {From, To, Steps}, L, Orders, Relative resolution) -> {ok, Numbers}: the loops of pq_w_shift (shift.rs)
+#[rustler::nif(schedule = "DirtyCpu")]
+fn w_shift_spectrum(env: Env<'_>, boson: (f64, f64, f64), range: (f64, f64, usize), l: f64, orders: usize, resolution: f64) -> NifResult<Term<'_>> {
+    let ((w, g, power), (a, b, steps)) = (boson, range);
+    let (boson_ok, range_ok) = (w > 0.0 && g > 0.0 && w.is_finite() && g.is_finite() && (0.0..=50.0).contains(&power), a > 0.0 && b > a && b.is_finite() && (1..=20_000).contains(&steps));
+    let rest_ok = l.is_finite() && orders <= 20 && (0.0..=1.0).contains(&resolution);
+    if !boson_ok || !range_ok || !rest_ok {
+        return Err(rustler::Error::BadArg);
+    }
+    Ok(guarded(env, || {
+        let h = (b / a).ln() / steps as f64;
+        (atoms::ok(), shift::smear(&shift::photons(&shift::lowest(w, g, power, a, b, steps), h, l, orders), resolution / h)).encode(env)
+    }))
+}
+
+/// dglap_evolve({Squared charges, Order, Colour, Leptons}, X, Densities, [{H, [{A_s, A}]}]) -> {ok, Densities1}: the loop of pq_dglap (evolve.rs), three pairs of
+/// couplings for each step
+#[rustler::nif(schedule = "DirtyCpu")]
+fn dglap_evolve(env: Env<'_>, setup: (Vec<f64>, usize, f64, f64), x: Vec<f64>, f: Vec<Vec<f64>>, steps: Vec<(f64, Vec<(f64, f64)>)>) -> NifResult<Term<'_>> {
+    let ((e2, order, colour, leptons), mut f) = (setup, f);
+    let n = x.len();
+    if !(6..=1000).contains(&n) || e2.is_empty() || e2.len() > 6 || !(1..=2).contains(&order) || f.len() != 2 * e2.len() + 2 || f.iter().any(|f| f.len() != n) || steps.len() > 10_000
+        || x.windows(2).any(|w| w[0] >= w[1]) || x[0] <= 0.0 || x[n - 1] >= 1.0 {
+        return Err(rustler::Error::BadArg);
+    }
+    let steps: Vec<(f64, [(f64, f64); 3])> = steps.into_iter().map(|(h, c)| Ok((h, c.try_into().map_err(|_| rustler::Error::BadArg)?))).collect::<NifResult<_>>()?;
+    let s = evolve::Setup { nf: e2.len(), e2, order, colour, leptons };
+    Ok(guarded(env, || {
+        evolve::evolve(&s, &x, &mut f, &steps);
+        (atoms::ok(), &f).encode(env)
     }))
 }
 

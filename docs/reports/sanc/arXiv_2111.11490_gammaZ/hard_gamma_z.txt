@@ -1,0 +1,12 @@
+gamma_z 250 GeV {-1,-1}: 2.53159 +- 7.2e-3 pb
+gamma_z 250 GeV {-1,1}: 110.077 +- 2.6e-2 pb
+gamma_z 250 GeV {1,-1}: 69.7557 +- 1.6e-2 pb
+gamma_z 250 GeV {1,1}: 2.53624 +- 1.1e-2 pb
+gamma_z 500 GeV {-1,-1}: 0.754014 +- 6.6e-3 pb
+gamma_z 500 GeV {-1,1}: 26.8848 +- 8.1e-3 pb
+gamma_z 500 GeV {1,-1}: 17.0372 +- 5.1e-3 pb
+gamma_z 500 GeV {1,1}: 0.754801 +- 6.2e-3 pb
+gamma_z 1000 GeV {-1,-1}: 0.206447 +- 4.5e-3 pb
+gamma_z 1000 GeV {-1,1}: 7.26525 +- 3.1e-3 pb
+gamma_z 1000 GeV {1,-1}: 4.60414 +- 2.0e-3 pb
+gamma_z 1000 GeV {1,1}: 0.206299 +- 4.4e-3 pb
