@@ -58,7 +58,7 @@ The curves are drawn through points without the edges of the bins. We found the 
 | muons | correction | 3.800 ± 0.004 | 3.798 ± 0.004 | 3.775 ± 0.007 | 3.786 ± 0.003 |
 
 - **Lowest order**: agreement within the errors, except for a difference of 0.002 per cent from HORACE for W bosons.
-- **Z boson, correction**: ours agrees with SANC. HORACE is 0.07 to 0.1 points lower than both, much more than its error.
+- **Z boson, correction**: ours agrees with SANC. For muons the error of 0.002 in the table is too small, 0.01 is realistic, see the limitations. HORACE is 0.07 to 0.1 points lower than both, much more than its error.
 - **W boson, correction**: ours agrees with HORACE. SANC is 0.025 points lower.
 
 ### All curves
@@ -263,6 +263,7 @@ The stored output has all bins, also for electrons.
 
 ## 6. Limitations
 
+- The errors come from the scatter of 8 random shifts, and can be too small. We tested this for the Z boson and muons with other starts of the random numbers. Three runs with 2 000 000 points give 3.157, 3.155 and 3.157 %, but three with 3 000 000 points give 3.167, 3.160 and 3.146 %, with quoted errors of 0.004 to 0.007. We therefore take 0.01 as the error of 3.157 %. The other corrections were not tested in this way, so differences of 0.01 to 0.03 points, such as that from SANC for the W boson, should not be given much weight.
 - The published curves are read from figures. None of the other programs was run.
 - The positions of the bins are inferred from the comparison, not taken from the paper.
 - For Z bosons b quarks are treated like light quarks in the loops; their share is small.
@@ -327,7 +328,7 @@ escript comparison/sanc/sanc_lhc.escript $P z
 escript comparison/sanc/sanc_lhc.escript $P w 200000
 ```
 
-The number after the part is that of the points for each shift. Short runs are only a rough test, and the error that a single one quotes can be too small. For the Z boson and muons, twelve independent runs with 100 000 points scatter by 0.08 percentage points around a mean of 3.18(2) %, and one of three runs with 400 000 points gave 3.03(1) %. With 2 000 000 points an independent start of the random numbers gives 3.155(4) %, against 3.157(2) % in the table.
+The number after the part is that of the points for each shift. Short runs are only a rough test, and the error that a single one quotes can be too small. For the Z boson and muons, twelve independent runs with 100 000 points scatter by 0.08 percentage points around a mean of 3.18(2) %, and one of three runs with 400 000 points gave 3.03(1) %.
 
 ### One result in one command
 
