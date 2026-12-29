@@ -7,6 +7,7 @@ the public API is additive.
 
 ### Fixed
 
+- `pq_dy_w:lowest/1` ignored the option `beams => ppbar` and gave the result for two protons; it now has the antiproton. `run/1` was right.
 - **`pq_lbl` lost all precision for loops much heavier than the energy.** Below about 1 GeV the muon, tau, quark and W loops of
   the full set gave rounding noise in place of the cross section. For s < m²/4 the amplitudes now come from their exact
   low-energy series (`pq_lbl_low`).
@@ -39,6 +40,9 @@ the public API is additive.
 
 ### Added
 
+- **Check of arXiv:hep-ph/0209297** (`comparison/sanc/sanc_project.escript`): the propagators and the helicity amplitudes of the first SANC paper.
+- **DIS scheme for the photons of the quarks** (`pq_dy_w:quarks/1`, `quarks_bins/1`, `collinear/4`, option `scheme => dis`), with the Lean certificate `sanc_modules.lean`.
+- **Comparison with arXiv:0812.4207 and arXiv:0705.3251** (`comparison/sanc/sanc_modules.escript`): distributions of W production from SANC's event generator, and the tuned comparison of SANC, HORACE and WGRAD2.
 - **`pq_decay_photon`: one photon in the decays of W, Z and Higgs bosons**, with all masses, the simplified amplitudes of arXiv:hep-ph/0303260 and the
   published weight of the PHOTOS program; the loop is in Rust (`decays.rs`). Compared with arXiv:hep-ph/0212209 and arXiv:hep-ph/0303260
   (`comparison/sanc/decay_photon.escript`).

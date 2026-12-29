@@ -7,7 +7,7 @@
 %% The weak correction is what remains of the diagrams of pq_cc_oneloop and soft photons after the subtraction; it is tabulated in the energy and the
 %% lepton's angle. The event loop is in Rust (native/pq_nif/src/wpp.rs).
 -module(pq_dy_w).
--export([parameters/1, weak/3, weak_table/1, hard_rate/2, lowest/1, run/1, quarks/1, quarks_bins/1, collinear/3]).
+-export([parameters/1, weak/3, weak_table/1, hard_rate/2, lowest/1, run/1, quarks/1, quarks_bins/1, collinear/3, collinear/4]).
 
 -define(PI, 3.141592653589793).
 -define(GEV2_PB, 3.8937937e8).
@@ -15,12 +15,12 @@
 
 %% pdf: file of the grid; slopes: its interpolation; energy: of both protons, GeV; ml: the lepton's mass; pt: least transverse momenta of lepton and
 %% neutrino; eta: greatest pseudorapidity of the lepton; bins: of the three histograms; cut: least energy of a hard photon over sqrt(s) / 2; range: of sqrt(s); angles: nodes of the weak
-%% table; scale: of the densities, mw, pair, the mass of lepton and neutrino, or quarks, the same with the photon; charge: 1 or -1, of the W (not in lowest/1); beams: pp or ppbar (not in lowest/1); the others are the paper's input
+%% table; scale: of the densities, mw, pair, the mass of lepton and neutrino, or quarks, the same with the photon; charge: 1 or -1, of the W (not in lowest/1); beams: pp or ppbar; scheme: msbar or dis, of the quarks' photons (quarks/1, quarks_bins/1); the others are the paper's input
 -spec parameters(map()) -> map().
 parameters(O) ->
     maps:merge(#{gf => 1.16637e-5, alpha0 => 1 / 137.03599911, mw => 80.37399, gw => 2.0836, mz => 91.1876, mh => 115.0, mt => 174.0, mb => 4.6, mc => 1.2, ms => 0.15, mu => 0.06983, md => 0.06984,
                  light => 0.069835, me => 0.51099892e-3, mmu => 0.105658369, mtau => 1.77699, ml => 0.105658369, vud => 0.975, vus => 0.222, vcd => 0.222, vcs => 0.975, energy => 14000.0, slopes => parabola,
-                 pt => {20.0, 20.0}, eta => 2.5, cut => 1.0e-4, mq => 0.07, range => {40.001, 2000.0}, angles => 7, scale => mw, charge => 1, beams => pp, bins => [50, 60, 25], mass => {50.0, 100.0}, transverse => {20.0, 50.0}, points => 1000000, copies => 8, seed => 1}, O).
+                 pt => {20.0, 20.0}, eta => 2.5, cut => 1.0e-4, mq => 0.07, range => {40.001, 2000.0}, angles => 7, scale => mw, charge => 1, beams => pp, scheme => msbar, bins => [50, 60, 25], mass => {50.0, 100.0}, transverse => {20.0, 50.0}, points => 1000000, copies => 8, seed => 1}, O).
 
 %% the physical input for the partons' process at sqrt(s) = M; other options have the same names there
 partons(P, M) -> pq_dy_cc:input((maps:with([gf, alpha0, mw, gw, mz, mh, mt, mb, mc, ms, mu, md, light, me, mmu, mtau, ml], P))#{rs => M}).
@@ -84,14 +84,15 @@ hard_table(O) ->
 %% the lowest order in pb with the cuts, without random points: the lepton's angle in closed form, energy and rapidity with fixed nodes; nodes: a factor
 -spec lowest(map()) -> #{gmu | alpha => float()}.
 lowest(O) ->
-    #{mw := W, gw := G, energy := E, range := {_, Hi}, pt := {P1, P2}, eta := Eta, pdf := File, slopes := Sl} = P = parameters(O), F = maps:get(nodes, O, 1), Set = pq_pdf:load(File, Sl), Gl = pq_top_gluon:legendre(12),
+    #{mw := W, gw := G, energy := E, range := {_, Hi}, pt := {P1, P2}, eta := Eta, pdf := File, slopes := Sl, beams := Be} = P = parameters(O), F = maps:get(nodes, O, 1), Set = pq_pdf:load(File, Sl), Gl = pq_top_gluon:legendre(12),
     {W2, Mg, Lo, Np, Nq} = {W * W, W * G, 4 * math:pow(max(P1, P2), 2), 10 * F, 8 * F}, {A, B} = {math:atan((Lo - W2) / Mg), math:atan((Hi * Hi - W2) / Mg)}, Xf = fun(I, X) -> pq_pdf:xf(I, X, W, Set) end,
+    Second = case Be of pp -> Xf; ppbar -> fun(I, X) -> Xf(-I, X) end end,
     Mix = [{U, D, math:pow(maps:get(K, P), 2)} || {U, D, K} <- [{2, -1, vud}, {2, -3, vus}, {4, -1, vcd}, {4, -3, vcs}]],
     Angles = fun(S, Y) -> C = math:sqrt(max(0.0, 1 - Lo / S)), {C1, C2} = {max(-C, math:tanh(-Eta - Y)), min(C, math:tanh(Eta - Y))}, Cu = fun(X) -> X * X * X / 8 end,
                           case C2 > C1 of true -> {Cu(1 - C1) - Cu(1 - C2), Cu(1 + C2) - Cu(1 + C1)}; false -> none end end,
     Energy = fun(U) ->
         S = W2 + Mg * math:tan(A + (B - A) * U * U * (3 - 2 * U)), Tau = S / E / E, Ym = -math:log(Tau) / 2,
-        6 * U * (1 - U) * lists:sum([Ym / Nq * V * lists:sum([Z * (Xf(I, X1) * Xf(J, X2) * Up + Xf(J, X1) * Xf(I, X2) * Down) || {I, J, Z} <- Mix])
+        6 * U * (1 - U) * lists:sum([Ym / Nq * V * lists:sum([Z * (Xf(I, X1) * Second(J, X2) * Up + Xf(J, X1) * Second(I, X2) * Down) || {I, J, Z} <- Mix])
                                      || K <- lists:seq(0, Nq - 1), {T, V} <- Gl, Y <- [Ym * ((2 * K + 1 + T) / Nq - 1)], {Up, Down} <- [Angles(S, Y)], X1 <- [math:sqrt(Tau) * math:exp(Y)], X2 <- [math:sqrt(Tau) * math:exp(-Y)]]) end,
     I = (B - A) / Mg * lists:sum(pq_top_weak:spread(fun({U, V}) -> V * Energy(U) end, [{(K + (1 + T) / 2) / Np, V / 2 / Np} || K <- lists:seq(0, Np - 1), {T, V} <- Gl])), {Kg, Ka} = units(P), #{gmu => Kg * I, alpha => Ka * I}.
 
@@ -119,6 +120,7 @@ run(O) ->
 
 %% what the photons of the quarks add to delta when their collinear part is absorbed in the densities in the MS-bar scheme at the scale MW:
 %%   f -> f - alpha / (2 pi) Q^2 int dz / z f(x / z) [(1 + z^2) / (1 - z) (log(MW^2 / mq^2) - 1 - 2 log(1 - z))]_+.
+%% With scheme => dis the brackets also hold (1 + z^2) / (1 - z) (log((1 - z) / z) - 3 / 4) + (9 + 5 z) / 4, the DIS scheme.
 %% The mass mq drops out. The lowest order with changed densities is bilinear in them, so that a difference of two signs has no error
 -spec quarks(map()) -> {float(), float()}.
 quarks(O) -> maps:get(delta, quarks_bins(O#{bins => [1, 1, 1]})).
@@ -128,7 +130,7 @@ quarks(O) -> maps:get(delta, quarks_bins(O#{bins => [1, 1, 1]})).
 quarks_bins(O) ->
     #{ml := Ml, mq := Mq, mw := W, gw := G, alpha0 := Al, energy := E, cut := Cut, range := {R1, R2}, pt := {P1, P2}, eta := Eta, mass := {M1, M2}, transverse := {T1, T2}, bins := Bs, pdf := File, slopes := Sl, points := Np, copies := C, seed := Seed} = P = parameters(O),
     Set = pq_pdf:load(File, Sl), {Lx, F, Lm, Other} = densities(P, Set), Zero = {[3.0, 4.0, 5.0, 8.0], lists:duplicate(4, [0.0])},
-    Change = pq_top_weak:spread(fun({Lu, I}) -> Mu = math:exp(Lu), Q = case I rem 2 of 0 -> 2 / 3; _ -> 1 / 3 end, [Al / 2 / ?PI * Q * Q * collinear(math:exp(X), fun(Y) -> pq_pdf:xf(I, min(Y, 1.0), Mu, Set) end, 2 * math:log(Mu / Mq) - 1) || X <- Lx] end,
+    Change = pq_top_weak:spread(fun({Lu, I}) -> Mu = math:exp(Lu), Q = case I rem 2 of 0 -> 2 / 3; _ -> 1 / 3 end, [Al / 2 / ?PI * Q * Q * collinear(math:exp(X), fun(Y) -> pq_pdf:xf(I, min(Y, 1.0), Mu, Set) end, 2 * math:log(Mu / Mq) - 1, maps:get(scheme, P)) || X <- Lx] end,
                                 [{Lu, I} || Lu <- Lm, I <- flavours(P)]), Self = self(),
     Par = [float(X) || X <- [Ml, Mq, W, G, E, Cut, R1, R2, P1, P2, Eta, M1, M2, T1, T2, 0, Eta, case maps:get(scale, P) of quarks -> 1; _ -> 0 end]], Mix = [math:pow(maps:get(K, P), 2) || K <- [vud, vus, vcd, vcs]],
     Over = fun(_, +0.0) -> 0.0; (X, Y) -> X / Y end, With = fun(Sign) -> {Lx, [pq_pdf:slopes(Sl, Lx, [V - Sign * D || {{V, _}, D} <- lists:zip(A, B)]) || {A, B} <- lists:zip(F, Change)], Lm, Other} end,
@@ -139,12 +141,18 @@ quarks_bins(O) ->
     #{delta => Total, mass => Ma, transverse => Tr, eta => Et}.
 
 %% int_x^1 dz K(z) (F(x / z) - F(x)) - F(x) int_0^x dz K(z), F = x f
-collinear(X, _, _) when X > 0.999 -> 0.0;
-collinear(X, F, L) ->
-    K = fun(Y) -> Z = 1 - Y, (1 + Z * Z) / Y * (L - 2 * math:log(Y)) end, N = pq_top_gluon:legendre(12), F0 = F(X),
+collinear(X, F, L) -> collinear(X, F, L, msbar).
+collinear(X, _, _, _) when X > 0.999 -> 0.0;
+collinear(X, F, L, Scheme) ->
+    K = fun(Y) -> kernel(Scheme, Y, L) end, N = pq_top_gluon:legendre(12), F0 = F(X),
     Int = fun(H, Bs) -> lists:sum([(B - A) / 2 * V * H(A + (B - A) * (1 + T) / 2) || {A, B} <- lists:zip(lists:droplast(Bs), tl(Bs)), {T, V} <- N]) end, Top = 1 - X,
+    Low = case Scheme of msbar -> [Top + X * J / 4 || J <- lists:seq(0, 4)]; dis -> lists:usort([1.0, Top] ++ [1 - X * math:pow(2, -J) || J <- lists:seq(1, 24)]) end,
     Int(fun(Y) -> K(Y) * (F(X / (1 - Y)) - F0) end, lists:usort([0.0] ++ [Top * math:pow(2, -J) || J <- lists:seq(0, 24)] ++ [1 - X * math:pow(2, J) || J <- lists:seq(0, 16), X * math:pow(2, J) < 1]))
-        - F0 * Int(K, [Top + X * J / 4 || J <- lists:seq(0, 4)]).
+        - F0 * Int(K, Low).
+
+%% Y = 1 - z
+kernel(msbar, Y, L) -> Z = 1 - Y, (1 + Z * Z) / Y * (L - 2 * math:log(Y));
+kernel(dis, Y, L) -> Z = 1 - Y, (1 + Z * Z) / Y * (L - math:log(Y) - math:log(Z) - 0.75) + (9 + 5 * Z) / 4.
 
 transpose([[] | _]) -> [];
 transpose(L) -> [[hd(X) || X <- L] | transpose([tl(X) || X <- L])].
