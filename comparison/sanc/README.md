@@ -38,6 +38,8 @@ published values and the input; their output is in `results`. A report on each p
 | [arXiv:1212.6783](https://arxiv.org/abs/1212.6783), photons from the leptons of Z and W bosons at 7 TeV | `photos.escript` | [photos.md](results/photos.md) |
 | [arXiv:0710.3083](https://arxiv.org/abs/0710.3083), f f̄ → Zγ, Z → μ⁻μ⁺γ, e⁻γ → e⁻Z | `z_gamma.escript` | [z_gamma.md](results/z_gamma.md) |
 | [arXiv:1706.05571](https://arxiv.org/abs/1706.05571), additional lepton pairs in Z → l⁻l⁺ | `sanc_pairs.escript` | [sanc_pairs.md](results/sanc_pairs.md) |
+| [arXiv:1310.3644](https://arxiv.org/abs/1310.3644), SANC for the LHC: W and Z production at 14 TeV against HORACE, WGRAD2 and ZGRAD2; totals of [arXiv:0803.0678](https://arxiv.org/abs/0803.0678) | `sanc_lhc.escript` | [sanc_lhc.md](results/sanc_lhc.md) |
+| [arXiv:1401.1133](https://arxiv.org/abs/1401.1133), evolution of parton densities with photons; benchmark tables of [arXiv:hep-ph/0204316](https://arxiv.org/abs/hep-ph/0204316) | `sanc_evolution.escript` | [sanc_evolution.md](results/sanc_evolution.md) |
 
 ```sh
 rebar3 compile
@@ -68,6 +70,8 @@ escript comparison/sanc/jfun.escript
 escript comparison/sanc/top_weak.escript                  # 4 minutes; 1 as argument: 2 minutes with larger errors
 escript comparison/sanc/z_gamma.escript                   # 4 minutes; one part: born, hard, compton, electron, quarks or decay
 escript comparison/sanc/sanc_pairs.escript GRID           # 1 minute, needs the Rust library and NNPDF23_nlo_as_0119_0000.dat of https://lhapdfsets.web.cern.ch/current/; one part: spectrum, soft or decay
+escript comparison/sanc/sanc_lhc.escript MRST2004qed_proton_0000.dat   # needs the Rust library; one part: z or w, and a number of points
+escript comparison/sanc/sanc_evolution.escript MRST2004qed_proton_0000.dat   # seconds, needs the Rust library
 escript comparison/sanc/dy_nc.escript                     # 2 minutes; one part: born, correction, higgs or photons
 escript comparison/sanc/top_lnu.escript                   # 1 minute; one part: born, complete, cascade or hard
 escript comparison/sanc/dy_cc.escript                     # 2 minutes; one part: total, resonance, hard or bins

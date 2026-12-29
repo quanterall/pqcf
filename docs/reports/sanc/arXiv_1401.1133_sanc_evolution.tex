@@ -1,0 +1,357 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[utf8]{inputenc}\usepackage[T1]{fontenc}\usepackage{lmodern}\usepackage{mathptmx}\usepackage{textcomp}\makeatletter\begingroup\catcode39=13 \gdef\straight{\catcode39=13 \def'{\textquotesingle}}\endgroup\g@addto@macro\@noligs{\straight}\makeatother\usepackage[margin=2.2cm]{geometry}
+\usepackage{amsmath,amssymb,booktabs,longtable,array,xcolor}\usepackage[font=small,labelfont=bf]{caption}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\setlength{\emergencystretch}{3em}
+\title{\textbf{Evolution of parton densities with photons: QCDNUM+QED recalculated}}
+\author{Quanterall}
+\date{2026-12-29\\ \small Preprint. Calculated with PQCF; the text was written by an AI system from the calculations and is not yet reviewed by a specialist}
+\begin{document}\maketitle
+\begin{abstract}
+The paper arXiv:1401.1133 adds photons to the evolution of parton densities in the program QCDNUM and compares the result with partonevolution, MRST2004QED and APFEL. We repeat the evolution with a new solver in PQCF, an open library in Erlang and Rust. Without photons it reproduces the benchmark tables of the Les Houches workshop, 330 numbers of five digits, within 0.00007 relative up to x = 0.7. With photons it reproduces the paper's figures within their resolution and most curves of relative differences within 0.1 percentage points. The paper explains a difference of 1 to 2 per cent in the photon density by lepton densities. We find another reason: the printed splitting function of the photon has no colour factor and no leptons, and this alone gives the published curve within 0.01 points. The start of the comparison with APFEL is at 2 GeV², not at 2 GeV as stated.
+\end{abstract}
+\noindent\textbf{Keywords:} SANC, QCDNUM, parton densities, DGLAP evolution, photon density, QED corrections, MRST2004QED, APFEL, PQCF, Lean 4, reproduction
+
+\section{Introduction}
+The densities of quarks and gluons in the proton change with the scale of a process. Quantum chromodynamics gives the equations of this evolution. Photons change them by a small amount, and they give the proton a density of photons, which matters for lepton pairs of high mass at the LHC \cite{p1}.
+
+
+The paper \cite{p2} adds photons at the lowest order to a version of QCDNUM \cite{p3}. Its author compares the result with three others: the program partonevolution \cite{p4}, the densities MRST2004QED \cite{p5} and the program APFEL \cite{p6}. The densities were meant for the photon processes in SANC \cite{p7}. We recalculate all three comparisons.
+
+
+\section{What is compared}
+\begin{itemize}
+\item \textbf{Compared}: the densities in the figures with partonevolution and APFEL, the curves of relative differences for the photon in the first and for all nine combinations of densities with MRST2004QED.
+\item \textbf{Added}: the benchmark tables of \cite{p8}, which test the part without photons much more sharply than any figure.
+\item \textbf{Not compared}: the differences between QCDNUM+QED and APFEL, because we did not run APFEL, and the grids for the cross section of two photons, for which the paper has no numbers.
+\end{itemize}
+
+\section{Method}
+\subsection{The equations}
+
+For each quark q with the charge e the evolution is
+
+
+dq / d log \ensuremath{\mu}² = P \ensuremath{\otimes} (quarks, gluon) + a e² (P\ensuremath{_{0}} \ensuremath{\otimes} q + C (x² + (1 \ensuremath{-} x)²) \ensuremath{\otimes} \ensuremath{\gamma}),
+
+
+where P has the first and second order of the strong coupling, a = \ensuremath{\alpha} / (2\ensuremath{\pi}), and P\ensuremath{_{0}} is the splitting function of a quark without its colour factor. The photon density \ensuremath{\gamma} gains e² (1 + (1 \ensuremath{-} x)²) / x from each quark and antiquark and loses
+
+
+(2/3) (C \ensuremath{\sum} e² + N) \ensuremath{\gamma}.
+
+
+Here C is a colour factor and N the number of charged leptons. Physically C = 3 and N = 3. The paper prints C = 1 and N = 0. Both are options of our solver. Splitting functions of higher order in \ensuremath{\alpha} are known \cite{p9} but not used in the paper.
+
+
+The kernels of the second order in the strong coupling are those of the scheme MS-bar in the form of \cite{p10}.
+
+
+\subsection{The solver}
+
+The densities are given at nodes in x, and between them they are (1 \ensuremath{-} x)\ensuremath{^{4}} times cubic polynomials in log(x / (1 \ensuremath{-} x)). Each kernel becomes a matrix. The scale is integrated with the method of Runge and Kutta. All flavours are evolved directly, so the nine combinations of the paper are not needed for the solution; we form them at the end:
+
+
+\begin{itemize}
+\item \ensuremath{\Delta}: up-type minus down-type quarks, with antiquarks
+\item \ensuremath{\Sigma}: the sum of all quarks and antiquarks
+\item uv, dv: valence quarks
+\item \ensuremath{\Delta}ds, \ensuremath{\Delta}uc, \ensuremath{\Delta}sb: differences of flavours of equal charge, with antiquarks
+\end{itemize}
+The loop is written in Rust. One evolution takes about a second.
+
+
+\section{Results}
+\subsection{Benchmark tables without photons}
+{\small\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.080\textwidth}>{\raggedright\arraybackslash}p{0.080\textwidth}>{\raggedright\arraybackslash}p{0.100\textwidth}>{\raggedright\arraybackslash}p{0.100\textwidth}>{\raggedright\arraybackslash}p{0.090\textwidth}>{\raggedright\arraybackslash}p{0.110\textwidth}>{\raggedright\arraybackslash}p{0.110\textwidth}>{\raggedright\arraybackslash}p{0.100\textwidth}@{}}
+\caption{Four tables of hep-ph/0204316 at a scale of 100 GeV, x from 0.0000001 to 0.9; relative differences in units of 0.00001.}\\\toprule
+\textbf{order} & \textbf{flavours} & \textbf{\ensuremath{\alpha}s, PQCF} & \textbf{\ensuremath{\alpha}s, printed} & \textbf{numbers} & \textbf{mean difference} & \textbf{greatest, x to 0.7} & \textbf{greatest, x = 0.9} \\\midrule
+\endfirsthead\toprule
+\textbf{order} & \textbf{flavours} & \textbf{\ensuremath{\alpha}s, PQCF} & \textbf{\ensuremath{\alpha}s, printed} & \textbf{numbers} & \textbf{mean difference} & \textbf{greatest, x to 0.7} & \textbf{greatest, x = 0.9} \\\midrule
+\endhead\bottomrule\endfoot
+{}first & 4 & 0.117574 & 0.117374 & 77 & 0.9 & 3.7 & 4.5 \\
+{}first & 3 to 5 & 0.122306 & 0.122306 & 88 & 1.2 & 4.8 & 4.9 \\
+{}second & 4 & 0.110902 & 0.110902 & 77 & 1.6 & 4.5 & 22.6 \\
+{}second & 3 to 5 & 0.116032 & 0.116032 & 88 & 1.4 & 7.0 & 34.3 \\
+\end{longtable}}
+The tables have five digits, so the last digit can account for a difference of up to 5 units. The largest differences at x = 0.9 belong to the density of charm, which is tiny there. The strong coupling agrees to six digits in three cases. In the first one we find 0.117574 where the table's caption has 0.117374. The densities of this table agree with ours, so the caption has a misprint.
+
+{\small\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.090\textwidth}>{\raggedright\arraybackslash}p{0.150\textwidth}>{\raggedright\arraybackslash}p{0.130\textwidth}>{\raggedright\arraybackslash}p{0.130\textwidth}>{\raggedright\arraybackslash}p{0.130\textwidth}>{\raggedright\arraybackslash}p{0.130\textwidth}@{}}
+\caption{The table for the second order with 3 to 5 flavours: ours and, in brackets, the printed value, both rounded to four digits. The index + is the sum of quark and antiquark.}\\\toprule
+\textbf{x} & \textbf{x uv} & \textbf{2x (d + ū)} & \textbf{x c\ensuremath{_{+}}} & \textbf{x b\ensuremath{_{+}}} & \textbf{x g} \\\midrule
+\endfirsthead\toprule
+\textbf{x} & \textbf{x uv} & \textbf{2x (d + ū)} & \textbf{x c\ensuremath{_{+}}} & \textbf{x b\ensuremath{_{+}}} & \textbf{x g} \\\midrule
+\endhead\bottomrule\endfoot
+{}1.0e-7 & 1.093e\ensuremath{-}4 (1.093e\ensuremath{-}4) & 1.379e2 (1.379e2) & 6.714e1 (6.714e1) & 6.007e1 (6.007e1) & 1.117e3 (1.117e3) \\
+{}1.0e-6 & 5.553e\ensuremath{-}4 (5.553e\ensuremath{-}4) & 6.916e1 (6.916e1) & 3.315e1 (3.315e1) & 2.886e1 (2.886e1) & 5.229e2 (5.229e2) \\
+{}1.0e-5 & 2.742e\ensuremath{-}3 (2.742e\ensuremath{-}3) & 3.300e1 (3.300e1) & 1.537e1 (1.537e1) & 1.289e1 (1.289e1) & 2.275e2 (2.275e2) \\
+{}1.0e-4 & 1.304e\ensuremath{-}2 (1.304e\ensuremath{-}2) & 1.482e1 (1.482e1) & 6.516e0 (6.516e0) & 5.197e0 (5.197e0) & 8.951e1 (8.951e1) \\
+{}1.0e-3 & 5.851e\ensuremath{-}2 (5.851e\ensuremath{-}2) & 6.177e0 (6.177e0) & 2.395e0 (2.395e0) & 1.780e0 (1.780e0) & 3.025e1 (3.025e1) \\
+{}1.0e-2 & 2.313e\ensuremath{-}1 (2.313e\ensuremath{-}1) & 2.250e0 (2.250e0) & 6.523e\ensuremath{-}1 (6.523e\ensuremath{-}1) & 4.389e\ensuremath{-}1 (4.389e\ensuremath{-}1) & 7.749e0 (7.749e0) \\
+{}1.0e-1 & 5.532e\ensuremath{-}1 (5.532e\ensuremath{-}1) & 3.910e\ensuremath{-}1 (3.910e\ensuremath{-}1) & 6.007e\ensuremath{-}2 (6.007e\ensuremath{-}2) & 3.544e\ensuremath{-}2 (3.544e\ensuremath{-}2) & 8.559e\ensuremath{-}1 (8.559e\ensuremath{-}1) \\
+{}3.0e-1 & 3.513e\ensuremath{-}1 (3.513e\ensuremath{-}1) & 3.546e\ensuremath{-}2 (3.546e\ensuremath{-}2) & 3.360e\ensuremath{-}3 (3.360e\ensuremath{-}3) & 1.904e\ensuremath{-}3 (1.904e\ensuremath{-}3) & 7.962e\ensuremath{-}2 (7.963e\ensuremath{-}2) \\
+{}5.0e-1 & 1.213e\ensuremath{-}1 (1.213e\ensuremath{-}1) & 2.377e\ensuremath{-}3 (2.377e\ensuremath{-}3) & 1.676e\ensuremath{-}4 (1.676e\ensuremath{-}4) & 1.002e\ensuremath{-}4 (1.002e\ensuremath{-}4) & 7.727e\ensuremath{-}3 (7.726e\ensuremath{-}3) \\
+{}7.0e-1 & 2.010e\ensuremath{-}2 (2.010e\ensuremath{-}2) & 5.260e\ensuremath{-}5 (5.261e\ensuremath{-}5) & 2.741e\ensuremath{-}6 (2.741e\ensuremath{-}6) & 2.009e\ensuremath{-}6 (2.009e\ensuremath{-}6) & 3.757e\ensuremath{-}4 (3.757e\ensuremath{-}4) \\
+\end{longtable}}
+\subsection{The toy model}
+{\small\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.080\textwidth}>{\raggedright\arraybackslash}p{0.080\textwidth}>{\raggedright\arraybackslash}p{0.070\textwidth}>{\raggedright\arraybackslash}p{0.070\textwidth}>{\raggedright\arraybackslash}p{0.070\textwidth}>{\raggedright\arraybackslash}p{0.070\textwidth}>{\raggedright\arraybackslash}p{0.070\textwidth}>{\raggedright\arraybackslash}p{0.070\textwidth}>{\raggedright\arraybackslash}p{0.070\textwidth}>{\raggedright\arraybackslash}p{0.070\textwidth}@{}}
+\caption{Our density divided by QCDNUM+QED in the figures minus one, in per cent; for \ensuremath{\Delta} the difference in units of 0.001. The second column is one unit of the figure's coordinates.}\\\toprule
+\textbf{density} & \textbf{one pixel} & \textbf{x = 0.0001} & \textbf{x = 0.001} & \textbf{x = 0.01} & \textbf{x = 0.03} & \textbf{x = 0.1} & \textbf{x = 0.3} & \textbf{x = 0.5} & \textbf{x = 0.7} \\\midrule
+\endfirsthead\toprule
+\textbf{density} & \textbf{one pixel} & \textbf{x = 0.0001} & \textbf{x = 0.001} & \textbf{x = 0.01} & \textbf{x = 0.03} & \textbf{x = 0.1} & \textbf{x = 0.3} & \textbf{x = 0.5} & \textbf{x = 0.7} \\\midrule
+\endhead\bottomrule\endfoot
+{}\ensuremath{\Delta} & 2.7 & 0.4 & \ensuremath{-}0.1 & 2.0 & 0.8 & 0.8 & 0.2 & \ensuremath{-}0.6 & 0.6 \\
+{}\ensuremath{\Sigma} & 3.0 & 0.1 & 0.3 & 0.7 & \ensuremath{-}1.2 & \ensuremath{-}0.3 & \ensuremath{-}0.8 & \ensuremath{-}0.8 & \ensuremath{-}5.7 \\
+{}g & 4.2 & \ensuremath{-}3.3 & \ensuremath{-}2.5 & \ensuremath{-}3.9 & \ensuremath{-}2.0 & \ensuremath{-}1.4 & \ensuremath{-}3.7 & \ensuremath{-}5.2 & \ensuremath{-}11.9 \\
+{}\ensuremath{\gamma} & 3.6 & \ensuremath{-}0.3 & \ensuremath{-}1.0 & \ensuremath{-}1.7 & \ensuremath{-}3.0 & \ensuremath{-}1.1 & \ensuremath{-}2.9 & \ensuremath{-}3.8 & \ensuremath{-}8.1 \\
+{}dv & 3.1 & 1.6 & 0.6 & 1.7 & 2.2 & \ensuremath{-}0.5 & 0.3 & \ensuremath{-}1.7 & \ensuremath{-}7.4 \\
+{}uv & 2.4 & \ensuremath{-}1.7 & \ensuremath{-}0.5 & \ensuremath{-}0.9 & 0.0 & \ensuremath{-}1.5 & \ensuremath{-}2.4 & \ensuremath{-}1.9 & \ensuremath{-}6.4 \\
+{}\ensuremath{\Delta}ds & 3.1 & 1.3 & 0.1 & 1.6 & 2.2 & \ensuremath{-}0.5 & 0.3 & \ensuremath{-}1.7 & \ensuremath{-}7.4 \\
+{}\ensuremath{\Delta}uc & 2.6 & 0.0 & \ensuremath{-}0.2 & \ensuremath{-}1.8 & \ensuremath{-}0.8 & \ensuremath{-}0.1 & \ensuremath{-}1.6 & \ensuremath{-}2.3 & \ensuremath{-}6.8 \\
+\end{longtable}}
+The figures show the densities on logarithmic axes over many decades, and one unit of their coordinates is 2 to 4 per cent. Most differences are of this size. At x = 0.7 the curves are so steep that one unit along the horizontal axis changes them by about 5 to 10 per cent.
+
+
+\subsection{The photon density and its colour factor}
+{\small\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.170\textwidth}>{\raggedright\arraybackslash}p{0.075\textwidth}>{\raggedright\arraybackslash}p{0.075\textwidth}>{\raggedright\arraybackslash}p{0.075\textwidth}>{\raggedright\arraybackslash}p{0.075\textwidth}>{\raggedright\arraybackslash}p{0.075\textwidth}>{\raggedright\arraybackslash}p{0.075\textwidth}>{\raggedright\arraybackslash}p{0.075\textwidth}>{\raggedright\arraybackslash}p{0.075\textwidth}@{}}
+\caption{The photon density for three forms of the photon's loss relative to the one with C = 3 and N = 3, in per cent, and the published difference between QCDNUM+QED and partonevolution.}\\\toprule
+\textbf{photon's loss} & \textbf{x = 0.0001} & \textbf{x = 0.001} & \textbf{x = 0.01} & \textbf{x = 0.03} & \textbf{x = 0.1} & \textbf{x = 0.3} & \textbf{x = 0.5} & \textbf{x = 0.7} \\\midrule
+\endfirsthead\toprule
+\textbf{photon's loss} & \textbf{x = 0.0001} & \textbf{x = 0.001} & \textbf{x = 0.01} & \textbf{x = 0.03} & \textbf{x = 0.1} & \textbf{x = 0.3} & \textbf{x = 0.5} & \textbf{x = 0.7} \\\midrule
+\endhead\bottomrule\endfoot
+{}as printed, no colour factor & 1.345 & 1.465 & 1.610 & 1.685 & 1.772 & 1.878 & 1.966 & 2.073 \\
+{}with colour factor, no leptons & 0.771 & 0.839 & 0.922 & 0.964 & 1.013 & 1.074 & 1.124 & 1.185 \\
+{}figure: QCDNUM+QED over partonevolution & 1.338 & 1.461 & 1.604 & 1.685 & 1.767 & 1.890 & 1.971 & 2.074 \\
+\end{longtable}}
+The published curve is the first line, within 0.012 points at all eight values of x. So QCDNUM+QED uses the splitting function as printed, with C = 1 and N = 0, and partonevolution has the colour factor and the leptons. The paper explains the difference by the contribution of lepton densities. In our calculation these densities are left out in all lines, so they are not the reason; only their part in the photon's loss is.
+
+
+Two arguments show that the factor belongs there. A photon can become a quark pair of each of three colours, and then momentum is conserved only if the loss has the same factor as the gain. And the running coupling of the paper has the coefficient 38/9, which is (2/3)(C \ensuremath{\sum} e² + N) for four flavours, C = 3 and N = 3. The printed splitting function gives 20/27.
+
+
+\subsection{MRST2004QED}
+{\small\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.050\textwidth}>{\raggedright\arraybackslash}p{0.210\textwidth}>{\raggedright\arraybackslash}p{0.065\textwidth}>{\raggedright\arraybackslash}p{0.065\textwidth}>{\raggedright\arraybackslash}p{0.065\textwidth}>{\raggedright\arraybackslash}p{0.065\textwidth}>{\raggedright\arraybackslash}p{0.065\textwidth}>{\raggedright\arraybackslash}p{0.065\textwidth}>{\raggedright\arraybackslash}p{0.065\textwidth}>{\raggedright\arraybackslash}p{0.065\textwidth}@{}}
+\caption{The densities of MRST2004QED at 2 GeV, evolved to 100 GeV and divided by the same set at 100 GeV, minus one, in per cent.}\\\toprule
+\textbf{density} & \textbf{evolution} & \textbf{x = 0.0001} & \textbf{x = 0.001} & \textbf{x = 0.01} & \textbf{x = 0.03} & \textbf{x = 0.1} & \textbf{x = 0.3} & \textbf{x = 0.5} & \textbf{x = 0.7} \\\midrule
+\endfirsthead\toprule
+\textbf{density} & \textbf{evolution} & \textbf{x = 0.0001} & \textbf{x = 0.001} & \textbf{x = 0.01} & \textbf{x = 0.03} & \textbf{x = 0.1} & \textbf{x = 0.3} & \textbf{x = 0.5} & \textbf{x = 0.7} \\\midrule
+\endhead\bottomrule\endfoot
+{}\ensuremath{\Delta} & PQCF, \ensuremath{\alpha}s = 0.1205 & \ensuremath{-}0.84 & \ensuremath{-}0.98 & \ensuremath{-}1.09 & \ensuremath{-}1.20 & 0.13 & \ensuremath{-}0.33 & \ensuremath{-}0.37 & \ensuremath{-}0.06 \\
+{}\ensuremath{\Delta} & PQCF, \ensuremath{\alpha}s = 0.1208 & 0.01 & \ensuremath{-}0.38 & \ensuremath{-}0.80 & \ensuremath{-}1.14 & 0.34 & \ensuremath{-}0.62 & \ensuremath{-}0.88 & \ensuremath{-}0.81 \\
+{}\ensuremath{\Delta} & QCDNUM+QED, figure & 0.07 & \ensuremath{-}0.23 & \ensuremath{-}0.56 & \ensuremath{-}0.83 & 0.05 & \ensuremath{-}0.68 & \ensuremath{-}0.95 & \ensuremath{-}0.87 \\
+{}\ensuremath{\Sigma} & PQCF, \ensuremath{\alpha}s = 0.1205 & \ensuremath{-}0.02 & \ensuremath{-}0.07 & \ensuremath{-}0.13 & \ensuremath{-}0.14 & \ensuremath{-}0.13 & \ensuremath{-}0.07 & \ensuremath{-}0.08 & \ensuremath{-}0.16 \\
+{}\ensuremath{\Sigma} & PQCF, \ensuremath{\alpha}s = 0.1208 & 0.83 & 0.54 & 0.18 & \ensuremath{-}0.01 & \ensuremath{-}0.23 & \ensuremath{-}0.42 & \ensuremath{-}0.62 & \ensuremath{-}0.92 \\
+{}\ensuremath{\Sigma} & QCDNUM+QED, figure & 0.81 & 0.52 & 0.15 & \ensuremath{-}0.05 & \ensuremath{-}0.28 & \ensuremath{-}0.48 & \ensuremath{-}0.68 & \ensuremath{-}0.99 \\
+{}g & PQCF, \ensuremath{\alpha}s = 0.1205 & 0.08 & 0.11 & 0.09 & 0.06 & 0.01 & \ensuremath{-}0.08 & \ensuremath{-}0.20 & \ensuremath{-}1.25 \\
+{}g & PQCF, \ensuremath{\alpha}s = 0.1208 & 0.73 & 0.54 & 0.24 & 0.03 & \ensuremath{-}0.26 & \ensuremath{-}0.71 & \ensuremath{-}1.15 & \ensuremath{-}2.58 \\
+{}g & QCDNUM+QED, figure & 0.70 & 0.50 & 0.19 & \ensuremath{-}0.03 & \ensuremath{-}0.34 & \ensuremath{-}0.79 & \ensuremath{-}1.24 & \ensuremath{-}2.48 \\
+{}\ensuremath{\gamma} & PQCF, \ensuremath{\alpha}s = 0.1205 & \ensuremath{-}0.21 & \ensuremath{-}0.15 & \ensuremath{-}0.09 & \ensuremath{-}0.07 & \ensuremath{-}0.00 & 0.20 & 0.11 & \ensuremath{-}0.08 \\
+{}\ensuremath{\gamma} & PQCF, \ensuremath{\alpha}s = 0.1208 & 0.20 & 0.05 & \ensuremath{-}0.07 & \ensuremath{-}0.09 & \ensuremath{-}0.05 & 0.14 & 0.06 & \ensuremath{-}0.12 \\
+{}\ensuremath{\gamma} & QCDNUM+QED, figure & 0.28 & 0.07 & \ensuremath{-}0.07 & \ensuremath{-}0.09 & \ensuremath{-}0.11 & \ensuremath{-}0.09 & \ensuremath{-}0.30 & \ensuremath{-}5.67 \\
+{}dv & PQCF, \ensuremath{\alpha}s = 0.1205 & 1.00 & 0.13 & 0.02 & 0.00 & \ensuremath{-}0.03 & \ensuremath{-}0.06 & \ensuremath{-}0.10 & \ensuremath{-}0.25 \\
+{}dv & PQCF, \ensuremath{\alpha}s = 0.1208 & 1.34 & 0.40 & 0.15 & 0.03 & \ensuremath{-}0.16 & \ensuremath{-}0.43 & \ensuremath{-}0.66 & \ensuremath{-}1.03 \\
+{}dv & QCDNUM+QED, figure & 1.58 & 0.48 & 0.17 & 0.03 & \ensuremath{-}0.19 & \ensuremath{-}0.48 & \ensuremath{-}0.73 & \ensuremath{-}1.18 \\
+{}uv & PQCF, \ensuremath{\alpha}s = 0.1205 & 0.64 & 0.18 & 0.04 & 0.01 & \ensuremath{-}0.02 & \ensuremath{-}0.05 & \ensuremath{-}0.08 & \ensuremath{-}0.03 \\
+{}uv & PQCF, \ensuremath{\alpha}s = 0.1208 & 0.87 & 0.43 & 0.21 & 0.10 & \ensuremath{-}0.10 & \ensuremath{-}0.38 & \ensuremath{-}0.61 & \ensuremath{-}0.78 \\
+{}uv & QCDNUM+QED, figure & 1.03 & 0.52 & 0.26 & 0.11 & \ensuremath{-}0.13 & \ensuremath{-}0.43 & \ensuremath{-}0.66 & \ensuremath{-}0.85 \\
+{}\ensuremath{\Delta}ds & PQCF, \ensuremath{\alpha}s = 0.1205 & \ensuremath{-}0.05 & \ensuremath{-}0.01 & \ensuremath{-}0.00 & \ensuremath{-}0.01 & \ensuremath{-}0.04 & \ensuremath{-}0.07 & 0.06 & 0.51 \\
+{}\ensuremath{\Delta}ds & PQCF, \ensuremath{\alpha}s = 0.1208 & \ensuremath{-}0.12 & \ensuremath{-}0.03 & 0.01 & \ensuremath{-}0.04 & \ensuremath{-}0.21 & \ensuremath{-}0.45 & \ensuremath{-}0.50 & \ensuremath{-}0.29 \\
+{}\ensuremath{\Delta}ds & QCDNUM+QED, figure & \ensuremath{-}0.13 & \ensuremath{-}0.03 & 0.01 & \ensuremath{-}0.05 & \ensuremath{-}0.23 & \ensuremath{-}0.50 & \ensuremath{-}0.58 & \ensuremath{-}0.48 \\
+{}\ensuremath{\Delta}uc & PQCF, \ensuremath{\alpha}s = 0.1205 & 0.32 & 0.28 & 0.16 & 0.12 & 0.09 & 0.05 & 0.03 & 0.02 \\
+{}\ensuremath{\Delta}uc & PQCF, \ensuremath{\alpha}s = 0.1208 & 0.26 & 0.24 & 0.15 & 0.09 & \ensuremath{-}0.02 & \ensuremath{-}0.29 & \ensuremath{-}0.50 & \ensuremath{-}0.73 \\
+{}\ensuremath{\Delta}uc & QCDNUM+QED, figure & \ensuremath{-}0.28 & \ensuremath{-}0.36 & \ensuremath{-}0.21 & \ensuremath{-}0.11 & \ensuremath{-}0.15 & \ensuremath{-}0.50 & \ensuremath{-}0.83 & \ensuremath{-}1.18 \\
+{}\ensuremath{\Delta}sb & PQCF, \ensuremath{\alpha}s = 0.1205 & 4.18 & 3.11 & 2.04 & 1.50 & 0.80 & \ensuremath{-}2.78 & \ensuremath{-}23.33 & \ensuremath{-}80.95 \\
+{}\ensuremath{\Delta}sb & PQCF, \ensuremath{\alpha}s = 0.1208 & 4.74 & 3.50 & 2.22 & 1.54 & 0.64 & \ensuremath{-}3.19 & \ensuremath{-}23.83 & \ensuremath{-}81.17 \\
+{}\ensuremath{\Delta}sb & QCDNUM+QED, figure & \ensuremath{-}0.38 & \ensuremath{-}0.36 & \ensuremath{-}0.34 & \ensuremath{-}0.32 & \ensuremath{-}0.49 & \ensuremath{-}3.69 & -- & -- \\
+\end{longtable}}
+\begin{itemize}
+\item \textbf{Agreement with the set}: with its own coupling, 0.1205 at the mass of the Z boson, our evolution gives back the quark sum, the gluon and the photon mostly within 0.2 per cent.
+\item \textbf{Agreement with the paper}: with 0.1208 our curves follow those of the paper within about 0.1 points for \ensuremath{\Sigma}, g, uv, dv and \ensuremath{\Delta}ds, except at the ends of the range. The paper does not print its coupling.
+\item \textbf{Coupling of the photon}: here it is fixed, 1/137, unlike in the toy model. A running coupling would give 1.5 to 4.6 per cent more photons for x up to 0.1.
+\item \textbf{Open}: \ensuremath{\Delta}uc differs from the curve by up to 0.6 points and \ensuremath{\Delta}sb by up to 5 points at small x. The latter depends strongly on the scale at which b quarks begin: with 4.15 instead of 4.3 GeV it is 2 points.
+\end{itemize}
+{\small\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.050\textwidth}>{\raggedright\arraybackslash}p{0.210\textwidth}>{\raggedright\arraybackslash}p{0.065\textwidth}>{\raggedright\arraybackslash}p{0.065\textwidth}>{\raggedright\arraybackslash}p{0.065\textwidth}>{\raggedright\arraybackslash}p{0.065\textwidth}>{\raggedright\arraybackslash}p{0.065\textwidth}>{\raggedright\arraybackslash}p{0.065\textwidth}>{\raggedright\arraybackslash}p{0.065\textwidth}>{\raggedright\arraybackslash}p{0.065\textwidth}@{}}
+\caption{Other assumptions, in per cent, with a strong coupling of 0.1208.}\\\toprule
+\textbf{density} & \textbf{assumption} & \textbf{x = 0.0001} & \textbf{x = 0.001} & \textbf{x = 0.01} & \textbf{x = 0.03} & \textbf{x = 0.1} & \textbf{x = 0.3} & \textbf{x = 0.5} & \textbf{x = 0.7} \\\midrule
+\endfirsthead\toprule
+\textbf{density} & \textbf{assumption} & \textbf{x = 0.0001} & \textbf{x = 0.001} & \textbf{x = 0.01} & \textbf{x = 0.03} & \textbf{x = 0.1} & \textbf{x = 0.3} & \textbf{x = 0.5} & \textbf{x = 0.7} \\\midrule
+\endhead\bottomrule\endfoot
+{}\ensuremath{\gamma} & \ensuremath{\alpha} fixed, no colour factor & 0.20 & 0.05 & \ensuremath{-}0.07 & \ensuremath{-}0.09 & \ensuremath{-}0.05 & 0.14 & 0.06 & \ensuremath{-}0.12 \\
+{}\ensuremath{\gamma} & \ensuremath{\alpha} fixed, colour factor & \ensuremath{-}0.53 & \ensuremath{-}0.83 & \ensuremath{-}1.12 & \ensuremath{-}1.23 & \ensuremath{-}1.27 & \ensuremath{-}1.17 & \ensuremath{-}1.30 & \ensuremath{-}1.51 \\
+{}\ensuremath{\gamma} & \ensuremath{\alpha} running, no colour factor & 4.63 & 3.70 & 2.56 & 2.03 & 1.54 & 1.15 & 0.71 & 0.23 \\
+{}\ensuremath{\gamma} & QCDNUM+QED, figure & 0.28 & 0.07 & \ensuremath{-}0.07 & \ensuremath{-}0.09 & \ensuremath{-}0.11 & \ensuremath{-}0.09 & \ensuremath{-}0.30 & \ensuremath{-}5.67 \\
+{}\ensuremath{\Delta}sb & b quark from 4.3 GeV & 4.74 & 3.50 & 2.22 & 1.54 & 0.64 & \ensuremath{-}3.19 & \ensuremath{-}23.83 & \ensuremath{-}81.17 \\
+{}\ensuremath{\Delta}sb & b quark from 4.15 GeV & 1.74 & 1.18 & 0.65 & 0.36 & \ensuremath{-}0.12 & \ensuremath{-}3.69 & \ensuremath{-}24.21 & \ensuremath{-}81.32 \\
+{}\ensuremath{\Delta}sb & QCDNUM+QED, figure & \ensuremath{-}0.38 & \ensuremath{-}0.36 & \ensuremath{-}0.34 & \ensuremath{-}0.32 & \ensuremath{-}0.49 & \ensuremath{-}3.69 & -- & -- \\
+\end{longtable}}
+\subsection{The comparison with APFEL}
+{\small\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.200\textwidth}>{\raggedright\arraybackslash}p{0.080\textwidth}>{\raggedright\arraybackslash}p{0.090\textwidth}>{\raggedright\arraybackslash}p{0.090\textwidth}>{\raggedright\arraybackslash}p{0.090\textwidth}>{\raggedright\arraybackslash}p{0.090\textwidth}>{\raggedright\arraybackslash}p{0.090\textwidth}@{}}
+\caption{Our densities divided by QCDNUM+QED in the figures for APFEL, minus one, in per cent; for \ensuremath{\Delta} the difference itself.}\\\toprule
+\textbf{start} & \textbf{density} & \textbf{x = 0.0001} & \textbf{x = 0.001} & \textbf{x = 0.01} & \textbf{x = 0.1} & \textbf{x = 0.3} \\\midrule
+\endfirsthead\toprule
+\textbf{start} & \textbf{density} & \textbf{x = 0.0001} & \textbf{x = 0.001} & \textbf{x = 0.01} & \textbf{x = 0.1} & \textbf{x = 0.3} \\\midrule
+\endhead\bottomrule\endfoot
+{}2 GeV² & \ensuremath{\Delta} & \ensuremath{-}0.03 & \ensuremath{-}0.02 & \ensuremath{-}0.01 & \ensuremath{-}0.00 & \ensuremath{-}0.01 \\
+{}2 GeV² & \ensuremath{\Sigma} & \ensuremath{-}0.7 & 0.1 & 0.1 & \ensuremath{-}1.5 & \ensuremath{-}1.4 \\
+{}2 GeV² & g & 0.5 & 1.9 & \ensuremath{-}0.4 & \ensuremath{-}0.1 & \ensuremath{-}1.5 \\
+{}2 GeV² & \ensuremath{\gamma} & \ensuremath{-}1.5 & \ensuremath{-}2.3 & \ensuremath{-}0.5 & \ensuremath{-}1.7 & \ensuremath{-}2.3 \\
+{}2 GeV² & dv & 2.7 & 2.1 & 2.5 & \ensuremath{-}0.0 & \ensuremath{-}0.1 \\
+{}2 GeV² & uv & 1.6 & 1.0 & 1.2 & 0.3 & 0.3 \\
+{}2 GeV² & \ensuremath{\Delta}ds & 0.2 & 0.4 & 1.1 & 0.7 & \ensuremath{-}0.6 \\
+{}2 GeV² & \ensuremath{\Delta}uc & \ensuremath{-}0.9 & \ensuremath{-}2.2 & \ensuremath{-}0.6 & \ensuremath{-}1.5 & \ensuremath{-}1.6 \\
+{}2 GeV² & \ensuremath{\Delta}sb & 0.9 & 0.4 & \ensuremath{-}0.1 & \ensuremath{-}0.8 & \ensuremath{-}2.0 \\
+{}2 GeV, \ensuremath{\alpha}s = 0.35 there & \ensuremath{\Delta} & 0.08 & \ensuremath{-}0.05 & \ensuremath{-}0.04 & \ensuremath{-}0.01 & \ensuremath{-}0.01 \\
+{}2 GeV, \ensuremath{\alpha}s = 0.35 there & \ensuremath{\Sigma} & \ensuremath{-}7.6 & \ensuremath{-}4.5 & \ensuremath{-}1.7 & \ensuremath{-}0.2 & 2.2 \\
+{}2 GeV, \ensuremath{\alpha}s = 0.35 there & g & \ensuremath{-}7.6 & \ensuremath{-}3.6 & \ensuremath{-}2.5 & 2.7 & 4.9 \\
+{}2 GeV, \ensuremath{\alpha}s = 0.35 there & \ensuremath{\gamma} & \ensuremath{-}13.1 & \ensuremath{-}12.0 & \ensuremath{-}8.5 & \ensuremath{-}8.0 & \ensuremath{-}7.5 \\
+{}2 GeV, \ensuremath{\alpha}s = 0.35 there & dv & \ensuremath{-}1.7 & \ensuremath{-}1.2 & 0.7 & 1.1 & 3.8 \\
+{}2 GeV, \ensuremath{\alpha}s = 0.35 there & uv & \ensuremath{-}2.9 & \ensuremath{-}2.4 & \ensuremath{-}0.8 & 1.1 & 3.7 \\
+{}2 GeV, \ensuremath{\alpha}s = 0.35 there & \ensuremath{\Delta}ds & 0.5 & 0.6 & 1.2 & 2.2 & 3.4 \\
+{}2 GeV, \ensuremath{\alpha}s = 0.35 there & \ensuremath{\Delta}uc & \ensuremath{-}0.6 & \ensuremath{-}2.0 & \ensuremath{-}0.5 & \ensuremath{-}0.4 & 1.8 \\
+{}2 GeV, \ensuremath{\alpha}s = 0.35 there & \ensuremath{\Delta}sb & \ensuremath{-}25.7 & \ensuremath{-}20.5 & \ensuremath{-}13.9 & \ensuremath{-}5.8 & \ensuremath{-}1.7 \\
+\end{longtable}}
+The paper takes the start values from \cite{p8} and says that the evolution begins at 2 GeV. In that reference they belong to 2 GeV², which is 1.41 GeV. With this start the curves agree within their resolution. With a start at 2 GeV they do not: \ensuremath{\Delta}sb would be 20 per cent lower at x = 0.001.
+
+
+\subsection{The cross section of two photons}
+
+The formula of the paper for two photons to a lepton pair, with the flux of both photons, follows from the lowest order: the Jacobian is 2M²/s and the angular part becomes 1 + tanh² z. We confirm it; Lean checks the algebra.
+
+
+\section{How the calculation is checked}
+\begin{itemize}
+\item In Rust: the splitting functions of both orders conserve the number of quarks and the momentum to eight digits for 3, 4 and 5 flavours, and the matrices agree with direct integration, more closely with more nodes.
+\item In Erlang: selected numbers of the benchmark tables; quark number and momentum with photons, with and without the colour factor; the loss of a photon that evolves alone.
+\item Lean 4, a proof assistant \cite{p11}, checks six statements \cite{p12}: the momentum that a photon gives to a quark pair, the loss that follows from it, the coefficients 38/9 and 20/27, the running coupling, the charges in the paper's basis, and the formula for two photons. It does not certify the solver or the kernels of the second order.
+\end{itemize}
+
+\section{Limitations}
+\begin{itemize}
+\item The published values are read from figures. None of the other programs was run.
+\item The strong coupling of 0.1208 and the fixed coupling of the photon were found by trying values, not taken from the paper.
+\item That QCDNUM+QED uses the printed splitting function is an inference from the numbers. We have not seen its code.
+\item Densities of leptons are not evolved. Today the photon density is known much better from another method \cite{p13} than from the models of that time \cite{p14}.
+\item The text was written by an AI system from the calculations and has not been reviewed by a specialist.
+\end{itemize}
+
+\section{How to reproduce the results}
+\subsection{What you need}
+
+A Linux machine with git, curl, Erlang/OTP 27, rebar3 and Rust (cargo); rebar3 compile builds the Rust library. The densities MRST2004QED are a file from the LHAPDF server \cite{p15}; it is not part of our repository.
+
+
+{\footnotesize\begin{verbatim}
+git clone https://github.com/quanterall/pqcf.git
+cd pqcf
+git checkout XXXXXXX
+rebar3 compile
+curl -LO https://lhapdfsets.web.cern.ch/current/MRST2004qed_proton.tar.gz
+tar xzf MRST2004qed_proton.tar.gz
+\end{verbatim}}
+
+
+All further commands are run in this folder. Without the checkout the newest version is used, which should give the same numbers.
+
+
+\subsection{Input parameters}
+{\small\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.300\textwidth}>{\raggedright\arraybackslash}p{0.480\textwidth}@{}}
+\caption{Physical input.}\\\toprule
+\textbf{part} & \textbf{values} \\\midrule
+\endfirsthead\toprule
+\textbf{part} & \textbf{values} \\\midrule
+\endhead\bottomrule\endfoot
+{}benchmark tables & strong coupling 0.35 at 2 GeV², thresholds at 1.41 and 4.5 GeV \\
+{}toy model & four flavours, 2 to 100 GeV, couplings as printed in the paper \\
+{}MRST2004QED & 2 to 100 GeV, thresholds at 1.43 and 4.3 GeV, coupling 0.1205 or 0.1208 at 91.1876 GeV, \ensuremath{\alpha} = 1/137.035999 \\
+{}comparison with APFEL & as the benchmark tables, with the running \ensuremath{\alpha} of the toy model \\
+\end{longtable}}
+{\small\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.300\textwidth}>{\raggedright\arraybackslash}p{0.480\textwidth}@{}}
+\caption{Numerical parameters.}\\\toprule
+\textbf{quantity} & \textbf{value} \\\midrule
+\endfirsthead\toprule
+\textbf{quantity} & \textbf{value} \\\midrule
+\endhead\bottomrule\endfoot
+{}nodes in x & 250 from 0.00001 to 0.999, for the benchmark 300 from 0.0000001 \\
+{}steps & 8 for each unit of log \ensuremath{\mu}² \\
+\end{longtable}}
+\subsection{The commands}
+
+\textbf{All results}
+
+
+{\footnotesize\begin{verbatim}
+P=MRST2004qed_proton/MRST2004qed_proton_0000.dat
+escript comparison/sanc/sanc_evolution.escript $P
+\end{verbatim}}
+
+
+This takes less than one minute. There are no random numbers. The output is stored in comparison/sanc/results/sanc\_evolution.md.
+
+
+\subsection{One result in one command}
+
+This needs no file of densities.
+
+
+{\footnotesize\begin{verbatim}
+erl -noshell -pa _build/default/lib/pq/ebin -eval '
+  X = pq_dglap:grid(1.0e-5, 1.0e-3, 200),
+  F = fun(C, L) -> O = #{from => 2.0, to => 100.0, colour => C, leptons => L},
+        R = pq_dglap:evolve(pq_dglap:toy(X),
+                            maps:merge(pq_dglap:toy_couplings(), O)),
+        pq_dglap:at(0.1, X, maps:get(photon, R)) end,
+  [A, B] = [F(1, 0), F(3, 3)],
+  io:format("~.4e ~.4e ~.3f %~n", [A, B, 100 * (A / B - 1)]), halt().'
+\end{verbatim}}
+
+
+This prints the photon density x \ensuremath{\gamma} of the toy model at x = 0.1 with the printed loss, with colour factor and leptons, and the difference:
+
+
+{\footnotesize\begin{verbatim}
+4.251e-3 4.177e-3 1.772 %
+\end{verbatim}}
+
+
+\subsection{The Lean 4 certificates}
+
+This part needs Docker, about 12 GB of disk and 16 GB of memory; the image takes 15 to 30 minutes to build the first time.
+
+
+{\footnotesize\begin{verbatim}
+git clone https://github.com/quanterall/erlang-lean4.git ../erlang-lean4
+docker build -t lean-check ../erlang-lean4/docker
+LEAN_CHECK_SRC=../erlang-lean4 sh examples/lean/certify_all.sh \
+    sanc_evolution.lean
+\end{verbatim}}
+
+
+Every theorem must be reported as valid, and the last line must be \textquotedbl{}summary: 1 of 1 certificates valid\textquotedbl{}.
+
+
+The script, the published values and the stored output are in the folder comparison/sanc \cite{p16}.
+
+
+\section{Conclusion}
+The evolution of QCDNUM+QED is reproduced, and a new solver in PQCF is checked against benchmark tables of five digits. A reader of the paper should know two things. The photon density of the toy model is 1.3 to 2.1 per cent too high, because the photon's splitting into quarks lacks the colour factor and that into leptons is missing. And the comparison with APFEL starts at 2 GeV², not at 2 GeV.
+
+
+\begin{thebibliography}{99}\small
+\bibitem{p1} S. Dittmaier, M. Huber. Radiative corrections to the neutral-current Drell-Yan process in the Standard Model and its minimal supersymmetric extension. JHEP 1001:060,2010 (2009). \href{https://arxiv.org/abs/0911.2329}{arXiv:0911.2329}.
+\bibitem{p2} R. Sadykov. Impact of QED radiative corrections on Parton Distribution Functions. (2014). \href{https://arxiv.org/abs/1401.1133}{arXiv:1401.1133}.
+\bibitem{p3} M. Botje. QCDNUM: Fast QCD Evolution and Convolution. Comput.Phys.Commun.182:490-532,2011 (2010). \href{https://arxiv.org/abs/1005.1481}{arXiv:1005.1481}.
+\bibitem{p4} S. Weinzierl. Fast evolution of parton distributions. Comput.Phys.Commun. 148 (2002) 314-326 (2002). \href{https://arxiv.org/abs/hep-ph/0203112}{arXiv:hep-ph/0203112}.
+\bibitem{p5} A. D. Martin, R. G. Roberts, W. J. Stirling, R. S. Thorne. Parton distributions incorporating QED contributions. Eur.Phys.J.C39:155-161,2005 (2004). \href{https://arxiv.org/abs/hep-ph/0411040}{arXiv:hep-ph/0411040}.
+\bibitem{p6} V. Bertone, S. Carrazza, J. Rojo. APFEL: A PDF Evolution Library with QED corrections. (2013). \href{https://arxiv.org/abs/1310.1394}{arXiv:1310.1394}.
+\bibitem{p7} A. Andonov, A. Arbuzov, D. Bardin and others. Standard SANC Modules. Comput. Phys. Commun. 181, 305 (2010). \href{https://arxiv.org/abs/0812.4207}{arXiv:0812.4207}.
+\bibitem{p8} S. Alekhin, C. Balazs, R. Ball and others. The QCD/SM Working Group: Summary Report. (2002). \href{https://arxiv.org/abs/hep-ph/0204316}{arXiv:hep-ph/0204316}.
+\bibitem{p9} D. de Florian, G. F. R. Sborlini, G. Rodrigo. QED corrections to the Altarelli-Parisi splitting functions. Eur. Phys. J. C76 (2016) no.5, 282 (2015). \href{https://arxiv.org/abs/1512.00612}{arXiv:1512.00612}.
+\bibitem{p10} R. K. Ellis, W. Vogelsang. The evolution of parton distributions beyond leading order: the singlet case. (1996). \href{https://arxiv.org/abs/hep-ph/9602356}{arXiv:hep-ph/9602356}.
+\bibitem{p11} The mathlib Community. The Lean mathematical library. arXiv preprint (2019). \href{https://arxiv.org/abs/1910.09336}{arXiv:1910.09336}.
+\bibitem{p12} Quanterall. The Lean 4 certificates of PQCF, with what each one covers. \href{https://github.com/quanterall/pqcf/blob/main/examples/lean/certificates/MANIFEST.md}{certificates/MANIFEST.md}.
+\bibitem{p13} A. V. Manohar, P. Nason, G. P. Salam, G. Zanderighi. The Photon Content of the Proton. (2017). \href{https://arxiv.org/abs/1708.01256}{arXiv:1708.01256}.
+\bibitem{p14} The NNPDF Collaboration, R. D. Ball, V. Bertone and others. Parton distributions with QED corrections. (2013). \href{https://arxiv.org/abs/1308.0598}{arXiv:1308.0598}.
+\bibitem{p15} A. Buckley, J. Ferrando, S. Lloyd and others. LHAPDF6: parton density access in the LHC precision era. (2014). \href{https://arxiv.org/abs/1412.7420}{arXiv:1412.7420}.
+\bibitem{p16} Quanterall. PQCF's comparison with further SANC papers: scripts, published values and output. \href{https://github.com/quanterall/pqcf/blob/main/comparison/sanc/README.md}{comparison/sanc}.
+\end{thebibliography}
+\end{document}

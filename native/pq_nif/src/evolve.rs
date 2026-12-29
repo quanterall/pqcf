@@ -1,5 +1,5 @@
 //! Evolution of parton densities with the QCD kernels of the second order and photons of the first: the loop of pq_dglap.erl. The densities are x f at the
-//! nodes of a grid in x, cubic polynomials in the logarithm of x / (1 - x) between them; the convolutions are matrices, the scale is integrated with Runge and Kutta.
+//! nodes of a grid in x, (1 - x)^4 times cubic polynomials in the logarithm of x / (1 - x) between them; the convolutions are matrices, the scale is integrated with Runge and Kutta.
 use std::f64::consts::PI;
 
 const CF: f64 = 4.0 / 3.0;
@@ -184,7 +184,7 @@ pub fn matrix(k: &Kernel, nf: f64, x: &[f64]) -> Vec<Vec<f64>> {
         let i = c.saturating_sub(1).min(n - 4);
         let v = w(y);
         for j in i..i + 4 {
-            let mut p = 1.0;
+            let mut p = ((1.0 - y) / (1.0 - x[j])).powi(4);
             for m in i..i + 4 {
                 if m != j {
                     p *= (v - u[m]) / (u[j] - u[m]);
@@ -311,7 +311,7 @@ mod tests {
     fn convolution() {
         for (n, limit) in [(120, 5.0e-4), (239, 5.0e-5)] {
         let x: Vec<f64> = (0..n).map(|i| { let u = -11.5 + 17.0 * i as f64 / (n - 1) as f64; u.exp() / (1.0 + u.exp()) }).collect();
-        let f = |x: f64| x.sqrt() * (1.0 - x).powi(4);
+        let f = |x: f64| x.sqrt() * (1.0 - x).powi(6);
         let v: Vec<f64> = x.iter().map(|x| f(*x)).collect();
         for k in [0, 3, 4, 9] {
             let m = matrix(&KERNELS[k], 4.0, &x);

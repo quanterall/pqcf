@@ -121,6 +121,8 @@ of its row says which results are numerical, and how they are checked instead.
 | pq_h_gamma | partial | h_gamma.lean | the sums over spins with the lepton's mass, the discriminant of the W box, the arithmetic of the tables of arXiv:hep-ph/0702115; diagrams, integrals and quadratures are not certified |
 | pq_h_gamma_table | numerical | - | generated coefficients of pq_h_gamma, by pq_dirac and pq_ibp |
 | pq_pair_emission | partial | sanc_pairs.lean | denominators and conservation of the factorized current, the limits of the additional pair, the splitting function, the sum over the pair's spins; the integration, the spectra and the exact matrix element are not certified |
+| pq_dglap | partial | sanc_evolution.lean | the momentum of a photon's splitting and its loss, the coefficients of the running coupling, the running coupling itself, the basis of the paper, the flux of two photons; the solver and the kernels of the second order are not certified |
+| pq_dy_z | partial | sanc_lhc.lean | the greatest cosine with a cut on the transverse momentum, the change of the coupling scheme, the correction of joined bins; the event loop is a Monte Carlo method in Rust |
 | pq_z_gamma | partial | z_gamma.lean | the lowest order in the three regions, the phase space of the decay with two photons, the arithmetic of the tables of arXiv:0710.3083; diagrams, integrals and the Monte Carlo part are not certified |
 | pq_z_gamma_table | numerical | - | generated coefficients of pq_z_gamma, by pq_dirac and pq_ibp |
 | pq_top_weak:photons, fermi | partial | top_lnu.lean | the product of two propagators of the W with and without its width, the arithmetic of the tables of arXiv:hep-ph/0703043; diagrams, integrals and the Monte Carlo part are not certified |

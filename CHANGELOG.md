@@ -122,6 +122,11 @@ the public API is additive.
   also for four equal leptons, with six mass spectra. The exact decay agrees with the spectra of KORALW, the corrections with those of SANC and PHOTOS
   (`comparison/sanc/sanc_pairs.escript`).
   - **Certificate**: `sanc_pairs.lean`.
+- **`pq_dglap`: evolution of parton densities with photons** (`evolve.rs`). QCD kernels of the first and second order and photons of the first, with fixed or
+  variable flavours, the colour factor and the leptons in the photon's loss as options, and the exact running coupling (`strong/3`). It reproduces the tables of
+  arXiv:hep-ph/0204316 to five digits and is compared with arXiv:1401.1133 (`comparison/sanc/sanc_evolution.escript`).
+  - **Certificate**: `sanc_evolution.lean`.
+- `pq_dy_z`: option `scheme => dis` for the photons of the quarks. Compared with arXiv:1310.3644 (`comparison/sanc/sanc_lhc.escript`); certificate `sanc_lhc.lean`.
 - **`pq_z_gamma`: a fermion pair, a Z and a photon** with one-loop electroweak corrections in all three regions: f f̄ → Zγ for electrons and quarks,
   e⁻γ → e⁻Z, Z → μ⁻μ⁺γ. Weak part for any charge from ten structures (`comparison/sanc/z_gamma_diagrams.erl` writes `pq_z_gamma_table`), its integrals for
   any signs of the invariants.
