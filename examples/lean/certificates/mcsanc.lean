@@ -12,16 +12,17 @@ theorem scale (lm lmu lz k : ℝ) : 2 * k - lz + (lm - lmu) = (2 * k - lz + lm) 
 theorem s_channel (l m : ℝ) : ∫ x in (0:ℝ)..l, x * (x + m ^ 2) = l ^ 3 / 3 + m ^ 2 * l ^ 2 / 2 := by
   have h : ∀ x : ℝ, x * (x + m ^ 2) = x ^ 2 + m ^ 2 * x := fun x => by ring
   simp_rw [h]
-  rw [intervalIntegral.integral_add (by fun_prop |>.intervalIntegrable _ _) (by fun_prop |>.intervalIntegrable _ _)]
+  rw [intervalIntegral.integral_add (Continuous.intervalIntegrable (by fun_prop) _ _) (Continuous.intervalIntegrable (by fun_prop) _ _)]
   rw [intervalIntegral.integral_const_mul, integral_pow, integral_id]
+  norm_num
   ring
 
 /-- the weight of a gluon's quarks and antiquarks: int_0^1 (z^2 + (1 - z)^2) / 2 dz = 1 / 3 -/
 theorem splitting : ∫ z in (0:ℝ)..1, (z ^ 2 + (1 - z) ^ 2) / 2 = 1 / 3 := by
   have h : ∀ z : ℝ, (z ^ 2 + (1 - z) ^ 2) / 2 = z ^ 2 - z + 1 / 2 := fun z => by ring
   simp_rw [h]
-  rw [intervalIntegral.integral_add (by fun_prop |>.intervalIntegrable _ _) (by fun_prop |>.intervalIntegrable _ _),
-    intervalIntegral.integral_sub (by fun_prop |>.intervalIntegrable _ _) (by fun_prop |>.intervalIntegrable _ _)]
+  rw [intervalIntegral.integral_add (Continuous.intervalIntegrable (by fun_prop) _ _) (Continuous.intervalIntegrable (by fun_prop) _ _),
+    intervalIntegral.integral_sub (Continuous.intervalIntegrable (by fun_prop) _ _) (Continuous.intervalIntegrable (by fun_prop) _ _)]
   rw [integral_pow, integral_id, intervalIntegral.integral_const]
   norm_num
 

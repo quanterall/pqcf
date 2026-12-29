@@ -1,0 +1,36 @@
+winhac.lean: valid in 5235 ms
+  PqcfWinhac.separation valid
+  PqcfWinhac.soft_logarithm valid
+  PqcfWinhac.printed_bracket valid
+  PqcfWinhac.share valid
+  PqcfWinhac.transverse_cut valid
+  PqcfWinhac.parabola_slope valid
+  PqcfWinhac.two_signs valid
+gamma_quark.lean: valid in 4342 ms
+  PqcfGammaQuark.splitting_symmetric valid
+  PqcfGammaQuark.kernels valid
+  PqcfGammaQuark.mass_drops_out valid
+  PqcfGammaQuark.changed_densities valid
+  PqcfGammaQuark.virtuality valid
+  PqcfGammaQuark.exchange valid
+  PqcfGammaQuark.pair_angle valid
+  PqcfGammaQuark.shares valid
+renesance_pp.lean: valid in 5290 ms
+  PqcfRenesancePp.gluon_coupling valid
+  PqcfRenesancePp.averaged valid
+  PqcfRenesancePp.collinear valid
+  PqcfRenesancePp.scale valid
+  PqcfRenesancePp.subtraction valid
+  PqcfRenesancePp.scheme valid
+  PqcfRenesancePp.angle valid
+  PqcfRenesancePp.interpolation valid
+mcsanc.lean: valid in 6394 ms
+  PqcfMcsanc.scale valid
+  PqcfMcsanc.s_channel valid
+  PqcfMcsanc.splitting valid
+  PqcfMcsanc.collinear valid
+  PqcfMcsanc.pieces valid
+  PqcfMcsanc.antitop valid
+  PqcfMcsanc.top valid
+
+summary: 4 of 4 certificates valid
