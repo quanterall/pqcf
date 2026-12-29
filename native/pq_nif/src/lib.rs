@@ -1,4 +1,5 @@
 //! pq_nif: the numerical kernels of the Photonic QC Framework (FS section 8).
+#![allow(clippy::type_complexity)] // the arguments of the NIFs are nested lists and tuples; the lint also fires in the code that rustler generates
 use rustler::{Atom, Binary, Encoder, Env, NifResult, ResourceArc, Term};
 use std::collections::HashMap;
 use std::panic::{catch_unwind, AssertUnwindSafe};
@@ -38,6 +39,7 @@ mod gt;
 mod decays;
 mod wpp;
 mod zpol;
+mod pairs;
 mod zpp;
 mod nudis;
 mod topline;
@@ -2051,7 +2053,8 @@ fn top_photon_sum<'a>(env: Env<'a>, kind: (i64, bool), v: Vec<f64>, lattice: Vec
 fn top_from_gluon_sum<'a>(env: Env<'a>, kind: i64, v: Vec<f64>, lattice: Vec<f64>, n: u64) -> NifResult<Term<'a>> {
     let [rs, mt, mq, mw, c]: [f64; 5] = v.try_into().map_err(|_| rustler::Error::BadArg)?;
     let mut x: [f64; 4] = lattice.try_into().map_err(|_| rustler::Error::BadArg)?;
-    if n > 10_000_000 || !(0..3).contains(&kind) || !(mq > 0.0 && mt > 0.0 && mw > 0.0) || !x.iter().all(|y| (0.0..1.0).contains(y)) {
+    let positive = mq > 0.0 && mt > 0.0 && mw > 0.0;
+    if n > 10_000_000 || !(0..3).contains(&kind) || !positive || !x.iter().all(|y| (0.0..1.0).contains(y)) {
         return Err(rustler::Error::BadArg);
     }
     let p = gt::Par { kind, rs, mt, mq, mw, c };
@@ -2139,7 +2142,7 @@ fn with_charges(v: Vec<f64>) -> NifResult<([f64; 20], Option<[f64; 2]>)> {
 /// gamma_quark_sum([mq, ml, MV, GV, E, mass, pt+, pt-, eta+, eta-, alpha, norm, limits of four histograms (8)], Neutral, {lnX, [[{V, Slope}]], [[{V, Slope}]], lnScales, SecondBeam},
 /// [{Quark, Antiquark, Weight, Class}], [{Quark, Weight, Class, Anti}], Bins, Lattice, N) -> {ok, {[Lowest, Photon, Quarks, TwoPhotonsChanged, TwoPhotons], Lattice1}}: the loop of pq_dy_gq (gq.rs)
 #[rustler::nif(schedule = "DirtyCpu")]
-#[allow(clippy::type_complexity, clippy::too_many_arguments)]
+#[allow(clippy::too_many_arguments)]
 fn gamma_quark_sum<'a>(env: Env<'a>, v: Vec<f64>, neutral: Vec<Vec<f64>>, pdf: (Vec<f64>, Vec<Vec<(f64, f64)>>, Vec<Vec<(f64, f64)>>, Vec<f64>, Vec<usize>), pairs: Vec<(usize, usize, f64, usize)>, quarks: Vec<(usize, f64, usize, bool)>, bins: Vec<usize>, lattice: Vec<f64>, n: u64) -> NifResult<Term<'a>> {
     let (v, charges) = with_charges(v)?;
     let mut x: [f64; 6] = lattice.try_into().map_err(|_| rustler::Error::BadArg)?;
@@ -2165,7 +2168,7 @@ fn gamma_quark_sum<'a>(env: Env<'a>, v: Vec<f64>, neutral: Vec<Vec<f64>>, pdf: (
 /// SecondBeam}, [{Quark, Antiquark, Weight, Class}], {lnE, [WeakUp, WeakDown], [BetweenUp, BetweenDown]}, Bins, Lattice, N) -> {ok, {[Lowest, Weak, Photons, Changed], Lattice1}}:
 /// the loop of pq_dy_z (zpp.rs)
 #[rustler::nif(schedule = "DirtyCpu")]
-#[allow(clippy::type_complexity, clippy::too_many_arguments)]
+#[allow(clippy::too_many_arguments)]
 fn z_production_sum<'a>(env: Env<'a>, v: Vec<f64>, neutral: Vec<Vec<f64>>, pdf: (Vec<f64>, Vec<Vec<(f64, f64)>>, Vec<Vec<(f64, f64)>>, Vec<f64>, Vec<usize>), pairs: Vec<(usize, usize, f64, usize)>, tables: (Vec<f64>, Vec<Vec<Vec<f64>>>, Vec<Vec<Vec<f64>>>), bins: Vec<usize>, lattice: Vec<f64>, n: u64) -> NifResult<Term<'a>> {
     let bad = |_| rustler::Error::BadArg;
     let (v, charges) = with_charges(v)?;
@@ -2197,7 +2200,7 @@ fn z_production_sum<'a>(env: Env<'a>, v: Vec<f64>, neutral: Vec<Vec<f64>>, pdf: 
 /// Lattice, N) -> {ok, {[Lowest, Weak, Photons, Changed], Lattice1}}, each [None, First, Both]: the loop of pq_dy_zpol (zpol.rs). Densities as for
 /// z_production_sum, twice as many: the differences of the helicities follow; four tables: up quarks of helicity - and +, down quarks
 #[rustler::nif(schedule = "DirtyCpu")]
-#[allow(clippy::type_complexity, clippy::too_many_arguments)]
+#[allow(clippy::too_many_arguments)]
 fn z_polarized_sum<'a>(env: Env<'a>, v: Vec<f64>, neutral: Vec<Vec<f64>>, pdf: (Vec<f64>, Vec<Vec<(f64, f64)>>, Vec<Vec<(f64, f64)>>, Vec<f64>, Vec<usize>), pairs: Vec<(usize, usize, f64, usize)>, tables: (Vec<f64>, Vec<Vec<Vec<f64>>>, Vec<Vec<Vec<f64>>>), bins: Vec<usize>, lattice: Vec<f64>, n: u64) -> NifResult<Term<'a>> {
     let v: [f64; 18] = v.try_into().map_err(|_| rustler::Error::BadArg)?;
     let mut x: [f64; 8] = lattice.try_into().map_err(|_| rustler::Error::BadArg)?;
@@ -2224,10 +2227,27 @@ fn z_polarized_sum<'a>(env: Env<'a>, v: Vec<f64>, neutral: Vec<Vec<f64>>, pdf: (
     }))
 }
 
+/// pair_decay_sum([M, ml, mf, gl, gr, alpha, a, greatest energy], Kind, Bins, Lattice, N) -> {ok, {[Sum | Histograms], Lattice1}}: the loop of pq_pair_emission (pairs.rs).
+/// Kind: 0 exact, 1 the first pair radiates, 2 four equal leptons, 3 the factorized form with the parameter a
+#[rustler::nif(schedule = "DirtyCpu")]
+fn pair_decay_sum(env: Env<'_>, v: Vec<f64>, kind: u8, bins: usize, lattice: Vec<f64>, n: u64) -> NifResult<Term<'_>> {
+    let v: [f64; 8] = v.try_into().map_err(|_| rustler::Error::BadArg)?;
+    let mut x: [f64; 5] = lattice.try_into().map_err(|_| rustler::Error::BadArg)?;
+    if n > 100_000_000 || bins == 0 || bins > 1000 || v[1] <= 0.0 || v[2] <= 0.0 || v[0] <= 2.0 * (v[1] + v[2]) || kind > 3 || (kind == 2 && v[1] != v[2]) {
+        return Err(rustler::Error::BadArg);
+    }
+    let kind = [pairs::Kind::Exact, pairs::Kind::First, pairs::Kind::Equal, pairs::Kind::Factor(v[6])][kind as usize];
+    let p = pairs::Par { m: v[0], l: [v[1], v[2]], g: [v[3], v[4]], alpha: v[5], kind, energy: v[7], bins };
+    Ok(guarded(env, || {
+        let o = pairs::sum(&p, &mut x, n);
+        (atoms::ok(), (o, x.to_vec())).encode(env)
+    }))
+}
+
 /// w_production_sum([ml, mq, MW, GW, E, cut, lower, upper mass, pt, ptnu, eta, limits of three histograms (6), 1 for scales with the photon], [mix2 (4)], {lnX, [[{V, Slope}]], lnScales, SecondBeam},
 /// {lnM, [[Weak]]}, {lnM, [Hard]}, Bins, Lattice, N) -> {ok, {[Lowest, Weak, Photons, Quarks, WeakPhotons], Lattice1}}: the loop of pq_dy_w (wpp.rs)
 #[rustler::nif(schedule = "DirtyCpu")]
-#[allow(clippy::type_complexity, clippy::too_many_arguments)]
+#[allow(clippy::too_many_arguments)]
 fn w_production_sum<'a>(env: Env<'a>, v: Vec<f64>, mix: Vec<f64>, pdf: (Vec<f64>, Vec<Vec<(f64, f64)>>, Vec<f64>, Vec<usize>), weak: (Vec<f64>, Vec<Vec<f64>>), hard: (Vec<f64>, Vec<f64>), bins: Vec<usize>, lattice: Vec<f64>, n: u64) -> NifResult<Term<'a>> {
     let v: [f64; 18] = v.try_into().map_err(|_| rustler::Error::BadArg)?;
     let mix: [f64; 4] = mix.try_into().map_err(|_| rustler::Error::BadArg)?;

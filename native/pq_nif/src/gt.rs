@@ -1,6 +1,7 @@
 //! Single top quarks in the t channel from a gluon: g u -> t bbar d and g dbar -> t bbar ubar (the gluon at the line of the top quark), g b -> t d ubar (at the
 //! light line). Loop of pq_top_hadron.erl. The amplitudes are topline's with the gluon's momentum reversed; small masses of the quarks into which the gluon
 //! splits keep the collinear region finite.
+#![allow(clippy::needless_range_loop)] // the indices are those of the formulas
 use crate::eehard::{Leg, V4};
 use crate::topline::{Fermion, kallen, line, one_side, pols, radiating, split, two_sides};
 use std::f64::consts::PI;

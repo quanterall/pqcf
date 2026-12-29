@@ -117,6 +117,11 @@ the public API is additive.
   - **Comparison**: `comparison/sanc/h_gamma.escript`. The decay and the production agree; the paper's figure of the annihilation does not, an independent
     calculation (arXiv:hep-ph/9609420) supports PQCF.
   - **Certificate**: `h_gamma.lean`.
+- **`pq_pair_emission`: additional lepton pairs in Z → l⁻l⁺** (`pairs.rs`). The factorized form of arXiv:1706.05571 and its form for the initial state as a
+  kernel, leading logarithms, their corrections to a mass spectrum with a limit on the pair's energy, and the exact lowest order Z → l⁻l⁺f⁻f⁺ with all masses,
+  also for four equal leptons, with six mass spectra. The exact decay agrees with the spectra of KORALW, the corrections with those of SANC and PHOTOS
+  (`comparison/sanc/sanc_pairs.escript`).
+  - **Certificate**: `sanc_pairs.lean`.
 - **`pq_z_gamma`: a fermion pair, a Z and a photon** with one-loop electroweak corrections in all three regions: f f̄ → Zγ for electrons and quarks,
   e⁻γ → e⁻Z, Z → μ⁻μ⁺γ. Weak part for any charge from ten structures (`comparison/sanc/z_gamma_diagrams.erl` writes `pq_z_gamma_table`), its integrals for
   any signs of the invariants.

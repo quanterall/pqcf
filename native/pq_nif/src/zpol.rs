@@ -1,6 +1,7 @@
 //! p p -> gamma, Z -> l- l+ of longitudinally polarized protons with one-loop electroweak corrections: the loop of pq_dy_zpol.erl. As zpp.rs, but with the
 //! helicities of quark and antiquark apart. Three sums: without polarization; the first proton polarized, that is half the difference of its helicities + and -;
 //! both polarized, half the difference of equal and opposite helicities. All are averaged over what is not polarized.
+#![allow(clippy::needless_range_loop)] // the indices are those of the formulas
 use crate::eehard::V4;
 use crate::gq::{self, beam2, densities, mass, neutral};
 use crate::ncpair;

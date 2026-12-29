@@ -82,5 +82,12 @@ sanc_polarized.lean: valid in 5284 ms
   PqcfSancPolarized.equal_helicities valid
   PqcfSancPolarized.asymmetry valid
   PqcfSancPolarized.bounded valid
+sanc_pairs.lean: valid in 7283 ms
+  PqcfSancPairs.denominators valid
+  PqcfSancPairs.conserved valid
+  PqcfSancPairs.greatest valid
+  PqcfSancPairs.limit valid
+  PqcfSancPairs.splitting valid
+  PqcfSancPairs.spins valid
 
-summary: 11 of 11 certificates valid
+summary: 12 of 12 certificates valid

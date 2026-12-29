@@ -1,5 +1,6 @@
 //! One photon in the decay of a W, Z or Higgs boson at rest into two fermions: the loop of pq_decay_photon.erl over the photon's energy and the
 //! invariant k.p1, with the spin sums as traces of Dirac matrices. For the W boson the amplitude is in the three gauge-invariant parts of arXiv:hep-ph/0303260.
+#![allow(clippy::needless_range_loop)] // the indices are those of the formulas
 use nalgebra::Complex;
 use std::f64::consts::PI;
 
