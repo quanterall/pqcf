@@ -1,0 +1,130 @@
+title: The SANC project in 2002: propagators and helicity amplitudes of the decays H, Z, W → f anti-f checked
+date: 2026-12-29
+source: hep-ph/0209297
+keywords: SANC, CalcPHEP, helicity amplitudes, form factors, Z decay, gauge, PQCF, Lean 4, reproduction
+abstract: The paper of 2002 that introduces the SANC system describes its plan and its method and contains few formulas and no results for processes. We check what can be checked with PQCF, an open library in Erlang and Rust. The propagators of the photon, Z and W boson in a general gauge are right; this is proved with Lean 4. The three printed amplitudes for the decay of a Z boson into two fermions agree with a calculation from the covariant form to 13 digits, for four fermion masses and with three form factors. They give the lowest-order widths of our library. The numbers of independent amplitudes for the decays of H, Z and W bosons, 1, 3 and 4, are also confirmed.
+
+# Introduction
+
+SANC is a system for one-loop calculations of processes at colliders. The paper [@hep-ph/0209297] presents its plan, after an earlier one under the name CalcPHEP [@hep-ph/0202004]. The system later became the source of many results; it is described in full in [@hep-ph/0411186]. We have recalculated a number of its later papers. This report covers the first one, which gives the method.
+
+# What is compared
+
+- **Compared**: the propagators in the general gauge, the three helicity amplitudes of Z → f anti-f, and the numbers of form factors and independent amplitudes.
+- **Not compared**: the agreement with other programs that the paper reports only as a number of digits, for example with ZFITTER [@hep-ph/9908433], FeynArts and topfit [@hep-ph/0202109, @hep-ph/0203220]; the paper prints no values. The structure of the computer system and its programs in FORM [@math-ph/0010025] are outside this report.
+
+# Method
+
+## Amplitudes
+
+The paper writes the amplitude of a decay as a sum of a few structures of Dirac matrices, each with a form factor. For the Z boson these are F_L, F_Q and F_D. The last belongs to the difference of the momenta of the two fermions. We put explicit spinors for both fermions and the polarization of the boson into this form. The boson is at rest, and the fermion moves along the axis on which the spin of the boson is measured. The mass of the fermion is kept.
+
+The paper uses a metric with imaginary time components. The sign between F_D and the other two form factors depends on this. We fix the sign by comparison with the printed amplitudes, so this sign is not tested. The size of the term is tested.
+
+## Counting
+
+Each form factor in turn is set to one. This gives a table of all amplitudes, and its rank is the number of independent ones.
+
+# Results
+
+## Amplitudes of the Z boson
+
+@md comparison/sanc/results/sanc_project.md | ## Helicity amplitudes | * | 1,2,3,4 | 0.18,0.12,0.17,0.23 | Amplitudes in GeV and units of g/(2 cos θ), for F_L = 1.1, F_Q = 0.7 and F_D = 0.0003 GeV⁻². The helicities are those of the Z boson, the fermion and the antifermion.
+
+All sizes agree to 13 digits. The signs in some rows are different. They depend on the choice of the phases of the spinors, and only the squares enter the decay rate, because each row belongs to a different final state or spin.
+
+## Widths
+
+@md comparison/sanc/results/sanc_project.md | ## Lowest-order widths | * | * | 0.14,0.24,0.16 | Widths of the Z boson at the lowest order, from the printed amplitudes and from the library. The library does not have the channels with a dash.
+
+With the form factors F_L = F_Q = 1 and F_D = 0 the squares of the printed amplitudes add up to the known formula v²(1 + 2m²/M²) + a²β², with v = a + δ. Lean 4 proves this for all masses. The widths with one-loop corrections, which the system calculated at that time, are compared in our report on [@hep-ph/0411186].
+
+## Number of amplitudes
+
+@md comparison/sanc/results/sanc_project.md | ## Independent amplitudes | * | * | 0.12,0.12,0.24,0.12,0.08 | Form factors and amplitudes for each decay.
+
+The number of form factors is always the number of independent amplitudes, as the paper says. For the Z boson two of the four amplitudes are equal up to the sign, 0++ and 0−−. Lean 4 also proves that the three amplitudes determine the three form factors, if the couplings and the mass and velocity of the fermion are not zero.
+
+The other two numbers in the paper can be found by counting. Four fermions with two helicities each give 16 amplitudes. For e⁺e⁻ → t anti-t without the electron's mass the two electrons have opposite helicities, which leaves 8; the amplitudes with equal helicities of the top quarks are equal in pairs, which leaves 6. The cross sections of this process [@hep-ph/0012080, @hep-ph/0202112, @hep-ph/0207156] are the subject of another report.
+
+## Propagators
+
+The paper gives the propagators of the photon, Z and W boson with one gauge parameter ξ for each. Lean 4 proves that each is the inverse of the operator of the free field in that gauge, for all momenta and all ξ except zero. It also proves that the part with ξ is a difference of two poles, one at the mass M of the boson and one at ξM. The second belongs to the unphysical fields and must cancel in a physical result.
+
+# How the calculation is checked
+
+- The amplitudes are calculated in two ways, from the printed formulas and from spinors, for fermions of 1.5, 1.8, 4.7 and 40 GeV.
+- The widths from the amplitudes and those of the library come from different formulas.
+- Lean 4, a proof assistant [@1910.09336], checks six statements [@lean]: three on the propagators and three on the amplitudes. The amplitudes from spinors are compared numerically and not certified.
+
+# Limitations
+
+- The paper has no numbers for processes, so this report confirms formulas and not results of the program.
+- The sign of the term with F_D is taken from the paper.
+- The program of the SANC group was not run.
+- The text was written by an AI system from the calculations and has not been reviewed by a specialist.
+
+# How to reproduce the results
+
+## What you need
+
+A Linux machine with git, Erlang/OTP 27 and rebar3. Rust, SANC and other programs are not needed for this comparison.
+
+@code
+git clone https://github.com/quanterall/pqcf.git
+cd pqcf
+git checkout b906ea1
+rebar3 compile
+
+All further commands are run in this folder. Without the checkout the newest version is used, which should give the same numbers. Without Rust, the compiler prints a note that some functions are not available; this comparison does not use them.
+
+## Input parameters
+
+@inline 0.3,0.44 | Input.
+quantity | value
+mass of the Z and W boson | 91.1867 GeV, 80.4514958 GeV
+fine-structure constant | 1/137.03599976
+mass of μ, τ, c, b | 0.10565839 GeV, 1.77705 GeV, 1.5 GeV, 4.7 GeV
+heavy fermion | 40 GeV with the charges of an up quark
+W decay, for the counting | masses 40 GeV and 4.7 GeV
+
+## The commands
+
+**All tables of this report**
+
+@code
+escript comparison/sanc/sanc_project.escript
+
+This takes about a second. No random numbers are used. The stored output is the file results/sanc_project.md in the folder of the script.
+
+## One result in one command
+
+@code
+erl -noshell -pa _build/default/lib/pq/ebin -eval '
+  #{born := B} = pq_z_ff:weak(#{f => b}),
+  io:format("~.4f MeV~n", [1000 * B]), halt().'
+
+This prints
+
+@code
+356.9489 MeV
+
+This is the lowest-order width of Z → b anti-b. The options of the function are f (the fermion), mw, mz, mh, the masses of the fermions and alpha.
+
+## The Lean 4 certificates
+
+This part needs Docker, about 12 GB of disk and 16 GB of memory; the image takes 15 to 30 minutes to build the first time.
+
+@code
+git clone https://github.com/quanterall/erlang-lean4.git ../erlang-lean4
+docker build -t lean-check ../erlang-lean4/docker
+LEAN_CHECK_SRC=../erlang-lean4 sh examples/lean/certify_all.sh \
+    sanc_project.lean
+
+Every theorem must be reported as valid, and the last line must be "summary: 1 of 1 certificates valid".
+
+The script and the stored output are in the folder comparison/sanc [@sanc].
+
+# Conclusion
+
+The formulas of the first SANC paper are correct: the propagators in a general gauge, the amplitudes of Z → f anti-f with all three form factors, and the numbers of independent amplitudes. The paper contains no results for processes to compare; those of the later papers are in our other reports.
