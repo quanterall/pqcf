@@ -120,7 +120,7 @@ The paper gives its corrections with an error of 0.01 for each program. The Z bo
 
 The curves cover large effects. For electrons from Z production the correction reaches 160 % at masses of about 78 GeV, where photons move events from the resonance to lower masses. The mean difference is at most 0.06 percentage points where the labels are clear.
 
-Where the labels are clear, the mean square of the difference in units of our error is between 0.8 and 2.6. The value expected from our errors alone is 1.4 and not 1, because each error is estimated from only eight independent runs. The paper's curves have errors too, which are not given; the two programs differ from each other by amounts of similar size. Single bins differ by up to about five of our errors. We also divided each curve into five regions and averaged the differences in each. The largest deviations in units of our error are in Z production at the LHC for muons: −0.38 ± 0.10 percentage points for transverse momenta of 49 to 55 GeV, and +0.09 ± 0.02 for rapidities of the pair between 1.5 and 2. The errors from eight runs are too uncertain to say whether these are real.
+Where the labels are clear, the mean square of the difference in units of our error is between 0.8 and 2.6. The value expected from our errors alone is 1.4 and not 1, because each error is estimated from only eight independent runs. The paper's curves have errors too, which are not given; the two programs differ from each other by amounts of similar size. Single bins differ by up to about five of our errors. We also divided each curve into five regions and averaged the differences in each. The largest deviations in units of our error are in Z production at the LHC for muons: −0.38 ± 0.10 percentage points for transverse momenta of 49 to 55 GeV, and +0.09 ± 0.02 for rapidities of the pair between 1.5 and 2. A second run with other starts of the random numbers gives −0.03 ± 0.14 and −0.04 ± 0.03 in these places. The deviations were statistical.
 
 **Z production at the LHC, muons: correction over the mass of the pair in per cent, every twelfth bin.**
 
@@ -160,7 +160,7 @@ Where the labels are clear, the mean square of the difference in units of our er
 
 ### The direction of the leptons from the Z boson
 
-The paper has one figure for the positive and one for the negative lepton. Our curve for the positive lepton does not agree with the figure for the positive one: the distance is 1.0 percentage point in the mean. It does agree with the figure for the negative one: the distance is 0.15 for electrons and 0.12 for muons, near our errors of 0.13 and 0.09. The mean square in the table, 4.0 for muons, is larger than for the other curves; in the region from 0.5 to 1 the mean difference is −0.14 ± 0.03.
+The paper has one figure for the positive and one for the negative lepton. Our curve for the positive lepton does not agree with the figure for the positive one: the distance is 1.0 percentage point in the mean. It does agree with the figure for the negative one: the distance is 0.15 for electrons and 0.12 for muons, near our errors of 0.13 and 0.09. The mean square in the table, 4.0 for muons, is larger than for the other curves; in the region from 0.5 to 1 the mean difference is −0.14 ± 0.03. In a second run with other starts of the random numbers the mean square is 1.0 and this difference −0.03 ± 0.04, so it was statistical.
 
 **Our correction for the positive muon and the paper's figure for the negative one, in per cent.**
 
@@ -260,6 +260,7 @@ The file of the densities CT14qed has two small defects: numbers without a space
 - This is a comparison of numbers. Agreement shows that calculations made separately give the same result for the same input; it does not show that the input or the model describes nature.
 - The scale of the densities and the coupling of the additional photon are inferred from the paper's numbers.
 - The b quark is treated as a massless d quark also in the loop diagrams, without the top quark. Its share in Z production is a few per cent, and the agreement shows no effect of this.
+- The errors come from the scatter of 8 random shifts. In a second run with other starts 1317 numbers moved by 1.13 errors (root of the mean square), as expected. Averages that weight the bins with these errors can still show differences of three to four errors by chance.
 - In narrow bins our statistical error is larger than the difference between the paper's programs, for example about 1 percentage point in the mean for the mass of electron pairs.
 - The open points have not yet been discussed with the authors.
 - The text was written by an AI system from the calculations and has not been reviewed by a specialist.
@@ -273,7 +274,7 @@ A Linux machine with git, curl, Erlang/OTP 27, rebar3 and Rust (cargo); rebar3 c
 ```sh
 git clone https://github.com/quanterall/pqcf.git
 cd pqcf
-git checkout 58ca720
+git checkout 3719200
 rebar3 compile
 for s in CT14nlo CT14qed_inc_proton; do
   curl -LO https://lhapdfsets.web.cern.ch/current/$s.tar.gz
@@ -333,7 +334,7 @@ escript comparison/sanc/renesance_pp.escript \
     CT14qed_inc_proton/CT14qed_inc_proton_0000.dat photons
 ```
 
-The parts are photons, qcd, z and w.
+The parts are photons, qcd, z and w. A number after the part, for example 1001, gives other starts of the random numbers; without it the start is 1. Neighbouring numbers share starts and should not be combined.
 
 **The names of the leptons**
 

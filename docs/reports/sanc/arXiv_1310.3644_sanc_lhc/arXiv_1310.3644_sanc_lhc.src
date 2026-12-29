@@ -40,7 +40,7 @@ The curves are drawn through points without the edges of the bins. We found the 
 
 - **Lowest order**: agreement within the errors, except for a difference of 0.002 per cent from HORACE for W bosons.
 - **Z boson, correction**: ours agrees with SANC. For muons the error of 0.002 in the table is too small, 0.01 is realistic, see the limitations. HORACE is 0.07 to 0.1 points lower than both, much more than its error.
-- **W boson, correction**: ours agrees with HORACE. SANC is 0.025 points lower.
+- **W boson, correction**: ours agrees with HORACE. SANC is about 0.02 points lower.
 
 ## All curves
 
@@ -48,7 +48,9 @@ The curves are drawn through points without the edges of the bins. We found the 
 
 @md comparison/sanc/results/sanc_lhc.md | ## W boson: published minus PQCF | * | * | 0.1,0.16,0.1,0.06,0.09,0.08,0.09,0.11 | The same for the W boson.
 
-The last column would be about 1 if all differences were statistical. For Z bosons this is so for SANC, and nearly so for HORACE. The curves of the W boson have visible fluctuations of their own at high transverse mass, whose size the paper does not give; they are not in our errors.
+The last column would be about 1 to 1.4 if all differences were statistical. In three repeats with other starts of the random numbers it changes by up to a factor of three. For Z bosons this is so for SANC, and nearly so for HORACE. The curves of the W boson have visible fluctuations of their own at high transverse mass, whose size the paper does not give; they are not in our errors.
+
+The weighted means for HORACE and SANC are stable in the repeats, within 0.07 points. Those for ZGRAD2 are not: for the mass of electron pairs we found −0.30, −0.57, −0.36 and −0.96. The difference from ZGRAD2 changes from bin to bin, and the mean depends on the weights, which come from the errors. These four means and their errors should not be used.
 
 ZGRAD2 is different: at the Z peak its correction does not follow the others. Between 85 and 90 GeV it is 3.8 points below SANC and ours for electrons and 2.5 points for muons. Far from the peak it is close again.
 
@@ -81,7 +83,7 @@ The stored output has all bins, also for electrons.
 
 # Limitations
 
-- The errors come from the scatter of 8 random shifts, and can be too small. We tested this for the Z boson and muons with other starts of the random numbers. Three runs with 2 000 000 points give 3.157, 3.155 and 3.157 %, but three with 3 000 000 points give 3.167, 3.160 and 3.146 %, with quoted errors of 0.004 to 0.007. We therefore take 0.01 as the error of 3.157 %. The other corrections were not tested in this way, so differences of 0.01 to 0.03 points, such as that from SANC for the W boson, should not be given much weight.
+- The errors come from the scatter of 8 random shifts, and can be too small. We tested this for the Z boson and muons with other starts of the random numbers. Three runs with 2 000 000 points give 3.157, 3.155 and 3.157 %, but three with 3 000 000 points give 3.167, 3.160 and 3.146 %, with quoted errors of 0.004 to 0.007. We therefore take 0.01 as the error of 3.157 %. The complete calculation was repeated three times with other starts. For the Z boson and electrons the four runs give 0.508 to 0.519 %, for the W boson 2.007 to 2.018 % (electrons) and 3.795 to 3.800 % (muons). SANC is lower for the W boson in all four runs, by 0.017 to 0.028 points; this is two to four times the error that SANC gives.
 - The published curves are read from figures. None of the other programs was run.
 - The positions of the bins are inferred from the comparison, not taken from the paper.
 - For Z bosons b quarks are treated like light quarks in the loops; their share is small.
@@ -97,7 +99,7 @@ A Linux machine with git, curl, Erlang/OTP 27, rebar3 and Rust (cargo); rebar3 c
 @code
 git clone https://github.com/quanterall/pqcf.git
 cd pqcf
-git checkout 57b5530
+git checkout 3719200
 rebar3 compile
 curl -LO https://lhapdfsets.web.cern.ch/current/MRST2004qed_proton.tar.gz
 tar xzf MRST2004qed_proton.tar.gz
@@ -139,7 +141,7 @@ This took about 20 minutes on a busy computer with 20 cores. The random numbers 
 escript comparison/sanc/sanc_lhc.escript $P z
 escript comparison/sanc/sanc_lhc.escript $P w 200000
 
-The number after the part is that of the points for each shift. Short runs are only a rough test, and the error that a single one quotes can be too small. For the Z boson and muons, twelve independent runs with 100 000 points scatter by 0.08 percentage points around a mean of 3.18(2) %, and one of three runs with 400 000 points gave 3.03(1) %.
+The number after the part is that of the points for each shift. A further number, for example 1001, gives other starts of the random numbers; without it the start is 1. Neighbouring numbers share starts and should not be combined. Short runs are only a rough test, and the error that a single one quotes can be too small. For the Z boson and muons, twelve independent runs with 100 000 points scatter by 0.08 percentage points around a mean of 3.18(2) %, and one of three runs with 400 000 points gave 3.03(1) %.
 
 ## One result in one command
 
@@ -178,4 +180,4 @@ The script, the published values and the stored output are in the folder compari
 
 # Conclusion
 
-An independent calculation confirms the corrections of SANC for W and Z bosons at the LHC, in total numbers and in all eight distributions. The small differences between the groups that the figures hide can now be assigned: for the Z boson we support SANC against HORACE by 0.1 points, for the W boson HORACE against SANC by 0.025 points, and the correction of ZGRAD2 near the Z peak agrees with none of the others.
+An independent calculation confirms the corrections of SANC for W and Z bosons at the LHC, in total numbers and in all eight distributions. The small differences between the groups that the figures hide can now be assigned: for the Z boson we support SANC against HORACE by 0.1 points, for the W boson HORACE against SANC by about 0.02 points, and the correction of ZGRAD2 near the Z peak agrees with none of the others.

@@ -55,7 +55,7 @@ The lowest order has a sharp edge at half the mass of the Z boson, 45.6 GeV. Her
 
 @md comparison/sanc/results/mcsanc.md | ## 14 TeV, pT: QCD, per cent | 1-50/3 | * | 0.14,0.14,0.14,0.14 | QCD correction over the transverse momentum. Every third bin.
 
-The QCD correction changes from −76 % to more than +400 % within 5 GeV. At the edge, the first order alone is not a good description of nature, but it is a sharp test of two programs. The root of the mean square of the difference is 2.9 percentage points for the QCD correction, with a mean statistical error of 1.6, and 0.24 for the electroweak correction. The largest differences of the QCD correction are above 47 GeV, where it is largest; the greatest is 13 points at 49.4 GeV, with a correction of 437 % and an error of 4.
+The QCD correction changes from −76 % to more than +400 % within 5 GeV. At the edge, the first order alone is not a good description of nature, but it is a sharp test of two programs. The root of the mean square of the difference is 2.9 percentage points for the QCD correction, with a mean statistical error of 1.6, and 0.24 for the electroweak correction. The largest differences of the QCD correction are above 47 GeV, where it is largest; the greatest is 13 points at 49.4 GeV, with a correction of 437 % and an error of 4. A repeat with other starts of the random numbers gives 441 ± 5 % there, so this difference is probably not a fluctuation of ours; we have not found the reason.
 
 ## The total cross sections
 

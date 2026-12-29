@@ -421,7 +421,7 @@
       "url": "https://arxiv.org/abs/1310.3644"
     },
     "file": "sanc/arXiv_1310.3644_sanc_lhc/arXiv_1310.3644_sanc_lhc.pdf",
-    "pages": 8,
+    "pages": 9,
     "abstract": "The paper arXiv:1310.3644 reviews the SANC system and shows its electroweak corrections to W and Z production at 14 TeV next to those of HORACE, WGRAD2 and ZGRAD2 in eight figures. We calculate all eight distributions with PQCF, an open library in Erlang and Rust. The total corrections agree with SANC and HORACE within 0.03 percentage points for the W boson, and with SANC within 0.02 points for the Z boson, where HORACE is about 0.1 points lower. The curves of SANC agree with ours within 0.05 points on average. ZGRAD2 differs by up to 4 points near the Z peak. The input is not printed in the paper; it is that of two workshops. The remaining ten figures, on photons from leptons, are those of an earlier paper that we compared before.",
     "keywords": [
       "SANC",

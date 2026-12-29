@@ -13,7 +13,7 @@ Compared: W and Z production at the LHC: SANC, HORACE, WGRAD2, ZGRAD2.
 | [sanc_modules_published.erl](../../../../comparison/sanc/sanc_modules_published.erl) | the published values |
 | [sanc_lhc.lean](../../../../examples/lean/certificates/sanc_lhc.lean) | Lean 4 certificate |
 
-Run it, in the main folder of PQCF; the report was made at commit 57b5530:
+Run it, in the main folder of PQCF; the report was made at commit 3719200:
 
 ```sh
 rebar3 compile
