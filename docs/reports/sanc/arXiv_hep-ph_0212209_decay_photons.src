@@ -1,0 +1,150 @@
+title: Photons in Z, Higgs and W decays: the comparison of SANC with KORALZ and PHOTOS recalculated
+date: 2026-12-29
+source: hep-ph/0212209
+keywords: bremsstrahlung, Z decay, Higgs decay, W decay, SANC, KORALZ, PHOTOS, PQCF, Lean 4, reproduction
+abstract: A paper of 2002 compares the emission of one photon in the decays of Z, Higgs and W bosons to muons, calculated with SANC, with the programs KORALZ and PHOTOS. We recalculate its twelve figures with PQCF, an open library in Erlang and Rust. For the Z boson the ratio of SANC to KORALZ is 1 within the errors, as it must be if both are complete. For the Higgs boson the paper found that PHOTOS works much better than expected. We can explain this: for massless fermions the weight of PHOTOS is equal to the complete result, which is proved with Lean 4. For the W boson we reproduce the shape of all four curves, but PHOTOS gave about 2 to 3 per cent more photons than our reconstruction of its weight, by one common factor that we cannot explain.
+
+# Introduction
+
+A charged particle from the decay of a heavy boson often emits a photon. The program PHOTOS [@1011.0937, @hep-ph/0506026] adds such photons to simulated decays with an approximate weight. The paper [@hep-ph/0212209] tests it with the complete calculation of the SANC system [@hep-ph/0209297, @hep-ph/0411186]. SANC itself is first tested with KORALZ [@hep-ph/9905205] in Z decays. A second paper [@hep-ph/0303260] improves PHOTOS for W decays; it has its own report. A later test with electrons and calorimeters is in [@1212.6783].
+
+# What is compared
+
+- **Compared**: all twelve figures, each with ten bins, and the total rate of Z decays with photons.
+- **Variables**: the energy of the photon, the energy of the muon, the angle between photon and muon, and the angle between the muon and its partner.
+- **Not compared**: distributions themselves, because the paper shows only ratios.
+
+# Method
+
+## The complete calculation
+
+PQCF adds the squares of the amplitudes over all spins, with all masses, and integrates over the energy of the photon and its angle to the muon on a fixed grid. The loop is written in Rust. No random numbers are used, so our curves have no statistical error. Doubling the grid changes no number in the tables by more than 0.0004.
+
+## Reading the figures
+
+The figures are drawings, and the positions of their points and error bars can be read exactly from the drawing commands. An error is called small if the bar is hidden by the point. The bins that also contain the decays without a photon are calculated with them. They are left out of the sums of squares, and so are bins with an error below 0.001.
+
+## The weight of PHOTOS
+
+PHOTOS [@1011.0937, @hep-ph/0506026] multiplies the rate without a photon by a weight. We did not run the program; we use the weight as printed later in [@hep-ph/0607019], for one charged particle, and for two with the printed interference factor. To use it for muons we had to change three things:
+
+- **A factor 1/z²**, with z = 2k/M and k the energy of the photon, is missing in the printed "old" weight. Without it the weight vanishes for soft photons; the exact weight printed beside it has the factor.
+- **The velocity of the charged particle** has the factor 1 − x below the line; it must stand above. Only then is it the velocity in the frame of the pair, which Lean 4 confirms for a massless partner.
+- **The factor for scalar particles**, 2(1 − x)/(1 + (1 − x)²), multiplies the whole weight. For fermions we put it on the mass term alone. This follows from the known rate of photons along a fermion.
+
+The first two may be misprints of that paper; the program itself may be right. The third is our conclusion and not a statement of the authors.
+
+# Results
+
+## Overview
+
+@md comparison/sanc/results/decay_photon.md | ## Summary | 1-12 | * | 0.17,0.17,0.06,0.12,0.09,0.15 | Sum of (difference/error)² over the bins. The factor is the mean ratio of the figure to PQCF, and the last column the sum when PQCF is multiplied by it. The first column gives the number of the paper and the figure.
+
+A sum about as large as the number of bins means agreement within the errors. This is so for the Z and the Higgs boson, and for the W boson after one factor.
+
+## Z decays: SANC and KORALZ
+
+Both programs contain the complete first order, so the ratio must be 1. The figures agree with 1 within the errors. This is a test of SANC and KORALZ; PQCF adds the total rate.
+
+@md comparison/sanc/results/decay_photon.md | ## Total rate | * | * | 0.26,0.14,0.15,0.1 | Rate of Z → μμ with photons over the rate without. The photons above the limit are from PQCF, the rest from a known formula that leaves out terms of the size of the limit.
+
+The total from SANC's events, 1.001733 with an error of 0.000028, agrees with the expected value.
+
+## Higgs decays: SANC and PHOTOS
+
+@md comparison/sanc/results/decay_photon.md | ## hep-ph/0212209, figure 4c | * | * | 0.13,0.1,0.1,0.1,0.13 | Higgs decay: SANC over PHOTOS for the cosine of the angle between photon and muon.
+
+The paper notes that PHOTOS "works much better than could be expected from its design principles" for the Higgs boson. The reason is an identity. For massless fermions the weights of the two muons, with the interference factor, add up exactly to the complete rate. With the mass of the muon the difference in the stored results is at most 0.001.
+
+## W decays: SANC and PHOTOS
+
+@md comparison/sanc/results/decay_photon.md | ## hep-ph/0212209, figure 5a | * | * | 0.13,0.1,0.1,0.1,0.13 | W decay: SANC over PHOTOS for the energy of the photon in GeV.
+
+@md comparison/sanc/results/decay_photon.md | ## hep-ph/0212209, figure 6d | * | * | 0.13,0.1,0.1,0.1,0.13 | W decay: SANC over PHOTOS for the cosine of the angle between muon and neutrino.
+
+The W boson itself is charged and emits photons, and PHOTOS leaves out a part of this. The effect is largest when muon and neutrino fly in the same direction, where a hard photon must go the other way. The shapes agree with our calculation. In the bins that contain only decays with a photon, the figures lie below our curves by 2.4 per cent on average for both energies, and by 1.8 and 3.0 per cent for the two angles. So PHOTOS gave more photons than our weight, by one factor of about 1.024. The Higgs boson does not need such a factor. The figures of the second paper show the same 2.4 per cent.
+
+# How the calculation is checked
+
+- For Z → μμ our photons and the known formula for soft and virtual photons add up to 1.001749 for the smallest limit; the expected total is 1.001742.
+- For a nearly massless lepton the W decay agrees with a closed formula within 0.2 per cent in the tested bin, which is the accuracy of the test's grid. This is a unit test.
+- For soft photons all forms of the amplitude agree; also a unit test.
+- Lean 4, a proof assistant [@1910.09336], checks seven statements [@lean], among them the identity for the Higgs boson and the velocity in the weight. The amplitudes with masses and the integrals are numerical and not certified.
+
+# Limitations
+
+- PHOTOS and KORALZ were not run. The weight of PHOTOS is our reconstruction from a formula printed in a later paper.
+- The factor of about 1.024 for W decays is found from the figures, and we do not know its origin.
+- The papers do not print the masses that they used.
+- The text was written by an AI system from the calculations and has not been reviewed by a specialist.
+
+# How to reproduce the results
+
+## What you need
+
+A Linux machine with git, Erlang/OTP 27, rebar3 and Rust (cargo); rebar3 compile builds the Rust library, which this comparison needs. SANC, KORALZ and PHOTOS are not needed.
+
+@code
+git clone https://github.com/quanterall/pqcf.git
+cd pqcf
+git checkout 6f1d146
+rebar3 compile
+
+All further commands are run in this folder. Without the checkout the newest version is used, which should give the same numbers.
+
+## Input parameters
+
+@inline 0.36,0.4 | Input. The papers do not print the masses; these are our choice.
+quantity | value
+mass of the Z, W and Higgs boson | 91.1867 GeV, 80.45 GeV, 120 GeV
+mass of the muon | 0.10566 GeV
+fine-structure constant | 1/137.035999
+least photon energy | 0.005 of the mass of the boson, as in the papers
+upper end of the energy axes | 46 GeV (Z), 60 GeV (Higgs), 42 GeV (W), read from the figures
+bins | 10 for each variable, as in the papers
+grid | 3000 photon energies, 1500 angles
+
+## The commands
+
+**All results of this report and of the report on the other paper**
+
+@code
+escript comparison/sanc/decay_photon.escript
+
+This takes some seconds. No random numbers are used. The stored output is the file results/decay_photon.md in the folder of the script.
+
+## One result in one command
+
+@code
+erl -noshell -pa _build/default/lib/pq/ebin -eval '
+  [begin
+     #{hard := {Complete, _, _, Photos, _}} = pq_decay_photon:spectra(B,
+         #{mass => M, fermion => 0.10566, cut => 0.005}),
+     io:format("~s ~.5f ~.5f~n", [B, Complete, Photos])
+   end || {B, M} <- [{h, 120.0}, {w, 80.45}]], halt().'
+
+This prints
+
+@code
+h 0.23116 0.23116
+w 0.09903 0.09942
+
+For the Higgs boson and the W boson these are the photons above the limit over the rate without a photon, from the complete calculation and from the weight of PHOTOS. Other options of the function are partner (mass of the second fermion), couplings (left and right, for the Z boson), alpha, energy_max, bins and grid.
+
+## The Lean 4 certificates
+
+This part needs Docker, about 12 GB of disk and 16 GB of memory; the image takes 15 to 30 minutes to build the first time.
+
+@code
+git clone https://github.com/quanterall/erlang-lean4.git ../erlang-lean4
+docker build -t lean-check ../erlang-lean4/docker
+LEAN_CHECK_SRC=../erlang-lean4 sh examples/lean/certify_all.sh \
+    decay_photon.lean
+
+Every theorem must be reported as valid, and the last line must be "summary: 1 of 1 certificates valid".
+
+The script, the values read from the figures and the stored output are in the folder comparison/sanc [@sanc].
+
+# Conclusion
+
+The twelve figures of the paper are confirmed. SANC and KORALZ agree, as two complete calculations must. The good quality of PHOTOS for the Higgs boson is not a coincidence but an identity for massless fermions. For the W boson the missing part of the amplitude explains the shape of the differences; the origin of a common factor of about 1.024 is open, and the authors may be able to explain it.
