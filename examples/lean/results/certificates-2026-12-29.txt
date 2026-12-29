@@ -75,5 +75,19 @@ sanc_project.lean: valid in 7412 ms
   PqcfSancProject.width_lowest valid
   PqcfSancProject.width_form_factors valid
   PqcfSancProject.independent valid
+sanc_polarized.lean: valid in 5284 ms
+  PqcfSancPolarized.components valid
+  PqcfSancPolarized.densities valid
+  PqcfSancPolarized.flip valid
+  PqcfSancPolarized.equal_helicities valid
+  PqcfSancPolarized.asymmetry valid
+  PqcfSancPolarized.bounded valid
+sanc_pairs.lean: valid in 7283 ms
+  PqcfSancPairs.denominators valid
+  PqcfSancPairs.conserved valid
+  PqcfSancPairs.greatest valid
+  PqcfSancPairs.limit valid
+  PqcfSancPairs.splitting valid
+  PqcfSancPairs.spins valid
 
-summary: 10 of 10 certificates valid
+summary: 12 of 12 certificates valid

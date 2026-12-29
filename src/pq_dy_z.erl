@@ -5,7 +5,7 @@
 %% The parts that depend on the angle are tabulated from pq_dy_nc; the event loop is in Rust (native/pq_nif/src/zpp.rs).
 %% The top quark in the loops of b quarks is not included: a b quark is a massless d quark here.
 -module(pq_dy_z).
--export([parameters/1, tables/1, densities/1, run/1]).
+-export([parameters/1, energies/1, tables/1, densities/1, run/1]).
 
 -define(PI, 3.141592653589793).
 -define(GEV2_PB, 3.8937937e8).
@@ -18,15 +18,21 @@ parameters(O) ->
     maps:merge(maps:merge(maps:without([alpha, boson], pq_dy_gq:parameters(#{})), #{mh => 150.0, mt => 174.17, mb => 4.5, mc => 1.55, ms => 0.15, mu => 0.066, md => 0.066, me => 0.51099892e-3, mmu => 0.105658369,
                  mtau => 1.77699, alpha0 => 1 / 137.03599911, scale => pair, mq => 0.7, scheme => msbar, cut => 1.0e-4, angles => 8, points => 200000}), O).
 
+%% the energies of the tables in GeV, and the greatest cosine that the cuts allow at an energy
+-spec energies(map()) -> {[float()], fun((float()) -> float())}.
+energies(O) ->
+    #{pt := {P1, P2}, mass := M0, energy := E, mz := Mz} = parameters(O), Pt = max(P1, P2), Lo = max(M0, 2.0005 * Pt),
+    {[M || M <- lists:usort([Lo * math:pow(2.0, J / 6) || J <- lists:seq(0, 17)] ++ [Mz + D || D <- [-16.0, -11.0, -7.0, -4.5, -3.0, -2.0, -1.3, -0.7, -0.2, 0.3, 0.8, 1.4, 2.0, 3.0, 4.5, 7.0, 11.0, 16.0]]
+                                          ++ [155.0, 160.0, 164.0, 170.0, 178.0] ++ [500 * math:pow(E / 500, J / 7) || J <- lists:seq(0, 7)]), M >= Lo],
+     fun(M) -> math:sqrt(max(1.0e-6, 1 - 4 * Pt * Pt / M / M)) end}.
+
 %% {log sqrt(s), [weak correction for up, down], [virtual and soft photons between the pairs]}, each at the Chebyshev nodes of the cosine over its greatest value
 -spec tables(map()) -> {[float()], [[[float()]]], [[[float()]]]}.
 tables(O) ->
-    #{angles := N, pt := {P1, P2}, mass := M0, energy := E, mz := Mz, cut := Cut} = P = parameters(O), Pt = max(P1, P2), Lo = max(M0, 2.0005 * Pt),
-    Ms = [M || M <- lists:usort([Lo * math:pow(2.0, J / 6) || J <- lists:seq(0, 17)] ++ [Mz + D || D <- [-16.0, -11.0, -7.0, -4.5, -3.0, -2.0, -1.3, -0.7, -0.2, 0.3, 0.8, 1.4, 2.0, 3.0, 4.5, 7.0, 11.0, 16.0]]
-                                         ++ [155.0, 160.0, 164.0, 170.0, 178.0] ++ [500 * math:pow(E / 500, J / 7) || J <- lists:seq(0, 7)]), M >= Lo],
+    #{angles := N, cut := Cut} = P = parameters(O), {Ms, Greatest} = energies(P),
     Cs = [math:cos((J + 0.5) * ?PI / N) || J <- lists:seq(0, N - 1)], In = maps:with([gf, alpha0, mw, mz, gz, mh, mt, mb, mc, ms, mu, md, me, mmu, mtau], P),
     One = fun(M) ->
-        Cm = math:sqrt(max(1.0e-6, 1 - 4 * Pt * Pt / M / M)), Co = [Cm * C || C <- Cs, C > 0], I = In#{rs => M, pair => 1.0, cut => Cut, cosines => Co}, B = pq_dy_nc:boxes(I#{nodes => Co}),
+        Cm = Greatest(M), Co = [Cm * C || C <- Cs, C > 0], I = In#{rs => M, pair => 1.0, cut => Cut, cosines => Co}, B = pq_dy_nc:boxes(I#{nodes => Co}),
         [lists:reverse(lists:keysort(1, pq_dy_nc:angular(I#{quark => Q, boxes => B}))) || Q <- [up, down]] end,
     All = [One(M) || M <- Ms], Of = fun(K, J) -> [[element(J, X) || X <- lists:nth(K, R)] || R <- All] end, {[math:log(M) || M <- Ms], [Of(1, 2), Of(2, 2)], [Of(1, 3), Of(2, 3)]}.
 

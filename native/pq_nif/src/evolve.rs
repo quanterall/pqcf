@@ -154,6 +154,7 @@ fn w(x: f64) -> f64 {
 }
 
 /// moment: the integral of z^(n - 1) K(z), for the sum rules
+#[cfg(test)]
 pub fn moment(k: &Kernel, nf: f64, n: f64) -> f64 {
     let mut s = (k.d)(nf);
     for i in 0..60 {

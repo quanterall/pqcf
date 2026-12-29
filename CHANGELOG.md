@@ -55,6 +55,10 @@ the public API is additive.
   strong coupling, and the electroweak correction for single top quarks; `gt.rs` is the event loop of single top quarks from a gluon in the t channel. `pq_dy_qcd`
   gives distributions, `pq_dy_qcd` and `pq_dy_fsr` take a fixed scale of the densities, and the scale tables of `pq_dy_qcd` reach below 30 GeV. Compared with
   arXiv:1207.4400 and arXiv:1301.3687 (`comparison/sanc/mcsanc.escript`).
+- **`pq_dy_zpol`: Z production by longitudinally polarized protons with electroweak corrections** (`zpol.rs`). Cross sections without
+  polarization and with one or both protons polarized, their asymmetries A_L and A_LL, with cuts, real densities and distributions. The kernel
+  that absorbs the quarks' photons in the polarized densities has the term of the flipped helicity (option `flip`). `pq_dy_nc` takes quarks of one
+  helicity (option `helicity`). Compared with arXiv:2211.03561 and arXiv:2212.05292 (`comparison/sanc/sanc_polarized.escript`).
 - **`pq_dy_z` and `pq_dy_qcd`: W and Z production with electroweak and QCD corrections** (`zpp.rs`, `wpp.rs`). `pq_dy_z` gives the
   complete electroweak correction to Z production with cuts, real densities and distributions, `pq_dy_qcd` the first order in the strong
   coupling for W and Z. `pq_dy_w` and `pq_dy_gq` take antiprotons, both charges and the pair's mass as scale; `pq_dy_nc:angular/1` gives
@@ -113,6 +117,11 @@ the public API is additive.
   - **Comparison**: `comparison/sanc/h_gamma.escript`. The decay and the production agree; the paper's figure of the annihilation does not, an independent
     calculation (arXiv:hep-ph/9609420) supports PQCF.
   - **Certificate**: `h_gamma.lean`.
+- **`pq_pair_emission`: additional lepton pairs in Z → l⁻l⁺** (`pairs.rs`). The factorized form of arXiv:1706.05571 and its form for the initial state as a
+  kernel, leading logarithms, their corrections to a mass spectrum with a limit on the pair's energy, and the exact lowest order Z → l⁻l⁺f⁻f⁺ with all masses,
+  also for four equal leptons, with six mass spectra. The exact decay agrees with the spectra of KORALW, the corrections with those of SANC and PHOTOS
+  (`comparison/sanc/sanc_pairs.escript`).
+  - **Certificate**: `sanc_pairs.lean`.
 - **`pq_z_gamma`: a fermion pair, a Z and a photon** with one-loop electroweak corrections in all three regions: f f̄ → Zγ for electrons and quarks,
   e⁻γ → e⁻Z, Z → μ⁻μ⁺γ. Weak part for any charge from ten structures (`comparison/sanc/z_gamma_diagrams.erl` writes `pq_z_gamma_table`), its integrals for
   any signs of the invariants.
