@@ -47,32 +47,32 @@ The figure with both corrections has two lines that can be read. One is equal to
 | 7 TeV, mass: complete electroweak | 25 | 0.10 | 0.32 | 0.73 | 0.15 |
 | 7 TeV, mass: photons from the leptons | 25 | 0.04 | 0.08 | 0.16 | 0.03 |
 | 7 TeV, mass: difference | 25 | 0.05 | 0.30 | 0.63 | 0.15 |
-| 14 TeV, mass: QCD | 50 | 0.06 | 0.60 | 2.12 | 0.07 |
-| 14 TeV, mass: QCD and electroweak | 50 | −0.17 | 1.00 | 2.11 | 0.14 |
+| 14 TeV, mass: QCD | 50 | 0.06 | 0.61 | 2.11 | 0.07 |
+| 14 TeV, mass: QCD and electroweak | 50 | −0.17 | 1.01 | 2.00 | 0.14 |
 | 14 TeV, pT: electroweak | 50 | −0.09 | 0.24 | 0.55 | 0.15 |
-| 14 TeV, pT: QCD | 50 | −0.20 | 2.85 | 10.60 | 1.54 |
+| 14 TeV, pT: QCD | 50 | −0.16 | 2.91 | 13.46 | 1.60 |
 
 **QCD correction over the mass of the muon pair. Every third bin.**
 
 | GeV | PQCF | error | paper |
 |---|---|---|---|
 | 21.00 | −20.71 | 0.03 | −20.28 |
-| 27.00 | −13.26 | 0.05 | −12.83 |
-| 33.00 | −7.67 | 0.05 | −7.59 |
-| 39.00 | −3.25 | 0.08 | −3.31 |
-| 45.00 | 0.18 | 0.09 | 0.55 |
-| 51.00 | 2.77 | 0.09 | 3.31 |
-| 57.00 | 5.46 | 0.08 | 5.52 |
-| 63.00 | 7.32 | 0.09 | 6.90 |
-| 69.00 | 8.97 | 0.10 | 8.14 |
-| 75.00 | 10.57 | 0.12 | 10.90 |
-| 81.00 | 11.94 | 0.05 | 12.14 |
-| 87.00 | 13.09 | 0.01 | 12.97 |
-| 93.00 | 14.15 | 0.01 | 14.07 |
-| 99.00 | 15.11 | 0.04 | 15.31 |
-| 105.00 | 16.09 | 0.08 | 15.72 |
-| 111.00 | 16.89 | 0.13 | 16.28 |
-| 117.00 | 17.75 | 0.12 | 18.76 |
+| 27.00 | −13.23 | 0.05 | −12.83 |
+| 33.00 | −7.65 | 0.06 | −7.59 |
+| 39.00 | −3.25 | 0.07 | −3.31 |
+| 45.00 | 0.11 | 0.07 | 0.55 |
+| 51.00 | 2.88 | 0.09 | 3.31 |
+| 57.00 | 5.43 | 0.11 | 5.52 |
+| 63.00 | 7.37 | 0.07 | 6.90 |
+| 69.00 | 9.04 | 0.11 | 8.14 |
+| 75.00 | 10.51 | 0.08 | 10.90 |
+| 81.00 | 11.89 | 0.05 | 12.14 |
+| 87.00 | 13.07 | 0.01 | 12.97 |
+| 93.00 | 14.14 | 0.01 | 14.07 |
+| 99.00 | 15.16 | 0.03 | 15.31 |
+| 105.00 | 16.17 | 0.08 | 15.72 |
+| 111.00 | 16.90 | 0.11 | 16.28 |
+| 117.00 | 17.65 | 0.10 | 18.76 |
 
 The published curve has steps of 0.14 percentage points and visible fluctuations from bin to bin; our statistical error is 0.07 in the mean. The root of the mean square of the difference is 0.6.
 
@@ -81,22 +81,22 @@ The published curve has steps of 0.14 percentage points and visible fluctuations
 | GeV | PQCF | error | paper |
 |---|---|---|---|
 | 21.00 | −20.07 | 0.04 | −19.59 |
-| 27.00 | −12.06 | 0.08 | −11.59 |
-| 33.00 | −5.15 | 0.06 | −4.97 |
-| 39.00 | 1.49 | 0.14 | 1.52 |
-| 45.00 | 9.43 | 0.13 | 9.52 |
-| 51.00 | 20.03 | 0.21 | 20.55 |
-| 57.00 | 36.36 | 0.16 | 37.52 |
-| 63.00 | 59.03 | 0.22 | 59.45 |
-| 69.00 | 85.08 | 0.16 | 87.03 |
-| 75.00 | 104.37 | 0.31 | 104.70 |
-| 81.00 | 97.18 | 0.19 | 98.48 |
-| 87.00 | 49.35 | 0.02 | 49.52 |
-| 93.00 | −4.94 | 0.01 | −5.10 |
-| 99.00 | 1.56 | 0.05 | 1.79 |
-| 105.00 | 4.72 | 0.22 | 3.31 |
-| 111.00 | 6.77 | 0.17 | 8.69 |
-| 117.00 | 8.42 | 0.21 | 10.21 |
+| 27.00 | −12.02 | 0.08 | −11.59 |
+| 33.00 | −5.13 | 0.07 | −4.97 |
+| 39.00 | 1.48 | 0.13 | 1.52 |
+| 45.00 | 9.36 | 0.12 | 9.52 |
+| 51.00 | 20.14 | 0.20 | 20.55 |
+| 57.00 | 36.34 | 0.17 | 37.52 |
+| 63.00 | 59.08 | 0.22 | 59.45 |
+| 69.00 | 85.15 | 0.16 | 87.03 |
+| 75.00 | 104.32 | 0.30 | 104.70 |
+| 81.00 | 97.13 | 0.19 | 98.48 |
+| 87.00 | 49.33 | 0.02 | 49.52 |
+| 93.00 | −4.95 | 0.01 | −5.10 |
+| 99.00 | 1.60 | 0.05 | 1.79 |
+| 105.00 | 4.80 | 0.22 | 3.31 |
+| 111.00 | 6.78 | 0.16 | 8.69 |
+| 117.00 | 8.32 | 0.19 | 10.21 |
 
 For the sum the root of the mean square is 1.0 and the mean difference −0.2 percentage points. Below the resonance the electroweak part is large, up to +94 % at 77 GeV, because photons move events from the resonance to lower masses.
 
@@ -152,25 +152,25 @@ The lowest order has a sharp edge at half the mass of the Z boson, 45.6 GeV. Her
 
 | GeV | PQCF | error | paper |
 |---|---|---|---|
-| 25.39 | 15.41 | 1.64 | 20.10 |
-| 26.89 | 22.53 | 1.11 | 17.60 |
-| 28.39 | 13.38 | 1.37 | 18.20 |
-| 29.89 | 20.66 | 1.53 | 18.20 |
-| 31.39 | 18.16 | 1.42 | 16.90 |
-| 32.89 | 18.28 | 1.57 | 15.70 |
-| 34.39 | 13.00 | 1.11 | 14.40 |
-| 35.89 | 12.25 | 1.44 | 14.40 |
-| 37.39 | 12.86 | 0.94 | 12.60 |
-| 38.89 | 10.29 | 1.02 | 10.70 |
-| 40.39 | 3.90 | 0.86 | 6.30 |
-| 41.89 | 0.44 | 0.91 | 0.00 |
-| 43.39 | −13.72 | 0.86 | −15.10 |
-| 44.89 | −61.35 | 0.63 | −59.60 |
-| 46.39 | 65.20 | 1.78 | 69.10 |
-| 47.89 | 303.80 | 2.55 | 293.20 |
-| 49.39 | 428.02 | 5.90 | 423.20 |
+| 25.39 | 17.38 | 1.38 | 20.10 |
+| 26.89 | 19.59 | 1.09 | 17.60 |
+| 28.39 | 17.92 | 1.72 | 18.20 |
+| 29.89 | 18.14 | 1.49 | 18.20 |
+| 31.39 | 14.34 | 1.80 | 16.90 |
+| 32.89 | 17.60 | 1.56 | 15.70 |
+| 34.39 | 14.72 | 1.32 | 14.40 |
+| 35.89 | 13.25 | 1.52 | 14.40 |
+| 37.39 | 14.82 | 1.37 | 12.60 |
+| 38.89 | 10.55 | 1.01 | 10.70 |
+| 40.39 | 6.20 | 1.24 | 6.30 |
+| 41.89 | −1.78 | 1.04 | 0.00 |
+| 43.39 | −14.54 | 1.26 | −15.10 |
+| 44.89 | −60.49 | 0.44 | −59.60 |
+| 46.39 | 67.78 | 1.50 | 69.10 |
+| 47.89 | 298.68 | 2.22 | 293.20 |
+| 49.39 | 436.66 | 4.09 | 423.20 |
 
-The QCD correction changes from −77 % to more than +400 % within 5 GeV. At the edge, the first order alone is not a good description of nature, but it is a sharp test of two programs. The root of the mean square of the difference is 2.9 percentage points for the QCD correction, with a mean statistical error of 1.5, and 0.24 for the electroweak correction. The largest differences of the QCD correction are where it changes most.
+The QCD correction changes from −76 % to more than +400 % within 5 GeV. At the edge, the first order alone is not a good description of nature, but it is a sharp test of two programs. The root of the mean square of the difference is 2.9 percentage points for the QCD correction, with a mean statistical error of 1.6, and 0.24 for the electroweak correction. The largest differences of the QCD correction are above 47 GeV, where it is largest; the greatest is 13 points at 49.4 GeV, with a correction of 437 % and an error of 4.
 
 ### The total cross sections
 
@@ -224,7 +224,7 @@ Two points need attention. The QCD correction for Z production is 1.31 % in PQCF
 
 ## 5. How the calculation is checked
 
-- The inclusive QCD corrections come from integrals over known formulas. For Z production, events with gluons give the same result: the test in our repository compares both, and at 14 TeV three runs give 1.307, 1.304 and 1.303 %, each with an error of 0.01, against 1.31 %.
+- The inclusive QCD corrections come from integrals over known formulas. For Z production, events with gluons give the same result: the test in our repository compares both, and at 14 TeV three runs with independent starts of the random numbers give 1.307, 1.304 and 1.298 %, each with an error of 0.01, against 1.31 %.
 - In the process with a gluon that splits into quarks, the small mass of these quarks drops out after the subtraction. This and the conservation of the gluon's current are tests in our repository.
 - The dependence on the quark mass of this process is the known logarithm, which a test in the Rust library compares with an integral.
 - For the t channel, the masses of the light quarks and the least energy of a gluon were changed by factors of 3 to 5; the results did not change within the errors.
@@ -248,7 +248,7 @@ A Linux machine with git, curl, Erlang/OTP 27, rebar3 and Rust (cargo); rebar3 c
 ```sh
 git clone https://github.com/quanterall/pqcf.git
 cd pqcf
-git checkout adddef8
+git checkout a769101
 rebar3 compile
 curl -LO https://lhapdfsets.web.cern.ch/current/CT10.tar.gz
 tar xzf CT10.tar.gz CT10/CT10_0000.dat CT10/CT10.info
@@ -284,7 +284,7 @@ All further commands are run in this folder. Without the checkout the newest ver
 | mass of the quarks in the radiation | photons 0.7 GeV (Z) and 0.066 GeV (W); gluons 0.1 GeV (Z), 0.3 GeV for b and 0.05 GeV for light quarks (single top) |
 | mass of the quarks from a gluon, single top | 0.1 GeV |
 | single top quarks, points for each shift | 5 000 000 with a quark, 200 000 with a gluon in the initial state |
-| Z and W, points for each shift | totals 1 000 000, figures 2 000 000, QCD 3 times 1 000 000 |
+| Z and W, points for each shift | totals 1 000 000, figures 2 000 000, QCD 3 times 1 000 000 with the seeds 1, 101 and 201 |
 | random shifts | 8 |
 
 ### The commands
@@ -295,7 +295,7 @@ All further commands are run in this folder. Without the checkout the newest ver
 escript comparison/sanc/mcsanc.escript CT10
 ```
 
-The random numbers have a fixed seed, so the digits are the same in every run. The output is stored in comparison/sanc/results/mcsanc.md.
+The random numbers have a fixed seed, so the digits are the same in every run. The output is stored in comparison/sanc/results/mcsanc.md. An earlier version of this report used the seeds 1, 2 and 3 for the QCD curves, which shared starts, so that the errors of these curves were given too small by a factor of 1.35. The conclusions are the same.
 
 **One part**
 

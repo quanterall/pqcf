@@ -142,7 +142,7 @@ The correction changes from +92 % below the resonance to −19 % just above it, 
 
 ## 5. How the calculation is checked
 
-- The inclusive QCD corrections come from integrals over known formulas. For Z production, events with gluons give the same result: the test in our repository compares both, and at 14 TeV three runs give 1.307, 1.304 and 1.303 %, each with an error of 0.01, against 1.31 %.
+- The inclusive QCD corrections come from integrals over known formulas. For Z production, events with gluons give the same result: the test in our repository compares both, and at 14 TeV three runs with independent starts of the random numbers give 1.307, 1.304 and 1.298 %, each with an error of 0.01, against 1.31 %.
 - In the process with a gluon that splits into quarks, the small mass of these quarks drops out after the subtraction. This and the conservation of the gluon's current are tests in our repository.
 - The dependence on the quark mass of this process is the known logarithm, which a test in the Rust library compares with an integral.
 - For the t channel, the masses of the light quarks and the least energy of a gluon were changed by factors of 3 to 5; the results did not change within the errors.
@@ -166,7 +166,7 @@ A Linux machine with git, curl, Erlang/OTP 27, rebar3 and Rust (cargo); rebar3 c
 ```sh
 git clone https://github.com/quanterall/pqcf.git
 cd pqcf
-git checkout adddef8
+git checkout a769101
 rebar3 compile
 curl -LO https://lhapdfsets.web.cern.ch/current/CT10.tar.gz
 tar xzf CT10.tar.gz CT10/CT10_0000.dat CT10/CT10.info
@@ -202,7 +202,7 @@ All further commands are run in this folder. Without the checkout the newest ver
 | mass of the quarks in the radiation | photons 0.7 GeV (Z) and 0.066 GeV (W); gluons 0.1 GeV (Z), 0.3 GeV for b and 0.05 GeV for light quarks (single top) |
 | mass of the quarks from a gluon, single top | 0.1 GeV |
 | single top quarks, points for each shift | 5 000 000 with a quark, 200 000 with a gluon in the initial state |
-| Z and W, points for each shift | totals 1 000 000, figures 2 000 000, QCD 3 times 1 000 000 |
+| Z and W, points for each shift | totals 1 000 000, figures 2 000 000, QCD 3 times 1 000 000 with the seeds 1, 101 and 201 |
 | random shifts | 8 |
 
 ### The commands
@@ -213,7 +213,7 @@ All further commands are run in this folder. Without the checkout the newest ver
 escript comparison/sanc/mcsanc.escript CT10
 ```
 
-The random numbers have a fixed seed, so the digits are the same in every run. The output is stored in comparison/sanc/results/mcsanc.md.
+The random numbers have a fixed seed, so the digits are the same in every run. The output is stored in comparison/sanc/results/mcsanc.md. An earlier version of this report used the seeds 1, 2 and 3 for the QCD runs at 14 TeV, which shared starts, so that these runs were not independent. The conclusions are the same.
 
 **One part**
 

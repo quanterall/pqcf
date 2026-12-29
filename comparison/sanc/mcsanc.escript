@@ -61,7 +61,8 @@ part("figures", I) ->
     Full = [{X, V + Sh, E} || {X, _, {V, E}} <- A7], Rad = maps:get(mass, F), Diff = [{X, V - V1, math:sqrt(E * E + E1 * E1)} || {{X, V, E}, {_, V1, E1}} <- lists:zip(Full, Rad)],
     %% the paper's bins of the transverse momentum begin 0.14 GeV higher than its axis says, see lowest order below
     G = K#{pair => {20.0, 120.0}, transverse => {25.14, 50.14}, bins => [50, 50, 1, 1]}, Ew = pq_dy_z:run(G), As = pq_hadron:alpha_s(M, maps:get(info, I)),
-    Qs = [pq_dy_qcd:run((maps:without([mu, md], G))#{alphas => As, mq => 0.1, points => 1000000, seed => S}) || S <- [1, 2, 3]],
+    %% neighbouring seeds share starts of the random numbers: rand:seed gives {1, 3, _} and {2, 2, _} the same state
+    Qs = [pq_dy_qcd:run((maps:without([mu, md], G))#{alphas => As, mq => 0.1, points => 1000000, seed => S}) || S <- [1, 101, 201]],
     Qcd = fun(H) -> [begin L = [D || {_, _, D} <- [lists:nth(J, maps:get(H, Q)) || Q <- Qs]], {X, _, _} = lists:nth(J, maps:get(H, hd(Qs))), {X, lists:sum([V || {V, _} <- L]) / 3, math:sqrt(lists:sum([E * E || {_, E} <- L])) / 3} end || J <- lists:seq(1, 50)] end,
     Weak = fun(H) -> [{X, V + Sh, E} || {X, _, {V, E}} <- maps:get(H, Ew)] end, Both = fun(L1, L2) -> [{X, V + V1, math:sqrt(E * E + E1 * E1)} || {{X, V, E}, {_, V1, E1}} <- lists:zip(L1, L2)] end,
     {Qm, Qt} = {Qcd(mass), Qcd(transverse)}, Cs = [{"7 TeV, mass: complete electroweak", Full, C(complete)}, {"7 TeV, mass: photons from the leptons", Rad, C(radiation)}, {"7 TeV, mass: difference", Diff, C(difference)},
