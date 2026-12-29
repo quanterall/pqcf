@@ -36,6 +36,7 @@ the public API is additive.
 
 ### Added
 
+- **Comparison with arXiv:0901.2785** (`comparison/sanc/dy_qcd.escript`): QCD corrections to W and Z production, with the curves of SANC and MCFM.
 - **`pq_dy_ll`: photons of the lepton in leading logarithms for W production**, the first and the second order, and the lowest order without random
   points. `pq_dy_w` has the scale `quarks` (the pair's mass with its photon), the result `product` (the weak correction as a factor of each event with
   photons), and its table of the weak correction reaches 12 TeV. Compared with arXiv:1310.5994 (`comparison/sanc/winhac_lhc.escript`).

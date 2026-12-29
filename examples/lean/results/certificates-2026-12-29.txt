@@ -39,5 +39,12 @@ winhac_lhc.lean: valid in 3517 ms
   PqcfWinhacLhc.kernel_first valid
   PqcfWinhacLhc.two_photons valid
   PqcfWinhacLhc.cut valid
+dy_qcd.lean: valid in 5886 ms
+  PqcfDyQcd.gluon_quark valid
+  PqcfDyQcd.mass_drops_out valid
+  PqcfDyQcd.charged valid
+  PqcfDyQcd.missing valid
+  PqcfDyQcd.effect valid
+  PqcfDyQcd.lepton_mass valid
 
-summary: 5 of 5 certificates valid
+summary: 6 of 6 certificates valid

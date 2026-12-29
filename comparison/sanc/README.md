@@ -27,6 +27,7 @@ published values and the input; their output is in `results`. A report on each p
 | [arXiv:1011.5444](https://arxiv.org/abs/1011.5444), W and Z production before the parton shower, photons from the protons | `gamma_quark.escript` | [gamma_quark.md](results/gamma_quark.md) |
 | [arXiv:1207.4400](https://arxiv.org/abs/1207.4400) and [arXiv:1301.3687](https://arxiv.org/abs/1301.3687), Z, W, H Z, H W and single top production, MCSANC | `mcsanc.escript` | [mcsanc.md](results/mcsanc.md) |
 | [arXiv:1310.5994](https://arxiv.org/abs/1310.5994), W production above a least transverse momentum at 14 TeV, WINHAC | `winhac_lhc.escript` | [winhac_lhc.md](results/winhac_lhc.md) |
+| [arXiv:0901.2785](https://arxiv.org/abs/0901.2785), W and Z production with QCD corrections, SANC and MCFM | `dy_qcd.escript` | [dy_qcd.md](results/dy_qcd.md) |
 | [arXiv:2207.04332](https://arxiv.org/abs/2207.04332), W and Z production at the LHC and the Tevatron, ReneSANCe and MCSANC | `renesance_pp.escript` | [renesance_pp.md](results/renesance_pp.md) |
 | [arXiv:0806.3822](https://arxiv.org/abs/0806.3822), p p → W⁺ → l⁺ν at 14 TeV with electroweak corrections, SANC and WINHAC | `winhac.escript` | [winhac.md](results/winhac.md) |
 | [arXiv:1212.6783](https://arxiv.org/abs/1212.6783), photons from the leptons of Z and W bosons at 7 TeV | `photos.escript` | [photos.md](results/photos.md) |
@@ -48,6 +49,7 @@ escript comparison/sanc/photos.escript cteq6l1_0000.dat   # 5 to 10 minutes, nee
 escript comparison/sanc/gamma_quark.escript MRST2004qed_proton_0000.dat   # needs the Rust library and the same grid as winhac.escript; one part: lowest, neutral, charged, curves_z, curves_w, w_cut1 or w_cut2
 escript comparison/sanc/mcsanc.escript FOLDER   # needs the Rust library and a folder with CT10_0000.dat and CT10.info of https://lhapdfsets.web.cern.ch/current/CT10.tar.gz; one part: totals, pieces, top_qcd, top_weak, weak or figures
 escript comparison/sanc/winhac_lhc.escript GRID   # needs the Rust library and MSTW2008nlo68cl_0000.dat of https://lhapdfsets.web.cern.ch/current/MSTW2008nlo68cl.tar.gz; one part: lowest, corrections or scale; densities GRID1 GRID2 ... compares several sets
+escript comparison/sanc/dy_qcd.escript GRID   # needs the Rust library and cteq6l1_0000.dat of https://lhapdfsets.web.cern.ch/current/cteq6l1.tar.gz; one part: constant, w or z
 escript comparison/sanc/renesance_pp.escript CT14nlo_0000.dat CT14qed_inc_proton_0000.dat   # needs the Rust library and two grids of LHAPDF; one part: photons, qcd, z or w
 escript comparison/sanc/lepton_names.escript CT14nlo_0000.dat   # which lepton is l+ in pq_dy_z, against a separate integral
 escript comparison/sanc/winhac.escript MRST2004qed_proton_0000.dat   # about 10 minutes, needs the Rust library and the grid of https://lhapdfsets.web.cern.ch/current/MRST2004qed_proton.tar.gz; one part: lowest, bracket, muon, electron or quarks
