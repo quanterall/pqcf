@@ -11,11 +11,12 @@
 -define(GEV2_PB, 3.8937937e8).
 
 %% options as in pq_dy_gq (mass: least mass of the pair, pt and eta: cuts on l+ and l-, scale, beams, bins and limits of the histograms) and the input of
-%% pq_dy_nc; alpha0: 1 / 137; cut: photons softer than this times sqrt(s) / 2 are soft; angles: even number of nodes of the tables
+%% pq_dy_nc; alpha0: 1 / 137; cut: photons softer than this times sqrt(s) / 2 are soft; angles: even number of nodes of the tables;
+%% scheme: msbar or dis, of the quarks' photons
 -spec parameters(map()) -> map().
 parameters(O) ->
     maps:merge(maps:merge(maps:without([alpha, boson], pq_dy_gq:parameters(#{})), #{mh => 150.0, mt => 174.17, mb => 4.5, mc => 1.55, ms => 0.15, mu => 0.066, md => 0.066, me => 0.51099892e-3, mmu => 0.105658369,
-                 mtau => 1.77699, alpha0 => 1 / 137.03599911, scale => pair, mq => 0.7, cut => 1.0e-4, angles => 8, points => 200000}), O).
+                 mtau => 1.77699, alpha0 => 1 / 137.03599911, scale => pair, mq => 0.7, scheme => msbar, cut => 1.0e-4, angles => 8, points => 200000}), O).
 
 %% {log sqrt(s), [weak correction for up, down], [virtual and soft photons between the pairs]}, each at the Chebyshev nodes of the cosine over its greatest value
 -spec tables(map()) -> {[float()], [[[float()]]], [[[float()]]]}.
@@ -30,12 +31,12 @@ tables(O) ->
     All = [One(M) || M <- Ms], Of = fun(K, J) -> [[element(J, X) || X <- lists:nth(K, R)] || R <- All] end, {[math:log(M) || M <- Ms], [Of(1, 2), Of(2, 2)], [Of(1, 3), Of(2, 3)]}.
 
 %% the densities of pq_dy_gq:tables/1 with what the collinear photons of the quarks take from them:
-%%   alpha / (2 pi) Q^2 int dz / z f(x / z) [(1 + z^2) / (1 - z) (log(mu^2 / mq^2) - 1 - 2 log(1 - z))]_+
+%%   alpha / (2 pi) Q^2 int dz / z f(x / z) [(1 + z^2) / (1 - z) (log(mu^2 / mq^2) - 1 - 2 log(1 - z))]_+, with the terms of pq_dy_w in the DIS scheme
 -spec densities(map()) -> tuple().
 densities(O) ->
-    #{pdf := File, slopes := Sl, alpha0 := Al, mq := Mq} = P = parameters(O), {Lx, F, _, Lm, Other} = pq_dy_gq:tables(P#{boson => z, photons => false}), Set = pq_pdf:load(File, Sl), Ids = [2, 4, 1, 3, 5, -2, -4, -1, -3, -5],
+    #{pdf := File, slopes := Sl, alpha0 := Al, mq := Mq, scheme := Scheme} = P = parameters(O), {Lx, F, _, Lm, Other} = pq_dy_gq:tables(P#{boson => z, photons => false}), Set = pq_pdf:load(File, Sl), Ids = [2, 4, 1, 3, 5, -2, -4, -1, -3, -5],
     Change = pq_top_weak:spread(fun({L, none}) -> _ = L, [0.0 || _ <- Lx];
-                                   ({L, I}) -> Mu = math:exp(L), Q2 = case I rem 2 of 0 -> 4 / 9; _ -> 1 / 9 end, [Al / 2 / ?PI * Q2 * pq_dy_w:collinear(math:exp(X), fun(Y) -> pq_pdf:xf(I, min(Y, 1.0), Mu, Set) end, 2 * math:log(Mu / Mq) - 1) || X <- Lx] end,
+                                   ({L, I}) -> Mu = math:exp(L), Q2 = case I rem 2 of 0 -> 4 / 9; _ -> 1 / 9 end, [Al / 2 / ?PI * Q2 * pq_dy_w:collinear(math:exp(X), fun(Y) -> pq_pdf:xf(I, min(Y, 1.0), Mu, Set) end, 2 * math:log(Mu / Mq) - 1, Scheme) || X <- Lx] end,
                                 [{L, I} || L <- Lm, I <- Ids ++ [none]]),
     {Lx, F, [pq_pdf:slopes(Sl, Lx, V) || V <- Change], Lm, Other}.
 
