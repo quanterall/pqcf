@@ -48,6 +48,7 @@ the input and what is printed; all these commands were run in a new clone. All r
 | [1207.4400](sanc/arXiv_1207.4400_sanc_integrator.pdf) | the integrator MCSANC for the LHC: Z, W, H Z, H W and single top quarks | all lowest orders and nine of ten QCD corrections agree, one of these percentages is a misprint; for Z production PQCF agrees with MCFM; electroweak corrections agree for Z and the s channel and differ for W and the t channel |
 | [1301.3687](sanc/arXiv_1301.3687_mcsanc.pdf) | the program mcsanc 1.01: the same tables, and curves of Z production over the mass and the transverse momentum | the curves agree, those over the transverse momentum if the paper's bins begin 0.14 GeV higher than the axis says |
 | [1310.5994](sanc/arXiv_1310.5994_winhac.pdf) | W production with the event generator WINHAC above six values of the muon's transverse momentum | the electroweak corrections agree if the weak part multiplies the photons and a second photon is added; the weak part differs by 1 to 2 per cent of itself; the results with a parton shower are not compared |
+| [0901.2785](sanc/arXiv_0901.2785_dy_qcd.pdf) | W and Z production with QCD corrections, SANC and MCFM | Z: all three agree; W: within 0.3 %, near the cut SANC is confirmed; one printed constant lacks π²/2 |
 
 ## String theory
 

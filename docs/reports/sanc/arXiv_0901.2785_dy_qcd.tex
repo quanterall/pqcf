@@ -1,0 +1,355 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[utf8]{inputenc}\usepackage[T1]{fontenc}\usepackage{lmodern}\usepackage{mathptmx}\usepackage{textcomp}\makeatletter\begingroup\catcode39=13 \gdef\straight{\catcode39=13 \def'{\textquotesingle}}\endgroup\g@addto@macro\@noligs{\straight}\makeatother\usepackage[margin=2.2cm]{geometry}
+\usepackage{amsmath,amssymb,booktabs,longtable,array,xcolor}\usepackage[font=small,labelfont=bf]{caption}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\setlength{\emergencystretch}{3em}
+\title{\textbf{QCD corrections to W and Z production in SANC: the paper of 2009 recalculated}}
+\author{Quanterall}
+\date{2026-12-29\\ \small Preprint. Calculated with PQCF; the text was written by an AI system from the calculations and is not yet reviewed by a specialist}
+\begin{document}\maketitle
+\begin{abstract}
+A paper of 2009 compares the QCD corrections to W and Z production at the LHC in the SANC system with the program MCFM. We recalculate its formulas and its two figures with PQCF, an open library in Erlang and Rust. For Z production with cuts we find 242.5 ± 0.4 pb; both programs of the paper give the same within 0.1 pb. For W production with a muon between 25 and 50 GeV we find 1764.3 ± 1.1 pb; SANC gives 1767.9 pb and MCFM 1759.2 pb. The two programs differ mainly just above the cut of 25 GeV, and there our result agrees with SANC. One printed formula, the constant for virtual and soft gluons, lacks a term \ensuremath{\pi}²/2. This would change the cross sections by more than a quarter, but the published curves contain the right value, so only the printed formula is wrong.
+\end{abstract}
+\noindent\textbf{Keywords:} Drell-Yan process, W boson, Z boson, QCD corrections, SANC, MCFM, LHC, parton densities, PQCF, Lean 4, reproduction
+
+\section{Introduction}
+W and Z bosons at a proton collider are made by a quark and an antiquark. The first correction of the strong interaction has two parts: a gluon from the quarks, and a gluon in a proton that takes the place of a quark. Both have been known since 1979 \cite{p1,p2}. The paper \cite{p3} derives them again in the SANC system \cite{p4}, with small masses for the quarks, and compares two distributions with the program MCFM \cite{p5}. Its formulas for the first part come from the paper \cite{p6}, which is the subject of an earlier report of ours.
+
+
+We compare the formulas with the known ones, and the two figures with a separate calculation.
+
+
+\section{What is compared}
+\begin{itemize}
+\item \textbf{Compared}: the formulas for gluons from the quarks, for a gluon in the initial state, and for the terms that belong to the parton densities; the lowest order with the mass of the lepton; the curves over the transverse momentum pT of the muon in W\ensuremath{^{+}} production and over the mass of the pair in Z production, 100 bins each, with the points of SANC and the lines of MCFM.
+\item \textbf{Not compared}: the subtraction at the level of single events and the kinematics, which the paper describes without numbers.
+\end{itemize}
+
+\section{Method}
+\subsection{The calculation}
+
+The loop of our report on \cite{p7} is used. A gluon from the quarks has the same matrix element as a photon that only the quarks radiate, with 4/3 \ensuremath{\alpha}s in place of \ensuremath{\alpha} times the squared charge. Each event with a gluon is combined with one without it, of opposite weight and the same mass of the pair. The sum of these second events is known in closed form and is added to the densities. The process with a gluon in the initial state is subtracted in the MS-bar scheme. The event loop is written in Rust, with evenly distributed points and random shifts.
+
+
+\subsection{The input}
+
+The paper gives the masses, widths, couplings, the densities CTEQ6L1 \cite{p8} and the cuts: pT above 25 GeV, pseudorapidity below 1.2 in size, and a mass of the pair above 20 GeV for Z production. It does not say which particles the cuts apply to in W production. We require 25 GeV for the muon and the neutrino, and the limit on the direction for the muon only. The energy of 14 TeV is not stated either. The lowest order in the figure confirms these choices.
+
+
+\subsection{Reading the figures}
+
+The figures are drawings with coordinates. The histograms are lines, and each point of SANC is a cross made of two lines, whose centre is the value. The scale comes from the tick marks. One unit of the drawing is 0.11 pb/GeV in the first figure and 0.02 in the second.
+
+
+\section{Results}
+\subsection{The formulas}
+
+\textbf{Gluon in the initial state.} The bracket of the paper is, with z the ratio of the pair's squared mass to that of the quark and gluon, \ensuremath{-}7/4 times the splitting function plus 9/8 \ensuremath{-} z/4. This is equal to half of 1/2 + 3z \ensuremath{-} 7z²/2, the known coefficient \cite{p1}.
+
+
+\textbf{Gluons from the quarks.} The logarithms and the subtraction are right, and the mass of the quark and the energy that separates soft from hard gluons drop out. The constant for virtual and soft gluons does not agree. In units of \ensuremath{\alpha}s times 4/3 over \ensuremath{\pi} the paper has \ensuremath{-}1/2 \ensuremath{-} \ensuremath{\pi}²/6 for Z production, and twice this in half the unit for W production. The known value is \ensuremath{-}1/2 + \ensuremath{\pi}²/3.
+
+{\small\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.300\textwidth}>{\raggedright\arraybackslash}p{0.120\textwidth}@{}}
+\caption{The constant after the subtraction.}\\\toprule
+\textbf{} & \textbf{value} \\\midrule
+\endfirsthead\toprule
+\textbf{} & \textbf{value} \\\midrule
+\endhead\bottomrule\endfoot
+{}printed, \ensuremath{-}4 \ensuremath{-} \ensuremath{\pi}²/6 & \ensuremath{-}5.6449 \\
+{}in PQCF, \ensuremath{-}4 + \ensuremath{\pi}²/3 & \ensuremath{-}0.7101 \\
+{}difference, \ensuremath{\pi}²/2 & 4.9348 \\
+\end{longtable}}
+{\small\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.120\textwidth}>{\raggedright\arraybackslash}p{0.120\textwidth}>{\raggedright\arraybackslash}p{0.120\textwidth}@{}}
+\caption{What the missing term means for the cross section, in per cent of the lowest order.}\\\toprule
+\textbf{process} & \textbf{\ensuremath{\alpha}s} & \textbf{effect} \\\midrule
+\endfirsthead\toprule
+\textbf{process} & \textbf{\ensuremath{\alpha}s} & \textbf{effect} \\\midrule
+\endhead\bottomrule\endfoot
+{}W & 0.1326 & 27.77 \\
+{}Z & 0.1300 & 27.23 \\
+\end{longtable}}
+The missing \ensuremath{\pi}²/2 arises when the double logarithm of the vertex is continued from negative to positive squared energies. The same term is missing in \cite{p6}.
+
+
+\textbf{The program was right.} With the printed constant the cross sections in the figures would be lower by more than a quarter of the lowest order. The points of SANC agree with our calculation and with MCFM, as the next sections show. So the error is in the printed formula only.
+
+
+\subsection{W production}
+{\small\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.120\textwidth}>{\raggedright\arraybackslash}p{0.130\textwidth}>{\raggedright\arraybackslash}p{0.100\textwidth}>{\raggedright\arraybackslash}p{0.110\textwidth}>{\raggedright\arraybackslash}p{0.090\textwidth}>{\raggedright\arraybackslash}p{0.100\textwidth}>{\raggedright\arraybackslash}p{0.100\textwidth}@{}}
+\caption{W\ensuremath{^{+}}: cross section in parts of the figure, in pb. The numbers of the paper, of SANC and of MCFM are sums over the bins of the figure. The parts and the last line are separate calculations.}\\\toprule
+\textbf{pT, GeV} & \textbf{lowest order} & \textbf{paper} & \textbf{with QCD} & \textbf{error} & \textbf{SANC} & \textbf{MCFM} \\\midrule
+\endfirsthead\toprule
+\textbf{pT, GeV} & \textbf{lowest order} & \textbf{paper} & \textbf{with QCD} & \textbf{error} & \textbf{SANC} & \textbf{MCFM} \\\midrule
+\endhead\bottomrule\endfoot
+{}25 to 30 & 427.3 & 427.6 & 238.0 & 1.2 & 239.5 & 230.1 \\
+{}30 to 35 & 526.5 & 526.9 & 492.4 & 2.3 & 492.8 & 490.4 \\
+{}35 to 40 & 848.1 & 848.6 & 524.5 & 0.8 & 525.6 & 526.5 \\
+{}40 to 45 & 230.0 & 230.3 & 388.8 & 1.5 & 389.2 & 389.7 \\
+{}45 to 50 & 12.8 & 12.8 & 120.7 & 0.7 & 120.9 & 122.5 \\
+{}25 to 50 & 2044.7 & 2046.1 & 1764.3 & 1.1 & 1767.9 & 1759.2 \\
+\end{longtable}}
+The lowest order agrees within 0.1 per cent, which confirms the input. With QCD, our cross section is 0.2 per cent below SANC and 0.3 per cent above MCFM. Both differences are larger than our statistical error of 0.06 per cent; the paper does not give the errors of the two programs.
+
+
+Most of the difference between SANC and MCFM comes from the first 5 GeV above the cut. There SANC has 239.5 pb, MCFM 230.1 pb, and we find 238.0 ± 1.2 pb. So our result supports SANC in this region. The paper does not mention the difference. Close to the cut the correction is large and negative, because a gluon with little energy decides whether the neutrino passes, and calculations differ in how they treat such events. We cannot say which property of MCFM causes the difference. Above 45 GeV we also find 120.7 ± 0.7 pb, close to the 120.9 pb of SANC; MCFM has 122.5 pb.
+
+{\small\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.150\textwidth}>{\raggedright\arraybackslash}p{0.190\textwidth}>{\raggedright\arraybackslash}p{0.220\textwidth}>{\raggedright\arraybackslash}p{0.190\textwidth}@{}}
+\caption{W\ensuremath{^{+}}: cross section in pb with cuts and all transverse momenta, which is more than the figure shows.}\\\toprule
+\textbf{lowest order} & \textbf{gluons, per cent} & \textbf{gluon and quark, per cent} & \textbf{with QCD} \\\midrule
+\endfirsthead\toprule
+\textbf{lowest order} & \textbf{gluons, per cent} & \textbf{gluon and quark, per cent} & \textbf{with QCD} \\\midrule
+\endhead\bottomrule\endfoot
+{}2056.7 & 21.58 ± 0.06 & \ensuremath{-}29.13 ± 0.01 & 1901.4 ± 1.3 \\
+\end{longtable}}
+{\small\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.100\textwidth}>{\raggedright\arraybackslash}p{0.130\textwidth}>{\raggedright\arraybackslash}p{0.100\textwidth}>{\raggedright\arraybackslash}p{0.110\textwidth}>{\raggedright\arraybackslash}p{0.090\textwidth}>{\raggedright\arraybackslash}p{0.100\textwidth}>{\raggedright\arraybackslash}p{0.100\textwidth}@{}}
+\caption{W\ensuremath{^{+}}: transverse momentum of the muon in pb/GeV, four bins together.}\\\toprule
+\textbf{pT, GeV} & \textbf{lowest order} & \textbf{paper} & \textbf{with QCD} & \textbf{error} & \textbf{SANC} & \textbf{MCFM} \\\midrule
+\endfirsthead\toprule
+\textbf{pT, GeV} & \textbf{lowest order} & \textbf{paper} & \textbf{with QCD} & \textbf{error} & \textbf{SANC} & \textbf{MCFM} \\\midrule
+\endhead\bottomrule\endfoot
+{}25.5 & 79.41 & 79.46 & \ensuremath{-}13.11 & 1.51 & \ensuremath{-}12.27 & \ensuremath{-}16.34 \\
+{}26.5 & 82.29 & 82.30 & 40.45 & 1.59 & 41.58 & 40.62 \\
+{}27.5 & 85.27 & 85.35 & 60.75 & 1.66 & 60.57 & 58.72 \\
+{}28.5 & 88.47 & 88.55 & 71.45 & 1.58 & 71.12 & 69.15 \\
+{}29.5 & 91.83 & 91.92 & 78.42 & 1.49 & 78.47 & 77.93 \\
+{}30.5 & 95.55 & 95.69 & 87.43 & 1.84 & 86.71 & 85.44 \\
+{}31.5 & 99.69 & 99.71 & 91.04 & 1.57 & 91.61 & 91.92 \\
+{}32.5 & 104.44 & 104.55 & 99.25 & 1.55 & 100.27 & 97.58 \\
+{}33.5 & 109.99 & 110.02 & 103.92 & 1.78 & 103.93 & 104.41 \\
+{}34.5 & 116.85 & 116.91 & 110.78 & 1.98 & 110.24 & 111.02 \\
+{}35.5 & 125.53 & 125.72 & 115.53 & 2.15 & 117.22 & 116.52 \\
+{}36.5 & 137.50 & 137.56 & 122.22 & 1.89 & 121.60 & 122.81 \\
+{}37.5 & 155.48 & 155.54 & 127.00 & 1.69 & 125.78 & 126.00 \\
+{}38.5 & 186.36 & 186.41 & 118.52 & 1.53 & 117.30 & 116.87 \\
+{}39.5 & 243.20 & 243.39 & 41.23 & 1.82 & 43.72 & 44.31 \\
+{}40.5 & 160.43 & 160.59 & 77.10 & 1.37 & 77.52 & 76.81 \\
+{}41.5 & 38.86 & 38.87 & 124.58 & 0.87 & 124.59 & 124.97 \\
+{}42.5 & 15.99 & 16.05 & 84.27 & 0.63 & 83.55 & 83.89 \\
+{}43.5 & 8.98 & 8.96 & 58.89 & 0.46 & 59.13 & 59.39 \\
+{}44.5 & 5.76 & 5.78 & 43.93 & 0.29 & 44.36 & 44.67 \\
+{}45.5 & 4.10 & 4.04 & 34.78 & 0.27 & 34.58 & 35.07 \\
+{}46.5 & 3.02 & 3.04 & 27.83 & 0.26 & 28.00 & 28.12 \\
+{}47.5 & 2.33 & 2.35 & 22.82 & 0.21 & 22.68 & 23.29 \\
+{}48.5 & 1.86 & 1.86 & 18.98 & 0.19 & 19.23 & 19.48 \\
+{}49.5 & 1.51 & 1.50 & 16.28 & 0.17 & 16.44 & 16.52 \\
+\end{longtable}}
+{\small\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.300\textwidth}>{\raggedright\arraybackslash}p{0.090\textwidth}>{\raggedright\arraybackslash}p{0.140\textwidth}>{\raggedright\arraybackslash}p{0.100\textwidth}>{\raggedright\arraybackslash}p{0.140\textwidth}@{}}
+\caption{W\ensuremath{^{+}}: differences over the 100 bins, in pb/GeV.}\\\toprule
+\textbf{curves} & \textbf{mean} & \textbf{root of the mean square} & \textbf{largest} & \textbf{mean error of PQCF} \\\midrule
+\endfirsthead\toprule
+\textbf{curves} & \textbf{mean} & \textbf{root of the mean square} & \textbf{largest} & \textbf{mean error of PQCF} \\\midrule
+\endhead\bottomrule\endfoot
+{}lowest order, PQCF \ensuremath{-} paper & \ensuremath{-}0.058 & 0.148 & 0.448 & --- \\
+{}with QCD, PQCF \ensuremath{-} SANC & \ensuremath{-}0.142 & 3.100 & 11.232 & 2.375 \\
+{}with QCD, PQCF \ensuremath{-} MCFM & 0.207 & 3.366 & 10.932 & 2.375 \\
+{}with QCD, SANC \ensuremath{-} MCFM & 0.349 & 2.074 & 7.080 & --- \\
+\end{longtable}}
+\subsection{Z production}
+{\small\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.120\textwidth}>{\raggedright\arraybackslash}p{0.150\textwidth}>{\raggedright\arraybackslash}p{0.130\textwidth}>{\raggedright\arraybackslash}p{0.100\textwidth}@{}}
+\caption{Z: cross section with cuts for a mass between 50 and 100 GeV, in pb.}\\\toprule
+\textbf{} & \textbf{lowest order} & \textbf{with QCD} & \textbf{error} \\\midrule
+\endfirsthead\toprule
+\textbf{} & \textbf{lowest order} & \textbf{with QCD} & \textbf{error} \\\midrule
+\endhead\bottomrule\endfoot
+{}PQCF & 224.42 & 242.52 & 0.42 \\
+{}SANC & --- & 242.56 & --- \\
+{}MCFM & --- & 242.52 & --- \\
+\end{longtable}}
+The three programs agree within our error of 0.2 per cent. Below the resonance the correction is negative at first: at 50 GeV both muons can just pass the cuts, and a gluon takes away what they need.
+
+{\small\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.130\textwidth}>{\raggedright\arraybackslash}p{0.140\textwidth}>{\raggedright\arraybackslash}p{0.130\textwidth}>{\raggedright\arraybackslash}p{0.100\textwidth}>{\raggedright\arraybackslash}p{0.110\textwidth}>{\raggedright\arraybackslash}p{0.110\textwidth}@{}}
+\caption{Z: mass of the pair near the resonance, in pb/GeV.}\\\toprule
+\textbf{mass, GeV} & \textbf{lowest order} & \textbf{with QCD} & \textbf{error} & \textbf{SANC} & \textbf{MCFM} \\\midrule
+\endfirsthead\toprule
+\textbf{mass, GeV} & \textbf{lowest order} & \textbf{with QCD} & \textbf{error} & \textbf{SANC} & \textbf{MCFM} \\\midrule
+\endhead\bottomrule\endfoot
+{}86.25 & 3.711 & 4.003 & 0.066 & 3.974 & 3.939 \\
+{}86.75 & 4.486 & 4.834 & 0.042 & 4.834 & 4.835 \\
+{}87.25 & 5.544 & 5.982 & 0.080 & 5.983 & 6.024 \\
+{}87.75 & 7.041 & 7.660 & 0.066 & 7.617 & 7.570 \\
+{}88.25 & 9.179 & 9.913 & 0.119 & 9.951 & 9.998 \\
+{}88.75 & 12.412 & 13.377 & 0.076 & 13.570 & 13.535 \\
+{}89.25 & 17.439 & 18.937 & 0.122 & 19.119 & 19.091 \\
+{}89.75 & 25.416 & 27.808 & 0.178 & 27.862 & 27.979 \\
+{}90.25 & 37.551 & 41.664 & 0.205 & 41.422 & 41.251 \\
+{}90.75 & 51.726 & 57.310 & 0.357 & 57.184 & 57.114 \\
+{}91.25 & 57.682 & 63.748 & 0.425 & 63.958 & 63.891 \\
+{}91.75 & 48.466 & 53.830 & 0.229 & 53.961 & 53.945 \\
+{}92.25 & 34.045 & 38.181 & 0.271 & 37.979 & 37.926 \\
+{}92.75 & 22.815 & 25.424 & 0.242 & 25.593 & 25.514 \\
+{}93.25 & 15.622 & 17.579 & 0.082 & 17.527 & 17.510 \\
+{}93.75 & 11.126 & 12.380 & 0.117 & 12.485 & 12.509 \\
+{}94.25 & 8.234 & 9.233 & 0.054 & 9.255 & 9.304 \\
+{}94.75 & 6.277 & 7.017 & 0.050 & 7.123 & 7.113 \\
+{}95.25 & 4.948 & 5.654 & 0.047 & 5.593 & 5.591 \\
+{}95.75 & 3.982 & 4.516 & 0.088 & 4.521 & 4.505 \\
+{}96.25 & 3.282 & 3.715 & 0.048 & 3.715 & 3.727 \\
+{}96.75 & 2.736 & 3.068 & 0.047 & 3.118 & 3.142 \\
+\end{longtable}}
+{\small\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.240\textwidth}>{\raggedright\arraybackslash}p{0.100\textwidth}>{\raggedright\arraybackslash}p{0.160\textwidth}>{\raggedright\arraybackslash}p{0.100\textwidth}>{\raggedright\arraybackslash}p{0.160\textwidth}@{}}
+\caption{Z: differences over the 100 bins, in pb/GeV.}\\\toprule
+\textbf{curves} & \textbf{mean} & \textbf{root of the mean square} & \textbf{largest} & \textbf{mean error of PQCF} \\\midrule
+\endfirsthead\toprule
+\textbf{curves} & \textbf{mean} & \textbf{root of the mean square} & \textbf{largest} & \textbf{mean error of PQCF} \\\midrule
+\endhead\bottomrule\endfoot
+{}PQCF \ensuremath{-} SANC & \ensuremath{-}0.001 & 0.061 & 0.242 & 0.047 \\
+{}PQCF \ensuremath{-} MCFM & 0.000 & 0.071 & 0.413 & 0.047 \\
+{}SANC \ensuremath{-} MCFM & 0.001 & 0.031 & 0.171 & --- \\
+\end{longtable}}
+
+\section{How the calculation is checked}
+\begin{itemize}
+\item The loop gives the same total as the closed formulas for the inclusive cross section; this is a test in our repository and was used in our report on \cite{p9}.
+\item The energy that separates soft from hard gluons and the small mass of the quarks drop out; this was tested in our report on \cite{p7}.
+\item For Z production the result agrees with MCFM in two reports, here and in the one on \cite{p9}, with different densities and cuts.
+\item Lean 4, a proof assistant \cite{p10}, checks six statements: the coefficient for a gluon in the initial state, the cancellation of the quark's mass, the form for two different masses, the missing term, its size for W production, and the lowest order with the lepton's mass \cite{p11}. It does not certify the numerical integration.
+\end{itemize}
+
+\section{Limitations}
+\begin{itemize}
+\item This is a comparison of numbers. Agreement shows that calculations made separately give the same result for the same input; it does not show that the input or the model describes nature.
+\item The energy of the protons and the particles to which the cuts apply are inferred from the lowest order.
+\item In single bins of the transverse momentum our statistical error is larger than the differences between SANC and MCFM.
+\item SANC and MCFM themselves were not run.
+\item The missing term has not yet been discussed with the authors.
+\item The text was written by an AI system from the calculations and has not been reviewed by a specialist.
+\end{itemize}
+
+\section{How to reproduce the results}
+\subsection{What you need}
+
+A Linux machine with git, curl, Erlang/OTP 27, rebar3 and Rust (cargo); rebar3 compile builds the Rust library. SANC and MCFM are not needed. The parton densities \cite{p8} are files in the format of LHAPDF \cite{p12} from its server; they are not part of our repository.
+
+
+{\footnotesize\begin{verbatim}
+git clone https://github.com/quanterall/pqcf.git
+cd pqcf
+git checkout 79c2323
+rebar3 compile
+curl -LO https://lhapdfsets.web.cern.ch/current/cteq6l1.tar.gz
+tar xzf cteq6l1.tar.gz cteq6l1/cteq6l1_0000.dat
+\end{verbatim}}
+
+
+All further commands are run in this folder. Without the checkout the newest version is used, which should give the same numbers.
+
+
+\subsection{Input parameters}
+{\small\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.340\textwidth}>{\raggedright\arraybackslash}p{0.420\textwidth}@{}}
+\caption{Physical input.}\\\toprule
+\textbf{quantity} & \textbf{value} \\\midrule
+\endfirsthead\toprule
+\textbf{quantity} & \textbf{value} \\\midrule
+\endhead\bottomrule\endfoot
+{}collider & proton and proton, 14 TeV \\
+{}Fermi constant & 1.16639e-5 / GeV² \\
+{}W boson, mass and width & 80.419 and 2.06 GeV \\
+{}Z boson, mass and width & 91.188 and 2.49 GeV \\
+{}quark mixing: ud and cs, us and cd & 0.975, 0.222 \\
+{}strong coupling & 0.1326 for W, 0.130 for Z production \\
+{}parton densities & CTEQ6L1 \\
+{}scale of the densities & mass of the W or Z boson \\
+{}cuts, W production & pT of muon and neutrino above 25 GeV, pseudorapidity of the muon below 1.2 \\
+{}cuts, Z production & pT of both muons above 25 GeV, pseudorapidity below 1.2, mass above 20 GeV \\
+\end{longtable}}
+{\small\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.340\textwidth}>{\raggedright\arraybackslash}p{0.420\textwidth}@{}}
+\caption{Numerical parameters.}\\\toprule
+\textbf{quantity} & \textbf{value} \\\midrule
+\endfirsthead\toprule
+\textbf{quantity} & \textbf{value} \\\midrule
+\endhead\bottomrule\endfoot
+{}least energy of a hard gluon & 0.0001 of half the energy of the quarks \\
+{}mass of the quarks in the loop & 0.1 GeV, drops out \\
+{}points for each shift & 6 000 000 for W, 1 000 000 for Z production \\
+{}random shifts & 8, seed 1 \\
+\end{longtable}}
+\subsection{The commands}
+
+\textbf{All results}
+
+
+{\footnotesize\begin{verbatim}
+escript comparison/sanc/dy_qcd.escript cteq6l1/cteq6l1_0000.dat
+\end{verbatim}}
+
+
+This takes about 30 minutes on a computer with 20 cores that also does other work. The random numbers have a fixed seed, so the digits are the same in every run. The output is stored in comparison/sanc/results/dy\_qcd.md.
+
+
+\textbf{One part}
+
+
+{\footnotesize\begin{verbatim}
+escript comparison/sanc/dy_qcd.escript cteq6l1/cteq6l1_0000.dat constant
+\end{verbatim}}
+
+
+The parts are constant, regions, w and z. After the last three the number of points for each shift can follow, for example 100000 for a quick test with larger errors.
+
+
+\subsection{One result in one command}
+
+{\footnotesize\begin{verbatim}
+erl -noshell -pa _build/default/lib/pq/ebin -eval '
+  #{born := {B, _}, delta := {D, E}} = pq_dy_qcd:run(
+      #{pdf => "cteq6l1/cteq6l1_0000.dat", slopes => average,
+        boson => z, scale => 91.188, alphas => 0.130,
+        gf => 1.16639e-5, mw => 80.419, mz => 91.188, gz => 2.49,
+        pt => {25.0, 25.0}, eta => {1.2, 1.2}, mass => 20.0,
+        points => 50000}),
+  io:format("~.1f pb, QCD ~.1f +- ~.1f per cent~n",
+            [B, 100 * D, 100 * E]),
+  halt().'
+\end{verbatim}}
+
+
+This prints
+
+
+{\footnotesize\begin{verbatim}
+233.9 pb, QCD 9.0 +- 0.4 per cent
+\end{verbatim}}
+
+
+This is Z production with cuts for all masses above 20 GeV, in less than a minute. The option boson is w or z, scale the scale of the densities, alphas the strong coupling, pt and eta are the cuts on the two leptons, points the number of points for each shift.
+
+
+\subsection{The Lean 4 certificates}
+
+This part needs Docker, about 12 GB of disk and 16 GB of memory; the image takes 15 to 30 minutes to build the first time.
+
+
+{\footnotesize\begin{verbatim}
+git clone https://github.com/quanterall/erlang-lean4.git ../erlang-lean4
+docker build -t lean-check ../erlang-lean4/docker
+LEAN_CHECK_SRC=../erlang-lean4 sh examples/lean/certify_all.sh \
+    dy_qcd.lean
+\end{verbatim}}
+
+
+Every theorem must be reported as valid, and the last line must be \textquotedbl{}summary: 1 of 1 certificates valid\textquotedbl{}.
+
+
+The script, the published values and the stored output are in the folder comparison/sanc \cite{p13}.
+
+
+\section{Conclusion}
+The figures of the paper are confirmed. For Z production three calculations give the same cross section and the same curve. For W production they agree within 0.3 per cent in total; just above the cut on the transverse momentum SANC and MCFM differ by 4 per cent, and our result agrees with SANC. The formulas are right except for the constant of virtual and soft gluons, where \ensuremath{\pi}²/2 is missing in print but not in the program. The same term is missing in an earlier paper of the group.
+
+
+\begin{thebibliography}{99}\small
+\bibitem{p1} G. Altarelli, R. K. Ellis, G. Martinelli. Large perturbative corrections to the Drell-Yan process in QCD. Nucl. Phys. B 157, 461 (1979). \href{https://doi.org/10.1016/0550-3213(79)90116-0}{doi:10.1016/0550-3213(79)90116-0}.
+\bibitem{p2} J. Kubar-André, F. E. Paige. Gluon corrections to the Drell-Yan model. Phys. Rev. D 19, 221 (1979). \href{https://doi.org/10.1103/PhysRevD.19.221}{doi:10.1103/PhysRevD.19.221}.
+\bibitem{p3} A. Andonov, A. Arbuzov, S. B. P. Christova, V. Kolesnikov, G. Nanava, R. Sadykov. NLO QCD corrections to Drell-Yan processes in the SANC framework. Phys.Atom.Nucl.73:1761-1769,2010 (2009). \href{https://arxiv.org/abs/0901.2785}{arXiv:0901.2785}.
+\bibitem{p4} A. Andonov, A. Arbuzov, D. Bardin and others. SANCscope -- v.1.00. Comput.Phys.Commun.174:481-517 (2006); Erratum-ibid.177:623-624,2007. \href{https://arxiv.org/abs/hep-ph/0411186}{arXiv:hep-ph/0411186}.
+\bibitem{p5} J. M. Campbell, R. K. Ellis. An update on vector boson pair production at hadron colliders. Phys.Rev.D60:113006,1999 (1999). \href{https://arxiv.org/abs/hep-ph/9905386}{arXiv:hep-ph/9905386}.
+\bibitem{p6} A. Andonov, A. Arbuzov, S. Bondarenko, P. Christova, V. Kolesnikov, R. Sadykov. QCD branch in SANC. (2006). \href{https://arxiv.org/abs/hep-ph/0610268}{arXiv:hep-ph/0610268}.
+\bibitem{p7} S. Bondarenko, Y. Dydyshka, L. Kalinovskaya, R. Sadykov, V. Yermolchyk. Hadron-hadron collision mode in ReneSANCe-v1.3.0. arXiv preprint (2022). \href{https://arxiv.org/abs/2207.04332}{arXiv:2207.04332}.
+\bibitem{p8} J. Pumplin, D. R. Stump, J. Huston, H. L. Lai, P. Nadolsky, W. K. Tung. New Generation of Parton Distributions with Uncertainties from Global QCD Analysis. JHEP 0207:012,2002 (2002). \href{https://arxiv.org/abs/hep-ph/0201195}{arXiv:hep-ph/0201195}.
+\bibitem{p9} D. Bardin, S. Bondarenko, P. Christova and others. SANC integrator in the progress: QCD and EW contributions. (2012). \href{https://arxiv.org/abs/1207.4400}{arXiv:1207.4400}.
+\bibitem{p10} The mathlib Community. The Lean mathematical library. arXiv preprint (2019). \href{https://arxiv.org/abs/1910.09336}{arXiv:1910.09336}.
+\bibitem{p11} Quanterall. The Lean 4 certificates of PQCF, with what each one covers. \href{https://github.com/quanterall/pqcf/blob/main/examples/lean/certificates/MANIFEST.md}{certificates/MANIFEST.md}.
+\bibitem{p12} A. Buckley, J. Ferrando, S. Lloyd and others. LHAPDF6: parton density access in the LHC precision era. (2014). \href{https://arxiv.org/abs/1412.7420}{arXiv:1412.7420}.
+\bibitem{p13} Quanterall. PQCF's comparison with further SANC papers: scripts, published values and output. \href{https://github.com/quanterall/pqcf/blob/main/comparison/sanc/README.md}{comparison/sanc}.
+\end{thebibliography}
+\end{document}
