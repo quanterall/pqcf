@@ -55,6 +55,10 @@ the public API is additive.
   strong coupling, and the electroweak correction for single top quarks; `gt.rs` is the event loop of single top quarks from a gluon in the t channel. `pq_dy_qcd`
   gives distributions, `pq_dy_qcd` and `pq_dy_fsr` take a fixed scale of the densities, and the scale tables of `pq_dy_qcd` reach below 30 GeV. Compared with
   arXiv:1207.4400 and arXiv:1301.3687 (`comparison/sanc/mcsanc.escript`).
+- **`pq_dy_zpol`: Z production by longitudinally polarized protons with electroweak corrections** (`zpol.rs`). Cross sections without
+  polarization and with one or both protons polarized, their asymmetries A_L and A_LL, with cuts, real densities and distributions. The kernel
+  that absorbs the quarks' photons in the polarized densities has the term of the flipped helicity (option `flip`). `pq_dy_nc` takes quarks of one
+  helicity (option `helicity`). Compared with arXiv:2211.03561 and arXiv:2212.05292 (`comparison/sanc/sanc_polarized.escript`).
 - **`pq_dy_z` and `pq_dy_qcd`: W and Z production with electroweak and QCD corrections** (`zpp.rs`, `wpp.rs`). `pq_dy_z` gives the
   complete electroweak correction to Z production with cuts, real densities and distributions, `pq_dy_qcd` the first order in the strong
   coupling for W and Z. `pq_dy_w` and `pq_dy_gq` take antiprotons, both charges and the pair's mass as scale; `pq_dy_nc:angular/1` gives

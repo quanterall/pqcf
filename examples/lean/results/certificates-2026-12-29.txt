@@ -75,5 +75,12 @@ sanc_project.lean: valid in 7412 ms
   PqcfSancProject.width_lowest valid
   PqcfSancProject.width_form_factors valid
   PqcfSancProject.independent valid
+sanc_polarized.lean: valid in 5284 ms
+  PqcfSancPolarized.components valid
+  PqcfSancPolarized.densities valid
+  PqcfSancPolarized.flip valid
+  PqcfSancPolarized.equal_helicities valid
+  PqcfSancPolarized.asymmetry valid
+  PqcfSancPolarized.bounded valid
 
-summary: 10 of 10 certificates valid
+summary: 11 of 11 certificates valid

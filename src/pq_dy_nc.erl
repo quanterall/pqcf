@@ -13,7 +13,7 @@
 %%
 %% Internally the W's mass is the unit, and corrections are in units of alpha / (4 pi) with alpha(0).
 -module(pq_dy_nc).
--export([angular/1, correction/1, boxes/1, born/1, quarks/1, leptons/1, interference/1, weak/1, hard/2, photons/1, input/1]).
+-export([angular/1, correction/1, boxes/1, born/1, quarks/1, leptons/1, interference/1, weak/1, hard/2, photons/1, strength/1, input/1]).
 
 -define(PI, 3.141592653589793).
 -define(GEV2_PB, 3.893793e8).
@@ -42,11 +42,17 @@ amplitude(X, H, #{q := Q, kp := Kp} = I) -> {A, B} = resonance(X, H, I), {A - Kp
 resonance(X, H, #{z := Z, g := G, kz := Kz} = I) -> {Gq, Gl} = pair(H, I), D = (X - Z) * (X - Z) + G * G, {Kz * Gq * Gl * (X - Z) / D, -Kz * Gq * Gl * G / D}.
 pair({Q, L}, #{couplings := {Ql, Qr, Ll, Lr}}) -> {if Q =:= l -> Ql; true -> Qr end, if L =:= l -> Ll; true -> Lr end}.
 helicities() -> [{Q, L} || Q <- [l, r], L <- [l, r]].
+%% those that a correction is averaged over
+helicities(I) -> case I of #{helicity := Q} -> [{Q, L} || L <- [l, r]]; _ -> helicities() end.
 sign({H, H}) -> 1;
 sign(_) -> -1.
 %% sum over the chiralities of (+-) Re A(X) A(Y)^*
 product(X, Y, Sg, I) -> lists:sum([Sg(H) * re(amplitude(X, H, I), amplitude(Y, H, I)) || H <- helicities()]).
 squared(X, I) -> product(X, X, fun(_) -> 1 end, I).
+
+%% the lowest order's sum over the chiralities, for quarks of one helicity with the option helicity
+-spec strength(map()) -> float().
+strength(O) -> #{s := S} = I = input(O), lists:sum([re(A, A) || H <- helicities(I), A <- [amplitude(S, H, I)]]).
 
 %% the lowest order in pb
 -spec born(map()) -> float().
@@ -111,10 +117,10 @@ box(K, M, I) -> case I of #{boxes := #{K := B}} -> B; _ -> boxes(M, I) end.
 
 %% the average of 2 Re A^* X over the angles with the lowest order's weight, over the lowest order; F: X at an angle and for a pair of chiralities
 average(F, Boxes, #{s := S, nodes := L} = I) when is_list(L) ->
-    maps:from_list([{1 + 2 * T / S, lists:sum([weight(H, T, U) * 2 * re(amplitude(S, H, I), F(H, B)) || H <- helicities()]) / lists:sum([weight(H, T, U) * re(A, A) || H <- helicities(), A <- [amplitude(S, H, I)]])}
+    maps:from_list([{1 + 2 * T / S, lists:sum([weight(H, T, U) * 2 * re(amplitude(S, H, I), F(H, B)) || H <- helicities(I)]) / lists:sum([weight(H, T, U) * re(A, A) || H <- helicities(I), A <- [amplitude(S, H, I)]])}
                     || {T, U, _, _, _, _, _} = B <- Boxes]);
 average(F, Boxes, #{s := S} = I) ->
-    lists:sum([W * weight(H, T, U) * 2 * re(amplitude(S, H, I), F(H, B)) || {T, U, W, _, _, _, _} = B <- Boxes, H <- helicities()]) / (2 / 3 * S * S * squared(S, I)).
+    lists:sum([W * weight(H, T, U) * 2 * re(amplitude(S, H, I), F(H, B)) || {T, U, W, _, _, _, _} = B <- Boxes, H <- helicities(I)]) / (2 / 3 * S * S * strength(I)).
 weight({H, H}, _, U) -> U * U;
 weight(_, T, _) -> T * T.
 at({H, H}, B) -> element(6, B);
@@ -138,7 +144,7 @@ interference(O) ->
 
 %% the weak correction and that of virtual and soft photons (below the cut) between the pairs at cosines of the angle between quark and l+, in parts of the
 %% lowest order in units of alpha / (4 pi). The cosines must be positive; the result has both signs: [{cosine, weak, between}].
-%% Option boxes: from boxes/1 with nodes => the cosines
+%% Option boxes: from boxes/1 with nodes => the cosines; option helicity, l or r: for quarks of this helicity only, and in parts of their lowest order
 -spec angular(map()) -> [{float(), float(), float()}].
 angular(#{cosines := Cs} = O0) ->
     O1 = O0#{nodes => [C * 1.0 || C <- Cs]}, O = case O1 of #{boxes := _} -> O1; _ -> O1#{boxes => boxes(O1)} end, {W, B} = {weak(O), interference(O)}, [{-Y, V, maps:get(Y, B)} || {Y, V} <- maps:to_list(W)].

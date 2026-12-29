@@ -37,6 +37,7 @@ mod gq;
 mod gt;
 mod decays;
 mod wpp;
+mod zpol;
 mod zpp;
 mod nudis;
 mod topline;
@@ -2189,6 +2190,37 @@ fn z_production_sum<'a>(env: Env<'a>, v: Vec<f64>, neutral: Vec<Vec<f64>>, pdf: 
     Ok(guarded(env, || {
         let o = zpp::sum(&p, &mut x, n);
         (atoms::ok(), (o.to_vec(), x.to_vec())).encode(env)
+    }))
+}
+
+/// z_polarized_sum([mq, ml, MZ, GZ, E, mass, pt+, pt-, eta+, eta-, cut, norm, limits of three histograms (6)], Neutral, Densities, Pairs, {lnE, [Weak], [Between]}, Bins,
+/// Lattice, N) -> {ok, {[Lowest, Weak, Photons, Changed], Lattice1}}, each [None, First, Both]: the loop of pq_dy_zpol (zpol.rs). Densities as for
+/// z_production_sum, twice as many: the differences of the helicities follow; four tables: up quarks of helicity - and +, down quarks
+#[rustler::nif(schedule = "DirtyCpu")]
+#[allow(clippy::type_complexity, clippy::too_many_arguments)]
+fn z_polarized_sum<'a>(env: Env<'a>, v: Vec<f64>, neutral: Vec<Vec<f64>>, pdf: (Vec<f64>, Vec<Vec<(f64, f64)>>, Vec<Vec<(f64, f64)>>, Vec<f64>, Vec<usize>), pairs: Vec<(usize, usize, f64, usize)>, tables: (Vec<f64>, Vec<Vec<Vec<f64>>>, Vec<Vec<Vec<f64>>>), bins: Vec<usize>, lattice: Vec<f64>, n: u64) -> NifResult<Term<'a>> {
+    let v: [f64; 18] = v.try_into().map_err(|_| rustler::Error::BadArg)?;
+    let mut x: [f64; 8] = lattice.try_into().map_err(|_| rustler::Error::BadArg)?;
+    let bins: [usize; 3] = bins.try_into().map_err(|_| rustler::Error::BadArg)?;
+    let neutral: Vec<[f64; 5]> = neutral.into_iter().map(|c| c.try_into().map_err(|_| rustler::Error::BadArg)).collect::<Result<_, _>>()?;
+    let (lx, pdf, change, scales, other) = pdf;
+    let (m, k) = (other.len(), lx.len());
+    let (le, weak, between) = tables;
+    let angles = weak.first().and_then(|t| t.first()).map_or(0, |r| r.len());
+    let whole = |t: &Vec<Vec<Vec<f64>>>| t.len() == 4 && t.iter().all(|c| c.len() == le.len() && c.iter().all(|r| r.len() == angles));
+    if n > 10_000_000 || bins.iter().any(|b| *b == 0 || *b > 1000) || k < 2 || m < 4 || m % 2 != 0 || scales.is_empty() || pdf.len() != m * scales.len() || change.len() != pdf.len() || other.iter().any(|i| *i >= m)
+        || pdf.iter().chain(&change).any(|t| t.len() != k) || neutral.len() != 2 || pairs.iter().any(|q| q.0 >= m / 2 || q.1 >= m / 2 || q.3 > 1) || le.len() < 4 || angles == 0 || !whole(&weak) || !whole(&between) {
+        return Err(rustler::Error::BadArg);
+    }
+    let g = gq::Par {
+        mq: v[0], ml: v[1], mv: v[2], gv: v[3], energy: v[4], mass: v[5], pt: [v[6], v[7]], eta: [v[8], v[9]], alpha: 0.0, norm: v[11], charges: None,
+        hist: [[0.0, 1.0]; 4], bins: [1; 4], neutral, lx, pdf, change, scales, other, pairs, quarks: vec![],
+    };
+    let p = zpol::Par { g, hist: [[v[12], v[13]], [v[14], v[15]], [v[16], v[17]]], bins, cut: v[10], le, weak, between };
+    Ok(guarded(env, || {
+        let o = zpol::sum(&p, &mut x, n);
+        let o: Vec<Vec<Vec<f64>>> = o.into_iter().map(|a| a.to_vec()).collect();
+        (atoms::ok(), (o, x.to_vec())).encode(env)
     }))
 }
 

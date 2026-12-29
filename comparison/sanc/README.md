@@ -33,6 +33,7 @@ published values and the input; their output is in `results`. A report on each p
 | [arXiv:hep-ph/0212209](https://arxiv.org/abs/hep-ph/0212209) and [arXiv:hep-ph/0303260](https://arxiv.org/abs/hep-ph/0303260), photons in Z, H and W decays, SANC, KORALZ and PHOTOS | `decay_photon.escript` | [decay_photon.md](results/decay_photon.md) |
 | [arXiv:hep-ph/0611188](https://arxiv.org/abs/hep-ph/0611188) and [arXiv:0911.5634](https://arxiv.org/abs/0911.5634), light-by-light scattering | `lbl_sanc.escript` | [lbl_sanc.md](results/lbl_sanc.md) |
 | [arXiv:2207.04332](https://arxiv.org/abs/2207.04332), W and Z production at the LHC and the Tevatron, ReneSANCe and MCSANC | `renesance_pp.escript` | [renesance_pp.md](results/renesance_pp.md) |
+| [arXiv:2211.03561](https://arxiv.org/abs/2211.03561) and [arXiv:2212.05292](https://arxiv.org/abs/2212.05292), Z production by polarized protons at 500 GeV | `sanc_polarized.escript` | [sanc_polarized.md](results/sanc_polarized.md) |
 | [arXiv:0806.3822](https://arxiv.org/abs/0806.3822), p p → W⁺ → l⁺ν at 14 TeV with electroweak corrections, SANC and WINHAC | `winhac.escript` | [winhac.md](results/winhac.md) |
 | [arXiv:1212.6783](https://arxiv.org/abs/1212.6783), photons from the leptons of Z and W bosons at 7 TeV | `photos.escript` | [photos.md](results/photos.md) |
 | [arXiv:0710.3083](https://arxiv.org/abs/0710.3083), f f̄ → Zγ, Z → μ⁻μ⁺γ, e⁻γ → e⁻Z | `z_gamma.escript` | [z_gamma.md](results/z_gamma.md) |
@@ -59,6 +60,7 @@ escript comparison/sanc/sanc_modules.escript MRST2004qed_proton_0000.dat   # nee
 escript comparison/sanc/decay_photon.escript              # seconds, needs the Rust library
 escript comparison/sanc/lbl_sanc.escript
 escript comparison/sanc/renesance_pp.escript CT14nlo_0000.dat CT14qed_inc_proton_0000.dat   # needs the Rust library and two grids of LHAPDF; one part: photons, qcd, z or w
+escript comparison/sanc/sanc_polarized.escript GRID POLARIZED_GRID   # needs the Rust library and NNPDF23_nlo_as_0119_0000.dat and NNPDFpol11_100_0000.dat of https://lhapdfsets.web.cern.ch/current/; one part: lowest or correction
 escript comparison/sanc/lepton_names.escript CT14nlo_0000.dat   # which lepton is l+ in pq_dy_z, against a separate integral
 escript comparison/sanc/winhac.escript MRST2004qed_proton_0000.dat   # about 10 minutes, needs the Rust library and the grid of https://lhapdfsets.web.cern.ch/current/MRST2004qed_proton.tar.gz; one part: lowest, bracket, muon, electron or quarks
 escript comparison/sanc/jfun.escript

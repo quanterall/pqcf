@@ -25,7 +25,7 @@ pub struct Par {
 
 impl Par {
     /// amplitude of the exchange at the virtuality x between the chiralities i and j: {real, imaginary}
-    fn exchange(&self, x: f64, i: usize, j: usize) -> (f64, f64) {
+    pub fn exchange(&self, x: f64, i: usize, j: usize) -> (f64, f64) {
         let (d, g) = (x - self.mz * self.mz, self.mz * self.gz);
         let z = self.c[1 + i] * self.c[3 + j] / (d * d + g * g);
         (self.c[0] / x + z * d, -z * g)
@@ -113,16 +113,28 @@ pub fn squared(p: &Par, s1: f64, q: &[V4; 2], l: &[V4; 2], k: &V4) -> f64 {
 
 /// the same for any legs: each line from the first to the second fermion; the virtualities of the boson without the photon of the leptons, and with it
 pub fn squared_lines(p: &Par, v: [f64; 2], q: &[Fermion; 2], l: &[Fermion; 2], k: &V4) -> f64 {
+    by_first_line(p, v, q, l, k).iter().sum()
+}
+
+/// squared for each pair of helicities of quark and antiquark, 0 for - 1 and 1 for + 1
+pub fn by_quarks(p: &Par, s1: f64, q: &[V4; 2], l: &[V4; 2], k: &V4) -> [[f64; 2]; 2] {
+    let f = |leg, p, m| Fermion { leg, p, m };
+    let o = by_first_line(p, [s1, p.s], &[f(Leg::In, q[0], p.m[0]), f(Leg::AntiIn, q[1], p.m[0])], &[f(Leg::AntiOut, l[1], p.m[1]), f(Leg::Out, l[0], p.m[1])], k);
+    [[o[0], o[2]], [o[1], o[3]]]
+}
+
+/// the sum over the helicities of the second line and the photon, for those of the first: the first fermion's is the last bit
+fn by_first_line(p: &Par, v: [f64; 2], q: &[Fermion; 2], l: &[Fermion; 2], k: &V4) -> [f64; 4] {
     let ([a, b], [c, d]) = (q, l);
     let (quark, lepton) = (line_both(a, b), line_both(c, d));
     let amplitudes: [[f64; 4]; 4] = std::array::from_fn(|h| {
         let (x, y) = (p.exchange(v[0], h / 2, h % 2), p.exchange(v[1], h / 2, h % 2));
         [x.0, x.1, y.0, y.1]
     });
-    let mut o = 0.0;
+    let mut o = [0.0; 4];
     for e in pols(k) {
         let (qe, le) = (emitting_both(a, b, k, &e, p.q[0]), emitting_both(c, d, k, &e, p.q[1]));
-        for (x, xe) in quark.iter().zip(&qe) {
+        for (n, (x, xe)) in quark.iter().zip(&qe).enumerate() {
             for (y, ye) in lepton.iter().zip(&le) {
                 let (mut re, mut im) = (0.0, 0.0);
                 for (h, z) in amplitudes.iter().enumerate() {
@@ -131,7 +143,7 @@ pub fn squared_lines(p: &Par, v: [f64; 2], q: &[Fermion; 2], l: &[Fermion; 2], k
                     re += z[0] * u.0 - z[1] * u.1 + z[2] * v.0 - z[3] * v.1;
                     im += z[0] * u.1 + z[1] * u.0 + z[2] * v.1 + z[3] * v.0;
                 }
-                o += re * re + im * im;
+                o[n] += re * re + im * im;
             }
         }
     }

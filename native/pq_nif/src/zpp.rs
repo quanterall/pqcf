@@ -25,7 +25,7 @@ pub struct Par {
 pub type Out = [Vec<f64>; 4];
 
 /// barycentric formula at the Chebyshev nodes cos((j + 1/2) pi / n), cubic in the energy
-fn table(le: &[f64], t: &[Vec<f64>], s: f64, z: f64) -> f64 {
+pub fn table(le: &[f64], t: &[Vec<f64>], s: f64, z: f64) -> f64 {
     let n = t[0].len();
     let (mut a, mut b) = (0.0, 0.0);
     let x = s.ln() / 2.0;
