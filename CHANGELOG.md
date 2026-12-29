@@ -36,6 +36,10 @@ the public API is additive.
 
 ### Added
 
+- **`pq_dy_gq`: photons from the protons in W and Z production** (`gq.rs`). gamma q -> q' l+ nu and gamma q -> q l- l+ with cuts, real densities with a photon, and
+  the collinear parts subtracted in the MS-bar scheme; totals and distributions relative to the lowest order. Agrees with the tables of two groups in
+  arXiv:0707.0423 and arXiv:1011.5444 (`comparison/sanc/gamma_quark.escript`). `pq_dy_w:quarks_bins/1` gives the quarks' photons as distributions, and
+  `pq_dy_w` takes pairs lighter than 40 GeV.
 - **`pq_dy_w`: W production at a proton collider with the complete one-loop electroweak correction** (`wpp.rs`). Totals and distributions in the transverse
   mass and in the lepton's transverse momentum and pseudorapidity, with cuts and real parton densities, in the G_mu and alpha(0) schemes; the photons of the
   incoming quarks are subtracted as in arXiv:0806.3822, or absorbed in MS-bar densities. `pq_pdf:load/2` offers the slopes of the MRST/MSTW programs besides

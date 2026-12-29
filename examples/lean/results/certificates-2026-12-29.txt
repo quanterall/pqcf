@@ -8,3 +8,15 @@ winhac.lean: valid in 5235 ms
   PqcfWinhac.two_signs valid
 
 summary: 1 of 1 certificates valid
+
+gamma_quark.lean: valid in 4342 ms
+  PqcfGammaQuark.splitting_symmetric valid
+  PqcfGammaQuark.kernels valid
+  PqcfGammaQuark.mass_drops_out valid
+  PqcfGammaQuark.changed_densities valid
+  PqcfGammaQuark.virtuality valid
+  PqcfGammaQuark.exchange valid
+  PqcfGammaQuark.pair_angle valid
+  PqcfGammaQuark.shares valid
+
+summary: 1 of 1 certificates valid

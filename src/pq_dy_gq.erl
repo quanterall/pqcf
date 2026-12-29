@@ -13,12 +13,13 @@
 -define(GEV2_PB, 3.8937937e8).
 
 %% boson: w or z; mass: least mass of the pair; pt, eta: cuts on l+ and on the other lepton; the histograms are the mass (z) or transverse mass (w), the
-%% transverse momentum of l+, its |pseudorapidity| and the pair's |rapidity|; scale: of the densities, the boson's mass if absent; alpha: of the additional photon
+%% transverse momentum of l+, its |pseudorapidity| and the pair's |rapidity|; scale: of the densities, the boson's mass if absent; alpha: of the additional photon;
+%% photons => false: the lowest order alone
 -spec parameters(map()) -> map().
 parameters(O) ->
     maps:merge(#{boson => z, gf => 1.16637e-5, alpha => 1 / 137.03599911, mw => 80.425, gw => 2.124, mz => 91.1876, gz => 2.4952, ml => 0.105658369, mq => 0.07, vud => 0.975, vus => 0.222, vcd => 0.222, vcs => 0.975,
                  energy => 14000.0, slopes => parabola, mass => 20.0, pt => {20.0, 20.0}, eta => {2.5, 2.5}, bins => [50, 50, 25, 25], pair => {40.0, 120.0}, transverse => {20.0, 100.0}, lepton => {0.0, 2.5}, rapidity => {0.0, 2.5},
-                 points => 300000, copies => 8, seed => 1}, O).
+                 photons => true, points => 300000, copies => 8, seed => 1}, O).
 
 %% {log x, x f of the flavours, their changes}, the photon as the last one
 -spec tables(map()) -> {[float()], [[{float(), float()}]], [[{float(), float()}]]}.
@@ -57,7 +58,7 @@ run(O) ->
              {Mz, Gz, ?GEV2_PB * ?PI * Az * Az / 9, [Co(2 / 3, 0.5), Co(-1 / 3, -0.5)], [{I, I + 5, 1.0, Cl} || {I, Cl} <- [{0, 0}, {1, 0}, {2, 1}, {3, 1}, {4, 1}]],
               [{I + 5 * A, 1.0, Cl, A =:= 1} || A <- [0, 1], {I, Cl} <- [{0, 0}, {1, 0}, {2, 1}, {3, 1}, {4, 1}]]} end,
     Keys = [pair, transverse, lepton, rapidity], Lim = lists:append([tuple_to_list(maps:get(K, P)) || K <- Keys]), Par = [float(X) || X <- [Mq, Ml, Mv, Gv, E, M, P1, P2, E1, E2, Al, Norm | Lim]],
-    Pids = [spawn_link(fun() -> _ = rand:seed(exsss, {Seed, J, 1011}), {ok, {R, _}} = pq_nif:gamma_quark_sum(Par, Neutral, T, Pairs, Quarks, Bs, [rand:uniform() || _ <- lists:seq(1, 6)], Np), Self ! {self(), R} end) || J <- lists:seq(1, C)],
+    Pids = [spawn_link(fun() -> _ = rand:seed(exsss, {Seed, J, 1011}), {ok, {R, _}} = pq_nif:gamma_quark_sum(Par, Neutral, T, Pairs, [X || maps:get(photons, P), X <- Quarks], Bs, [rand:uniform() || _ <- lists:seq(1, 6)], Np), Self ! {self(), R} end) || J <- lists:seq(1, C)],
     Rs = [receive {Pid, X} -> X end || Pid <- Pids], Stat = fun(F) -> [pq_top_gluon:stat(L) || L <- transpose([F(R) || R <- Rs])] end, Q = fun(_, +0.0) -> 0.0; (X, Y) -> X / Y end,
     Born = Stat(fun([L, _, _, _]) -> [X / Np || X <- L] end), Delta = Stat(fun([L, A, D, F]) -> [Q(X - Y - Z, N) || {{X, Y, Z}, N} <- lists:zip(lists:zip3(A, D, F), L)] end),
     [Tp, Tq, Tt] = [hd(Stat(fun(R) -> [hd(lists:nth(I, R)) / hd(hd(R))] end)) || I <- [2, 3, 4]], Bins = lists:zip(tl(Born), tl(Delta)),

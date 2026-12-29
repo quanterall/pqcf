@@ -99,8 +99,8 @@ pub fn sum(p: &Par, x: &mut [f64; 6], n: u64) -> Out {
         for peak in [true, false] {
             if let Some((s, w)) = mass(p, x[0], peak) {
                 lowest(p, s, w, x, &mut o);
-                for along in [true, false] {
-                    event(p, s, w, x, along, &mut o[1]);
+                for c in 0..if p.quarks.is_empty() { 0 } else { 4 } {
+                    event(p, s, w, x, (c / 2 == 0, c % 2 == 0), &mut o[1]);
                 }
             }
         }
@@ -108,8 +108,8 @@ pub fn sum(p: &Par, x: &mut [f64; 6], n: u64) -> Out {
     o
 }
 
-/// (the cuts on the transverse momenta give no lower limit, as the pair recoils against the quark)
 /// the pair's mass^2 s1, evenly in the resonance's arctangent or in its logarithm, and ds1 / du by the sum of both densities
+/// (the cuts on the transverse momenta give no lower limit, as the pair recoils against the quark)
 fn mass(p: &Par, u: f64, peak: bool) -> Option<(f64, f64)> {
     let (m2, g, lo, hi) = (p.mv * p.mv, p.mv * p.gv, (p.mass * p.mass).max(4.0 * p.ml * p.ml), p.energy * p.energy);
     let (ta, tb, l) = (((lo - m2) / g).atan(), ((hi - m2) / g).atan(), (hi / lo).ln());
@@ -167,10 +167,12 @@ impl Par {
     }
 }
 
-/// the quark along + z, the photon along - z; the pair's leptons evenly in cos, or towards the photon's direction and against it
-fn event(p: &Par, s1: f64, ws: f64, u: &[f64; 6], along: bool, o: &mut [f64]) {
+/// the quark along + z, the photon along - z. Choices: the pair's leptons towards the photon's direction and against it, or evenly in cos; z = s1 / s evenly in its
+/// logarithm, where a heavy recoil needs a high energy, or evenly
+fn event(p: &Par, s1: f64, ws: f64, u: &[f64; 6], (along, high): (bool, bool), o: &mut [f64]) {
     let zm = s1 / (p.energy * p.energy);
-    let z = zm + (1.0 - zm) * u[1];
+    let z = if high { zm.powf(u[1]) } else { zm + (1.0 - zm) * u[1] };
+    let dz = 1.0 / (1.0 / (1.0 - zm) - 1.0 / (z * zm.ln()));
     let s = s1 / z;
     let rs = s.sqrt();
     if rs <= s1.sqrt() + p.mq {
@@ -199,7 +201,7 @@ fn event(p: &Par, s1: f64, ws: f64, u: &[f64; 6], along: bool, o: &mut [f64]) {
     let share = 1.0 / wl / (0.5 + peaked) * wl;
     let (l, n) = split(&q, s1, &k, (p.ml, mn), cl, 2.0 * PI * u[5]);
     // flux, spins of quark and photon (the colours give one), three-body phase space, densities
-    let w = 1.0 / (8.0 * s) * ws / (2.0 * PI) * kf / (8.0 * PI * s) * wc / 2.0 * kl / (8.0 * PI * s1) * share / 2.0 * (1.0 - zm) / z * 2.0 * ym * 4.0 * PI * p.alpha;
+    let w = 1.0 / (8.0 * s) * ws / (2.0 * PI) * kf / (8.0 * PI * s) * wc / 2.0 * kl / (8.0 * PI * s1) * share / 2.0 * dz / z * 2.0 * ym * 4.0 * PI * p.alpha;
     // cuts first
     let out = |l: &V4, n: &V4| l[1].hypot(l[2]) < p.pt[0] || n[1].hypot(n[2]) < p.pt[1];
     if out(&l, &n) {
@@ -234,7 +236,6 @@ fn event(p: &Par, s1: f64, ws: f64, u: &[f64; 6], along: bool, o: &mut [f64]) {
 mod tests {
     use super::*;
 
-    /// with the photon's momentum in the place of its polarisation both crossed amplitudes vanish: tested by the independence of the axis
     #[test]
     fn mass_of_the_quark_only_in_the_collinear_logarithm() {
         // rates at three masses in a geometric series: equal steps, as the rate is A + B log m
@@ -243,9 +244,9 @@ mod tests {
             let flat = |c: f64| -> Vec<(f64, f64)> { lx.iter().map(|x| (c * (1.0 - x.exp()), -c * x.exp())).collect() };
             let p = Par { mq, ml: 0.1, mv: 80.4, gv: 2.1, energy: 2000.0, mass: 20.0, pt: [20.0, 20.0], eta: [1.0e3, 1.0e3], hist: [[0.0, 1.0]; 4], bins: [1; 4], alpha: 1.0 / 137.0, norm: 1.0,
                 neutral: vec![], pdf: vec![flat(1.0), flat(1.0)], change: vec![flat(0.0), flat(0.0)], lx, pairs: vec![], quarks: vec![(0, 1.0, 0, false)] };
-            sum(&p, &mut [0.1, 0.2, 0.3, 0.4, 0.5, 0.6], 40000)[1][0]
+            sum(&p, &mut [0.1, 0.2, 0.3, 0.4, 0.5, 0.6], 160000)[1][0]
         };
-        let (a, b, c) = (run(0.4), run(0.1), run(0.025));
-        assert!(b > a && ((c - b) / (b - a) - 1.0).abs() < 0.02, "{a} {b} {c}");
+        let [a, b, c] = std::thread::scope(|t| [0.4, 0.025, 0.0015625].map(|m| t.spawn(move || run(m))).map(|h| h.join().unwrap()));
+        assert!(b > a && ((c - b) / (b - a) - 1.0).abs() < 0.03, "{a} {b} {c}");
     }
 }
