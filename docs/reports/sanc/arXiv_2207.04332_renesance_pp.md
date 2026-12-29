@@ -273,7 +273,7 @@ A Linux machine with git, curl, Erlang/OTP 27, rebar3 and Rust (cargo); rebar3 c
 ```sh
 git clone https://github.com/quanterall/pqcf.git
 cd pqcf
-git checkout 5202ce4
+git checkout 58ca720
 rebar3 compile
 for s in CT14nlo CT14qed_inc_proton; do
   curl -LO https://lhapdfsets.web.cern.ch/current/$s.tar.gz
