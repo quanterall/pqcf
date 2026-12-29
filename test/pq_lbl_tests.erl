@@ -18,6 +18,20 @@ euler_heisenberg_test() ->
     #{s0 := S0} = pq_lbl:cross_sections(S, C, P),
     ?assert(abs(S0 / (3.8937937e11 / (128 * math:pi() * S) * 139 / 4050 * Q * Q * math:pow(S, 4)) - 1) < 3.0e-3).
 
+%% the expansion for heavy loops against the closed forms at s = 0.26 m^2, where pq_lbl still takes the latter
+low_energy_test() ->
+    S = 0.26, T = -0.08,
+    [begin
+         A = pq_lbl:amplitudes(S, T, P#{alpha => 1.0}),
+         [?assert(abs(element(1, maps:get(K, A)) - V) < 1.0e-12) || {K, V} <- lists:zip([pppp, pmpm, pmmp, pppm, ppmm], Low)]
+     end || {P, Low} <- [{#{mw => 1.0, fermions => []}, pq_lbl_low:w_loop(S, T, 1.0)}, {#{mw => none, fermions => [{1.0, 1, 1.0}]}, pq_lbl_low:f_loop(S, T, 1.0)}]].
+
+%% a loop far too heavy for the energy changes nothing: the electron alone against all fermions at 0.15 MeV
+heavy_loops_test() ->
+    P = pq_lbl:parameters(), #{fermions := [E | _]} = P, S = 1.5e-4 * 1.5e-4,
+    #{s0 := A} = pq_lbl:cross_sections(S, 0.3, P), #{s0 := B} = pq_lbl:cross_sections(S, 0.3, P#{mw => none, fermions => [E]}),
+    ?assert(abs(A / B - 1) < 1.0e-7).
+
 %% forward-backward symmetry, positivity, |s22| =< s0
 symmetry_test() ->
     [begin

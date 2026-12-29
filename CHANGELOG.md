@@ -7,6 +7,9 @@ the public API is additive.
 
 ### Fixed
 
+- **`pq_lbl` lost all precision for loops much heavier than the energy.** Below about 1 GeV the muon, tau, quark and W loops of
+  the full set gave rounding noise in place of the cross section. For s < m²/4 the amplitudes now come from their exact
+  low-energy series (`pq_lbl_low`).
 - **The application did not start without the Rust NIF.** `native/build.sh` says the pure-Erlang modules work
   without it and that only `pq_nif`'s functions raise `nif_not_loaded`, but `pq_app:start/2` called
   `pq_nif:check_version/0` — one of those functions — before starting the supervisor, so on a machine without cargo
@@ -36,6 +39,7 @@ the public API is additive.
 
 ### Added
 
+- **Comparison with arXiv:hep-ph/0611188 and arXiv:0911.5634** (`comparison/sanc/lbl_sanc.escript`): light-by-light scattering, the printed formulas and curves.
 - **Comparison with arXiv:0901.2785** (`comparison/sanc/dy_qcd.escript`): QCD corrections to W and Z production, with the curves of SANC and MCFM.
 - **`pq_dy_ll`: photons of the lepton in leading logarithms for W production**, the first and the second order, and the lowest order without random
   points. `pq_dy_w` has the scale `quarks` (the pair's mass with its photon), the result `product` (the weak correction as a factor of each event with
