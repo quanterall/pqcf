@@ -384,6 +384,35 @@
     "note": "Preprint. Calculated with PQCF; the text was written by an AI system from the calculations and is not yet reviewed by a specialist"
   },
   {
+    "id": "arXiv_1310.3644_sanc_lhc",
+    "title": "Electroweak corrections to W and Z production at the LHC: the tuned comparison of SANC, HORACE, WGRAD2 and ZGRAD2 recalculated",
+    "authors": "Quanterall",
+    "date": "2026-12-29",
+    "kind": "Reproduction",
+    "source": {
+      "cite": "R. Sadykov, A. Arbuzov, D. Bardin and others. SANC system and its applications for LHC. (2013).",
+      "url": "https://arxiv.org/abs/1310.3644"
+    },
+    "file": "sanc/arXiv_1310.3644_sanc_lhc.pdf",
+    "pages": 8,
+    "abstract": "The paper arXiv:1310.3644 reviews the SANC system and shows its electroweak corrections to W and Z production at 14 TeV next to those of HORACE, WGRAD2 and ZGRAD2 in eight figures. We calculate all eight distributions with PQCF, an open library in Erlang and Rust. The total corrections agree with SANC and HORACE within 0.03 percentage points for the W boson, and with SANC within 0.02 points for the Z boson, where HORACE is about 0.1 points lower. The curves of SANC agree with ours within 0.05 points on average. ZGRAD2 differs by up to 4 points near the Z peak. The input is not printed in the paper; it is that of two workshops. The remaining ten figures, on photons from leptons, are those of an earlier paper that we compared before.",
+    "keywords": [
+      "SANC",
+      "HORACE",
+      "WGRAD2",
+      "ZGRAD2",
+      "Drell-Yan",
+      "W boson",
+      "Z boson",
+      "electroweak corrections",
+      "LHC",
+      "PQCF",
+      "Lean 4",
+      "reproduction"
+    ],
+    "note": "Preprint. Calculated with PQCF; the text was written by an AI system from the calculations and is not yet reviewed by a specialist"
+  },
+  {
     "id": "arXiv_1310.5994_winhac",
     "title": "Drell-Yan processes with WINHAC: the electroweak corrections at large transverse momentum recalculated",
     "authors": "Quanterall",
