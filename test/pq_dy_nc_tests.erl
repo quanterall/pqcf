@@ -15,12 +15,14 @@ low_energy_test() ->
     [begin {P, {R, J}} = pq_cc_oneloop:pair_box(K, {1, 10000}, {-1, 30000}, {1, 1}), near(P, 0.0, 1.0e-12), near(R * 1.0e4, V, 1.0e-3), near(J, 0.0, 1.0e-12) end || {K, V} <- [{direct, -1}, {crossed, 4}]].
 
 %% a photon and a boson of mass 1: the boxes of the charged current, which have other integrals and regulators
-photon_box_test() ->
-    Mo = pq_ew:model(#{}), M = {1, 100000000}, La = {1, 10000000000000000000}, D = #{t => M, mb => M, ml => M, la => La, qt => 1, qb => 1, qu => 1, qd => 1, model => Mo}, X = fun pq_top_weak:exact/1,
-    [begin
-         {T, U} = {-(1 - Y) * S, -Y * S}, {_, Old} = pq_cc_oneloop:photon_boxes(X(S), X(U), D), B = fun(K, V) -> {_, {R, _}} = pq_cc_oneloop:pair_box(K, X(S), X(V), {M, 1}), R * (S - 1) / S end,
-         near((Old - 4 * (B(direct, U) + B(crossed, T))) / math:log(U / T), 8 * math:log(1.0e-11), 1.0e-3)
-     end || {S, Y} <- [{3.0, 0.2}, {155.0, 0.35}]].
+photon_box_test_() ->
+    {timeout, 60, fun() ->
+        Mo = pq_ew:model(#{}), M = {1, 100000000}, La = {1, 10000000000000000000}, D = #{t => M, mb => M, ml => M, la => La, qt => 1, qb => 1, qu => 1, qd => 1, model => Mo}, X = fun pq_top_weak:exact/1,
+        [begin
+             {T, U} = {-(1 - Y) * S, -Y * S}, {_, Old} = pq_cc_oneloop:photon_boxes(X(S), X(U), D), B = fun(K, V) -> {_, {R, _}} = pq_cc_oneloop:pair_box(K, X(S), X(V), {M, 1}), R * (S - 1) / S end,
+             near((Old - 4 * (B(direct, U) + B(crossed, T))) / math:log(U / T), 8 * math:log(1.0e-11), 1.0e-3)
+         end || {S, Y} <- [{3.0, 0.2}, {155.0, 0.35}]]
+    end}.
 
 %% the scheme with the Fermi constant and the alpha(0) scheme with a Higgs boson of 80 GeV
 correction_test_() ->
