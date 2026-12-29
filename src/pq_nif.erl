@@ -468,7 +468,7 @@ dy_photon_angle(_Par, _Cos, _Ds, _Xs, _Panels, _Turns) -> erlang:nif_error(nif_n
 fsr_sum(_Par, _Couplings, _Luminosities, _Bins, _Lattice, _N) -> erlang:nif_error(nif_not_loaded).
 
 %% N points of the loop of pq_dy_w: totals and histograms of the lowest order, the weak correction, the photons and the quarks' photons
--spec w_production_sum([float()], [float()], {[float()], [[{float(), float()}]]}, {[float()], [[float()]]}, {[float()], [float()]}, [pos_integer()], [float()], pos_integer()) ->
+-spec w_production_sum([float()], [float()], {[float()], [[{float(), float()}]], [float()], [non_neg_integer()]}, {[float()], [[float()]]}, {[float()], [float()]}, [pos_integer()], [float()], pos_integer()) ->
           {ok, {[[float()]], [float()]}} | {error, term()}.
 w_production_sum(_Par, _Mix, _Densities, _Weak, _Hard, _Bins, _Lattice, _N) -> erlang:nif_error(nif_not_loaded).
 

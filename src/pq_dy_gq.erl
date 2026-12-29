@@ -7,7 +7,7 @@
 %%   photon:  alpha / (2 pi) sum Q^2 int dz / z q(x / z) (1 + (1 - z)^2) / z (log(mu^2 / mq^2) - 2 log z - 1), only for the neutral current, with gamma gamma -> l- l+.
 %% The mass drops out. gamma gamma -> l- l+ itself is given apart (run/1, two_photons). The event loop is in Rust (native/pq_nif/src/gq.rs).
 -module(pq_dy_gq).
--export([parameters/1, tables/1, run/1]).
+-export([parameters/1, tables/1, scales/1, run/1]).
 
 -define(PI, 3.141592653589793).
 -define(GEV2_PB, 3.8937937e8).

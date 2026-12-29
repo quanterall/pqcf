@@ -4,7 +4,7 @@
 //! added with the virtual part.
 use crate::dycc::{self, amplitude, event};
 use crate::eehard::V4;
-use crate::topline::photon_parts;
+use crate::topline::{dot, photon_parts};
 use std::f64::consts::PI;
 
 const ANGLES: usize = 4;
@@ -23,9 +23,13 @@ pub struct Par {
     /// least transverse momenta of lepton and neutrino, greatest pseudorapidity of the lepton
     pub pt: [f64; 2],
     pub eta: f64,
-    /// ln x, and x f for each of u, c, anti-d, anti-s with the slopes in ln x
+    /// ln x, and x f for each of u, c, anti-d, anti-s (and others for the second beam) with the slopes in ln x, one scale after the other
     pub lx: Vec<f64>,
     pub pdf: Vec<Vec<(f64, f64)>>,
+    /// logarithms of the scales; with more than one the scale is the mass of lepton and neutrino
+    pub scales: Vec<f64>,
+    /// which density stands for a flavour in the second beam
+    pub other: Vec<usize>,
     /// squares of the mixing matrix: ud, us, cd, cs
     pub mix: [f64; 4],
     /// ln sqrt(s); for each: weak correction in parts of the lowest order at the Chebyshev nodes of cos over its greatest value
@@ -115,9 +119,21 @@ impl Par {
     }
 
     /// luminosities with the up quark along + z and along - z
-    fn luminosity(&self, x1: f64, x2: f64) -> [f64; 2] {
-        let f = |x: f64| -> [f64; 4] { std::array::from_fn(|i| hermite(&self.lx, &self.pdf[i], x.ln())) };
-        let (a, b) = (f(x1), f(x2));
+    fn luminosity(&self, x1: f64, x2: f64, mass2: f64) -> [f64; 2] {
+        let (m, ns) = (self.other.len(), self.scales.len());
+        let (j, t) = if ns == 1 {
+            (0, 0.0)
+        } else {
+            let l = (0.5 * mass2.ln()).clamp(self.scales[0], self.scales[ns - 1]);
+            let j = self.scales.partition_point(|s| *s <= l).clamp(1, ns - 1) - 1;
+            (j, (l - self.scales[j]) / (self.scales[j + 1] - self.scales[j]))
+        };
+        let at = |i: usize, x: f64| {
+            let v = hermite(&self.lx, &self.pdf[j * m + i], x);
+            if ns == 1 { v } else { (1.0 - t) * v + t * hermite(&self.lx, &self.pdf[(j + 1) * m + i], x) }
+        };
+        let a: [f64; 4] = std::array::from_fn(|i| at(i, x1.ln()));
+        let b: [f64; 4] = std::array::from_fn(|i| at(self.other[i], x2.ln()));
         let l = |u: &[f64; 4], d: &[f64; 4]| self.mix[0] * u[0] * d[2] + self.mix[1] * u[0] * d[3] + self.mix[2] * u[1] * d[2] + self.mix[3] * u[1] * d[3];
         [l(&a, &b), l(&b, &a)]
     }
@@ -178,7 +194,8 @@ fn point(p: &Par, u: &[f64; 8], channel: usize, o: &mut Out) {
     let tau = s / (p.energy * p.energy);
     let ym = -tau.ln() / 2.0;
     let y = ym * (2.0 * u[1] - 1.0);
-    let lum = p.luminosity(tau.sqrt() * y.exp(), tau.sqrt() * (-y).exp());
+    let (x1, x2) = (tau.sqrt() * y.exp(), tau.sqrt() * (-y).exp());
+    let lum = p.luminosity(x1, x2, s);
     let w = 2.0 * ym / density / n;
     let rs = s.sqrt();
     // outside of cm the lowest order fails the cuts
@@ -210,8 +227,14 @@ fn point(p: &Par, u: &[f64; 8], channel: usize, o: &mut Out) {
         if !(rest.is_finite() && before.is_finite()) {
             continue;
         }
-        p.put(&mut o[2], &legs[2].p, &legs[3].p, y, &times(rest / 4.0));
-        p.put(&mut o[3], &legs[2].p, &legs[3].p, y, &times(before / 4.0));
+        let now = if p.scales.len() == 1 {
+            lum
+        } else {
+            let q: V4 = std::array::from_fn(|i| legs[2].p[i] + legs[3].p[i]);
+            p.luminosity(x1, x2, dot(&q, &q))
+        };
+        p.put(&mut o[2], &legs[2].p, &legs[3].p, y, &now.map(|l| l * rest / 4.0));
+        p.put(&mut o[3], &legs[2].p, &legs[3].p, y, &now.map(|l| l * before / 4.0));
         if cm > 0.0 {
             for j in 0..ANGLES {
                 let c = cm * (2.0 * (u[7] + j as f64) / ANGLES as f64 - 1.0);
