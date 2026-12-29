@@ -32,5 +32,12 @@ mcsanc.lean: valid in 6394 ms
   PqcfMcsanc.pieces valid
   PqcfMcsanc.antitop valid
   PqcfMcsanc.top valid
+winhac_lhc.lean: valid in 3517 ms
+  PqcfWinhacLhc.product valid
+  PqcfWinhacLhc.weak_part valid
+  PqcfWinhacLhc.kernel_pole valid
+  PqcfWinhacLhc.kernel_first valid
+  PqcfWinhacLhc.two_photons valid
+  PqcfWinhacLhc.cut valid
 
-summary: 4 of 4 certificates valid
+summary: 5 of 5 certificates valid

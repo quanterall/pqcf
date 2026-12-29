@@ -303,6 +303,34 @@
     "note": "Preprint. Calculated with PQCF; the text was written by an AI system from the calculations and is not yet reviewed by a specialist"
   },
   {
+    "id": "arXiv_1310.5994_winhac",
+    "title": "Drell-Yan processes with WINHAC: the electroweak corrections at large transverse momentum recalculated",
+    "authors": "Quanterall",
+    "date": "2026-12-29",
+    "kind": "Reproduction",
+    "source": {
+      "cite": "W. Placzek, S. Jadach, M. W. Krasny. Drell-Yan processes with WINHAC. (2013).",
+      "url": "https://arxiv.org/abs/1310.5994"
+    },
+    "file": "sanc/arXiv_1310.5994_winhac.pdf",
+    "pages": 7,
+    "abstract": "The paper presents the event generator WINHAC and gives electroweak corrections for the production of W bosons at 14 TeV, above six values of the muon's transverse momentum. We recalculate the parts of its two tables without a parton shower. The paper does not name its parton densities, scale and cuts; its twelve cross sections at the lowest order single out one choice among those we tried, and agree with it within 0.07 per cent where the paper is precise. The first order alone does not give the published corrections. With the weak correction as a factor of the photons, and with a second photon in leading logarithms, we find −2.750 and −2.613 per cent above 25 GeV for the two charges, where the paper has −2.748(3) and −2.612(3). Eleven of twelve corrections agree within about two of the paper's errors, one within three. The weak part is 1 to 2 per cent of itself larger than in the paper, which is not explained. The results with the parton shower of PYTHIA are not compared.",
+    "keywords": [
+      "W boson",
+      "Drell-Yan process",
+      "electroweak corrections",
+      "WINHAC",
+      "SANC",
+      "QED radiation",
+      "exponentiation",
+      "parton densities",
+      "PQCF",
+      "Lean 4",
+      "reproduction"
+    ],
+    "note": "Preprint. Calculated with PQCF; the text was written by an AI system from the calculations and is not yet reviewed by a specialist"
+  },
+  {
     "id": "arXiv_1411.6845_J_functions",
     "title": "The subtracted box functions for the production of Wγ by quarks recalculated: the J functions of arXiv:1411.6845",
     "authors": "Quanterall",

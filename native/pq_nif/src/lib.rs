@@ -2191,12 +2191,12 @@ fn z_production_sum<'a>(env: Env<'a>, v: Vec<f64>, neutral: Vec<Vec<f64>>, pdf: 
     }))
 }
 
-/// w_production_sum([ml, mq, MW, GW, E, cut, lower, upper mass, pt, ptnu, eta, limits of three histograms (6)], [mix2 (4)], {lnX, [[{V, Slope}]], lnScales, SecondBeam},
-/// {lnM, [[Weak]]}, {lnM, [Hard]}, Bins, Lattice, N) -> {ok, {[Lowest, Weak, Photons, Quarks], Lattice1}}: the loop of pq_dy_w (wpp.rs)
+/// w_production_sum([ml, mq, MW, GW, E, cut, lower, upper mass, pt, ptnu, eta, limits of three histograms (6), 1 for scales with the photon], [mix2 (4)], {lnX, [[{V, Slope}]], lnScales, SecondBeam},
+/// {lnM, [[Weak]]}, {lnM, [Hard]}, Bins, Lattice, N) -> {ok, {[Lowest, Weak, Photons, Quarks, WeakPhotons], Lattice1}}: the loop of pq_dy_w (wpp.rs)
 #[rustler::nif(schedule = "DirtyCpu")]
 #[allow(clippy::type_complexity, clippy::too_many_arguments)]
 fn w_production_sum<'a>(env: Env<'a>, v: Vec<f64>, mix: Vec<f64>, pdf: (Vec<f64>, Vec<Vec<(f64, f64)>>, Vec<f64>, Vec<usize>), weak: (Vec<f64>, Vec<Vec<f64>>), hard: (Vec<f64>, Vec<f64>), bins: Vec<usize>, lattice: Vec<f64>, n: u64) -> NifResult<Term<'a>> {
-    let v: [f64; 17] = v.try_into().map_err(|_| rustler::Error::BadArg)?;
+    let v: [f64; 18] = v.try_into().map_err(|_| rustler::Error::BadArg)?;
     let mix: [f64; 4] = mix.try_into().map_err(|_| rustler::Error::BadArg)?;
     let mut x: [f64; 8] = lattice.try_into().map_err(|_| rustler::Error::BadArg)?;
     let bins: [usize; 3] = bins.try_into().map_err(|_| rustler::Error::BadArg)?;
@@ -2206,7 +2206,7 @@ fn w_production_sum<'a>(env: Env<'a>, v: Vec<f64>, mix: Vec<f64>, pdf: (Vec<f64>
         return Err(rustler::Error::BadArg);
     }
     let p = wpp::Par {
-        ml: v[0], mq: v[1], mw: v[2], gw: v[3], energy: v[4], cut: v[5], range: [v[6], v[7]], pt: [v[8], v[9]], eta: v[10], hist: [[v[11], v[12]], [v[13], v[14]], [v[15], v[16]]],
+        ml: v[0], mq: v[1], mw: v[2], gw: v[3], energy: v[4], cut: v[5], range: [v[6], v[7]], pt: [v[8], v[9]], eta: v[10], hist: [[v[11], v[12]], [v[13], v[14]], [v[15], v[16]]], with_photon: v[17] != 0.0,
         lx: pdf.0, pdf: pdf.1, scales: pdf.2, other: pdf.3, mix, lw: weak.0, weak: weak.1, lh: hard.0, hard: hard.1, bins,
     };
     Ok(guarded(env, || {

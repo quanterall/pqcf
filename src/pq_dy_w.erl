@@ -15,7 +15,7 @@
 
 %% pdf: file of the grid; slopes: its interpolation; energy: of both protons, GeV; ml: the lepton's mass; pt: least transverse momenta of lepton and
 %% neutrino; eta: greatest pseudorapidity of the lepton; bins: of the three histograms; cut: least energy of a hard photon over sqrt(s) / 2; range: of sqrt(s); angles: nodes of the weak
-%% table; scale: of the densities, mw or pair, the mass of lepton and neutrino; charge: 1 or -1, of the W (not in lowest/1); beams: pp or ppbar (not in lowest/1); the others are the paper's input
+%% table; scale: of the densities, mw, pair, the mass of lepton and neutrino, or quarks, the same with the photon; charge: 1 or -1, of the W (not in lowest/1); beams: pp or ppbar (not in lowest/1); the others are the paper's input
 -spec parameters(map()) -> map().
 parameters(O) ->
     maps:merge(#{gf => 1.16637e-5, alpha0 => 1 / 137.03599911, mw => 80.37399, gw => 2.0836, mz => 91.1876, mh => 115.0, mt => 174.0, mb => 4.6, mc => 1.2, ms => 0.15, mu => 0.06983, md => 0.06984,
@@ -55,7 +55,7 @@ subtraction(S, G, Y, R, Le, Q) ->
 -spec weak_table(map()) -> {[float()], [[float()]]}.
 weak_table(O) ->
     #{angles := N, pt := {P1, P2}, range := {Lo, Hi}} = parameters(O), Pt = max(P1, P2),
-    Least = 2 * Pt, Ms = [Least * X || Least > 40.0, X <- [1.0005, 1.02, 1.05]] ++ [M || Lo < 40.0, M <- [0.99 * Lo, 1.15 * Lo, 1.35 * Lo, 1.6 * Lo], M < 40.0] ++ [M || M <- [40.2, 42.0, 48.0, 56.0, 64.0, 70.0, 74.0, 77.0, 79.0, 79.6, 80.0, 80.25, 80.5, 80.75, 81.2, 82.0, 84.0, 88.0, 94.0, 102.0, 112.0, 125.0, 140.0, 155.0, 168.0, 176.0, 190.0, 215.0, 250.0, 300.0, 380.0, 500.0, 700.0, 1000.0, 1500.0, 2200.0], M < 1.2 * Hi, Least =< 40.0 orelse M > 1.06 * Least],
+    Least = 2 * Pt, Ms = [Least * X || Least > 40.0, X <- [1.0005, 1.02, 1.05]] ++ [M || Lo < 40.0, M <- [0.99 * Lo, 1.15 * Lo, 1.35 * Lo, 1.6 * Lo], M < 40.0] ++ [M || M <- [40.2, 42.0, 48.0, 56.0, 64.0, 70.0, 74.0, 77.0, 79.0, 79.6, 80.0, 80.25, 80.5, 80.75, 81.2, 82.0, 84.0, 88.0, 94.0, 102.0, 112.0, 125.0, 140.0, 155.0, 168.0, 176.0, 190.0, 215.0, 250.0, 300.0, 380.0, 500.0, 700.0, 1000.0, 1500.0, 2200.0, 3200.0, 4800.0, 7500.0, 12000.0], M < 1.2 * Hi, Least =< 40.0 orelse M > 1.06 * Least],
     {[math:log(M) || M <- Ms], [begin Cm = math:sqrt(1 - 4 * Pt * Pt / M / M), weak(M, [Cm * math:cos((J + 0.5) * ?PI / N) || J <- lists:seq(0, N - 1)], O) end || M <- Ms]}.
 
 %% photons harder than the cut without those of the quarks alone, over the lowest order at sqrt(s) = M, all angles, in units of alpha / pi
@@ -74,7 +74,7 @@ flavours(#{charge := C, beams := B}) -> Ids = [C * I || I <- [2, 4, -1, -3]], ca
 
 %% {log x, x f of these flavours for one scale after the other, logarithms of the scales, which flavour stands for each in the second beam}
 densities(#{scale := Sc, mw := W, energy := E, beams := B} = P, Set) ->
-    Ids = flavours(P), Mus = case Sc of pair -> pq_dy_gq:scales(E, Set); mw -> [W] end, All = [pq_pdf:slice(Ids, M, Set) || M <- Mus],
+    Ids = flavours(P), Mus = case Sc of mw -> [W]; _ -> pq_dy_gq:scales(E, Set) end, All = [pq_pdf:slice(Ids, M, Set) || M <- Mus],
     {element(1, hd(All)), lists:append([F || {_, F} <- All]), [math:log(M) || M <- Mus], case B of pp -> [0, 1, 2, 3]; ppbar -> [4, 5, 6, 7, 0, 1, 2, 3] end}.
 
 hard_table(O) ->
@@ -99,22 +99,23 @@ lowest(O) ->
 units(#{mw := W, mz := Mz, gf := Gf, alpha0 := Al}) -> K = ?GEV2_PB / 18 / ?PI, {K * Gf * Gf * math:pow(W, 4), K * math:pow(?PI * Al / (1 - W * W / Mz / Mz), 2) / 2}.
 
 %% for gmu and alpha (the scheme with alpha(0)): lowest order in pb, delta and weak in parts of it, and all three over the bins:
-%% #{gmu | alpha => #{born, delta, weak => {value, error}}, mass | transverse | eta => [{centre, born in pb per bin, delta, weak}] in the G_mu scheme,
+%% (product, in gmu: what the weak correction adds as a factor of the photons' part of each event) #{gmu | alpha => #{born, delta, weak => {value, error}}, mass | transverse | eta => [{centre, born in pb per bin, delta, weak}] in the G_mu scheme,
 %%   shift => what the scheme with alpha(0) adds to delta and weak}. Option weak_table: from an earlier run
 -spec run(map()) -> map().
 run(O) ->
     #{ml := Ml, mw := W, gw := G, alpha0 := Al, energy := E, cut := Cut, range := {R1, R2}, pt := {P1, P2}, eta := Eta, mass := {M1, M2}, transverse := {T1, T2}, pdf := File, slopes := Sl, bins := N,
       points := Np, copies := C, seed := Seed} = P = parameters(O),
     Weak = case P of #{weak_table := T} -> T; _ -> weak_table(P) end, Hard = hard_table(P), Pdf = densities(P, pq_pdf:load(File, Sl)), Self = self(),
-    Mix = [math:pow(maps:get(K, P), 2) || K <- [vud, vus, vcd, vcs]], Par = [float(X) || X <- [Ml, 1.0e-3, W, G, E, Cut, R1, R2, P1, P2, Eta, M1, M2, T1, T2, 0, Eta]],
-    Pids = [spawn_link(fun() -> _ = rand:seed(exsss, {Seed, J, 806}), {ok, {[B, We, Ph, _], _}} = pq_nif:w_production_sum(Par, Mix, Pdf, Weak, Hard, N, [rand:uniform() || _ <- lists:seq(1, 8)], Np),
-                                Self ! {self(), [B, We, Ph]} end) || J <- lists:seq(1, C)],
+    Mix = [math:pow(maps:get(K, P), 2) || K <- [vud, vus, vcd, vcs]], Par = [float(X) || X <- [Ml, 1.0e-3, W, G, E, Cut, R1, R2, P1, P2, Eta, M1, M2, T1, T2, 0, Eta, case maps:get(scale, P) of quarks -> 1; _ -> 0 end]],
+    Pids = [spawn_link(fun() -> _ = rand:seed(exsss, {Seed, J, 806}), {ok, {[B, We, Ph, _, Pr], _}} = pq_nif:w_production_sum(Par, Mix, Pdf, Weak, Hard, N, [rand:uniform() || _ <- lists:seq(1, 8)], Np),
+                                Self ! {self(), [B, We, Ph, Pr]} end) || J <- lists:seq(1, C)],
     Rs = [receive {Pid, X} -> X end || Pid <- Pids], Stat = fun(F) -> [pq_top_gluon:stat(L) || L <- transpose([F(R) || R <- Rs])] end,
-    Q = fun(_, +0.0) -> 0.0; (X, Y) -> X / Y end, Born = Stat(fun([B, _, _]) -> [X / Np || X <- B] end), Wk = Stat(fun([B, We, _]) -> lists:zipwith(Q, We, B) end),
-    De = Stat(fun([B, We, Ph]) -> [Q(X + Al / ?PI * Y, Z) || {X, Y, Z} <- lists:zip3(We, Ph, B)] end), #{ew := Ew} = partons(P, 100.0), Sh = Al / 2 / ?PI * element(2, pq_ew:delta_r(Ew)),
+    Q = fun(_, +0.0) -> 0.0; (X, Y) -> X / Y end, Born = Stat(fun([B | _]) -> [X / Np || X <- B] end), Wk = Stat(fun([B, We | _]) -> lists:zipwith(Q, We, B) end),
+    De = Stat(fun([B, We, Ph, _]) -> [Q(X + Al / ?PI * Y, Z) || {X, Y, Z} <- lists:zip3(We, Ph, B)] end), [Product | _] = Stat(fun([B, _, _, Pr]) -> [Q(Al / ?PI * X, Y) || {X, Y} <- lists:zip(Pr, B)] end),
+    #{ew := Ew} = partons(P, 100.0), Sh = Al / 2 / ?PI * element(2, pq_ew:delta_r(Ew)),
     {Kg, Ka} = units(P), Sc = fun({V, Er}, F) -> {V * F, Er * F} end, Up = fun({V, Er}) -> {V + Sh, Er} end,
     [{B0, W0, D0} | Bins] = lists:zip3(Born, Wk, De), H = fun(J, {A, Z}) -> Nj = lists:nth(J, N), First = lists:sum(lists:sublist(N, J - 1)), [{A + (Z - A) * (I - 0.5) / Nj, Sc(B, Kg), D, V} || {I, {B, V, D}} <- lists:enumerate(lists:sublist(Bins, 1 + First, Nj))] end,
-    #{gmu => #{born => Sc(B0, Kg), delta => D0, weak => W0}, alpha => #{born => Sc(B0, Ka), delta => Up(D0), weak => Up(W0)}, shift => Sh, mass => H(1, {M1, M2}), transverse => H(2, {T1, T2}), eta => H(3, {0.0, Eta})}.
+    #{gmu => #{born => Sc(B0, Kg), delta => D0, weak => W0, product => Product}, alpha => #{born => Sc(B0, Ka), delta => Up(D0), weak => Up(W0)}, shift => Sh, mass => H(1, {M1, M2}), transverse => H(2, {T1, T2}), eta => H(3, {0.0, Eta})}.
 
 %% what the photons of the quarks add to delta when their collinear part is absorbed in the densities in the MS-bar scheme at the scale MW:
 %%   f -> f - alpha / (2 pi) Q^2 int dz / z f(x / z) [(1 + z^2) / (1 - z) (log(MW^2 / mq^2) - 1 - 2 log(1 - z))]_+.
@@ -129,10 +130,10 @@ quarks_bins(O) ->
     Set = pq_pdf:load(File, Sl), {Lx, F, Lm, Other} = densities(P, Set), Zero = {[3.0, 4.0, 5.0, 8.0], lists:duplicate(4, [0.0])},
     Change = pq_top_weak:spread(fun({Lu, I}) -> Mu = math:exp(Lu), Q = case I rem 2 of 0 -> 2 / 3; _ -> 1 / 3 end, [Al / 2 / ?PI * Q * Q * collinear(math:exp(X), fun(Y) -> pq_pdf:xf(I, min(Y, 1.0), Mu, Set) end, 2 * math:log(Mu / Mq) - 1) || X <- Lx] end,
                                 [{Lu, I} || Lu <- Lm, I <- flavours(P)]), Self = self(),
-    Par = [float(X) || X <- [Ml, Mq, W, G, E, Cut, R1, R2, P1, P2, Eta, M1, M2, T1, T2, 0, Eta]], Mix = [math:pow(maps:get(K, P), 2) || K <- [vud, vus, vcd, vcs]],
+    Par = [float(X) || X <- [Ml, Mq, W, G, E, Cut, R1, R2, P1, P2, Eta, M1, M2, T1, T2, 0, Eta, case maps:get(scale, P) of quarks -> 1; _ -> 0 end]], Mix = [math:pow(maps:get(K, P), 2) || K <- [vud, vus, vcd, vcs]],
     Over = fun(_, +0.0) -> 0.0; (X, Y) -> X / Y end, With = fun(Sign) -> {Lx, [pq_pdf:slopes(Sl, Lx, [V - Sign * D || {{V, _}, D} <- lists:zip(A, B)]) || {A, B} <- lists:zip(F, Change)], Lm, Other} end,
     Sum = fun(J, Pdf, N) -> _ = rand:seed(exsss, {Seed, J, 807}), {ok, {R, _}} = pq_nif:w_production_sum(Par, Mix, Pdf, Zero, {element(1, Zero), [0.0, 0.0, 0.0, 0.0]}, Bs, [rand:uniform() || _ <- lists:seq(1, 8)], N), R end,
-    Pids = [spawn_link(fun() -> [B, _, _, Q] = Sum(J, {Lx, F, Lm, Other}, Np), M = Np div 5, [[U | _], [D | _], [B1 | _]] = [Sum(J, X, M) || X <- [With(1), With(-1), {Lx, F, Lm, Other}]],
+    Pids = [spawn_link(fun() -> [B, _, _, Q, _] = Sum(J, {Lx, F, Lm, Other}, Np), M = Np div 5, [[U | _], [D | _], [B1 | _]] = [Sum(J, X, M) || X <- [With(1), With(-1), {Lx, F, Lm, Other}]],
                                 Self ! {self(), [Al / ?PI * Over(Qi, Bi) + Over((Ui - Di) / 2, B1i) || {{Qi, Bi}, {Ui, Di, B1i}} <- lists:zip(lists:zip(Q, B), lists:zip3(U, D, B1))]} end) || J <- lists:seq(1, C)],
     [Total | Rest] = [pq_top_gluon:stat(X) || X <- transpose([receive {Pid, X} -> X end || Pid <- Pids])], [Nm, Nt, Ne] = Bs, {Ma, Ot} = lists:split(Nm, Rest), {Tr, Et} = lists:split(Nt, Ot), Ne = length(Et),
     #{delta => Total, mass => Ma, transverse => Tr, eta => Et}.
