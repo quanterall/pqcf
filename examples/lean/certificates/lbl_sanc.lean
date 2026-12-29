@@ -111,19 +111,16 @@ theorem table_limits : ∫ x in (0 : ℝ)..1, (Real.pi ^ 2 * (3 - 2 * x + 2 * x 
   have h : ∀ x : ℝ, HasDerivAt (fun x : ℝ => Real.pi ^ 2 * (3 * x - x ^ 2 + 2 / 3 * x ^ 3) + 8 * x + Real.pi ^ 4 * (1 / 4 * x - x ^ 2 / 2 + 2 / 3 * x ^ 3 - x ^ 4 / 2 + x ^ 5 / 5))
       (Real.pi ^ 2 * (3 - 2 * x + 2 * x ^ 2) + 8 + Real.pi ^ 4 * (1 / 4 - x + 2 * x ^ 2 - 2 * x ^ 3 + x ^ 4)) x := by
     intro x
-    have h1 := hasDerivAt_id x
+    have h1 := hasDerivAt_id' x
     have h2 := hasDerivAt_pow 2 x
     have h3 := hasDerivAt_pow 3 x
     have h4 := hasDerivAt_pow 4 x
     have h5 := hasDerivAt_pow 5 x
     have k := ((((h1.const_mul 3).sub h2).add (h3.const_mul (2 / 3))).const_mul (Real.pi ^ 2)).add (h1.const_mul 8) |>.add
       (((((h1.const_mul (1 / 4)).sub (h2.div_const 2)).add (h3.const_mul (2 / 3))).sub (h4.div_const 2)).add (h5.div_const 5) |>.const_mul (Real.pi ^ 4))
-    convert k using 1
-    norm_num
-    ring
+    exact k.congr_deriv (by first | (push_cast; ring) | (norm_num; ring) | (norm_num; ring_nf))
   rw [intervalIntegral.integral_eq_sub_of_hasDerivAt (fun x _ => h x) (Continuous.intervalIntegrable (by fun_prop) _ _)]
-  norm_num
-  ring
+  first | ring | (norm_num; ring)
 
 /-- at low energy the squared amplitudes 11/45 s^2, 11/45 t^2, 11/45 u^2 and (s^2 + t^2 + u^2)/15 of a fermion add up to the known 139 -/
 theorem euler_heisenberg (s t u : ℝ) (h : s + t + u = 0) :

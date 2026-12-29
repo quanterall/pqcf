@@ -14,6 +14,8 @@ main(_) ->
 f(X, D) -> case sanc:f(X, D) of [[$- | R]] -> ["−", R]; [$- | R] -> ["−", R]; T -> T end.
 c({R, I}, D) -> [f(R + 0.0, D), case I < -0.5 * math:pow(10, -D) of true -> " − "; false -> " + " end, f(abs(I), D), " i"].
 sci(X) -> lists:flatten(string:replace(io_lib:format("~.4e", [float(X)]), "-", "−", all)).
+signs(T) -> [case C of $- -> "−"; _ -> C end || C <- T].
+sci2({R, I}) when abs(I) < 1.0e-6 * abs(R) -> sci(R);
 sci2({R, I}) -> [sci(R), case I < 0 of true -> " − "; false -> " + " end, sci(abs(I)), " i"].
 far(X, Y) -> {R, I} = csub(X, Y), {A, B} = Y, math:sqrt((R * R + I * I) / (A * A + B * B)).
 small(X) when X < 1.0e-15 -> "< 1e-15"; small(X) -> io_lib:format("~.2e", [X]).
@@ -39,7 +41,7 @@ forms() ->
                 % PQCF: all helicities incoming in the paper's labels, a light fermion, 1/8 of the amplitude
                 #{pppp := P1, pmpm := P2, pmmp := P3, pppm := P4, ppmm := P5} = pq_lbl:amplitudes(S, T, #{alpha => 1.0, mw => none, fermions => [{1.0e-6, 1, 1.0}]}),
                 Own = #{'++++' => P5, '+++-' => P4, '+-+-' => P2, '+--+' => P3, '++--' => P1},
-                [[f(T, 1), atom_to_list(K), c(maps:get(K, H), 6), c(maps:get(K, M), 6), c(cscale(1 / 8, maps:get(K, Own)), 6)]
+                [[f(T, 1), signs(atom_to_list(K)), c(maps:get(K, H), 6), c(maps:get(K, M), 6), c(cscale(1 / 8, maps:get(K, Own)), 6)]
                  || K <- ['++++', '+++-', '+-+-', '+--+', '++--']]
             end || {S, T} <- [{1.0, -0.3}, {1.0, -0.7}]],
     sanc:table("Massless fermions: amplitudes at s = 1", ["t", "helicities", "from the printed form factors", "printed", "PQCF"], lists:append(Rows)).
@@ -53,7 +55,7 @@ massive() ->
                 #{pppp := A, pmpm := B, pmmp := C, pppm := X, ppmm := Y} = pq_lbl:amplitudes(S, T, Par),
                 L = [{"++++", A, conserve(S, U, T, M2, K)}, {"+--+", B, conserve(U, S, T, M2, K)}, {"+-+-", C, conserve(T, U, S, M2, K)},
                      {"+++-", X, pppm(S, T, U, M2)}, {"++--", Y, csub({1.0, 0.0}, cscale(2 * M2 * M2, csum([d0(U, T, M2), d0(S, U, M2), d0(S, T, M2)])))}],
-                [[Name, f(E, 0), N, c(H, 6), c(cscale(1 / Z, O), 6), small(far(cscale(1 / Z, O), H))] || {N, O, H} <- L]
+                [[Name, f(E, 0), signs(N), c(H, 6), c(cscale(1 / Z, O), 6), small(far(cscale(1 / Z, O), H))] || {N, O, H} <- L]
             end || {Name, Par, K, Z} <- [{"W", #{alpha => 1.0, mw => M, fermions => []}, 4 / 3, -12}, {"fermion", #{alpha => 1.0, mw => none, fermions => [{M, 1, 1.0}]}, 0.5, 8}],
                    {E, T} <- [{500.0, -70000.0}, {100.0, -3000.0}]],
     sanc:table("Loops with the mass 80.22 GeV: amplitudes", ["loop", "energy, GeV", "helicities", "printed", "PQCF", "relative difference"], lists:append(Rows)).
