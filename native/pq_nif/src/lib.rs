@@ -34,6 +34,7 @@ pub mod rng;
 mod dycc;
 mod fsr;
 mod gq;
+mod gt;
 mod wpp;
 mod zpp;
 mod nudis;
@@ -2039,6 +2040,21 @@ fn top_photon_sum<'a>(env: Env<'a>, kind: (i64, bool), v: Vec<f64>, lattice: Vec
     }
     Ok(guarded(env, || {
         let s = topline::sum(&p, &mut x, n);
+        if s.is_finite() { (atoms::ok(), (s, x.to_vec())).encode(env) } else { error(env, atoms::non_finite()) }
+    }))
+}
+
+/// top_from_gluon_sum(Kind, [sqrt(s), mt, mq, MW, C], Lattice, N) -> {ok, {Sum, Lattice1}}: N points of the loop with an incoming gluon of pq_top_hadron (gt.rs)
+#[rustler::nif(schedule = "DirtyCpu")]
+fn top_from_gluon_sum<'a>(env: Env<'a>, kind: i64, v: Vec<f64>, lattice: Vec<f64>, n: u64) -> NifResult<Term<'a>> {
+    let [rs, mt, mq, mw, c]: [f64; 5] = v.try_into().map_err(|_| rustler::Error::BadArg)?;
+    let mut x: [f64; 4] = lattice.try_into().map_err(|_| rustler::Error::BadArg)?;
+    if n > 10_000_000 || !(0..3).contains(&kind) || !(mq > 0.0 && mt > 0.0 && mw > 0.0) || !x.iter().all(|y| (0.0..1.0).contains(y)) {
+        return Err(rustler::Error::BadArg);
+    }
+    let p = gt::Par { kind, rs, mt, mq, mw, c };
+    Ok(guarded(env, || {
+        let s = gt::sum(&p, &mut x, n);
         if s.is_finite() { (atoms::ok(), (s, x.to_vec())).encode(env) } else { error(env, atoms::non_finite()) }
     }))
 }
