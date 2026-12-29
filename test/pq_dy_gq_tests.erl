@@ -30,6 +30,6 @@ change_test() ->
     File = filename:join(filename:basedir(user_cache, "pqcf_test"), "line_gq.dat"), ok = filelib:ensure_dir(File), F = fun(X) -> io_lib:format("~.12e", [X]) end, Row = fun(L) -> [lists:join(" ", L), "\n"] end,
     Xs = [math:exp(-7.0 + 7.0 * J / 300) || J <- lists:seq(0, 299)] ++ [1.0],
     ok = file:write_file(File, ["Format: lhagrid1\n---\n", Row([F(X) || X <- Xs]), Row([F(Q) || Q <- [1.0, 10.0, 100.0, 1000.0]]), "-5 -4 -3 -2 -1 1 2 3 4 5 22\n", [Row(lists:duplicate(11, F(1 - X))) || X <- Xs, _ <- [1, 2, 3, 4]], "---\n"]),
-    Al = 1 / 137.0, Mq = 0.1, {Lx, _, [U | _]} = pq_dy_gq:tables(#{boson => w, pdf => File, alpha => Al, mq => Mq}), I = 150, X = math:exp(lists:nth(I, Lx)), {V, _} = lists:nth(I, U),
+    Al = 1 / 137.0, Mq = 0.1, {Lx, _, [U | _], [_], _} = pq_dy_gq:tables(#{boson => w, pdf => File, alpha => Al, mq => Mq}), I = 150, X = math:exp(lists:nth(I, Lx)), {V, _} = lists:nth(I, U),
     G = fun(Z) -> 2 * Z * Z * Z / 3 - Z * Z + Z - X * (Z * Z - 2 * Z + math:log(Z)) end,
     near(V / (3 * Al / 2 / math:pi() * 4 / 9 * 2 * math:log(80.425 / Mq) * (G(1.0) - G(X))), 1.0, 1.0e-5).

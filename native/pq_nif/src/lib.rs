@@ -35,6 +35,7 @@ mod dycc;
 mod fsr;
 mod gq;
 mod wpp;
+mod zpp;
 mod nudis;
 mod topline;
 pub mod toronto;
@@ -2110,24 +2111,31 @@ fn fsr_sum<'a>(env: Env<'a>, v: Vec<f64>, c: Vec<Vec<f64>>, lum: Vec<Vec<f64>>, 
     }))
 }
 
-/// gamma_quark_sum([mq, ml, MV, GV, E, mass, pt+, pt-, eta+, eta-, alpha, norm, limits of four histograms (8)], Neutral, {lnX, [[{V, Slope}]], [[{V, Slope}]]},
-/// [{Quark, Antiquark, Weight, Class}], [{Quark, Weight, Class, Anti}], Bins, Lattice, N) -> {ok, {[Lowest, Photon, Quarks, TwoPhotons], Lattice1}}: the loop of pq_dy_gq (gq.rs)
+/// the 20 parameters of the loops below; two more are the charges with which quarks and leptons radiate
+fn with_charges(v: Vec<f64>) -> NifResult<([f64; 20], Option<[f64; 2]>)> {
+    let charges = if v.len() == 22 { Some([v[20], v[21]]) } else { None };
+    let first: Vec<f64> = if charges.is_some() { v[..20].to_vec() } else { v };
+    Ok((first.try_into().map_err(|_| rustler::Error::BadArg)?, charges))
+}
+
+/// gamma_quark_sum([mq, ml, MV, GV, E, mass, pt+, pt-, eta+, eta-, alpha, norm, limits of four histograms (8)], Neutral, {lnX, [[{V, Slope}]], [[{V, Slope}]], lnScales, SecondBeam},
+/// [{Quark, Antiquark, Weight, Class}], [{Quark, Weight, Class, Anti}], Bins, Lattice, N) -> {ok, {[Lowest, Photon, Quarks, TwoPhotonsChanged, TwoPhotons], Lattice1}}: the loop of pq_dy_gq (gq.rs)
 #[rustler::nif(schedule = "DirtyCpu")]
 #[allow(clippy::type_complexity, clippy::too_many_arguments)]
-fn gamma_quark_sum<'a>(env: Env<'a>, v: Vec<f64>, neutral: Vec<Vec<f64>>, pdf: (Vec<f64>, Vec<Vec<(f64, f64)>>, Vec<Vec<(f64, f64)>>), pairs: Vec<(usize, usize, f64, usize)>, quarks: Vec<(usize, f64, usize, bool)>, bins: Vec<usize>, lattice: Vec<f64>, n: u64) -> NifResult<Term<'a>> {
-    let v: [f64; 20] = v.try_into().map_err(|_| rustler::Error::BadArg)?;
+fn gamma_quark_sum<'a>(env: Env<'a>, v: Vec<f64>, neutral: Vec<Vec<f64>>, pdf: (Vec<f64>, Vec<Vec<(f64, f64)>>, Vec<Vec<(f64, f64)>>, Vec<f64>, Vec<usize>), pairs: Vec<(usize, usize, f64, usize)>, quarks: Vec<(usize, f64, usize, bool)>, bins: Vec<usize>, lattice: Vec<f64>, n: u64) -> NifResult<Term<'a>> {
+    let (v, charges) = with_charges(v)?;
     let mut x: [f64; 6] = lattice.try_into().map_err(|_| rustler::Error::BadArg)?;
     let bins: [usize; 4] = bins.try_into().map_err(|_| rustler::Error::BadArg)?;
     let neutral: Vec<[f64; 5]> = neutral.into_iter().map(|c| c.try_into().map_err(|_| rustler::Error::BadArg)).collect::<Result<_, _>>()?;
-    let (lx, pdf, change) = pdf;
-    let (m, k) = (pdf.len(), lx.len());
-    if n > 10_000_000 || bins.iter().any(|b| *b == 0 || *b > 1000) || k < 2 || m < 2 || change.len() != m || pdf.iter().chain(&change).any(|t| t.len() != k) || !(neutral.is_empty() || neutral.len() == 2)
+    let (lx, pdf, change, scales, other) = pdf;
+    let (m, k) = (other.len(), lx.len());
+    if n > 10_000_000 || bins.iter().any(|b| *b == 0 || *b > 1000) || k < 2 || m < 2 || scales.is_empty() || pdf.len() != m * scales.len() || change.len() != pdf.len() || other.iter().any(|i| *i >= m) || pdf.iter().chain(&change).any(|t| t.len() != k) || !(neutral.is_empty() || neutral.len() == 2)
         || pairs.iter().any(|q| q.0 >= m || q.1 >= m || q.3 > 1) || quarks.iter().any(|q| q.0 >= m || q.2 > 1) {
         return Err(rustler::Error::BadArg);
     }
     let p = gq::Par {
-        mq: v[0], ml: v[1], mv: v[2], gv: v[3], energy: v[4], mass: v[5], pt: [v[6], v[7]], eta: [v[8], v[9]], alpha: v[10], norm: v[11],
-        hist: [[v[12], v[13]], [v[14], v[15]], [v[16], v[17]], [v[18], v[19]]], bins, neutral, lx, pdf, change, pairs, quarks,
+        mq: v[0], ml: v[1], mv: v[2], gv: v[3], energy: v[4], mass: v[5], pt: [v[6], v[7]], eta: [v[8], v[9]], alpha: v[10], norm: v[11], charges,
+        hist: [[v[12], v[13]], [v[14], v[15]], [v[16], v[17]], [v[18], v[19]]], bins, neutral, lx, pdf, change, scales, other, pairs, quarks,
     };
     Ok(guarded(env, || {
         let o = gq::sum(&p, &mut x, n);
@@ -2135,23 +2143,55 @@ fn gamma_quark_sum<'a>(env: Env<'a>, v: Vec<f64>, neutral: Vec<Vec<f64>>, pdf: (
     }))
 }
 
-/// w_production_sum([ml, mq, MW, GW, E, cut, lower, upper mass, pt, ptnu, eta, limits of three histograms (6)], [mix2 (4)], {lnX, [[{V, Slope}]]},
+/// z_production_sum([mq, ml, MZ, GZ, E, mass, pt+, pt-, eta+, eta-, cut, norm, limits of four histograms (8)], Neutral, {lnX, [[{V, Slope}]], [[{V, Slope}]], lnScales,
+/// SecondBeam}, [{Quark, Antiquark, Weight, Class}], {lnE, [WeakUp, WeakDown], [BetweenUp, BetweenDown]}, Bins, Lattice, N) -> {ok, {[Lowest, Weak, Photons, Changed], Lattice1}}:
+/// the loop of pq_dy_z (zpp.rs)
+#[rustler::nif(schedule = "DirtyCpu")]
+#[allow(clippy::type_complexity, clippy::too_many_arguments)]
+fn z_production_sum<'a>(env: Env<'a>, v: Vec<f64>, neutral: Vec<Vec<f64>>, pdf: (Vec<f64>, Vec<Vec<(f64, f64)>>, Vec<Vec<(f64, f64)>>, Vec<f64>, Vec<usize>), pairs: Vec<(usize, usize, f64, usize)>, tables: (Vec<f64>, Vec<Vec<Vec<f64>>>, Vec<Vec<Vec<f64>>>), bins: Vec<usize>, lattice: Vec<f64>, n: u64) -> NifResult<Term<'a>> {
+    let bad = |_| rustler::Error::BadArg;
+    let (v, charges) = with_charges(v)?;
+    let mut x: [f64; 8] = lattice.try_into().map_err(bad)?;
+    let bins: [usize; 4] = bins.try_into().map_err(|_| rustler::Error::BadArg)?;
+    let neutral: Vec<[f64; 5]> = neutral.into_iter().map(|c| c.try_into().map_err(|_| rustler::Error::BadArg)).collect::<Result<_, _>>()?;
+    let (lx, pdf, change, scales, other) = pdf;
+    let (m, k) = (other.len(), lx.len());
+    let (le, weak, between) = tables;
+    let angles = weak.first().and_then(|t| t.first()).map_or(0, |r| r.len());
+    let whole = |t: &Vec<Vec<Vec<f64>>>| t.len() == 2 && t.iter().all(|c| c.len() == le.len() && c.iter().all(|r| r.len() == angles));
+    if n > 10_000_000 || bins.iter().any(|b| *b == 0 || *b > 1000) || k < 2 || m < 2 || scales.is_empty() || pdf.len() != m * scales.len() || change.len() != pdf.len() || other.iter().any(|i| *i >= m)
+        || pdf.iter().chain(&change).any(|t| t.len() != k) || neutral.len() != 2 || pairs.iter().any(|q| q.0 >= m || q.1 >= m || q.3 > 1) || le.len() < 4 || angles == 0 || !whole(&weak) || !whole(&between) {
+        return Err(rustler::Error::BadArg);
+    }
+    let two = |t: Vec<Vec<Vec<f64>>>| -> Result<[Vec<Vec<f64>>; 2], rustler::Error> { t.try_into().map_err(|_| rustler::Error::BadArg) };
+    let g = gq::Par {
+        mq: v[0], ml: v[1], mv: v[2], gv: v[3], energy: v[4], mass: v[5], pt: [v[6], v[7]], eta: [v[8], v[9]], alpha: 0.0, norm: v[11], charges,
+        hist: [[v[12], v[13]], [v[14], v[15]], [v[16], v[17]], [v[18], v[19]]], bins, neutral, lx, pdf, change, scales, other, pairs, quarks: vec![],
+    };
+    let p = zpp::Par { g, cut: v[10], le, weak: two(weak)?, between: two(between)? };
+    Ok(guarded(env, || {
+        let o = zpp::sum(&p, &mut x, n);
+        (atoms::ok(), (o.to_vec(), x.to_vec())).encode(env)
+    }))
+}
+
+/// w_production_sum([ml, mq, MW, GW, E, cut, lower, upper mass, pt, ptnu, eta, limits of three histograms (6)], [mix2 (4)], {lnX, [[{V, Slope}]], lnScales, SecondBeam},
 /// {lnM, [[Weak]]}, {lnM, [Hard]}, Bins, Lattice, N) -> {ok, {[Lowest, Weak, Photons, Quarks], Lattice1}}: the loop of pq_dy_w (wpp.rs)
 #[rustler::nif(schedule = "DirtyCpu")]
 #[allow(clippy::type_complexity, clippy::too_many_arguments)]
-fn w_production_sum<'a>(env: Env<'a>, v: Vec<f64>, mix: Vec<f64>, pdf: (Vec<f64>, Vec<Vec<(f64, f64)>>), weak: (Vec<f64>, Vec<Vec<f64>>), hard: (Vec<f64>, Vec<f64>), bins: Vec<usize>, lattice: Vec<f64>, n: u64) -> NifResult<Term<'a>> {
+fn w_production_sum<'a>(env: Env<'a>, v: Vec<f64>, mix: Vec<f64>, pdf: (Vec<f64>, Vec<Vec<(f64, f64)>>, Vec<f64>, Vec<usize>), weak: (Vec<f64>, Vec<Vec<f64>>), hard: (Vec<f64>, Vec<f64>), bins: Vec<usize>, lattice: Vec<f64>, n: u64) -> NifResult<Term<'a>> {
     let v: [f64; 17] = v.try_into().map_err(|_| rustler::Error::BadArg)?;
     let mix: [f64; 4] = mix.try_into().map_err(|_| rustler::Error::BadArg)?;
     let mut x: [f64; 8] = lattice.try_into().map_err(|_| rustler::Error::BadArg)?;
     let bins: [usize; 3] = bins.try_into().map_err(|_| rustler::Error::BadArg)?;
     let angles = weak.1.first().map_or(0, |r| r.len());
-    if n > 10_000_000 || bins.iter().any(|b| *b == 0 || *b > 1000) || pdf.0.len() < 2 || pdf.1.len() != 4 || pdf.1.iter().any(|t| t.len() != pdf.0.len()) || weak.0.len() < 4 || weak.1.len() != weak.0.len()
+    if n > 10_000_000 || bins.iter().any(|b| *b == 0 || *b > 1000) || pdf.0.len() < 2 || pdf.2.is_empty() || pdf.3.len() < 4 || pdf.3.iter().any(|i| *i >= pdf.3.len()) || pdf.1.len() != pdf.3.len() * pdf.2.len() || pdf.1.iter().any(|t| t.len() != pdf.0.len()) || weak.0.len() < 4 || weak.1.len() != weak.0.len()
         || angles == 0 || weak.1.iter().any(|r| r.len() != angles) || hard.0.len() < 4 || hard.1.len() != hard.0.len() {
         return Err(rustler::Error::BadArg);
     }
     let p = wpp::Par {
         ml: v[0], mq: v[1], mw: v[2], gw: v[3], energy: v[4], cut: v[5], range: [v[6], v[7]], pt: [v[8], v[9]], eta: v[10], hist: [[v[11], v[12]], [v[13], v[14]], [v[15], v[16]]],
-        lx: pdf.0, pdf: pdf.1, mix, lw: weak.0, weak: weak.1, lh: hard.0, hard: hard.1, bins,
+        lx: pdf.0, pdf: pdf.1, scales: pdf.2, other: pdf.3, mix, lw: weak.0, weak: weak.1, lh: hard.0, hard: hard.1, bins,
     };
     Ok(guarded(env, || {
         let o = wpp::sum(&p, &mut x, n);

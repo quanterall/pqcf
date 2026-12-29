@@ -39,3 +39,10 @@ quarks_test_() ->
     {timeout, 120, fun() ->
         Q = fun(M) -> pq_dy_w:quarks(#{pdf => grid("w3.dat"), mq => M, points => 100000}) end, {A, Ea} = Q(0.5), {B, Eb} = Q(2.0), near(A, B, 5 * math:sqrt(Ea * Ea + Eb * Eb) + 2.0e-4)
     end}.
+
+%% the table of the weak correction begins just above the least mass that passes the cuts, whatever they are
+weak_table_nodes_test_() ->
+    {timeout, 300, fun() ->
+        Nodes = fun(Pt) -> {L, _} = pq_dy_w:weak_table(#{pt => {Pt, Pt}, range => {2 * Pt + 0.001, 45.0}, angles => 1}), [round(100 * math:exp(X)) / 100 || X <- L] end,
+        ?assertEqual([40.2, 42.0, 48.0], Nodes(20.0)), ?assertEqual([50.03, 51.0, 52.5], Nodes(25.0))
+    end}.
