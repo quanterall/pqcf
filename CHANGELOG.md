@@ -39,6 +39,9 @@ the public API is additive.
 
 ### Added
 
+- **`pq_decay_photon`: one photon in the decays of W, Z and Higgs bosons**, with all masses, the simplified amplitudes of arXiv:hep-ph/0303260 and the
+  published weight of the PHOTOS program; the loop is in Rust (`decays.rs`). Compared with arXiv:hep-ph/0212209 and arXiv:hep-ph/0303260
+  (`comparison/sanc/decay_photon.escript`).
 - **Comparison with arXiv:hep-ph/0611188 and arXiv:0911.5634** (`comparison/sanc/lbl_sanc.escript`): light-by-light scattering, the printed formulas and curves.
 - **Comparison with arXiv:0901.2785** (`comparison/sanc/dy_qcd.escript`): QCD corrections to W and Z production, with the curves of SANC and MCFM.
 - **`pq_dy_ll`: photons of the lepton in leading logarithms for W production**, the first and the second order, and the lowest order without random

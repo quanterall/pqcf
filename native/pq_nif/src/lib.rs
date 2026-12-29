@@ -35,6 +35,7 @@ mod dycc;
 mod fsr;
 mod gq;
 mod gt;
+mod decays;
 mod wpp;
 mod zpp;
 mod nudis;
@@ -2227,6 +2228,24 @@ fn nc_photon_sum<'a>(env: Env<'a>, v: Vec<f64>, lattice: Vec<f64>, n: u64) -> Ni
     Ok(guarded(env, || {
         let s = ncpair::sum(&p, &mut x, n);
         if s.is_finite() { (atoms::ok(), (s, x.to_vec())).encode(env) } else { error(env, atoms::non_finite()) }
+    }))
+}
+
+/// decay_photon_sum(Kind, [M, m1, m2, gL, gR, alpha, cut, limits of four histograms (8)], [NK, NL, Bins], Lo, Hi) -> {ok, Sums}: rows Lo .. Hi - 1 of the grid of pq_decay_photon (decays.rs)
+#[rustler::nif(schedule = "DirtyCpu")]
+fn decay_photon_sum<'a>(env: Env<'a>, kind: u8, v: Vec<f64>, n: Vec<usize>, lo: usize, hi: usize) -> NifResult<Term<'a>> {
+    let v: [f64; 15] = v.try_into().map_err(|_| rustler::Error::BadArg)?;
+    let n: [usize; 3] = n.try_into().map_err(|_| rustler::Error::BadArg)?;
+    if kind > 2 || n.iter().any(|x| *x == 0 || *x > 100_000) || n[2] > 1000 || lo > hi || hi > n[0] || !(v[1] >= 0.0 && v[2] >= 0.0 && v[1] + v[2] < v[0]) || !(v[6] > 0.0 && v[6] < 0.5) {
+        return Err(rustler::Error::BadArg);
+    }
+    let p = decays::Par {
+        kind, m: v[0], f: [v[1], v[2]], g: [v[3], v[4]], alpha: v[5], cut: v[6], nk: n[0], nl: n[1], bins: n[2],
+        range: [[v[7], v[8]], [v[9], v[10]], [v[11], v[12]], [v[13], v[14]]],
+    };
+    Ok(guarded(env, || {
+        let o = decays::sum(&p, lo, hi);
+        if o.iter().all(|x| x.is_finite()) { (atoms::ok(), o).encode(env) } else { error(env, atoms::non_finite()) }
     }))
 }
 
