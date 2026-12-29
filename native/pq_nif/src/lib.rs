@@ -33,6 +33,7 @@ pub mod rpoly;
 pub mod rng;
 mod dycc;
 mod fsr;
+mod gq;
 mod wpp;
 mod nudis;
 mod topline;
@@ -2106,6 +2107,31 @@ fn fsr_sum<'a>(env: Env<'a>, v: Vec<f64>, c: Vec<Vec<f64>>, lum: Vec<Vec<f64>>, 
         let o = fsr::sum(&p, &mut x, n);
         let ([a, b], [c, d]) = (o.born, o.photon);
         (atoms::ok(), ((a, b), (c, d), x.to_vec())).encode(env)
+    }))
+}
+
+/// gamma_quark_sum([mq, ml, MV, GV, E, mass, pt+, pt-, eta+, eta-, alpha, norm, limits of four histograms (8)], Neutral, {lnX, [[{V, Slope}]], [[{V, Slope}]]},
+/// [{Quark, Antiquark, Weight, Class}], [{Quark, Weight, Class, Anti}], Bins, Lattice, N) -> {ok, {[Lowest, Photon, Quarks, TwoPhotons], Lattice1}}: the loop of pq_dy_gq (gq.rs)
+#[rustler::nif(schedule = "DirtyCpu")]
+#[allow(clippy::type_complexity, clippy::too_many_arguments)]
+fn gamma_quark_sum<'a>(env: Env<'a>, v: Vec<f64>, neutral: Vec<Vec<f64>>, pdf: (Vec<f64>, Vec<Vec<(f64, f64)>>, Vec<Vec<(f64, f64)>>), pairs: Vec<(usize, usize, f64, usize)>, quarks: Vec<(usize, f64, usize, bool)>, bins: Vec<usize>, lattice: Vec<f64>, n: u64) -> NifResult<Term<'a>> {
+    let v: [f64; 20] = v.try_into().map_err(|_| rustler::Error::BadArg)?;
+    let mut x: [f64; 6] = lattice.try_into().map_err(|_| rustler::Error::BadArg)?;
+    let bins: [usize; 4] = bins.try_into().map_err(|_| rustler::Error::BadArg)?;
+    let neutral: Vec<[f64; 5]> = neutral.into_iter().map(|c| c.try_into().map_err(|_| rustler::Error::BadArg)).collect::<Result<_, _>>()?;
+    let (lx, pdf, change) = pdf;
+    let (m, k) = (pdf.len(), lx.len());
+    if n > 10_000_000 || bins.iter().any(|b| *b == 0 || *b > 1000) || k < 2 || m < 2 || change.len() != m || pdf.iter().chain(&change).any(|t| t.len() != k) || !(neutral.is_empty() || neutral.len() == 2)
+        || pairs.iter().any(|q| q.0 >= m || q.1 >= m || q.3 > 1) || quarks.iter().any(|q| q.0 >= m || q.2 > 1) {
+        return Err(rustler::Error::BadArg);
+    }
+    let p = gq::Par {
+        mq: v[0], ml: v[1], mv: v[2], gv: v[3], energy: v[4], mass: v[5], pt: [v[6], v[7]], eta: [v[8], v[9]], alpha: v[10], norm: v[11],
+        hist: [[v[12], v[13]], [v[14], v[15]], [v[16], v[17]], [v[18], v[19]]], bins, neutral, lx, pdf, change, pairs, quarks,
+    };
+    Ok(guarded(env, || {
+        let o = gq::sum(&p, &mut x, n);
+        (atoms::ok(), (o.to_vec(), x.to_vec())).encode(env)
     }))
 }
 

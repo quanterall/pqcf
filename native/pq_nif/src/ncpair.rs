@@ -30,6 +30,12 @@ impl Par {
         let z = self.c[1 + i] * self.c[3 + j] / (d * d + g * g);
         (self.c[0] / x + z * d, -z * g)
     }
+    /// sums of |A|^2 for equal and for opposite chiralities
+    pub fn strengths(&self, x: f64) -> (f64, f64) {
+        let a = |i, j| self.exchange(x, i, j);
+        let n = |z: (f64, f64)| z.0 * z.0 + z.1 * z.1;
+        (n(a(0, 0)) + n(a(1, 1)), n(a(0, 1)) + n(a(1, 0)))
+    }
     pub fn strength(&self, x: f64) -> f64 {
         (0..4).map(|h| self.exchange(x, h / 2, h % 2)).map(|a| a.0 * a.0 + a.1 * a.1).sum()
     }
@@ -96,16 +102,20 @@ fn point(p: &Par, u: &[f64; 5], channel: usize) -> f64 {
 
 pub fn squared(p: &Par, s1: f64, q: &[V4; 2], l: &[V4; 2], k: &V4) -> f64 {
     let f = |leg, p, m| Fermion { leg, p, m };
-    let (a, b) = (f(Leg::In, q[0], p.m[0]), f(Leg::AntiIn, q[1], p.m[0]));
-    let (c, d) = (f(Leg::AntiOut, l[1], p.m[1]), f(Leg::Out, l[0], p.m[1]));
-    let (quark, lepton) = (line_both(&a, &b), line_both(&c, &d));
+    squared_lines(p, [s1, p.s], &[f(Leg::In, q[0], p.m[0]), f(Leg::AntiIn, q[1], p.m[0])], &[f(Leg::AntiOut, l[1], p.m[1]), f(Leg::Out, l[0], p.m[1])], k)
+}
+
+/// the same for any legs: each line from the first to the second fermion; the virtualities of the boson without the photon of the leptons, and with it
+pub fn squared_lines(p: &Par, v: [f64; 2], q: &[Fermion; 2], l: &[Fermion; 2], k: &V4) -> f64 {
+    let ([a, b], [c, d]) = (q, l);
+    let (quark, lepton) = (line_both(a, b), line_both(c, d));
     let amplitudes: [[f64; 4]; 4] = std::array::from_fn(|h| {
-        let (x, y) = (p.exchange(s1, h / 2, h % 2), p.exchange(p.s, h / 2, h % 2));
+        let (x, y) = (p.exchange(v[0], h / 2, h % 2), p.exchange(v[1], h / 2, h % 2));
         [x.0, x.1, y.0, y.1]
     });
     let mut o = 0.0;
     for e in pols(k) {
-        let (qe, le) = (emitting_both(&a, &b, k, &e, p.q[0]), emitting_both(&c, &d, k, &e, p.q[1]));
+        let (qe, le) = (emitting_both(a, b, k, &e, p.q[0]), emitting_both(c, d, k, &e, p.q[1]));
         for (x, xe) in quark.iter().zip(&qe) {
             for (y, ye) in lepton.iter().zip(&le) {
                 let (mut re, mut im) = (0.0, 0.0);

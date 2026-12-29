@@ -47,7 +47,7 @@ fn cell(k: &[f64], x: f64) -> usize {
 }
 
 /// cubic through values and slopes
-fn hermite(k: &[f64], v: &[(f64, f64)], x: f64) -> f64 {
+pub fn hermite(k: &[f64], v: &[(f64, f64)], x: f64) -> f64 {
     let i = cell(k, x);
     let h = k[i + 1] - k[i];
     let t = (x - k[i]) / h;

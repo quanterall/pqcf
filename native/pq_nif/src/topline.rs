@@ -591,7 +591,7 @@ fn radiating(a: &Fermion, b: &Fermion, k: &V4, e: &V4, g: (f64, f64)) -> [Cur; 4
 pub fn pols(k: &V4) -> [V4; 2] {
     let [e, x, y, z] = *k;
     let t = (x * x + y * y).sqrt();
-    if t > 1.0e-12 * e {
+    if t > 1.0e-12 * e.abs() {
         [[0.0, x * z / (e * t), y * z / (e * t), -t / e], [0.0, -y / t, x / t, 0.0]]
     } else {
         [[0.0, 1.0, 0.0, 0.0], [0.0, 0.0, 1.0, 0.0]]
