@@ -111,7 +111,7 @@ A Linux machine with git, curl, Erlang/OTP 27, rebar3 and Rust (cargo); rebar3 c
 @code
 git clone https://github.com/quanterall/pqcf.git
 cd pqcf
-git checkout XXXXXXX
+git checkout 57b5530
 rebar3 compile
 curl -LO https://lhapdfsets.web.cern.ch/current/MRST2004qed_proton.tar.gz
 tar xzf MRST2004qed_proton.tar.gz

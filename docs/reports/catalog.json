@@ -163,6 +163,33 @@
     "note": "Preprint. Calculated with PQCF; the text was written by an AI system from the calculations and is not yet reviewed by a specialist"
   },
   {
+    "id": "arXiv_0911.0572_winhac_talk",
+    "title": "W production with photons and electroweak corrections: the statements of a talk on WINHAC recalculated",
+    "authors": "Quanterall",
+    "date": "2026-12-29",
+    "kind": "Reproduction",
+    "source": {
+      "cite": "W. Placzek. WINHAC - the Monte Carlo event generator for single W-boson production in hadronic collisions. PoS EPS-HEP2009:340,2009 (2009).",
+      "url": "https://arxiv.org/abs/0911.0572"
+    },
+    "file": "sanc/arXiv_0911.0572_winhac_talk/arXiv_0911.0572_winhac_talk.pdf",
+    "pages": 6,
+    "abstract": "The talk arXiv:0911.0572 presents the event generator WINHAC. It has no tables and no figures, but its text makes statements in numbers. We test those we can with PQCF, an open library in Erlang and Rust, also against the papers behind them. (1) Photons of higher order move the W boson's mass by about 10 MeV: we find 6 to 10 MeV downwards for muons, where HORACE has 9.4 MeV. (2) Electroweak corrections reach 20 to 30 per cent at large transverse momentum: we reproduce the two tables of the paper cited for this, if the correction is calculated with the coupling of the Fermi constant and not with that at low energy. (3) The scheme for photons from the quarks differs from the usual one by less than 0.05 per cent: this holds for the total rate, but not for leptons above 50 GeV, where these photons add 1.3 to 1.7 per cent.",
+    "keywords": [
+      "WINHAC",
+      "HORACE",
+      "SANC",
+      "W boson mass",
+      "multiphoton radiation",
+      "electroweak corrections",
+      "transverse momentum",
+      "PQCF",
+      "Lean 4",
+      "reproduction"
+    ],
+    "note": "Preprint. Calculated with PQCF; the text was written by an AI system from the calculations and is not yet reviewed by a specialist"
+  },
+  {
     "id": "arXiv_0911.5634_light_by_light_sm",
     "title": "Light-by-light scattering in the Standard Model with SANC: amplitudes and cross sections recalculated",
     "authors": "Quanterall",

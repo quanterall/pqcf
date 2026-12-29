@@ -12,7 +12,7 @@ Compared: evolution of parton densities with photons, QCDNUM+QED.
 | [sanc_evolution_published.erl](../../../../comparison/sanc/sanc_evolution_published.erl) | the published values |
 | [sanc_evolution.lean](../../../../examples/lean/certificates/sanc_evolution.lean) | Lean 4 certificate |
 
-Run it, in the main folder of PQCF; the report was made at commit XXXXXXX:
+Run it, in the main folder of PQCF; the report was made at commit 57b5530:
 
 ```sh
 rebar3 compile
