@@ -6,9 +6,6 @@ winhac.lean: valid in 5235 ms
   PqcfWinhac.transverse_cut valid
   PqcfWinhac.parabola_slope valid
   PqcfWinhac.two_signs valid
-
-summary: 1 of 1 certificates valid
-
 gamma_quark.lean: valid in 4342 ms
   PqcfGammaQuark.splitting_symmetric valid
   PqcfGammaQuark.kernels valid
@@ -18,5 +15,14 @@ gamma_quark.lean: valid in 4342 ms
   PqcfGammaQuark.exchange valid
   PqcfGammaQuark.pair_angle valid
   PqcfGammaQuark.shares valid
+renesance_pp.lean: valid in 5290 ms
+  PqcfRenesancePp.gluon_coupling valid
+  PqcfRenesancePp.averaged valid
+  PqcfRenesancePp.collinear valid
+  PqcfRenesancePp.scale valid
+  PqcfRenesancePp.subtraction valid
+  PqcfRenesancePp.scheme valid
+  PqcfRenesancePp.angle valid
+  PqcfRenesancePp.interpolation valid
 
-summary: 1 of 1 certificates valid
+summary: 3 of 3 certificates valid
