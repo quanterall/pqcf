@@ -1,0 +1,191 @@
+title: Additional lepton pairs in Z boson decays: PHOTOS, SANC and KORALW recalculated
+date: 2026-12-29
+source: 1706.05571
+keywords: SANC, PHOTOS, KORALW, Drell-Yan, Z boson, lepton pairs, final-state radiation, PQCF, Lean 4, reproduction
+abstract: The paper arXiv:1706.05571 compares two programs, PHOTOS and SANC, for an additional lepton pair in Z → l⁻l⁺ at the LHC. They differ by a factor of about 1.5 to 2.2 at the maximum of the correction. We recalculate its formulas, curves and spectra with PQCF. The formula of the paper is the exact integral of its approximate matrix element. It gives the curves of PHOTOS within 0.03 percentage points on average, and 7 to 8 per cent more in the sum below the Z peak. SANC's curves follow from leading logarithms within about 1 per cent in the sum, except the curve for electron pairs from muons, which is a quarter lower and not explained. We also calculate the exact decay of a Z boson into four leptons, with all masses. It agrees with the spectra of KORALW in the paper, mostly within 1 to 3 per cent. Applied to the mass spectrum, the exact matrix element gives a correction close to that of PHOTOS and far from that of SANC. The paper had named such a test as an open task.
+
+# Introduction
+
+When a Z boson decays into two leptons, one of them can radiate a virtual photon that becomes a second lepton pair. The process takes energy from the first pair and changes its mass spectrum by up to about one per cent. The mass of the W boson and the weak mixing angle are measured so precisely that this matters.
+
+The paper [@1706.05571] adds such pairs to the generator PHOTOS [@hep-ph/0506026] [@1011.0937] and compares them with SANC [@hep-ph/0411186] [@1212.6783] and with KORALW [@hep-ph/9906277]. The formulas and the method are explained further in [@1704.06203]. We recalculate all three.
+
+# What is compared
+
+- **Compared**: the four figures with corrections from PHOTOS and SANC, the paper's own semi-analytic points for two formulas, the two figures for pairs below 1 GeV, and the six figures with spectra from KORALW and PHOTOS. All values are read from the coordinates in the figure files; the paper has no tables.
+- **Not compared**: the two figures of the singlet channel, whose normalization is not given, and the four figures with ratios for a narrow peak, which are equal to one within their statistical errors.
+
+# Method
+
+## The correction
+
+Let f(s) be the spectrum of the squared mass of the first pair at the lowest order, and k(s, Q) the probability that a pair of squared mass s radiates and keeps the squared mass Q. Virtual pairs are assumed to restore the total rate, as in the paper. The relative correction is then
+
+δ(Q) = ∑ f(s) k(s, Q) / f(Q) − P(Q),
+
+where the sum stands for the integral over s and P(Q) is the whole probability of a radiation at Q.
+
+The spectrum is that of p p → γ, Z → l⁻l⁺ at 14 TeV up to 200 GeV, the range that the paper prints for its generator PYTHIA [@0710.3820]. We use the densities NNPDF2.3 [@1207.1303].
+
+## Three forms of the probability
+
+- **Final state**: the paper's main formula, equation (BFactor) in its source. The matrix element is simplified to a product, the phase space is exact.
+- **Initial state**: an older formula, which the paper takes over for comparison. It has the kinematics of a pair that is radiated before the Z boson is made.
+- **Leading logarithms**: the formula of SANC, from [@hep-ph/9907500] [@hep-ph/9908361]: for both leptons together l² (2/3 P + R) with l = α (L − 1) / (2π) and L = log(s / m²).
+
+## The exact decay
+
+For Z → l⁻l⁺f⁻f⁺ we calculate the amplitudes of all diagrams with one virtual photon, with all masses: either pair can radiate the other, and for four equal leptons the exchange is included. The event loop is written in Rust. The same loop can use the simplified matrix element, which checks the paper's formula.
+
+# Results
+
+## The formula of the paper
+
+With a Z boson of 91.1876 GeV the formula gives the same total probability as our integration of the simplified matrix element over the exact phase space. The unit tests require agreement within five statistical errors plus 0.1 per cent, for all four combinations of electrons and muons, also with a limit of 1 GeV for the energy of the pair.
+
+## Corrections to the mass spectrum
+
+@md comparison/sanc/results/sanc_pairs.md | ## Pairs e⁻e⁺ in Z → e⁻e⁺ | * | * | 0.08,0.1,0.1,0.11,0.13,0.1,0.13 | Electron pairs in Z → e⁻e⁺, δ in per cent. The columns PHOTOS and SANC are the figures, all others are ours.
+
+@md comparison/sanc/results/sanc_pairs.md | ## Pairs μ⁻μ⁺ in Z → e⁻e⁺ | * | * | 0.08,0.1,0.1,0.11,0.13,0.1,0.13 | Muon pairs in Z → e⁻e⁺, δ in per cent. The table for Z → μ⁻μ⁺ is almost the same and is in the stored output.
+
+@md comparison/sanc/results/sanc_pairs.md | ## Pairs e⁻e⁺ in Z → μ⁻μ⁺ | * | * | 0.08,0.1,0.1,0.11,0.13,0.1,0.13 | Electron pairs in Z → μ⁻μ⁺, δ in per cent.
+
+@md comparison/sanc/results/sanc_pairs.md | ## Differences over all bins | * | 1,2,3,4,6,7,8 | 0.09,0.09,0.17,0.11,0.1,0.11,0.12 | Ours minus published over all bins of 1 GeV from 50 to 120 GeV, in percentage points. The last column divides the sums over the bins from 50 to 88 GeV.
+
+- **PHOTOS**: the paper's formula gives its curves. Ours are 7 to 8 per cent higher in the sum below the peak, and 4 to 6 per cent higher than the paper's own points for the same formulas. The relative difference is greatest at small masses, where the result depends on the spectrum. The paper used events of PYTHIA, whose densities it does not name. With NNPDF4.0 our curve changes by at most 0.013 points, so the densities alone do not explain the difference.
+- **SANC**: three of the four curves follow from the leading logarithms within 1.3 per cent in the sum. For this the mass before the radiation must be the scale of the logarithm, as [@1212.6783] says, and the mass m must be that of the radiated leptons.
+- **Electron pairs from muons**: here SANC's curve is 0.75 to 0.82 of its curve for electron pairs from electrons. The printed formula has only one mass. With the electron's mass the two curves would be equal, with the muon's mass the ratio would be about 0.29. We did not find the rule that SANC used.
+- **Exact matrix element**: its correction is within about 0.1 points of the paper's formula everywhere and equal to it near the maximum. The curves of SANC and of the formula for the initial state are much higher. This supports PHOTOS for pairs from the final state.
+
+## Pairs below one GeV
+
+@md comparison/sanc/results/sanc_pairs.md | ## Pairs e⁻e⁺ below 1 GeV | 8-18 | * | 0.2,0.15,0.15 | Electron pairs of less than 1 GeV in Z → e⁻e⁺, δ in 0.001 per cent.
+
+@md comparison/sanc/results/sanc_pairs.md | ## Pairs μ⁻μ⁺ below 1 GeV | 7-15 | * | 0.2,0.15,0.15 | Muon pairs of less than 1 GeV in Z → μ⁻μ⁺, δ in 0.001 per cent.
+
+These two figures, like the six of the next section, draw every bin one width too low: the first bin of the spectra ends at zero. We move the values by one bin. Without this the largest value for electrons, 25.5, would stand where we find 14.8.
+
+## Spectra of the exact decay
+
+@md comparison/sanc/results/sanc_pairs.md | ## Mass² of μ⁻μ⁺ in e⁻e⁺μ⁻μ⁺ | * | * | 0.07,0.07,0.1,0.1,0.08,0.11,0.1,0.08 | Squared mass of μ⁻μ⁺ in Z → e⁻e⁺μ⁻μ⁺ divided by that of the Z boson: events of one million. Factorized is the sum of the simplified matrix elements for both sources, as in PHOTOS.
+
+@md comparison/sanc/results/sanc_pairs.md | ## Mass² of e⁻e⁺ in e⁻e⁺μ⁻μ⁺ | * | 1,2,3,4,5,8 | 0.09,0.09,0.13,0.13,0.1,0.15 | The same for e⁻e⁺. The last column divides our factorized form by PHOTOS.
+
+@md comparison/sanc/results/sanc_pairs.md | ## Mass² of μ⁻μ⁺μ in | * | 1,2,3,4,5,8 | 0.09,0.09,0.13,0.13,0.1,0.15 | The same for μ⁻μ⁺μ in Z → μ⁻μ⁺μ⁻μ⁺.
+
+@md comparison/sanc/results/sanc_pairs.md | ## Mass² of μ⁺μ⁺ in | * | 1,2,3,4,5,8 | 0.09,0.09,0.13,0.13,0.1,0.15 | The same for the two muons of equal charge.
+
+- The exact spectra agree with KORALW and the factorized ones with PHOTOS, although the two differ by a factor of up to about 3.6 from each other for μ⁻μ⁺ of small mass.
+- For three muons KORALW is 2 to 3 per cent higher than ours below half of the squared Z mass and lower above. The exchange of equal leptons does not explain this. It remains open.
+- In the lowest interval for e⁻e⁺ the figure has 1.9 per cent less events than ours; its bins add up to only 0.98 million.
+
+@md comparison/sanc/results/sanc_pairs.md | ## Probability relative to | * | * | 0.2,0.3,0.25 | Probability of the additional pair relative to Z → l⁻l⁺ for a Z boson at rest, in per cent.
+
+# How the calculation is checked
+
+- The formulas for the final and the initial state agree for slow pairs, and both agree with the exact matrix element there.
+- For different leptons the exact probability does not depend on which pair is called the first, and it is the sum of the two sources with a small interference.
+- A correction changes the spectrum but not the total rate; the integral over a resonance vanishes within one per cent of the probability.
+- In Rust: the current of the virtual photon is conserved, and the square for four equal leptons does not change when the two antileptons are exchanged.
+- Lean 4, a proof assistant [@1910.09336], checks six statements [@lean]: the denominators of the lepton, the conservation of the simplified current, the greatest mass of the pair, the limit on its energy, the splitting function, and the sum over the spins of the pair. It does not certify the integration, the spectra or the exact matrix element.
+
+# Limitations
+
+- The published values are read from figures. In the spectra a few bins per figure cannot be seen in the drawn line; they are interpolated from their neighbours.
+- The virtual correction is not calculated but fixed by the total rate, for the exact matrix element too. Its ratio to the simplified one is calculated for a Z boson at rest and used for all masses.
+- PHOTOS, SANC, KORALW and PYTHIA were not run. The densities of the paper's events are not known to us.
+- Parton showers and photons in the same event are not included, as in the paper's setup.
+- The text was written by an AI system from the calculations and has not been reviewed by a specialist.
+
+# How to reproduce the results
+
+## What you need
+
+A Linux machine with git, curl, Erlang/OTP 27, rebar3 and Rust (cargo); rebar3 compile builds the Rust library. The parton densities are a file from the LHAPDF server [@1412.7420]; it is not part of our repository.
+
+@code
+git clone https://github.com/quanterall/pqcf.git
+cd pqcf
+git checkout 8b94c94
+rebar3 compile
+curl -LO https://lhapdfsets.web.cern.ch/current/NNPDF23_nlo_as_0119.tar.gz
+tar xzf NNPDF23_nlo_as_0119.tar.gz
+
+All further commands are run in this folder. Without the checkout the newest version is used, which should give the same numbers.
+
+## Input parameters
+
+@inline 0.42,0.36 | Physical input.
+quantity | value
+energy | two protons, 14 TeV in all
+range of the spectrum | up to 200 GeV
+fine structure constant | 1/137.035999084
+Z boson, mass and width | 91.1876 and 2.4952 GeV
+sine squared of the weak angle | 0.2312
+electron and muon, mass | 0.51099895 MeV and 0.1056583745 GeV
+parton densities | NNPDF23_nlo_as_0119, member 0, scale: mass of the pair
+
+@inline 0.42,0.36 | Numerical parameters.
+quantity | value
+points for each shift | 200 000
+random shifts | 8, seed 1
+bins of our spectra | 1000, added up to those of the figures
+
+## The commands
+
+**All results**
+
+@code
+P=NNPDF23_nlo_as_0119/NNPDF23_nlo_as_0119_0000.dat
+escript comparison/sanc/sanc_pairs.escript $P
+
+This takes about one minute. The random numbers have a fixed seed, so the digits are the same in every run. The output is stored in comparison/sanc/results/sanc_pairs.md.
+
+**One part**
+
+@code
+escript comparison/sanc/sanc_pairs.escript $P spectrum
+escript comparison/sanc/sanc_pairs.escript $P soft
+escript comparison/sanc/sanc_pairs.escript $P decay 50000
+
+The number after the part is that of the points for each shift.
+
+## One result in one command
+
+This needs no parton densities.
+
+@code
+erl -noshell -pa _build/default/lib/pq/ebin -eval '
+  E = 0.51099895e-3, M = 0.1056583745,
+  #{probability := {P, D}} =
+    pq_pair_emission:decay(#{ml => E, mf => M, points => 100000}),
+  Q = pq_pair_emission:probability(91.1876, #{ml => E, mf => M})
+    + pq_pair_emission:probability(91.1876, #{ml => M, mf => E}),
+  io:format("exact ~.4f +- ~.4f %, factorized ~.4f %~n",
+    [100 * P, 100 * D, 100 * Q]), halt().'
+
+This prints
+
+@code
+exact 0.2859 +- 0.0000 %, factorized 0.2732 %
+
+The option matrix takes exact, first (only the first pair radiates), equal (four equal leptons) or a pair of factor and 0 (the simplified form). The option energy is a limit for the energy of the second pair, for the last form and for first.
+
+## The Lean 4 certificates
+
+This part needs Docker, about 12 GB of disk and 16 GB of memory; the image takes 15 to 30 minutes to build the first time.
+
+@code
+git clone https://github.com/quanterall/erlang-lean4.git ../erlang-lean4
+docker build -t lean-check ../erlang-lean4/docker
+LEAN_CHECK_SRC=../erlang-lean4 sh examples/lean/certify_all.sh \
+    sanc_pairs.lean
+
+Every theorem must be reported as valid, and the last line must be "summary: 1 of 1 certificates valid".
+
+The script, the published values and the stored output are in the folder comparison/sanc [@sanc].
+
+# Conclusion
+
+The difference between PHOTOS and SANC for additional pairs is explained: SANC uses leading logarithms, PHOTOS a simplified matrix element with the exact phase space. The exact matrix element, which reproduces the spectra of KORALW, gives a correction close to that of PHOTOS. Three points stay open: SANC's curve for electron pairs from muons, a difference of 4 to 8 per cent in the sums below the peak, and 2 to 3 per cent in one spectrum of KORALW.
