@@ -126,7 +126,7 @@ the public API is additive.
   variable flavours, the colour factor and the leptons in the photon's loss as options, and the exact running coupling (`strong/3`). It reproduces the tables of
   arXiv:hep-ph/0204316 to five digits and is compared with arXiv:1401.1133 (`comparison/sanc/sanc_evolution.escript`).
   - **Certificate**: `sanc_evolution.lean`.
-- `pq_dy_z`: option `scheme => dis` for the photons of the quarks. Compared with arXiv:1310.3644 (`comparison/sanc/sanc_lhc.escript`); certificate `sanc_lhc.lean`.
+- `pq_dy_z`: option `factorization => dis` for the photons of the quarks. Compared with arXiv:1310.3644 (`comparison/sanc/sanc_lhc.escript`); certificate `sanc_lhc.lean`.
 - Each paper compared with SANC has its own folder in [docs/reports/sanc](docs/reports/sanc/README.md) with the report, the stored output and a README; the reports moved from
   `docs/reports/sanc/ID.pdf` to `docs/reports/sanc/ID/ID.pdf`. `comparison/sanc/tools/folders.py` writes the READMEs and the index.
 - **`pq_w_shift`: shift of the W boson's mass by photons from the lepton** in a fit to the transverse mass, leading logarithms to any order, compared with

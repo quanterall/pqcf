@@ -10,7 +10,7 @@ grid() ->
 
 scheme_test_() ->
     {timeout, 60, fun() ->
-        File = grid(), [{Lx, Ms}, {Lx, Dis}] = [begin {L, _, C, _, _} = pq_dy_z:densities(#{pdf => File, scheme => S, scale => 91.1876, mass => 50.0, pt => {20.0, 20.0}, eta => {2.5, 2.5}, energy => 14000.0}), {L, C} end || S <- [msbar, dis]],
+        File = grid(), [{Lx, Ms}, {Lx, Dis}] = [begin {L, _, C, _, _} = pq_dy_z:densities(#{pdf => File, factorization => S, scale => 91.1876, mass => 50.0, pt => {20.0, 20.0}, eta => {2.5, 2.5}, energy => 14000.0}), {L, C} end || S <- [msbar, dis]],
         Int = fun(T) -> P = lists:zip(Lx, [V || {V, _} <- T]), lists:sum([(B - A) * (U + V) / 2 || {{A, U}, {B, V}} <- lists:zip(lists:droplast(P), tl(P))]) end,
         Abs = fun(T) -> Int([{abs(V), S} || {V, S} <- T]) end,
         [begin ?assert(Abs(T) > 0), ?assert(abs(Int(T)) < 0.03 * Abs(T), {Int(T), Abs(T)}) end || C <- [Ms, Dis], T <- lists:sublist(C, 4)],

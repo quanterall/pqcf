@@ -24,7 +24,7 @@ programs(w) -> [{horace, "HORACE"}, {sanc, "SANC"}, {grad, "WGRAD2"}].
 
 part("z", Grid, N) ->
     O = #{pdf => Grid, energy => 14000.0, beams => pp, pt => {20.0, 20.0}, eta => {2.5, 2.5}, mass => 50.0, gf => 1.16637e-5, alpha0 => 1 / 137.03599911, mw => 80.37399, mz => 91.1876, gz => 2.4924,
-          mh => 115.0, mt => 174.0, mb => 4.6, mc => 1.2, ms => 0.15, mu => 0.06983, md => 0.06984, me => 0.51099892e-3, mmu => 0.105658369, mtau => 1.77699, scale => 91.1876, scheme => dis,
+          mh => 115.0, mt => 174.0, mb => 4.6, mc => 1.2, ms => 0.15, mu => 0.06983, md => 0.06984, me => 0.51099892e-3, mmu => 0.105658369, mtau => 1.77699, scale => 91.1876, factorization => dis,
           bins => [30, 80, 1, 1], pair => {50.0, 200.0}, transverse => {20.0, 60.0}, points => N},
     P = O#{tables => pq_dy_z:tables(O), densities => pq_dy_z:densities(O)},
     Rs = [{L, Name, pq_dy_z:run(P#{ml => Ml})} || {L, Name, Ml} <- leptons()],
