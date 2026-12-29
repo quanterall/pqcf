@@ -62,5 +62,18 @@ decay_photon.lean: valid in 5219 ms
   PqcfDecayPhoton.truncated_above valid
   PqcfDecayPhoton.photos_higgs valid
   PqcfDecayPhoton.collinear_rate valid
+sanc_modules.lean: valid in 4042 ms
+  PqcfSancModules.transverse_mass valid
+  PqcfSancModules.square valid
+  PqcfSancModules.square_complex valid
+  PqcfSancModules.dis_minus_msbar valid
+  PqcfSancModules.mass_term valid
+sanc_project.lean: valid in 7412 ms
+  PqcfSancProject.propagator_inverse valid
+  PqcfSancProject.gauge_part valid
+  PqcfSancProject.photon_inverse valid
+  PqcfSancProject.width_lowest valid
+  PqcfSancProject.width_form_factors valid
+  PqcfSancProject.independent valid
 
-summary: 8 of 8 certificates valid
+summary: 10 of 10 certificates valid

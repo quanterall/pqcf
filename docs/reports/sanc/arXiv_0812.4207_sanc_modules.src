@@ -1,0 +1,186 @@
+title: Distributions of SANC's event generator for W production: setup found and curves reproduced
+date: 2026-12-29
+source: 0812.4207
+keywords: SANC, WINHAC, HORACE, Drell-Yan, W boson, LHC, electroweak corrections, DIS scheme, PQCF, Lean 4, reproduction
+abstract: The paper of 2008 describes the standard modules of the SANC system. Its only results are figures. Four of them show W production at a proton collider with one-loop electroweak corrections, but the paper does not print the energy, the input or the cuts. We find the setup by calculation with PQCF, an open library in Erlang and Rust: it is that of the tuned comparison of the TeV4LHC workshop, for 14 TeV and in the scheme with α(0). With the photons of the quarks subtracted in the DIS scheme, the corrections as functions of the transverse mass and of the muon's transverse momentum agree with the curves within the statistical errors; below the peak the mean differences are 0.018 ± 0.015 and 0.026 ± 0.014 percentage points. We also compare with the numbers of three programs from the workshop, for two colliders and two leptons. Our corrections agree with those of HORACE within 0.005 percentage points in all four cases.
+
+# Introduction
+
+SANC is a system that produces formulas and programs for one-loop corrections [@hep-ph/0411186]. The paper [@0812.4207] is a guide to its standard modules: which processes they cover, how files and particles are named, and which options the programs have. It shows results in five plots:
+
+- the distributions of the transverse mass and of the muon's transverse momentum in p p → W⁺ → μ⁺ν, at the lowest order and with the correction, from an event generator (two plots);
+- the relative corrections to both (two plots);
+- a comparison with the program WINHAC [@hep-ph/0302065].
+
+The last plot is the same file as in [@0806.3822], which has its own report. This report covers the other four.
+
+# What is compared
+
+- **Compared**: the 220 points of the lowest order and of the relative corrections, read from the coordinates in the figure files, and the eight cross sections and corrections of SANC, HORACE [@hep-ph/0609170] and WGRAD2 [@hep-ph/9807417] with bare cuts in [@0705.3251].
+- **Not compared**: the corrected distributions, which are the product of both and are drawn with less precision; the results of the workshop with smearing and recombination of electrons and photons ("calo" cuts). The options of the programs, the screenshots and the interfaces to PYTHIA [@0710.3820] and HERWIG [@0803.0883] contain no numbers.
+
+# Method
+
+## The setup
+
+The guide says that its packages contain the setups of three workshops: Les Houches 2005 [@hep-ph/0604120], TeV4LHC [@0705.3251] and Les Houches 2007 [@0803.0678]. It does not say which one belongs to the figures. We calculated the lowest order with the input of the first two and compared it with the curves. The third was not tested.
+
+## The correction
+
+The calculation is that of our report on [@0806.3822]: the complete one-loop correction with one real photon, for on-shell masses and a fixed width, with cuts, on the parton densities MRST2004QED [@hep-ph/0411040]. The event loop is written in Rust.
+
+One part is new. Photons from the incoming quarks give logarithms of the quarks' masses, which belong to the parton densities. How they are removed is a convention, the factorization scheme. The library had the MS-bar scheme. We added the DIS scheme as it is defined in [@hep-ph/0109062], which is recommended for these densities [@hep-ph/0509084] and used by the workshop.
+
+# Results
+
+## Lowest order
+
+@md comparison/sanc/results/sanc_modules.md | ## Lowest order in the α(0) scheme | * | * | 0.17,0.1,0.17,0.1,0.12,0.1 | Lowest order in pb. The differences are means without sign over the bins, in pb/GeV.
+
+With the input of TeV4LHC the sums over the bins agree with those of the figures within 0.15 per cent. The other input is wrong by 1 per cent in the sum and by several per cent at the peak. The setup of the figures is therefore that of TeV4LHC, which is also that of [@0806.3822]: protons of 14 TeV, transverse momenta of muon and neutrino above 20 GeV and a pseudorapidity of the muon below 2.5.
+
+The curves can be read to about 0.1 pb/GeV for the transverse mass and 0.2 pb/GeV for the momentum. The figures lie on average 0.15 per cent below our numbers. We did not find the reason; it can come from the drawing.
+
+## Correction
+
+@md comparison/sanc/results/sanc_modules.md | ## Parts of the correction | * | * | 0.42,0.2 | Parts of the correction to the cross section with cuts, in per cent.
+
+The photons of the quarks change the total by less than 0.05 per cent. They matter for the shape: above 41 GeV they raise the correction to the muon's momentum by about 1.5 percentage points, because the W boson recoils against the photon.
+
+We compared the curves with six combinations: no photons of the quarks, MS-bar or DIS, each without and with the square of the one-loop amplitude. The square is of a higher order. The guide lists an option that keeps it, so it had to be tested.
+
+@md comparison/sanc/results/sanc_modules.md | ## SANC minus PQCF, transverse mass | * | 1,2,3,4,5,6,7,8 | 0.13,0.08,0.11,0.08,0.09,0.09,0.08,0.09 | Transverse mass, SANC minus PQCF in percentage points, below and above 82 GeV. "Square per bin" is the mean square of the difference divided by its error; about 1 is expected.
+
+@md comparison/sanc/results/sanc_modules.md | ## SANC minus PQCF, pT | * | 1,2,3,4,5,6,7,8 | 0.13,0.08,0.11,0.08,0.09,0.09,0.08,0.09 | The same for the transverse momentum of the muon, below and above 41 GeV.
+
+- Without the photons of the quarks the momentum above 41 GeV disagrees by 1.6 percentage points. These photons are in the figures.
+- The DIS scheme without the square describes all four ranges. The mean differences are at most 1.9 times their errors.
+- MS-bar without the square is less good: below the peak it differs by 2.6 and 3.5 errors.
+- With the square and DIS the means below the peak are off by about four errors. The curves do not contain the square.
+
+@md comparison/sanc/results/sanc_modules.md | ## Correction, transverse mass | 1-50/3 | * | 0.18,0.12,0.1,0.12,0.12 | Correction in per cent, every third bin. The error of SANC is the bar drawn in the figure.
+
+@md comparison/sanc/results/sanc_modules.md | ## Correction, pT | 1-60/3 | * | 0.18,0.12,0.1,0.12,0.12 | The same for the transverse momentum of the muon.
+
+## Numbers of the workshop
+
+@md comparison/sanc/results/sanc_modules.md | ## Tuned comparison, lowest order | * | * | 0.18,0.12,0.17,0.17,0.17 | Lowest order in pb with bare cuts, W⁺. Errors are in brackets.
+
+@md comparison/sanc/results/sanc_modules.md | ## Tuned comparison, correction | * | * | 0.15,0.14,0.14,0.14,0.14,0.08 | Correction in per cent with bare cuts and the DIS scheme. The last column adds the square of the one-loop amplitude.
+
+The lowest order agrees with all three programs within 0.1 pb at the LHC and within 0.01 pb at the Tevatron. The corrections agree with HORACE within 0.005 percentage points in all four cases, which is the size of the combined errors. SANC and WGRAD2 are lower than PQCF by 0.011 to 0.025 percentage points, up to 3 times the combined error with SANC and 5 times with WGRAD2. The three programs differ from each other by similar amounts. The square of the amplitude would add about 0.08 percentage points and is excluded here too.
+
+# How the calculation is checked
+
+- The lowest order comes from random points and, separately, from fixed nodes.
+- The two methods also agree for proton and antiproton. On the way we found that our formula for the fixed nodes ignored the antiproton; it was corrected, and a unit test was added.
+- The photons of the quarks do not depend on the quarks' mass in either scheme. This is a unit test.
+- For a simple density the difference between DIS and MS-bar is a known integral. A second unit test calculates it separately.
+- Without photons the transverse mass is twice the muon's momentum. The two lowest-order figures of SANC obey this.
+- Lean 4, a proof assistant [@1910.09336], checks five statements [@lean]: the relation of transverse mass and momentum, the square of a real and of a complex amplitude, the difference of the two schemes, and that the quarks' mass enters both in the same way. It does not certify the integration or the loop diagrams.
+
+# Limitations
+
+- The setup is inferred from the numbers and not confirmed by the authors.
+- The points are read from figures. The statistical errors of the figures are large above the peak, about 0.6 percentage points at 100 GeV.
+- The errors of our numbers come from eight random shifts and are themselves uncertain by about a quarter.
+- SANC, HORACE and WGRAD2 were not run.
+- The text was written by an AI system from the calculations and has not been reviewed by a specialist.
+
+# How to reproduce the results
+
+## What you need
+
+A Linux machine with git, curl, Erlang/OTP 27, rebar3 and Rust (cargo); rebar3 compile builds the Rust library. No SANC program is needed. The parton densities are a file from the LHAPDF server [@1412.7420]; they are not part of our repository.
+
+@code
+git clone https://github.com/quanterall/pqcf.git
+cd pqcf
+git checkout b906ea1
+rebar3 compile
+curl -LO https://lhapdfsets.web.cern.ch/current/MRST2004qed_proton.tar.gz
+tar xzf MRST2004qed_proton.tar.gz
+
+All further commands are run in this folder. Without the checkout the newest version is used, which should give the same numbers.
+
+## Input parameters
+
+@inline 0.42,0.36 | Physical input, from the TeV4LHC workshop.
+quantity | value
+energy | protons 14 000 GeV; proton and antiproton 1960 GeV
+W boson, mass and width | 80.37399 and 2.0836 GeV, fixed width
+Z boson, mass | 91.1876 GeV
+Higgs boson and top quark, mass | 115 and 174 GeV
+coupling | 1/137.03599911, scheme with α(0)
+quark mixing, ud and cs, us and cd | 0.975, 0.222
+quarks u, d, s, c, b, mass | 0.06983, 0.06984, 0.15, 1.2, 4.6 GeV
+electron, muon, tau, mass | 0.51099892 MeV, 0.105658369, 1.77699 GeV
+parton densities, scale | MRST2004QED, member 0, MW
+cuts | pT of lepton and neutrino above 20 GeV, pseudorapidity of the lepton below 2.5
+
+@inline 0.42,0.36 | Input of Les Houches 2005 where it differs.
+quantity | value
+W boson, mass and width | 80.425 and 2.124 GeV
+top and bottom quark, mass | 178 and 4.3 GeV
+quarks u and d, mass | 0.066 GeV
+
+@inline 0.42,0.36 | Numerical parameters.
+quantity | value
+points for each shift | lowest order 300 000, correction 4 000 000, workshop 2 000 000
+random shifts | 8, seed 1
+least energy of a hard photon | 0.0001 of half the partons' energy
+mass of the quarks in the subtraction | 0.7 GeV
+
+## The commands
+
+**All results**
+
+@code
+escript comparison/sanc/sanc_modules.escript \
+    MRST2004qed_proton/MRST2004qed_proton_0000.dat
+
+This took about 20 to 30 minutes on a busy computer with 20 cores. The random numbers have a fixed seed, so the digits are the same in every run. The output is stored in comparison/sanc/results/sanc_modules.md.
+
+**One part**
+
+@code
+escript comparison/sanc/sanc_modules.escript \
+    MRST2004qed_proton/MRST2004qed_proton_0000.dat lowest
+
+The parts are lowest, correction and workshop. The first takes less than a minute.
+
+## One result in one command
+
+@code
+erl -noshell -pa _build/default/lib/pq/ebin -eval '
+  Grid = "MRST2004qed_proton/MRST2004qed_proton_0000.dat",
+  [begin #{delta := {D, E}} = pq_dy_w:quarks_bins(#{pdf => Grid,
+      mq => 0.7, points => 400000, scheme => S}),
+    io:format("~s ~.4f +- ~.4f per cent~n", [S, 100 * D, 100 * E])
+   end || S <- [msbar, dis]], halt().'
+
+This prints
+
+@code
+msbar 0.0243 +- 0.0062 per cent
+dis 0.0469 +- 0.0062 per cent
+
+These are the photons of the quarks in both schemes, with fewer points than in the table. The option scheme is msbar or dis, mq is the mass that drops out, and points the number of points for each shift. The function pq_dy_w:run gives the rest of the correction.
+
+## The Lean 4 certificates
+
+This part needs Docker, about 12 GB of disk and 16 GB of memory; the image takes 15 to 30 minutes to build the first time.
+
+@code
+git clone https://github.com/quanterall/erlang-lean4.git ../erlang-lean4
+docker build -t lean-check ../erlang-lean4/docker
+LEAN_CHECK_SRC=../erlang-lean4 sh examples/lean/certify_all.sh \
+    sanc_modules.lean
+
+Every theorem must be reported as valid, and the last line must be "summary: 1 of 1 certificates valid".
+
+The script, the published values and the stored output are in the folder comparison/sanc [@sanc].
+
+# Conclusion
+
+The figures of the paper can be reproduced although it does not print their setup. They belong to the tuned comparison of the TeV4LHC workshop, contain the photons of the incoming quarks in the DIS scheme and do not contain the square of the one-loop amplitude. In the numbers of that workshop our corrections agree with HORACE within 0.005 percentage points and are 0.011 to 0.025 above those of SANC and WGRAD2, a difference that the workshop's programs also have between each other.

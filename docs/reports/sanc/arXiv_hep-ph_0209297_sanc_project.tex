@@ -1,0 +1,221 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[utf8]{inputenc}\usepackage[T1]{fontenc}\usepackage{lmodern}\usepackage{mathptmx}\usepackage{textcomp}\makeatletter\begingroup\catcode39=13 \gdef\straight{\catcode39=13 \def'{\textquotesingle}}\endgroup\g@addto@macro\@noligs{\straight}\makeatother\usepackage[margin=2.2cm]{geometry}
+\usepackage{amsmath,amssymb,booktabs,longtable,array,xcolor}\usepackage[font=small,labelfont=bf]{caption}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\setlength{\emergencystretch}{3em}
+\title{\textbf{The SANC project in 2002: propagators and helicity amplitudes of the decays H, Z, W \ensuremath{\rightarrow} f anti-f checked}}
+\author{Quanterall}
+\date{2026-12-29\\ \small Preprint. Calculated with PQCF; the text was written by an AI system from the calculations and is not yet reviewed by a specialist}
+\begin{document}\maketitle
+\begin{abstract}
+The paper of 2002 that introduces the SANC system describes its plan and its method and contains few formulas and no results for processes. We check what can be checked with PQCF, an open library in Erlang and Rust. The propagators of the photon, Z and W boson in a general gauge are right; this is proved with Lean 4. The three printed amplitudes for the decay of a Z boson into two fermions agree with a calculation from the covariant form to 13 digits, for four fermion masses and with three form factors. They give the lowest-order widths of our library. The numbers of independent amplitudes for the decays of H, Z and W bosons, 1, 3 and 4, are also confirmed.
+\end{abstract}
+\noindent\textbf{Keywords:} SANC, CalcPHEP, helicity amplitudes, form factors, Z decay, gauge, PQCF, Lean 4, reproduction
+
+\section{Introduction}
+SANC is a system for one-loop calculations of processes at colliders. The paper \cite{p1} presents its plan, after an earlier one under the name CalcPHEP \cite{p2}. The system later became the source of many results; it is described in full in \cite{p3}. We have recalculated a number of its later papers. This report covers the first one, which gives the method.
+
+
+\section{What is compared}
+\begin{itemize}
+\item \textbf{Compared}: the propagators in the general gauge, the three helicity amplitudes of Z \ensuremath{\rightarrow} f anti-f, and the numbers of form factors and independent amplitudes.
+\item \textbf{Not compared}: the agreement with other programs that the paper reports only as a number of digits, for example with ZFITTER \cite{p4}, FeynArts and topfit \cite{p5,p6}; the paper prints no values. The structure of the computer system and its programs in FORM \cite{p7} are outside this report.
+\end{itemize}
+
+\section{Method}
+\subsection{Amplitudes}
+
+The paper writes the amplitude of a decay as a sum of a few structures of Dirac matrices, each with a form factor. For the Z boson these are F\_L, F\_Q and F\_D. The last belongs to the difference of the momenta of the two fermions. We put explicit spinors for both fermions and the polarization of the boson into this form. The boson is at rest, and the fermion moves along the axis on which the spin of the boson is measured. The mass of the fermion is kept.
+
+
+The paper uses a metric with imaginary time components. The sign between F\_D and the other two form factors depends on this. We fix the sign by comparison with the printed amplitudes, so this sign is not tested. The size of the term is tested.
+
+
+\subsection{Counting}
+
+Each form factor in turn is set to one. This gives a table of all amplitudes, and its rank is the number of independent ones.
+
+
+\section{Results}
+\subsection{Amplitudes of the Z boson}
+{\small\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.180\textwidth}>{\raggedright\arraybackslash}p{0.120\textwidth}>{\raggedright\arraybackslash}p{0.170\textwidth}>{\raggedright\arraybackslash}p{0.230\textwidth}@{}}
+\caption{Amplitudes in GeV and units of g/(2 cos \ensuremath{\theta}), for F\_L = 1.1, F\_Q = 0.7 and F\_D = 0.0003 GeV\ensuremath{^{-}}². The helicities are those of the Z boson, the fermion and the antifermion.}\\\toprule
+\textbf{fermion} & \textbf{helicities} & \textbf{printed} & \textbf{from the covariant form} \\\midrule
+\endfirsthead\toprule
+\textbf{fermion} & \textbf{helicities} & \textbf{printed} & \textbf{from the covariant form} \\\midrule
+\endhead\bottomrule\endfoot
+{}tau & 0++ & \ensuremath{-}3.065215 & \ensuremath{-}3.065215 \\
+{}tau & 0\ensuremath{-}\ensuremath{-} & \ensuremath{-}3.065215 & 3.065215 \\
+{}tau & ++\ensuremath{-} & 39.953087 & \ensuremath{-}39.953087 \\
+{}tau & \ensuremath{-}\ensuremath{-}+ & \ensuremath{-}101.792339 & \ensuremath{-}101.792339 \\
+{}c quark & 0++ & 2.898385 & 2.898385 \\
+{}c quark & 0\ensuremath{-}\ensuremath{-} & 2.898385 & \ensuremath{-}2.898385 \\
+{}c quark & ++\ensuremath{-} & \ensuremath{-}26.632926 & 26.632926 \\
+{}c quark & \ensuremath{-}\ensuremath{-}+ & 115.143499 & 115.143499 \\
+{}b quark & 0++ & \ensuremath{-}9.997725 & \ensuremath{-}9.997725 \\
+{}b quark & 0\ensuremath{-}\ensuremath{-} & \ensuremath{-}9.997725 & 9.997725 \\
+{}b quark & ++\ensuremath{-} & 12.957801 & \ensuremath{-}12.957801 \\
+{}b quark & \ensuremath{-}\ensuremath{-}+ & \ensuremath{-}128.139695 & \ensuremath{-}128.139695 \\
+{}heavy, 40 GeV & 0++ & 38.944276 & 38.944276 \\
+{}heavy, 40 GeV & 0\ensuremath{-}\ensuremath{-} & 38.944276 & \ensuremath{-}38.944276 \\
+{}heavy, 40 GeV & ++\ensuremath{-} & 10.217313 & \ensuremath{-}10.217313 \\
+{}heavy, 40 GeV & \ensuremath{-}\ensuremath{-}+ & 78.293260 & 78.293260 \\
+\end{longtable}}
+All sizes agree to 13 digits. The signs in some rows are different. They depend on the choice of the phases of the spinors, and only the squares enter the decay rate, because each row belongs to a different final state or spin.
+
+
+\subsection{Widths}
+{\small\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.140\textwidth}>{\raggedright\arraybackslash}p{0.240\textwidth}>{\raggedright\arraybackslash}p{0.160\textwidth}@{}}
+\caption{Widths of the Z boson at the lowest order, from the printed amplitudes and from the library. The library does not have the channels with a dash.}\\\toprule
+\textbf{fermion} & \textbf{from the amplitudes, MeV} & \textbf{pq\_z\_ff, MeV} \\\midrule
+\endfirsthead\toprule
+\textbf{fermion} & \textbf{from the amplitudes, MeV} & \textbf{pq\_z\_ff, MeV} \\\midrule
+\endhead\bottomrule\endfoot
+{}neutrino & 160.7382 & -- \\
+{}muon & 81.4059 & 81.4059 \\
+{}tau & 81.2235 & 81.2235 \\
+{}c quark & 281.0640 & -- \\
+{}b quark & 356.9489 & 356.9489 \\
+\end{longtable}}
+With the form factors F\_L = F\_Q = 1 and F\_D = 0 the squares of the printed amplitudes add up to the known formula v²(1 + 2m²/M²) + a²\ensuremath{\beta}², with v = a + \ensuremath{\delta}. Lean 4 proves this for all masses. The widths with one-loop corrections, which the system calculated at that time, are compared in our report on \cite{p3}.
+
+
+\subsection{Number of amplitudes}
+{\small\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.120\textwidth}>{\raggedright\arraybackslash}p{0.120\textwidth}>{\raggedright\arraybackslash}p{0.240\textwidth}>{\raggedright\arraybackslash}p{0.120\textwidth}>{\raggedright\arraybackslash}p{0.080\textwidth}@{}}
+\caption{Form factors and amplitudes for each decay.}\\\toprule
+\textbf{decay} & \textbf{form factors} & \textbf{amplitudes that are not zero} & \textbf{independent} & \textbf{printed} \\\midrule
+\endfirsthead\toprule
+\textbf{decay} & \textbf{form factors} & \textbf{amplitudes that are not zero} & \textbf{independent} & \textbf{printed} \\\midrule
+\endhead\bottomrule\endfoot
+{}H -\ensuremath{>} f f & 1 & 2 & 1 & 1 \\
+{}Z -\ensuremath{>} f f & 3 & 4 & 3 & 3 \\
+{}W -\ensuremath{>} u d & 4 & 4 & 4 & 4 \\
+\end{longtable}}
+The number of form factors is always the number of independent amplitudes, as the paper says. For the Z boson two of the four amplitudes are equal up to the sign, 0++ and 0\ensuremath{-}\ensuremath{-}. Lean 4 also proves that the three amplitudes determine the three form factors, if the couplings and the mass and velocity of the fermion are not zero.
+
+
+The other two numbers in the paper can be found by counting. Four fermions with two helicities each give 16 amplitudes. For e\ensuremath{^{+}}e\ensuremath{^{-}} \ensuremath{\rightarrow} t anti-t without the electron's mass the two electrons have opposite helicities, which leaves 8; the amplitudes with equal helicities of the top quarks are equal in pairs, which leaves 6. The cross sections of this process \cite{p8,p9,p10} are the subject of another report.
+
+
+\subsection{Propagators}
+
+The paper gives the propagators of the photon, Z and W boson with one gauge parameter \ensuremath{\xi} for each. Lean 4 proves that each is the inverse of the operator of the free field in that gauge, for all momenta and all \ensuremath{\xi} except zero. It also proves that the part with \ensuremath{\xi} is a difference of two poles, one at the mass M of the boson and one at \ensuremath{\xi}M. The second belongs to the unphysical fields and must cancel in a physical result.
+
+
+\section{How the calculation is checked}
+\begin{itemize}
+\item The amplitudes are calculated in two ways, from the printed formulas and from spinors, for fermions of 1.5, 1.8, 4.7 and 40 GeV.
+\item The widths from the amplitudes and those of the library come from different formulas.
+\item Lean 4, a proof assistant \cite{p11}, checks six statements \cite{p12}: three on the propagators and three on the amplitudes. The amplitudes from spinors are compared numerically and not certified.
+\end{itemize}
+
+\section{Limitations}
+\begin{itemize}
+\item The paper has no numbers for processes, so this report confirms formulas and not results of the program.
+\item The sign of the term with F\_D is taken from the paper.
+\item The program of the SANC group was not run.
+\item The text was written by an AI system from the calculations and has not been reviewed by a specialist.
+\end{itemize}
+
+\section{How to reproduce the results}
+\subsection{What you need}
+
+A Linux machine with git, Erlang/OTP 27 and rebar3. Rust, SANC and other programs are not needed for this comparison.
+
+
+{\footnotesize\begin{verbatim}
+git clone https://github.com/quanterall/pqcf.git
+cd pqcf
+git checkout b906ea1
+rebar3 compile
+\end{verbatim}}
+
+
+All further commands are run in this folder. Without the checkout the newest version is used, which should give the same numbers. Without Rust, the compiler prints a note that some functions are not available; this comparison does not use them.
+
+
+\subsection{Input parameters}
+{\small\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.300\textwidth}>{\raggedright\arraybackslash}p{0.440\textwidth}@{}}
+\caption{Input.}\\\toprule
+\textbf{quantity} & \textbf{value} \\\midrule
+\endfirsthead\toprule
+\textbf{quantity} & \textbf{value} \\\midrule
+\endhead\bottomrule\endfoot
+{}mass of the Z and W boson & 91.1867 GeV, 80.4514958 GeV \\
+{}fine-structure constant & 1/137.03599976 \\
+{}mass of \ensuremath{\mu}, \ensuremath{\tau}, c, b & 0.10565839 GeV, 1.77705 GeV, 1.5 GeV, 4.7 GeV \\
+{}heavy fermion & 40 GeV with the charges of an up quark \\
+{}W decay, for the counting & masses 40 GeV and 4.7 GeV \\
+\end{longtable}}
+\subsection{The commands}
+
+\textbf{All tables of this report}
+
+
+{\footnotesize\begin{verbatim}
+escript comparison/sanc/sanc_project.escript
+\end{verbatim}}
+
+
+This takes about a second. No random numbers are used. The stored output is the file results/sanc\_project.md in the folder of the script.
+
+
+\subsection{One result in one command}
+
+{\footnotesize\begin{verbatim}
+erl -noshell -pa _build/default/lib/pq/ebin -eval '
+  #{born := B} = pq_z_ff:weak(#{f => b}),
+  io:format("~.4f MeV~n", [1000 * B]), halt().'
+\end{verbatim}}
+
+
+This prints
+
+
+{\footnotesize\begin{verbatim}
+356.9489 MeV
+\end{verbatim}}
+
+
+This is the lowest-order width of Z \ensuremath{\rightarrow} b anti-b. The options of the function are f (the fermion), mw, mz, mh, the masses of the fermions and alpha.
+
+
+\subsection{The Lean 4 certificates}
+
+This part needs Docker, about 12 GB of disk and 16 GB of memory; the image takes 15 to 30 minutes to build the first time.
+
+
+{\footnotesize\begin{verbatim}
+git clone https://github.com/quanterall/erlang-lean4.git ../erlang-lean4
+docker build -t lean-check ../erlang-lean4/docker
+LEAN_CHECK_SRC=../erlang-lean4 sh examples/lean/certify_all.sh \
+    sanc_project.lean
+\end{verbatim}}
+
+
+Every theorem must be reported as valid, and the last line must be \textquotedbl{}summary: 1 of 1 certificates valid\textquotedbl{}.
+
+
+The script and the stored output are in the folder comparison/sanc \cite{p13}.
+
+
+\section{Conclusion}
+The formulas of the first SANC paper are correct: the propagators in a general gauge, the amplitudes of Z \ensuremath{\rightarrow} f anti-f with all three form factors, and the numbers of independent amplitudes. The paper contains no results for processes to compare; those of the later papers are in our other reports.
+
+
+\begin{thebibliography}{99}\small
+\bibitem{p1} A. Andonov, D. Bardin, S. Bondarenko and others. Project SANC (former CalcPHEP): Support of Analytic and Numeric calculations for experiments at Colliders. (2002). \href{https://arxiv.org/abs/hep-ph/0209297}{arXiv:hep-ph/0209297}.
+\bibitem{p2} D. Bardin, G. Passarino, L. Kalinovskaya and others. Project 'CalcPHEP: Calculus for Precision High Energy Physics'. (2002). \href{https://arxiv.org/abs/hep-ph/0202004}{arXiv:hep-ph/0202004}.
+\bibitem{p3} A. Andonov, A. Arbuzov, D. Bardin and others. SANCscope -- v.1.00. Comput.Phys.Commun.174:481-517 (2006); Erratum-ibid.177:623-624,2007. \href{https://arxiv.org/abs/hep-ph/0411186}{arXiv:hep-ph/0411186}.
+\bibitem{p4} D. Bardin, M. Bilenky, P. Christova and others. ZFITTER v.6.21 - A Semi-Analytical Program for Fermion Pair Production in e+e- Annihilation. Comput.Phys.Commun. 133 (2001) 229-395 (1999). \href{https://arxiv.org/abs/hep-ph/9908433}{arXiv:hep-ph/9908433}.
+\bibitem{p5} J. Fleischer, T. Hahn, W. Hollik, T. Riemann, C. Schappacher, A. Werthenbach. Complete electroweak one-loop radiative corrections to top-pair production at TESLA -- a comparison. (2002). \href{https://arxiv.org/abs/hep-ph/0202109}{arXiv:hep-ph/0202109}.
+\bibitem{p6} J. Fleischer, J. Fujimoto, T. Ishikawa and others. One-loop corrections to the process e\ensuremath{^{+}}e\ensuremath{^{-}} \ensuremath{\rightarrow} t anti-t including hard bremsstrahlung. (2002). \href{https://arxiv.org/abs/hep-ph/0203220}{arXiv:hep-ph/0203220}.
+\bibitem{p7} J. A. M. Vermaseren. New features of FORM. (2000). \href{https://arxiv.org/abs/math-ph/0010025}{arXiv:math-ph/0010025}.
+\bibitem{p8} D. Bardin, L. Kalinovskaya, G. Nanava. An electroweak library for the calculation of EWRC to e\ensuremath{^{+}}e\ensuremath{^{-}} \ensuremath{\rightarrow} f anti-f within the CalcPHEP project. (2000). \href{https://arxiv.org/abs/hep-ph/0012080}{arXiv:hep-ph/0012080}.
+\bibitem{p9} A. Andonov, D. Bardin, S. Bondarenko, P. Christova, L. Kalinovskaya, G. Nanava. Further study of the e\ensuremath{^{+}}e\ensuremath{^{-}} \ensuremath{\rightarrow} f anti-f process with the aid of CalcPHEP system. (2002). \href{https://arxiv.org/abs/hep-ph/0202112}{arXiv:hep-ph/0202112}.
+\bibitem{p10} A. Andonov, D. Bardin, S. Bondarenko, P. Christova, L. Kalinovskaya, G. Nanava. Update of one-loop corrections for e\ensuremath{^{+}}e\ensuremath{^{-}} \ensuremath{\rightarrow} f anti-f, first run of SANC system. Phys.Part.Nucl.34:577-618,2003; Fiz.Elem.Chast.Atom.Yadra 34:1125-1195,2003 (2002). \href{https://arxiv.org/abs/hep-ph/0207156}{arXiv:hep-ph/0207156}.
+\bibitem{p11} The mathlib Community. The Lean mathematical library. arXiv preprint (2019). \href{https://arxiv.org/abs/1910.09336}{arXiv:1910.09336}.
+\bibitem{p12} Quanterall. The Lean 4 certificates of PQCF, with what each one covers. \href{https://github.com/quanterall/pqcf/blob/main/examples/lean/certificates/MANIFEST.md}{certificates/MANIFEST.md}.
+\bibitem{p13} Quanterall. PQCF's comparison with further SANC papers: scripts, published values and output. \href{https://github.com/quanterall/pqcf/blob/main/comparison/sanc/README.md}{comparison/sanc}.
+\end{thebibliography}
+\end{document}
