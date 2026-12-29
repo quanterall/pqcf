@@ -108,9 +108,10 @@ pub fn sum(p: &Par, x: &mut [f64; 6], n: u64) -> Out {
     o
 }
 
+/// (the cuts on the transverse momenta give no lower limit, as the pair recoils against the quark)
 /// the pair's mass^2 s1, evenly in the resonance's arctangent or in its logarithm, and ds1 / du by the sum of both densities
 fn mass(p: &Par, u: f64, peak: bool) -> Option<(f64, f64)> {
-    let (m2, g, lo, hi) = (p.mv * p.mv, p.mv * p.gv, (p.mass * p.mass).max(4.0 * p.pt[0] * p.pt[1]).max(4.0 * p.ml * p.ml), p.energy * p.energy);
+    let (m2, g, lo, hi) = (p.mv * p.mv, p.mv * p.gv, (p.mass * p.mass).max(4.0 * p.ml * p.ml), p.energy * p.energy);
     let (ta, tb, l) = (((lo - m2) / g).atan(), ((hi - m2) / g).atan(), (hi / lo).ln());
     let s = if peak { m2 + g * (ta + (tb - ta) * u).tan() } else { lo * (l * u).exp() };
     (s > lo && s < hi).then(|| (s, 1.0 / (g / (((s - m2).powi(2) + g * g) * (tb - ta)) + 1.0 / (s * l))))
