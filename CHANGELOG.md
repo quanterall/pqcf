@@ -46,6 +46,12 @@ the public API is additive.
 
 ### Added
 
+- **Neural networks for physics** (decision record `NN1`; demonstrations in `comparison/nn`):
+  - `pq_ad`: automatic differentiation on matrix graphs, to any order, evaluated in Rust (`pq_nif:ad_eval/3`);
+  - `pq_nn`: fully connected networks, physics-informed losses, Hamiltonian networks and port-Hamiltonian networks with trained damping;
+  - `pq_optimise`: gradient descent, heavy ball, Nesterov, Adam and the port-Hamiltonian method of arXiv:1909.02702, for networks and for circuits.
+  - **Certificate**: `nn.lean`.
+- **Report on arXiv:1909.02702** (`docs/reports/neural`), port-Hamiltonian training of networks, with the program `comparison/nn/ph_paper.erl`.
 - **Reports on three papers on mesons in holographic models** (`docs/reports/holographic`): the soft wall arXiv:hep-ph/0602229, the hard wall arXiv:hep-ph/0501128
   and the model of Sakai and Sugimoto arXiv:hep-th/0412141, with the program `comparison/holographic/mesons.escript`. The hard wall's pion decay
   constant, pion mass and coupling to the ρ meson, open until now, agree with the paper.

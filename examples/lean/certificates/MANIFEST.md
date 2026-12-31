@@ -202,3 +202,6 @@ of its row says which results are numerical, and how they are checked instead.
 | pq_telemetry | infrastructure | | telemetry |
 | pq_worker | infrastructure | | workers |
 | pq_worker_sup | infrastructure | | worker supervisor |
+| pq_ad | numerical | | automatic differentiation on matrix graphs (decision record NN1): each derivative rule is tested against differences, and repeated derivatives against closed forms |
+| pq_nn | partial | nn.lean | for any parameters: the energy is constant along a Hamiltonian network's field and falls by Σ r (∂H/∂p)² along a port-Hamiltonian network's; valid (Lean 4 + Mathlib, 31 Dec 2026); the values and the training are numerical |
+| pq_optimise | partial | nn.lean | consecutive steps of the port-Hamiltonian method are heavy ball's with β = exp(-b h), rate h²(1 + β)/2; valid (31 Dec 2026); the minimisation is numerical |
