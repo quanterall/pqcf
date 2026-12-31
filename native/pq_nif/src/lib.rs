@@ -5,6 +5,7 @@ use std::collections::HashMap;
 use std::panic::{catch_unwind, AssertUnwindSafe};
 use std::sync::atomic::{AtomicBool, Ordering};
 
+pub mod ad;
 pub mod boson;
 pub mod eehard;
 pub mod sabs;
@@ -59,7 +60,7 @@ mod atoms {
         max_photons, max_per_mode, max_clicks, truncated_mass, negative_probability, nonzero_mean_threshold,
         phaseshift, kerr, passive, displacement, squeezing, loss, fix_outcome, stream, singular_matrix, stream_ref, metropolis, burn_in, thin, chains, acceptance_rate,
         probability, photons, shared, thermal_loss, extra, device, cpu, gpu, auto, reason,
-        overflow, packing, q, add, mul, pow, rat, complex, expi, sym, exp, bad_prime, sub, singular, bad, failed, domain, no_convergence, bad_program, const_ = "const"
+        overflow, packing, q, add, mul, pow, rat, complex, expi, sym, exp, bad_prime, sub, singular, bad, failed, domain, no_convergence, bad_program, ad, const_ = "const"
     }
 }
 
@@ -2486,6 +2487,32 @@ fn grass_diff(a: ResourceArc<GrassRes>, j: u32) -> NifResult<ResourceArc<GrassRe
 #[rustler::nif(schedule = "DirtyCpu")]
 fn grass_part(a: ResourceArc<GrassRes>, gens: u64, right: bool) -> ResourceArc<GrassRes> {
     ResourceArc::new(GrassRes(a.0.part(gens, right)))
+}
+
+/// ad_eval(Ops, Inputs, Outputs) -> {ok, [{Rows, Cols, Binary}]} | {error, _}: a program of pq_ad (ad.rs)
+#[rustler::nif(schedule = "DirtyCpu")]
+fn ad_eval<'a>(env: Env<'a>, ops: Vec<ad::Op>, inputs: Vec<Binary<'a>>, outs: Vec<usize>) -> Term<'a> {
+    guarded(env, move || {
+        let ins = inputs.iter().map(|b| b.chunks_exact(8).map(|x| f64::from_le_bytes(x.try_into().unwrap())).collect()).collect();
+        match ad::run(&ops, ins, &outs) {
+            Ok(ms) => {
+                let l: Vec<Term> = ms
+                    .iter()
+                    .map(|m| {
+                        let mut bin = rustler::OwnedBinary::new(m.v.len() * 8).expect("binary");
+                        for (d, x) in bin.as_mut_slice().chunks_exact_mut(8).zip(&m.v) {
+                            d.copy_from_slice(&x.to_le_bytes());
+                        }
+                        (m.rows, m.cols, bin.release(env)).encode(env)
+                    })
+                    .collect();
+                (atoms::ok(), l).encode(env)
+            }
+            Err(ad::Fail::NonFinite) => error(env, (atoms::non_finite(), atoms::ad())),
+            Err(ad::Fail::Program) => error(env, atoms::bad_program()),
+            Err(ad::Fail::Shape) => error(env, atoms::bad_shape()),
+        }
+    })
 }
 
 rustler::init!("pq_nif");

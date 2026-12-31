@@ -1,0 +1,7 @@
+nn.lean: valid in 1633 ms
+  pqcf_nn_hamiltonian valid
+  pqcf_nn_port_hamiltonian valid
+  pqcf_nn_port_hamiltonian_decreases valid
+  pqcf_nn_heavy_ball valid
+
+summary: 1 of 1 certificates valid

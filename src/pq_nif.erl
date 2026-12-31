@@ -19,7 +19,7 @@
          rpoly_nodes/2, rpoly_permanent/3, mgcd_mod/4, mfactor_lift/6, factor_mod/3,
          horner_prepare/2, horner_count/2, ff_prepare/3, ff_eval/3, ff_tvandermonde/3, ff_column/6, ff_line_column/10, ff_linsys/8, ff_linsys_all/3, ff_pivots/4,
          ee_hard_sum/4, ee_sabs_sum/4, qq_prompt_sum/3, top_gluon_sum/4, top_photon_sum/4, top_from_gluon_sum/4, nu_photon_sum/4, dy_photon_sum/4, dy_photon_angle/6, fsr_sum/6, w_production_sum/8, z_production_sum/8, dglap_evolve/4, w_shift_spectrum/5, pair_decay_sum/5, z_polarized_sum/8, gamma_quark_sum/8, nc_photon_sum/3, decay_photon_sum/5, z_gamma_sum/4, mp_eval/3, mp_integrate/6,
-         grass_new/3, grass_terms/1, grass_is_zero/1, grass_dot/2, grass_diff/2, grass_part/3]).
+         grass_new/3, grass_terms/1, grass_is_zero/1, grass_dot/2, grass_diff/2, grass_part/3, ad_eval/3]).
 -on_load(load/0).
 
 %% The NIF {Major, Minor} this code was written against (FS 8.1).
@@ -538,3 +538,9 @@ grass_dot(_As, _Bs) -> erlang:nif_error(nif_not_loaded).
 grass_diff(_A, _J) -> erlang:nif_error(nif_not_loaded).
 -spec grass_part(reference(), non_neg_integer(), boolean()) -> reference().
 grass_part(_A, _Mask, _Right) -> erlang:nif_error(nif_not_loaded).
+
+%% pq_ad's programs (native/pq_nif/src/ad.rs): operations {Code, A, B, F, Rows, Cols}, the inputs as float64 binaries,
+%% the numbers of the operations whose values are returned
+-spec ad_eval([tuple()], [binary()], [non_neg_integer()]) ->
+          {ok, [{pos_integer(), pos_integer(), binary()}]} | {error, {non_finite, ad} | bad_program | bad_shape | {nif_panic, binary()}}.
+ad_eval(_Ops, _Inputs, _Outputs) -> erlang:nif_error(nif_not_loaded).
