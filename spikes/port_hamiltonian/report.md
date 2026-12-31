@@ -6,7 +6,8 @@ Paper: S. Massaroli, M. Poli et al., "Port-Hamiltonian Approach to Neural Networ
 
 ## Answer
 
-It can be implemented in PQCF, with little code. The parameters become circuit angles, the loss an observable, and the
+It can be implemented in PQCF, with little code, but it is not a new optimiser: with one gradient per step it is
+heavy-ball momentum (see "Momentum methods"). The parameters become circuit angles, the loss an observable, and the
 gradient comes from `pq_gradient` (adjoint). The useful form is a splitting step with one gradient per step, not the
 paper's direct integration of the ODE. The paper's claim of guaranteed convergence to a minimum does not hold.
 
@@ -69,20 +70,40 @@ B: 3 modes, 9 angles, input |111>, fit of a given output distribution.
 | Port-Hamiltonian, splitting | h 1.0, b 0.5 | 40/40 | 29 | 26-33 |
 | Port-Hamiltonian, dopri5 | rtol 1e-6, b 0.5 | 34/40 | 444 | 397-516 |
 
-- The splitting form needs about a third of Adam's evaluations on B, and is close to gradient descent on A.
+- The splitting form needs about a third of Adam's evaluations on B, and is close to gradient descent on A. Here only
+  Adam's rate was tuned; with its b1 tuned too most of the difference goes (next section).
 - Direct ODE integration costs about 7 to 15 times more gradients than splitting.
 - All 6 splitting runs that miss the target on A stop at a critical point with loss 0.75 (gradient norm below 1e-15,
   unchanged from 600 to 3000 steps). Whether it is a local minimum or a degenerate saddle was not determined.
 
+## Momentum methods
+
+The splitting step is heavy ball, d' = beta d - rate dJ(q), q' = q + d', with
+
+    beta = exp(-b h),   rate = h^2 (1 + beta) / 2.
+
+Only the first step differs (from rest it is half as long). Started with the same first step, the two agree to 6e-15
+over 200 steps on both problems. Same problems with 25 settings for each method, 10 starts for the choice and 100
+others for the table:
+
+| Method | A: setting | A: reached | A: median (quartiles) | B: setting | B: reached | B: median (quartiles) |
+|---|---|---|---|---|---|---|
+| Gradient descent | 0.24 | 79/100 | 38 (25-127) | 0.72 | 100/100 | 79 (58-96) |
+| Adam (rate, b1) | 0.05, 0.5 | 94/100 | 37 (33-47) | 0.1, 0.7 | 100/100 | 39 (34-54) |
+| Heavy ball (rate, beta) | 0.4, 0.7 | 80/100 | 46 (41-67) | 0.8, 0.6 | 100/100 | 29 (26-32) |
+| Nesterov (rate, beta) | 0.1, 0.9 | 81/100 | 54 (47-92) | 0.4, 0.7 | 100/100 | 38 (29-46) |
+| Port-Hamiltonian (h, b) | 0.6, 0.5 | 80/100 | 54 (48-76) | 1.0, 0.5 | 100/100 | 28 (25-31) |
+
+The port-Hamiltonian form has no advantage over heavy ball; the small differences come from the grids. On A Adam
+reaches the target most often. What the formulation adds is the energy H as a diagnostic and the energy law.
+
 ## Limits
 
-Two small noiseless problems, exact gradients, M = 1, constant damping, zero initial velocity. Ordinary heavy-ball and
-Nesterov were not compared; the splitting form is expected to be close to them. The paper's Task 2 (a network of 354
+Two small noiseless problems, exact gradients, M = 1, constant damping, zero initial velocity. The paper's Task 2 (a network of 354
 parameters), its sequential training over a dataset and the beta sweep were not reproduced; PQCF has no neural network
 layers.
 
 ## If it goes into PQCF
 
-A module `pq_optimise` with `split`, Adam and gradient descent, on any `pq_gradient` mode; the energy H as a
-diagnostic (a rise signals too large a step); restarts, since no method here avoids all critical points. Before that:
-heavy-ball and Nesterov as baselines, one larger circuit, and gradients with shot noise.
+A module `pq_optimise` with Adam, the momentum methods and the port-Hamiltonian form, on any `pq_gradient` mode, and
+restarts, since no method here avoids all critical points. Open: a larger circuit, and gradients with shot noise.

@@ -1,10 +1,12 @@
-%% The experiments of report.md: ph_run:main(exact | a | b | stuck).
+%% The experiments of report.md: ph_run:main(exact | a | b | stuck | momentum_a | momentum_b).
 -module(ph_run).
 -include("../../include/pq.hrl").
 -export([main/1]).
 
 main(exact) -> paper(), saddle();
 main(a) -> bench("A: 4 modes, |1100> to |0011>, 12 angles", transfer());
+main(momentum_a) -> same(transfer()), bench("A, 100 starts", transfer(), 100, momentum_methods(12));
+main(momentum_b) -> same(distribution()), bench("B, 100 starts", distribution(), 100, momentum_methods(9));
 main(stuck) -> stuck(transfer());
 main(b) -> bench("B: 3 modes, |111>, a given output distribution, 9 angles", distribution()).
 
@@ -79,28 +81,53 @@ grad(C, Obs, Syms, Q) ->
     [maps:get(S, G) || S <- Syms].
 
 -define(BUDGET, 600).
-bench(Name, {N, J, Grad}) ->
-    check(N, J, Grad),
-    {Tune, Test} = starts(N),
-    Methods =
+bench(Name, {N, _, _} = P) -> bench(Name, P, 40, methods(N)).
+
+methods(N) ->
         [{"gradient descent", [{Lr, fun(G, Q) -> ph_flow:gd(G, Q, Lr, ?BUDGET + 1) end} || Lr <- [0.1, 0.2, 0.5, 1.0, 2.0]]},
          {"Adam", [{Lr, fun(G, Q) -> ph_flow:adam(G, Q, Lr, ?BUDGET + 1) end} || Lr <- [0.02, 0.05, 0.1, 0.2, 0.4]]},
          {"PH, splitting (h, b)", [{{H, B}, fun(G, Q) -> ph_flow:split(G, {Q, zeros(N)}, B, H, ?BUDGET + 1) end}
                                    || H <- [0.3, 0.6, 1.0, 1.4], B <- [0.25, 0.5, 1.0, 2.0]]},
-         {"PH, dopri5 (rtol, b)", [{{R, B}, fun(G, Q) -> ph_flow:flow(G, {Q, zeros(N)}, B, 1.0e4, #{rtol => R, atol => R, h0 => 0.1}) end} || R <- [1.0e-3, 1.0e-6], B <- [0.25, 0.5, 1.0, 2.0]]}],
+         {"PH, dopri5 (rtol, b)", [{{R, B}, fun(G, Q) -> ph_flow:flow(G, {Q, zeros(N)}, B, 1.0e4, #{rtol => R, atol => R, h0 => 0.1}) end} || R <- [1.0e-3, 1.0e-6], B <- [0.25, 0.5, 1.0, 2.0]]}].
+
+%% 25 settings for each method
+momentum_methods(N) ->
+    Rates = [0.1, 0.2, 0.4, 0.8, 1.6], Betas = [0.5, 0.6, 0.7, 0.8, 0.9],
+    [{"gradient descent", [{Lr, fun(G, Q) -> ph_flow:gd(G, Q, Lr, ?BUDGET + 1) end} || K <- lists:seq(1, 25), Lr <- [0.08 * K]]},
+     {"Adam (rate, b1)", [{{Lr, B1}, fun(G, Q) -> ph_flow:adam(G, Q, Lr, B1, ?BUDGET + 1) end}
+                          || Lr <- [0.05, 0.1, 0.2, 0.3, 0.4], B1 <- [0.5, 0.7, 0.8, 0.9, 0.95]]},
+     {"heavy ball (rate, b)", [{{Lr, Be}, fun(G, Q) -> ph_flow:heavy_ball(G, Q, Lr, Be, ?BUDGET + 1) end} || Lr <- Rates, Be <- Betas]},
+     {"Nesterov (rate, b)", [{{Lr, Be}, fun(G, Q) -> ph_flow:nesterov(G, Q, Lr, Be, ?BUDGET + 1) end} || Lr <- Rates, Be <- Betas]},
+     {"PH, splitting (h, b)", [{{H, B}, fun(G, Q) -> ph_flow:split(G, {Q, zeros(N)}, B, H, ?BUDGET + 1) end}
+                               || H <- [0.3, 0.6, 0.8, 1.0, 1.4], B <- [0.25, 0.5, 0.75, 1.0, 2.0]]}].
+
+%% the splitting and heavy ball with beta = exp(-b h), rate = h^2 (1 + beta) / 2, started with the same first step
+same({N, _, Grad}) ->
+    {[Q0 | _], _} = starts(N),
+    H = 0.6, B = 0.5, Be = math:exp(-B * H), Lr = H * H * (1 + Be) / 2,
+    [{Q0, _}, {Q1, _} | _] = Ph = ph_flow:split(Grad, {Q0, zeros(N)}, B, H, 201),
+    D1 = [X - Y || {X, Y} <- lists:zip(Q1, Q0)],
+    Hb = ph_flow:heavy_ball(Grad, Q1, D1, Lr, Be, 200, [Q1]),
+    io:format(" splitting = heavy ball over 200 steps: largest difference ~.2e~n",
+              [lists:max([abs(X - Y) || {{A, _}, C} <- lists:zip(tl(Ph), Hb), {X, Y} <- lists:zip(A, C)])]).
+
+bench(Name, {N, J, Grad}, NTest, Methods) ->
+    check(N, J, Grad),
+    {Tune, Test} = starts(N, NTest),
     io:format(" ~s~n   ~-22s ~-14s ~-9s ~-8s ~s~n", [Name, "method", "best setting", "reached", "median", "quartiles"]),
     [begin
          Scored = [{score(par(fun(Q) -> evals(J, Grad, Run, Q) end, Tune)), Set, Run} || {Set, Run} <- Grid],
          {_, Set, Run} = hd(lists:sort(fun({A, _, _}, {B, _, _}) -> A =< B end, Scored)),
          R = lists:sort(par(fun(Q) -> evals(J, Grad, Run, Q) end, Test)),
          Ok = length([X || X <- R, X =/= none]),
-         At = fun(K) -> lists:nth(K, R) end,
-         io:format("   ~-22s ~-14s ~2w/40     ~-8w ~w-~w~n", [M, io_lib:format("~p", [Set]), Ok, At(20), At(10), At(30)])
+         At = fun(K) -> lists:nth(K * NTest div 4, R) end,
+         io:format("   ~-22s ~-14s ~3w/~w   ~-8w ~w-~w~n", [M, io_lib:format("~p", [Set]), Ok, NTest, At(2), At(1), At(3)])
      end || {M, Grid} <- Methods].
 
-starts(N) ->
+starts(N) -> starts(N, 40).
+starts(N, NTest) ->
     _ = rand:seed(exsss, {1909, 2702, 1}),
-    lists:split(10, [[(rand:uniform() - 0.5) * 2 * math:pi() || _ <- lists:seq(1, N)] || _ <- lists:seq(1, 50)]).
+    lists:split(10, [[(rand:uniform() - 0.5) * 2 * math:pi() || _ <- lists:seq(1, N)] || _ <- lists:seq(1, 10 + NTest)]).
 
 %% where problem A's runs that miss the target are after 600 and 3000 steps: loss and gradient norm
 stuck({N, J, Grad}) ->
