@@ -50,6 +50,6 @@ The paper's network (354 parameters) and data (400 points of one trajectory, [ar
 | 3 | port-Hamiltonian | 2.1e-4 | 0.35 | 5.6 |
 | 3 | Adam | 2.0e-4 | 0.30 | 3.8 |
 
-The training works on the trajectory, except seed 1 with the port-Hamiltonian method. The paper's error map, with a scale up
-to about 0.6, is not reproduced: away from the trajectory the errors here are much larger. Differences: the velocities
-start at 0 here, the method has fixed steps, and the paper's random start is not known. The settings were not tuned.
+The training works on the trajectory, except seed 1 with the port-Hamiltonian method. This run follows the text of the
+paper. The authors' program has another start of the parameters and another equation; the calculation with its settings
+is in `ph_paper.erl` and in the [report on the paper](../../docs/reports/neural/arXiv_1909.02702_port_hamiltonian/README.md).

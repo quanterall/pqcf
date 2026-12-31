@@ -4,6 +4,10 @@ Paper: S. Massaroli, M. Poli et al., "Port-Hamiltonian Approach to Neural Networ
 [arXiv:1909.02702](https://arxiv.org/abs/1909.02702). Investigated on 31 December 2026, branch
 `research/port-hamiltonian`. Reproduce with `sh spikes/port_hamiltonian/run.sh`.
 
+The full recalculation of the paper, with its figures and the authors' program, is in
+`docs/reports/neural/arXiv_1909.02702_port_hamiltonian`. This file is the first feasibility check; it takes the order of
+the parameters from the text, which is not the order of the figures.
+
 ## Answer
 
 It can be implemented in PQCF, with little code, but it is not a new optimiser: with one gradient per step it is
@@ -30,7 +34,7 @@ Points in the text of the paper:
 
 - The gradient below eq. (10), and the second-order equation after it, have the wrong sign: d/dq of
   |y - f|^2 / 2 is -(y - f) df/dq. With the printed sign the example diverges (J(5) = 2.9e4), while the paper's figure 5
-  shows it decaying, so this looks like a misprint and not an error in the authors' code.
+  shows it decaying. It is a misprint: the authors' program has the right sign.
 - J_kin = w' M^-1 w is given without the factor 1/2 that eq. (10) has. Without it, eq. (9) gives q' = 2 M^-1 w, not
   q' = M^-1 w.
 - 400 points on [0, 8] are 0.02 apart, not 0.2 (Section V.B).
@@ -99,9 +103,8 @@ reaches the target most often. What the formulation adds is the energy H as a di
 
 ## Limits
 
-Two small noiseless problems, exact gradients, M = 1, constant damping, zero initial velocity. The paper's Task 2 (a network of 354
-parameters), its sequential training over a dataset and the beta sweep were not reproduced; PQCF has no neural network
-layers.
+Two small noiseless problems, exact gradients, M = 1, constant damping, zero initial velocity. The paper's other
+experiments are in the report named above.
 
 ## If it goes into PQCF
 

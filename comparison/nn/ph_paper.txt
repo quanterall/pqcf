@@ -1,0 +1,42 @@
+Fig. 5, one sample: largest difference from the curves
+  printed  B = 1.0: y1 1.0608  y2 0.7516  J* 4.2155
+  code     B = 0.5: y1 0.9952  y2 0.8156  J* 3.3805
+  code     B = 1.0: y1 0.3985  y2 0.3265  J* 1.1585
+  code     B = 1.5: y1 0.0004  y2 0.0005  J* 0.0041
+  code     B = 2.0: y1 0.2857  y2 0.2286  J* 0.7616
+Fig. 6, sweep of beta: largest difference from the curves (all beta; beta >= 1)
+  printed  B = 1.0: e_r 0.1366 0.1366  |theta| 0.2977 0.1571
+  code     B = 1.0: e_r 0.0128 0.0128  |theta| 0.7871 0.0087
+  code     B = 1.5: e_r 0.0097 0.0012  |theta| 0.5355 0.0052
+  code     B = 3.0: e_r 0.0098 0.0006  |theta| 0.0101 0.0006
+  beta 0.0: e_r 0.0000, exact limit 0.0000, |theta| 2.7046
+  beta 0.5: e_r 0.0507, exact limit 0.0507, |theta| 0.7558
+  beta 1.0: e_r 0.1352, exact limit 0.1352, |theta| 0.4868
+  beta 2.0: e_r 0.2891, exact limit 0.2891, |theta| 0.3526
+  beta 3.0: e_r 0.4040, exact limit 0.4040, |theta| 0.2779
+  curves: beta 0.00 e_r 0.0000 |theta| 2.7139
+  curves: beta 0.09 e_r 0.0061 |theta| 2.0695
+  curves: beta 0.18 e_r 0.0171 |theta| 1.5928
+  curves: beta 0.27 e_r 0.0286 |theta| 1.2458
+  curves: beta 0.36 e_r 0.0400 |theta| 0.9983
+  curves: beta 0.45 e_r 0.0517 |theta| 0.8259
+  curves: beta 0.55 e_r 0.0641 |theta| 0.7083
+  curves: beta 0.64 e_r 0.0773 |theta| 0.6290
+  curves: beta 0.73 e_r 0.0912 |theta| 0.5750
+  curves: beta 0.82 e_r 0.1058 |theta| 0.5372
+  curves: beta 0.91 e_r 0.1207 |theta| 0.5094
+  curves: beta 1.00 e_r 0.1358 |theta| 0.4874
+  curves: beta 1.09 e_r 0.1510 |theta| 0.4690
+Fig. 7, sequential training
+  printed: J* of the last sample at epochs 3, 12, 24, 99: 0.2684 0.0543 0.0264 0.0200; largest |log10 J* - curve| 0.4102
+    mean |e|^2 at 3, 12, 24, 100: 0.3102 0.1276 0.0859 0.0494 (least squares 0.0487); test points right: 499 of 500 (least squares 499)
+    wrong: point (0.7496, 0.2821) of class 2, y1 - y2 = 0.0798; 
+    H rose at 50.0 % of the changes of sample, in 0 of the 150000 intervals; exact step against dopri5: 6.4e-15
+  code: J* of the last sample at epochs 3, 12, 24, 99: 0.1384 0.0267 0.0214 0.0198; largest |log10 J* - curve| 0.0002
+    mean |e|^2 at 3, 12, 24, 100: 0.2026 0.0859 0.0590 0.0487 (least squares 0.0487); test points right: 499 of 500 (least squares 499)
+    wrong: point (0.7496, 0.2821) of class 2, y1 - y2 = 0.0060; 
+    H rose at 50.1 % of the changes of sample, in 0 of the 150000 intervals; exact step against dopri5: 7.1e-15
+  curve at 3, 12, 24, 100: 0.1385 0.0267 0.0214 0.0198
+Section V.B, the vector field, 10 random starts: medians (least-largest)
+  equation in the notebook: loss at t = 0 1.56 (1.52-1.66), 30: 1.5e-1 (1.1e-2-4.9e-1), 100: 2.6e-3 (9.7e-4-3.3e-1); field error, median 0.157 (0.061-0.834), largest 1.68 (0.90-1.99)
+  equation in the text: loss at t = 0 0.68 (0.66-0.79), 30: 1.3e-1 (8.8e-3-1.6e-1), 100: 2.1e-2 (3.0e-3-1.1e-1); field error, median 0.479 (0.264-0.943), largest 1.95 (1.01-3.25)

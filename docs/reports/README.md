@@ -132,6 +132,12 @@ Each paper has its own folder in [holographic](holographic/README.md), with the 
 | [hep-ph/0501128](holographic/arXiv_hep-ph_0501128_hard_wall/arXiv_hep-ph_0501128_hard_wall.pdf) ([files](holographic/arXiv_hep-ph_0501128_hard_wall)) | QCD and a holographic model of hadrons | 13 of 14 values and both fits agree; the a₁ mass of model A is 1358 MeV, not 1363; the pion's decay constant depends on a cutoff |
 | [hep-th/0412141](holographic/arXiv_hep-th_0412141_sakai_sugimoto/arXiv_hep-th_0412141_sakai_sugimoto.pdf) ([files](holographic/arXiv_hep-th_0412141_sakai_sugimoto)) | Low energy hadron physics in holographic QCD | all masses and couplings agree; two values calculated from rounded numbers change in the last digit |
 
+## Neural networks
+
+| arXiv | paper | result |
+| --- | --- | --- |
+| [1909.02702](neural/arXiv_1909.02702_port_hamiltonian/README.md) | Port-Hamiltonian Approach to Neural Network Training | classifier figures reproduced (loss to 0.0002 in log10) with the equation of the authors' program, not the printed one; convergence to a minimum is not guaranteed (counterexample in Lean 4) |
+
 ## Studies
 
 A study compares several papers on one subject. Everything that belongs to it is in one folder.
